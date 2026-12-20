@@ -60,6 +60,7 @@
 | [GatePath](proofs/GatePath.lean) | H1，任意长二元路径的单输入函数可填性、相邻差分距离与重新分开次数、纯传导的邻接条件 | 运输费用、统计识别与实际权限解释 |
 | [IntervalFlow](proofs/IntervalFlow.lean) | H2，带逐项上下限和损失区间的整数链，局部投影与前扫等价性 | 奇偶替换、局部几何与中介假设另审 |
 | [Local](proofs/Local.lean) | 有限半群稳定性、C9 返回词、C5 关系上的两个自环点和十轨中的一次重复读出 | 整树剪裁、信息下界、判定复杂性 |
+| [Transport](proofs/Transport.lean) | C10，同一分量中任意出入点能免费接合时，指定锚点和自由锚点达到的精确费用相同 | 具体十轨图、计算复杂度和线性位数的逆向证明 |
 
 本文没有把通过若干例子、Lean 文件中较弱的抽象蕴含或精确有限枚举，说成整套报告已经过机器验证。传统数学引理的依赖和竞争解释仍须看对应正文。
 
@@ -101,6 +102,7 @@
 | 10:53–11:00 | 本轮 Codex，H2，先分配共同前驱，再改用 3×3 偶校验，查到已有局部几何定理，归属修正 | [传导区间](19b_adjacent.md)，[adjacent](src/adjacent.py)，[形式化](proofs/IntervalFlow.lean) |
 | 11:01–11:11 | 本轮 Codex，H3，先得球体积界，再以满射切片改进到所有维度的精确恒等式 | [缺一列](19c_missing.md)，[missingpath](src/missingpath.py) |
 | 11:12–11:18 | 本轮 Codex，第四次修正与独立预测检验设计，无人群资料 | [九问重评](11b_reappraisal.md)，[检验](13b_protocol.md)，[程序](src/protocol.py) |
+| 11:25–11:36 | 本轮 Codex，C10，按背景强分量共享区间费用，以单条代表边限制全局模板长度 | [降阶与反例](05d_background.md)，[程序](src/background.py)，[形式化](proofs/Transport.lean) |
 
 ## 5　复现与边界
 
