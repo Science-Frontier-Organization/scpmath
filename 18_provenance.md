@@ -92,6 +92,7 @@
 | 09:45 起 | 单独准备公开归档。先冻结，再从结果和公开材料构建版本 | [surrogate](src/surrogate.py) 在公开导出时新增，重新构建全部 984 个合成数值实例 |
 | 10:01–10:13 | 本轮 Codex，F21 完整证明、程序和归属。候选从单点集合扩到连续区间并 | [sampling](src/sampling.py)，[查新与竞争解释](09e_access.md) |
 | 10:14–10:20 | 本轮 Codex 从旧表计数得到 B8。旋转词及三参数复合有先例 | [逐高度公式与步长分界](02b_segments.md)，[segments](src/segments.py) |
+| 10:22–10:27 | 本轮 Codex，F22，把事后提问从固定范围推进到依赖报告的选择。通用依赖界采用已有信息理论 | [预算与上下界](10u_selection.md)，[selection](src/selection.py) |
 
 ## 5　复现与边界
 
