@@ -105,6 +105,7 @@
 | 11:12–11:18 | 本轮 Codex，第四次修正与独立预测检验设计，无人群资料 | [九问重评](11b_reappraisal.md)，[检验](13b_protocol.md)，[程序](src/protocol.py) |
 | 11:25–11:36 | 本轮 Codex，C10，按背景强分量共享区间费用，以单条代表边限制全局模板长度 | [降阶与反例](05d_background.md)，[程序](src/background.py)，[形式化](proofs/Transport.lean) |
 | 11:38–12:02 | 本轮 Codex，C11，从字典序的方向差异出发，用主理想下降界定可恢复的行，再用分解森林推广到整词 | [稠密随机判定](05e_dense.md)，[代数](src/dense.py)，[路径](src/densecheck.py)，[恢复](src/hybrid.py)，[形式化](proofs/Hybrid.lean) |
+| 12:05 UTC 暂停 | 本轮 Codex，结束推导，记录 C12 未证设想、失败路径与证据分级。交付后停留在暂停状态 | [未完成](05f_unfinished.md)，[交接](RESEARCH_HANDOFF.md)，[总报告](FINAL_REPORT.md) |
 
 ## 5　复现与边界
 
