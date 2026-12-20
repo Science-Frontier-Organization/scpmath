@@ -100,6 +100,7 @@
 | 10:44–10:53 | 本轮 Codex，H1，从第九问形成的间接规则作用检验 | [判据与先例](19_path.md)，[mediation](src/mediation.py)，[形式化](proofs/GatePath.lean) |
 | 10:53–11:00 | 本轮 Codex，H2，先分配共同前驱，再改用 3×3 偶校验，查到已有局部几何定理，归属修正 | [传导区间](19b_adjacent.md)，[adjacent](src/adjacent.py)，[形式化](proofs/IntervalFlow.lean) |
 | 11:01–11:11 | 本轮 Codex，H3，先得球体积界，再以满射切片改进到所有维度的精确恒等式 | [缺一列](19c_missing.md)，[missingpath](src/missingpath.py) |
+| 11:12–11:18 | 本轮 Codex，第四次修正与独立预测检验设计，无人群资料 | [九问重评](11b_reappraisal.md)，[检验](13b_protocol.md)，[程序](src/protocol.py) |
 
 ## 5　复现与边界
 

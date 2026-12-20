@@ -4,7 +4,7 @@
 
 同一个模型上，即使知道所有同向干预的末值，也可能缺少两次异号修订所需的线性位数。一份答案需要多少存档，取决于准许怎样查询。多主体系统中，先前的准入也能改变后来有哪些证据可用。更正陈述、重算已有证据与重新创造一次观察机会，由此成为三个可以分别检验的问题。
 
-[阅读结论与反例](11_synthesis.md) · [R1–R9 审查](01_review.md) · [问题清单与论文结构](13_agenda.md) · [复核记录](18_provenance.md) · [更新历史](CHANGELOG.md)
+[九问新评](11b_reappraisal.md) · [独立检验](13b_protocol.md) · [原综合评价](11_synthesis.md) · [R1–R9 审查](01_review.md) · [问题清单与论文结构](13_agenda.md) · [复核记录](18_provenance.md) · [更新历史](CHANGELOG.md)
 
 ## 先核对哪一项
 
@@ -14,6 +14,7 @@
 | R9 能否反推 | [多区间证书](05_local_codes.md)，[显式机的确定性时间上界与 NL 完全性](05b_anchors.md)，[另证与增长预算](05c_growth.md) |
 | 一个允许重做的历史和只走一遍的世界有什么差别 | [证据与权限](08_evidence.md)，[不可回滚](08b_adaptive.md)，[时间和记忆](08j_joint.md) |
 | 更正旧决定后，补内容和重开机会相差多少 | [反向结果](12b_gates.md)，[实际机会与后果](10q_access.md)，[三档判据](10r_staircase.md)，[档案位数](10s_ownership.md)，[独立抽样](10t_sampling.md) |
+| 没有直接写权，如何检验建议经由人改变规则 | [整链](19_path.md)，[相邻表](19b_adjacent.md)，[缺一列的精确损失](19c_missing.md) |
 | 别的工作能否推出这些结论 | [方法与优先权](09_prior_art.md)，[OpenAI 数学库逐项核查](14_openai_math.md) |
 
 ## 离线复现
@@ -109,9 +110,11 @@ SCP Math 提出研究问题、选择检验目标并授权发布。此前的 Code
 - [10w　谁能挑问题，谁能在看题后取得反证](10w_jointaudit.md)
 - [11　显式记录撤回后，历史还能做什么](11_synthesis.md)
 - [11a　从条件间识别，到同一个系统能否有效](11a_validity.md)
+- [11b　再评条件依赖性，控制哪一步才改变了什么](11b_reappraisal.md)
 - [12　一个短暂的规则差，如何改变下一批可见证据](12_core.md)
 - [12b　补什么内容，给谁重开，最后看谁](12b_gates.md)
 - [13　下一步怎样决定做什么](13_agenda.md)
+- [13b　如何区分机会、评价与规则的实际改变](13b_protocol.md)
 - [14　OpenAI 数学库逐项核对](14_openai_math.md)
 - [15　历史决定后续可见性时，存档和重开能相互替代多少](15_release.md)
 - [16　一次开启一串反馈，能节省几位](16_savings.md)
