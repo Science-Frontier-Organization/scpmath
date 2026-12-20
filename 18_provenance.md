@@ -90,6 +90,7 @@
 | 09:27–09:42 | 本轮 Codex，给 C5 补显式运行界，C9 改用 Green 关系给第二证明、增长预算与最坏机族 | [paths](src/paths.py)，[levels](src/levels.py)，[maxchain](src/maxchain.py)，[形式证明](proofs/Local.lean) |
 | 09:44–09:45 | 本轮 Codex，对逐问和整体测量的 F21 提出候选 | 在首份封存时尚未完成证明和程序，不列入该版已证结果 |
 | 09:45 起 | 单独准备公开归档。先冻结，再从结果和公开材料构建版本 | [surrogate](src/surrogate.py) 在公开导出时新增，重新构建全部 984 个合成数值实例 |
+| 10:01–10:13 | 本轮 Codex，F21 完整证明、程序和归属。候选从单点集合扩到连续区间并 | [sampling](src/sampling.py)，[查新与竞争解释](09e_access.md) |
 
 ## 5　复现与边界
 
