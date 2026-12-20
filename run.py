@@ -16,7 +16,7 @@ MODULES=('replicate','exact','shocks','blocks','contract','information','monoid'
         'adaptive','layers','patience','noisy','assignment','recur','slopes','analytic',
         'tailrisk','retry','arrivals','capacity','order','onepoint','intervals',
         'latency','weibull','deadline','stages','gatecalc','surrogate',
-        'opportunity','ownership','paths','levels','maxchain','sampling','segments','selection','reopen','jointaudit','mediation','adjacent','missingpath','protocol','background')
+        'opportunity','ownership','paths','levels','maxchain','sampling','segments','selection','reopen','jointaudit','mediation','adjacent','missingpath','protocol','background','dense','densecheck','hybrid')
 FIXTURES={'core':264,'cascade':144,'labels':288,'gatecase':288}
 
 def read(p):return json.loads(p.read_text(encoding='utf8'))
