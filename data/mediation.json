@@ -1,0 +1,1 @@
+{"combined":{"minExceptions":1,"minRestarts":1,"population":2},"eachCut":[2,1,1,2],"hidden":{"effects":[[8,8],[0,8],[0,8],[0,8]],"minExceptions":0,"minRestarts":0,"population":8},"paths":21844,"reachable":[4,12,32,80,192,448,1024],"transports":{"exceptions":1879,"infeasible":608,"pure":1145}}
