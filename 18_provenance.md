@@ -58,6 +58,7 @@
 | [Area](proofs/Area.lean) | E12 的两世界有理概率无环判别图，两个单侧误差都很小时的乘积大小下界 | 计费模型、确定化、带秩多世界与分层期限推广 |
 | [Erasure](proofs/Erasure.lean) | p=1/2 时，全掩码终值整数测试和相同推出等长编码相同 | 一般参数、模闭包计算、逆算放大、样本复杂度 |
 | [GatePath](proofs/GatePath.lean) | H1，任意长二元路径的单输入函数可填性、相邻差分距离与重新分开次数、纯传导的邻接条件 | 运输费用、统计识别与实际权限解释 |
+| [IntervalFlow](proofs/IntervalFlow.lean) | H2，带逐项上下限和损失区间的整数链，局部投影与前扫等价性 | 奇偶替换、局部几何与中介假设另审 |
 | [Local](proofs/Local.lean) | 有限半群稳定性、C9 返回词、C5 关系上的两个自环点和十轨中的一次重复读出 | 整树剪裁、信息下界、判定复杂性 |
 
 本文没有把通过若干例子、Lean 文件中较弱的抽象蕴含或精确有限枚举，说成整套报告已经过机器验证。传统数学引理的依赖和竞争解释仍须看对应正文。
@@ -97,6 +98,7 @@
 | 10:27–10:32 | 本轮 Codex，F23，增加得知问题后的独立取证预算。两阶段均允许自适应 | [双预算](10v_reopen.md)，[reopen](src/reopen.py) |
 | 10:32–10:43 | 本轮 Codex，F24，将挑题与重开证据的费用一起计算。序贯检验设想由少量独立位置核对替代 | [预算域](10w_jointaudit.md)，[jointaudit](src/jointaudit.py) |
 | 10:44–10:53 | 本轮 Codex，H1，从第九问形成的间接规则作用检验 | [判据与先例](19_path.md)，[mediation](src/mediation.py)，[形式化](proofs/GatePath.lean) |
+| 10:53–11:00 | 本轮 Codex，H2，先分配共同前驱，再改用 3×3 偶校验，查到已有局部几何定理，归属修正 | [传导区间](19b_adjacent.md)，[adjacent](src/adjacent.py)，[形式化](proofs/IntervalFlow.lean) |
 
 ## 5　复现与边界
 
