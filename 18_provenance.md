@@ -94,6 +94,7 @@
 | 10:14–10:20 | 本轮 Codex 从旧表计数得到 B8。旋转词及三参数复合有先例 | [逐高度公式与步长分界](02b_segments.md)，[segments](src/segments.py) |
 | 10:22–10:27 | 本轮 Codex，F22，把事后提问从固定范围推进到依赖报告的选择。通用依赖界采用已有信息理论 | [预算与上下界](10u_selection.md)，[selection](src/selection.py) |
 | 10:27–10:32 | 本轮 Codex，F23，增加得知问题后的独立取证预算。两阶段均允许自适应 | [双预算](10v_reopen.md)，[reopen](src/reopen.py) |
+| 10:32–10:43 | 本轮 Codex，F24，将挑题与重开证据的费用一起计算。序贯检验设想由少量独立位置核对替代 | [预算域](10w_jointaudit.md)，[jointaudit](src/jointaudit.py) |
 
 ## 5　复现与边界
 
