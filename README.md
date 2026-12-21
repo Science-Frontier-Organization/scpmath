@@ -1,6 +1,6 @@
 # SCP Math
 
-**研究暂停于 2026-12-20 12:05 UTC。** [阶段总报告](FINAL_REPORT.md) · [研究续接单](RESEARCH_HANDOFF.md) · [R9 未完成笔记](05f_unfinished.md)
+**主线暂停于 2026-12-20 12:05 UTC，2026-12-21 追加 R9 与 P vs NL 独立研究。** [阶段总报告](FINAL_REPORT.md) · [研究续接单](RESEARCH_HANDOFF.md) · [R9 未完成笔记](05f_unfinished.md) · [R9 与 P vs NL](05g_p_vs_nl.md)
 
 **历史修订的空间复杂度与核验证据的取得条件**
 
@@ -13,7 +13,7 @@
 | 问题 | 可直接检查的证据 |
 |---|---|
 | 同向表全相同，为什么两次修订可读出一位 | [P/Q 轨迹与实数范围](03_blocks.md)，[完整宽度分类](03b_width.md) |
-| R9 能否反推 | [多区间证书](05_local_codes.md)，[显式机的确定性时间上界与 NL 完全性](05b_anchors.md)，[另证与增长预算](05c_growth.md)，[降至 O(L+s¹⁰+E¹⁰)](05d_background.md)，[全定义稠密随机判定](05e_dense.md) |
+| R9 能否反推 | [多区间证书](05_local_codes.md)，[显式机的确定性时间上界与 NL 完全性](05b_anchors.md)，[另证与增长预算](05c_growth.md)，[降至 O(L+s¹⁰+E¹⁰)](05d_background.md)，[全定义稠密随机判定](05e_dense.md)，[R9 与 P vs NL 相变及障碍](05g_p_vs_nl.md) |
 | 一个允许重做的历史和只走一遍的世界有什么差别 | [证据与权限](08_evidence.md)，[不可回滚](08b_adaptive.md)，[时间和记忆](08j_joint.md) |
 | 更正旧决定后，补内容和重开机会相差多少 | [反向结果](12b_gates.md)，[实际机会与后果](10q_access.md)，[三档判据](10r_staircase.md)，[档案位数](10s_ownership.md)，[独立抽样](10t_sampling.md) |
 | 没有直接写权，如何检验建议经由人改变规则 | [整链](19_path.md)，[相邻表](19b_adjacent.md)，[缺一列的精确损失](19c_missing.md) |
@@ -70,6 +70,7 @@ SCP Math 提出研究问题、选择检验目标并授权发布。此前的 Code
 - [05d　R9 再降阶，所有锚点只做一次最短路](05d_background.md)
 - [05e　查询任意稠密时，随机摘要何时必须线性](05e_dense.md)
 - [05f　暂停点、未证候选与失败路线](05f_unfinished.md)
+- [05g　R9 与 P vs NL：树历史相变、精确零误差降阶与归约障碍](05g_p_vs_nl.md)
 - [06　混淆图、承诺与最优摘要判定](06_graphs.md)
 - [06b　部分接口什么时候只需再取几次对数](06b_type_levels.md)
 - [06c　一个位置的问题，为什么会有五种不同成本](06c_onepoint.md)

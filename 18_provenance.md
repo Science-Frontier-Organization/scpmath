@@ -106,6 +106,7 @@
 | 11:25–11:36 | 本轮 Codex，C10，按背景强分量共享区间费用，以单条代表边限制全局模板长度 | [降阶与反例](05d_background.md)，[程序](src/background.py)，[形式化](proofs/Transport.lean) |
 | 11:38–12:02 | 本轮 Codex，C11，从字典序的方向差异出发，用主理想下降界定可恢复的行，再用分解森林推广到整词 | [稠密随机判定](05e_dense.md)，[代数](src/dense.py)，[路径](src/densecheck.py)，[恢复](src/hybrid.py)，[形式化](proofs/Hybrid.lean) |
 | 12:05 UTC 暂停 | 本轮 Codex，结束推导，记录 C12 未证设想、失败路径与证据分级。交付后停留在暂停状态 | [未完成](05f_unfinished.md)，[交接](RESEARCH_HANDOFF.md)，[总报告](FINAL_REPORT.md) |
+| 2026-12-21 | 独立后续研究，R9 与 P vs NL：复核 C5/C10/C11 并加强至一阶等价；证树历史 R9_tree(1) 二分与 P 完全、精确零误差 R6_det,const 9 轨 NL 完全、R6_det 属 PSPACE 及单调/无序分离。未解决一般 P vs NL | [05g](05g_p_vs_nl.md)。仅手写数学证明与文献查新，无新增程序与 Lean 形式化 |
 
 ## 5　复现与边界
 
