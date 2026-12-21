@@ -1,6 +1,6 @@
 # 研究续接单　SCP Math
 
-**状态为归档暂停（暂不开始第三阶段研究）。** 早期主线在 2026-12-20 12:05 UTC 冻结；2026-12-21 完成 R9 与 P vs NL 两阶段独立研究与归档（含 Lean 4.19.0 局部形式化与 [05g](05g_p_vs_nl.md) 四项修订）。保留本快照与独立版本标签，续作另建版本。先读[阶段总报告](FINAL_REPORT.md)与本单，再查[逐项复核记录](18_provenance.md)。公开材料均为研究记录，包含 AI 辅助推导与形式化，未获外部同行审定。
+**状态为第三阶段归档完成（暂停待续）。** 早期主线在 2026-12-20 12:05 UTC 冻结；2026-12-21 完成 R9 与 P vs NL 三阶段独立研究与归档（含 [05g](05g_p_vs_nl.md) 四项修订、[05h](05h_tree_pair.md) 同形兼容性、[05i](05i_strahler.md) Strahler 分支分层、[05j](05j_pair_witness.md) 最小见证与互素周期同步，共 6 份新增 Lean 4.19.0 Std 源码 / 68 条核验定理）。保留本快照与独立版本标签，续作另建版本。先读[阶段总报告](FINAL_REPORT.md)与本单，再查[逐项复核记录](18_provenance.md)。公开材料均为研究记录，包含 AI 辅助推导与形式化，未获外部同行审定。
 
 ## 研究对象与判定口径
 
@@ -18,13 +18,15 @@
 | 有完整文字证明 + 局部形式化 | [05g](05g_p_vs_nl.md)（第一阶段提交 `58dd1e3` 及第二阶段四项修订） | 定理 1（`R9≡_fo STCON`）、定理 2（`R9_tree(1)` 二分与 `P`-完全；重置为 0 簇计数修正及活跃簇路径界补全）、定理 3（`R6_det,const` 9 轨 `NL`-完全）、定理 4（`R6_det ∈ PSPACE`）、定理 5（单调 `NC` 与无序 `FO(TC+C)` 分离；路线 D 障碍边界已勘误）。 |
 | 有完整文字证明 + 局部形式化 | [05h](05h_tree_pair.md)（第二阶段） | 全状态 `≤5` 节点显式见证下 `R9_tree(1)` 与 `R_pair` 成员判定均 `P`-complete（引理 A–E）；承诺正确 `R_pair` 下 `R9_tree(1)` 为 `NL`-complete，而验证最小不动点 `R=R_pair(A)` 为 `P`-complete（定理 F）。 |
 | 形式化机械核验（Lean 4.19.0 Std） | [TreePair](proofs/TreePair.lean)、[TreeGen](proofs/TreeGen.lean)、[TreeIndex](proofs/TreeIndex.lean) | 共 27 条核心定理通过 `#print axioms` 核验（无 `sorryAx`、无自设公理）。未覆盖复杂度归约、`NL`/`P` 类归属、公币熵界与 Ramsey 组装。 |
-| 候选与开放猜想 | [05g](05g_p_vs_nl.md) §2、§5、§7 | 一般 `P vs NL`；固定 `d≥2` 的 `R9_tree(d)` 分预算二分性与 `P` 上界（已降级为猜想）；`R6_det` 精确复杂度（张量-和乐坍缩路线）；部分域/二进制 `d`/树版 C11；无序 `FO(TC_k)` 元数下界；C9 `ρ`；C12 自举。 |
+| 有完整文字证明 + 局部形式化 + Python 复算 | [05i](05i_strahler.md)、[05j](05j_pair_witness.md)（第三阶段） | `R9_tree(1, k)` 分层算法与 $O((k+1)\log n)$ 空间上界、H1–H4（固定 $k\ge 1$ 属 $\mathrm{NL}$-complete 且 $\le 3$ 节点见证；$k=O(\log^c n)$ 属 $\mathrm{SAC}^c$-hard 与 $\mathrm{NSPACE}[O(\log^{c+1} n)]\cap\mathrm{P}$；可变一元/二进制 $k$ 在 $\le 5$ 节点见证下 $\mathrm{P}$-complete）、无序对剪枝与互素周期 $A_{m,n}$ 之 L1–L6、$s^2/4-O(s)\le K(s)\le s^2/2+O(s)$ 与 $W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$。 |
+| 形式化机械核验（Lean 4.19.0 Std） | [Strahler](proofs/Strahler.lean)、[PairWitness](proofs/PairWitness.lean)、[CoprimePeriod](proofs/CoprimePeriod.lean) | 共 41 条新核心定理通过 `#print axioms` 核验（无 `sorryAx`、无自设公理）。未覆盖复杂度归约、Immerman–Szelepcsényi、Ramsey 组装与公币熵界。 |
+| 候选与开放猜想 | [05g](05g_p_vs_nl.md) §2/§5/§7、[05i](05i_strahler.md) §6、[05j](05j_pair_witness.md) §3 | 一般 `P vs NL`；$\mathrm{R9}_{\mathrm{tree}}(1, O(\log n))\in\mathrm{LOGCFL}$？；$K(s)/s^2$ 之 $1/4$ vs $1/2$ 常数缺口；固定 `d≥2` 的 `R9_tree(d)` 与分支分层；`R6_det` 张量-和乐坍缩；部分域/二进制 `d`/树版 C11；无序 `FO(TC_k)` 元数下界；C9 `ρ`；C12 自举。 |
 
 先核对 C11 第 2 节同一问题产生相同变换时能固定哪一侧的整行。第 3–4 节不可删去擦除产生的否定信息，右侧使用的是候选后缀。第 6 节只允许在仍有共同问题的一端闭合，不能直接套 C10。判定机没有被要求先最小化，代数证明要取可区分的变换。字典序比较与相等分别检验方向和误差量词。
 
 ## 复现环境与数据
 
-主线基线环境为 CPython 3.12.16 与 Lean 4.19.0（Std），本阶段归档亦在 CPython 3.14.6 + Lean 4.19.0（Std）下完整通过基线 6 组、全部 67 个 Python 主实验模块与全部 13 份 `.lean` 文件核验（均保留断言、无网络依赖）。下列命令从目录根运行。迁移时先比对清单，优先只读验证。
+主线基线环境为 CPython 3.12.16 与 Lean 4.19.0（Std），本阶段归档亦在 CPython 3.14.6 + Lean 4.19.0（Std）下完整通过基线 6 组、全部 68 个 Python 主实验模块（含第三阶段 `strahler`）与全部 16 份 `.lean` 文件核验（均保留断言、无网络依赖）。下列命令从目录根运行。迁移时先比对清单，优先只读验证。
 
 ```sh
 python -I -B -X utf8 run.py --quick
@@ -33,7 +35,7 @@ python -I -B -X utf8 run.py --quick --lean lean
 python -I -B -X utf8 run.py
 ```
 
-`src/名称.py` 的 `audit()` 对应 `data/名称.json`。运行器按规范编码逐字节比较。`--export` 只给未创建的目录。公开仓库另用 `python -I -B -X utf8 baseline/verify.py`。在 Git 工作副本以 `git rev-parse HEAD` 和 `git ls-remote --refs origin refs/heads/main` 对照完整对象名，`git status --short` 检查改动。仓库采用 SHA-256 对象格式。原始公开基线 `dba7f53`，首批接续 `d05172e`，理论重评 `5d2f5b1`，2026-12-20 冻结前最后数学提交 `4a56f48eb035ecd40f064b04ce27b906168f0982d97cb4eaee046176c02b9fac`，第一阶段 `R9 vs P/NL` 提交 `58dd1e318c19064081b326225a5096f7da8f218582a360d50581c8b01b621fcc`。本阶段归档提交与标签的对象名由 Git 自身记录，不能自嵌进同一提交。
+`src/名称.py` 的 `audit()` 对应 `data/名称.json`。运行器按规范编码逐字节比较。`--export` 只给未创建的目录。公开仓库另用 `python -I -B -X utf8 baseline/verify.py`。在 Git 工作副本以 `git rev-parse HEAD` 和 `git ls-remote --refs origin refs/heads/main` 对照完整对象名，`git status --short` 检查改动。仓库采用 SHA-256 对象格式。原始公开基线 `dba7f53`，首批接续 `d05172e`，理论重评 `5d2f5b1`，2026-12-20 冻结前最后数学提交 `4a56f48eb035ecd40f064b04ce27b906168f0982d97cb4eaee046176c02b9fac`，第一阶段提交 `58dd1e318c19064081b326225a5096f7da8f218582a360d50581c8b01b621fcc`，第二阶段提交 `23ff9ea74640414f368825aef1bf0891e0a0e03e689d162da4e179423c0a2a62`（标签 `phase2-r9-2026-12-21`）。本阶段归档提交与标签的对象名由 Git 自身记录，不能自嵌进同一提交。
 
 ## 再次获准恢复时的优先顺序
 

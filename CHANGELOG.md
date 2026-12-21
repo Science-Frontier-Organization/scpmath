@@ -2,6 +2,14 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-21　R9 第三阶段　Horton–Strahler 分支复杂度、$K(s)=\Theta(s^2)$ 与 Lean 4.19.0 形式化
+
+- 引入历史分支复杂度 $\mathrm{HS}(T)$ 与受限问题 $\mathrm{R9}_{\mathrm{tree}}(1, k)$（[05i_strahler.md](05i_strahler.md)）：建立单洞上下文重复稳定化、`monotone_const_subinterval` 鸽巢引理及 $R_0/R_{k+1}$ 一维闭包、精确阶数 4 轨 $R_{\mathrm{mark}}$、2 轨 $Q_{\mathrm{sep}}$ 与 8 轨脊柱模板分层算法（非确定性空间 $O((k+1)\log n)$，严格区分固定 $k$ 与可变 $k$）。
+- 完整证明 H1–H4（不含一般 $\mathrm{P}$ vs $\mathrm{NL}$ 宣称）：$k=0$ 恒为常数；固定 $k\ge 1$ 为 $\mathrm{NL}$-complete（以显式 $\le 3$ 节点见证的 `STCON` 归约机 $A_G$ 确立）；$k=O(\log^c n)$ 为 $\mathrm{SAC}^c$-hard 且属 $\mathrm{NSPACE}[O(\log^{c+1} n)]\cap\mathrm{P}$（$\mathrm{R9}_{\mathrm{tree}}(1,O(\log n))\in\mathrm{LOGCFL}$ 保持开放）；可变 $k$（一元与二进制编码，利用 $O(s^2)$ 安全截断）在显式 $\le 5$ 节点见证下仍为 $\mathrm{P}$-complete。
+- 证明无序对正反序剪枝上界（`height, HS ≤ s(s+1)/2 - 1`、`R_mark ≤ s(s+1)/2`、模板统一阶数 `≤ s(s+1)/2 + 1`）与互素周期同步自动机 $A_{m,n}$ 之引理 L1–L6（[05j_pair_witness.md](05j_pair_witness.md)），确立 $s^2/4-O(s)\le K(s)\le s^2/2+O(s)$ 与 $W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$，严格区分固定自动机 $\Theta_{m,n}(N)$ 与 $2^{\Theta(s^2)}$ 模板常数，并明确标注 $1/4$ vs $1/2$ 常数缺口。
+- 新增三份独立 Lean 4.19.0（仅 `Std`）形式化文件：[proofs/Strahler.lean](proofs/Strahler.lean)（15 条定理）、[proofs/PairWitness.lean](proofs/PairWitness.lean)（8 条定理）、[proofs/CoprimePeriod.lean](proofs/CoprimePeriod.lean)（18 条定理），共 41 条核心定理通过 `#print axioms` 核验且零 `sorryAx`；新增离线确定性验证模块 [src/strahler.py](src/strahler.py) 与规范结果 [data/strahler.json](data/strahler.json)（并注册入 [run.py](run.py)）。
+- 更新查新台账 [09f_r9_complexity.md](09f_r9_complexity.md)（补入 Ershov、FRV、Paterson–Hewitt、Esparza–Kiefer–Luttenberger、Esparza–Luttenberger–Schlund、Ganardi–Lohrey、Ruzzo、Venkateswaran、Salomaa、Gruska 等先例），同步更新 [FINAL_REPORT.md](FINAL_REPORT.md)、[RESEARCH_HANDOFF.md](RESEARCH_HANDOFF.md)、[README.md](README.md)、[18_provenance.md](18_provenance.md) 与 [SHA256SUMS](SHA256SUMS)（257 条记录）。重跑基线 6 组、全部 68 个 Python 主实验模块及全部 16 份 Lean 4.19.0 文件验证。本阶段成果包含 AI 辅助推导与形式化（尚无外部同行审定）。
+
 ## 2026-12-21　R9 第二阶段　同形兼容性、05g 四项修订、Lean 4.19.0 形式化与归档发布
 
 - 证明即使全状态均具有至多 5 节点的显式无标记生成树见证，`R9_tree(1)` 与 `R_pair` 成员判定在 `≤_fo` 与 `≤_m^L` 下仍保持 P 完全（引理 A–E，见 [05h_tree_pair.md](05h_tree_pair.md)）。
