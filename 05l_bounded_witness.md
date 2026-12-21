@@ -42,24 +42,29 @@ $$\mathrm{pascalTree}(0, k) = \mathrm{pascalTree}(d, 0) = \mathrm{leaf}, \qquad 
 
 因此共同骨架 $S$ 满足谓词 `DepthOrRight (m*n - 1) k S`（每片右转数 $< k$ 的叶子深度均 $\ge mn - 1$），由 `depthOrRight_leaves_ge_pascal` 得 $\mathrm{leaves}(S) \ge P(mn - 1, k)$。另一方面，显式标注 `labelA` / `labelB` 在 $\mathrm{pascalTree}(mn - 1, k)$ 上精确达到 `HS = min(mn - 1, k) ≤ k` 与节点数 $2 P(mn - 1, k) - 1$（`coprimePascal_pascalTree_achieves`）。
 
+> **第四阶段专项审查补充注记（针对提交 `fc30f00`，详见 [05m_phase4_repair.md](05m_phase4_repair.md) §5）**：
+> 1. **模型与量词对齐**：$W(s, k)$ 针对**全部** $|Q| \le s$ 全定义确定性自动机（无 $\le 5$ 节点可达限制、无字母表限制），§3.1 之精确 $s$ 填充现改用 **1 节点叶可达死状态**（阈值 $s \ge 5k + 6$）替代“孤立死状态”措辞；$W^{\le 5}(s, k)$ 仍列于 §7 第 2 条开放工作。
+> 2. **固定 $k$ 与增长 $k$ 常数分离**：固定 $k$ 之上下界比值含 $k^{-\Theta(k)}$ 衰减因子，**不可**直接代入增长 $k$。§3.2 现改用直接非渐近 Pascal 推导收紧次阶误差为 $-3c L \log_2 L \le \log_2 W - 2c L^2 \le -c L \log_2 L$（加 $O_c(L)$），并把 §5.2 精确整数表扩展至 $s = 2^{100}$。
+
 ## 3　两类重要渐近区间的紧阶
 
 ### 3.1　固定常数 $k \ge 1$：精确多项式次数 $2k$
 
 - **上界**：$U = s(s+1)/2 - 1 = \Theta(s^2)$，故 $P(U, k) = \sum_{j=0}^{k} \binom{U}{j} = \frac{1}{2^k k!} s^{2k} + O_k(s^{2k-1})$，即 $W(s, k) \le \frac{2}{2^k k!} s^{2k} + O_k(s^{2k-1})$。
-- **下界**：取互素对 $(m, n) = (r, r+1)$，其中 $r = \lfloor \frac{s-1}{2(k+1)} - \frac{1}{2} \rfloor = \Theta_k(s)$（多余状态用孤立死状态填充，不改变可达目标对），则 $mn - 1 = \frac{s^2}{4(k+1)^2} - O_k(s)$，得：
+- **下界**：对一切 **$s \ge 5k + 6$**，取互素对 $(m, n) = (r, r+1)$，其中 $r = \lfloor \frac{s-1}{2(k+1)} - \frac{1}{2} \rfloor \ge 2$，基础状态数 $s_{\mathrm{base}} = (2r+1)(k+1)+1 \le s$；多余 $s - s_{\mathrm{base}}$ 个状态用 **1 节点叶可达死状态**（新增符号 $d_i$ 使 $\mathrm{leaf}(d_i) \mapsto D_i$，内部含任何 $D_i \mapsto \mathrm{dead}$）精确填至 $|Q| = s$，不改变目标对最小见证与全状态可达性。则 $mn - 1 = \frac{s^2}{4(k+1)^2} - O_k(s)$，得：
   $$W(s, k) = \Theta_k(s^{2k}).$$
-  因此对任意固定 $k \ge 1$，不仅存在多项式规模见证，且最坏情况指数**精确为 $2k$**（例如 $k=1$ 为 $\Theta(s^2)$，$k=2$ 为 $\Theta(s^4)$）。
+  （*警示*：下界前导系数相对上界含 $(2(k+1)^2)^{-k} = k^{-\Theta(k)}$ 因子，**绝不可**把固定 $k$ 渐近式直接外推至增长 $k$。）
 
-### 3.2　对数预算 $k = \lfloor c \log_2 s \rfloor$（固定 $c > 0$）：拟多项式且首项常数匹配为 $2c$
+### 3.2　对数预算 $k = \lfloor c \log_2 s \rfloor$（固定 $c > 0$）：非渐近紧界与精确次阶项
 
-记 $L = \log_2 s$，取 $k = \lfloor c L \rfloor$：
-- **上界**：$U \le s^2 / 2$，故 $P(U, k) \le (k+1) U^k / k! \le s^{2k} = 2^{2c L^2 + o(L^2)}$，即 $\log_2 W(s, k) \le (2c + o(1)) \log_2^2 s$。
-- **下界**：取 $(m, n) = (r, r+1)$ 且 $r = \Theta(s / k) = \Theta(s / \log s)$，则 $D = mn - 1 = \Theta(s^2 / \log^2 s)$。由 $\binom{D}{k} \ge (D / k)^k$：
-  $$\log_2 W(s, k) \ge k \log_2 \frac{D}{k} = (c L) \cdot \bigl(2 L - O(\log L)\bigr) = (2c - o(1)) \log_2^2 s!$$
+记 $L = \log_2 s$，取 $k = \lfloor c L \rfloor$（设 $s$ 足够大使得 $k \ge 1$ 且 $s \ge 5k + 6$）：
+- **上界**：$U = s(s+1)/2 - 1 \le s^2 / 2$，由 $P(U, k) \le (k+1) U^k / k!$ 与 $k! \ge (k/e)^k$ 得：
+  $$\log_2 W(s, k) \le k \log_2 \frac{e U}{k} + \log_2(2(k+1)) \le 2c L^2 - c L \log_2 L + O_c(L).$$
+- **下界**：取 $(m, n) = (r, r+1)$ 且 $r = \Theta(s / k)$，则 $D = mn - 1 = \Omega(s^2 / k^2)$。由 $\binom{D}{k} \ge (D / k)^k$ 得：
+  $$\log_2 W(s, k) \ge k \log_2 \frac{D}{k} = k \bigl(2 L - 3 \log_2 k - O(1)\bigr) \ge 2c L^2 - 3c L \log_2 L - O_c(L)!$$
 - **合起来**：
-  $$\log_2 W(s, \lfloor c \log_2 s \rfloor) = (2c \pm o(1)) \log_2^2 s, \qquad \text{即 } W(s, \lfloor c \log_2 s \rfloor) = s^{(2c \pm o(1)) \log_2 s}.$$
-  **不仅是超多项式/拟多项式下界，而且连指数首项常数 $2c$ 都严格紧匹配。**
+  $$2c \log_2^2 s - 3c \log_2 s \log_2 \log_2 s - O_c(\log_2 s) \le \log_2 W(s, \lfloor c \log_2 s \rfloor) \le 2c \log_2^2 s - c \log_2 s \log_2 \log_2 s + O_c(\log_2 s),$$
+  即 $\log_2 W(s, \lfloor c \log_2 s \rfloor) = (2c + o(1)) \log_2^2 s$（且负偏差为 $-\Theta_c(\log_2 s \log_2 \log_2 s)$，故比值从**下方**严格趋近 $2c$）。
 
 （注：当 $k \ge \frac{s(s+1)}{2} - 1$ 时，$P(U, k) = 2^U$ 退化为 [05j_pair_witness.md](05j_pair_witness.md) 的无界阶数上界 $W_{\mathrm{pair}}(s) \le 2^{s(s+1)/2} - 1$。）
 
@@ -108,6 +113,9 @@ $$\mathrm{pascalTree}(0, k) = \mathrm{pascalTree}(d, 0) = \mathrm{leaf}, \qquad 
 | 256 | 8 | $(13, 14)$ | 244 | 45.5407 | 105.7446 | 0.7116 | 1.6523 | 1,638 / 589,824 |
 | 512 | 9 | $(25, 26)$ | 511 | 66.5495 | 135.5558 | 0.8216 | 1.6735 | 6,500 / 2,621,440 |
 | 1024 | 10 | $(46, 47)$ | 1024 | 89.9604 | 169.2229 | 0.8996 | 1.6922 | 23,782 / 11,534,336 |
+| $2^{20}$ | 20 | $(24965, 24966)$ | $1{,}048{,}552$ | 524.2285 | 719.9226 | 1.3106 | 1.7998 | $1.31\times 10^{10}$ / $2.31\times 10^{13}$ |
+| $2^{40}$ | 40 | $(13408678387, 13408678388)$ | $2^{40}$ | 2533.2368 | 3001.8410 | 1.5833 | 1.8762 | $7.37\times 10^{21}$ / $4.96\times 10^{25}$ |
+| $2^{100}$ | 100 | $(\approx 6.28\times 10^{27}, +1)$ | $2^{100}$ | 17944.5927 | 19376.2350 | **1.7945** | **1.9376** | $3.98\times 10^{57}$ / $1.62\times 10^{62}$ |
 
 此外，在 20 台确定性随机 3 状态与 4 状态全定义自动机上生成的共享骨架 DAG 均通过逐节点局部转移与精确 HS 检验，实测节点数与 $s^2(k+1)$ 之比最大为 `0.9074 ≤ 1`。
 

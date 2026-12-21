@@ -8,7 +8,7 @@
 
 $$\mathrm{HS}(\mathrm{leaf}) = 0, \qquad \mathrm{HS}(\mathrm{node}(l, r)) = \mathrm{hsStep}(\mathrm{HS}(l), \mathrm{HS}(r)) = \begin{cases} a + 1 & \text{若 } a = b, \\ \max(a, b) & \text{若 } a \neq b. \end{cases}$$
 
-记全定义确定性自底向上二叉树自动机为 $A = (Q, \Sigma_X, \delta_0, \delta_1, \mathrm{out})$（$s = |Q|$，查询预算 $d=1$，解码器已知树骨架 $S$）。定义受限问题 $\mathrm{R9}_{\mathrm{tree}}(1, k)$：仅允许满足 $\mathrm{HS}(T) \le k$ 的历史树 $T$，仍沿用长度上包络与最坏情况摘要空间，判定是否存在固定常数 $C$ 使所有规模 $N$ 的合法骨架下摘要空间均受限为 $C$（否则无界/线性增长，详见 [05g_p_vs_nl.md](05g_p_vs_nl.md) §2 与 [05h_tree_pair.md](05h_tree_pair.md) §1 的正式定义）。
+记全定义确定性自底向上二叉树自动机为 $A = (Q, \Sigma_X, \delta_0, \delta_1, \mathrm{out})$（$s = |Q|$，查询预算 $d=1$，解码器已知树骨架 $S$）。定义受限问题 $\mathrm{R9}_{\mathrm{tree}}(1, k)$：仅允许满足 $\mathrm{HS}(T) \le k$ 的历史树 $T$，仍沿用长度上包络与最坏情况摘要空间，判定是否存在**线性信息需求** $B_{\le, k}(N) = \Theta(N)$（等价于存在 $\mathrm{HS}\le k$ 的可重复单标记可分 8 轨脊柱模板），抑或为**次线性** $B_{\le, k}(N) = o(N)$（详见 [05g_p_vs_nl.md](05g_p_vs_nl.md) 定理 2 与 [05m_phase4_repair.md](05m_phase4_repair.md) §2；**注意不得将次线性 $o(N)$ 误同于常数 $O(1)$**）。
 
 为避免把未形式化结论误报为已机械化，全文使用五级标签：
 
@@ -25,6 +25,9 @@ $$\mathrm{HS}(\mathrm{leaf}) = 0, \qquad \mathrm{HS}(\mathrm{node}(l, r)) = \mat
 > 2. **§4.2 `A_G` 位块长度笔误修正**：原记每块 $r+1$ 个节点漏计了底层锚点步（`stepM(W, L0) = s`）；精确长度应为 **$r+2$** 个节点（锚点 1 + 转移步 $r$ + 终步 `A`），树总规模 $3 + 2N(r+2)$。
 > 3. **§3 常量与鸽巢界表述收紧**：`Strahler.monotone_const_subinterval` 所证的 $L=(k+1)R+k$ 为干净的充分界（精确鸽巢紧界为 $(k+1)R$ 个下标，已在 `strahler.py` 补测 16 组紧性反例）；且等 HS 子区间内所需的重复段长度应写为与 `05g` 定理 2 一致的 Ramsey 阈值 $R = R_{\mathrm{Ramsey}}(s)$，而非误写的 $s^8+1$。
 > 4. **结论影响评估**：经复核，`SAC^c`-hardness、`LOGCFL`-hardness、H1–H4 与两项渐近紧界（$K(s)=\Theta(s^2)$、$W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$）**均严格保留，无须降级**；受影响的仅是初版 `src/strahler.py` 的样例编码与两处正文常数笔误。
+
+> **第四阶段专项修复勘误注记（漏洞 B，针对提交 `fc30f00`，详见 [05m_phase4_repair.md](05m_phase4_repair.md) §2）**：
+> 原 §1 与定理 3.1(2) 将“不存在 $\mathrm{HS} \le k$ 的可重复脊柱模板”误写为蕴含“每个合法骨架不同答案表总数 $\le C(s, k)$（即 $O_{s,k}(1)$ 摘要界）”。由 [proofs/Phase4Repair.lean](proofs/Phase4Repair.lean) 核验的 5 状态二元自动机 **$A_{\mathrm{first1}}$** 与阈值变体 **$A_{\mathrm{ge1}}$**（以及 $\le 3$ 节点全可达变体 $A_{\mathrm{first1}}^{\le 3}$）构成严格反例：在 $\mathrm{HS}=1$ 的左梳骨架 `leftComb m` 上恰有 $m+1$ 张互异答案表（精确零误差 $\Theta(\log N)$；`A_ge1` 在逐问公币误差下亦为 $\Omega_\varepsilon(\log N / \log\log N) = \omega(1)$），而在一切骨架上至多 $\mathrm{leftDepth}(S)+1$ 张表（$O(\log N) = o(N)$，无 8 轨可重复脊柱模板）。现正式撤回“$O_{s,k}(1)$”陈述，**将定理 3.1(2) 修正降级为 $B_{\le, k}(N) = o(N)$**；H1–H4、$\kappa = \kappa_{\mathrm{template}}$ 与 $K(s)=\Theta(s^2)$ 在原始线性需求口径下均严格保留。另将“$O(1)$ vs $\omega(1)$”独立标为开放问题 **Q3.4（$\mathrm{R6}_{\mathrm{tree,const}}(1, k)$）**。
 
 ### 1.1　基础结构引理（Lean 已核验）
 
@@ -78,14 +81,14 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 
 对任意固定全定义确定性二叉树自动机 $A$ 与任意整数 $k \ge 0$：
 1. 若存在 $\mathrm{HS} \le k$ 的可重复单标记可分脊柱模板，则对任意长度 $N$，将模板重复 $N$ 次得到同骨架树族，其节点规模为 $c_0 + c_1 N$（$c_0, c_1$ 仅依赖 $A, k$ 与所选模板），HS 恒 $\le k$（由 `Strahler.repeatCtxHS_stabilize`），精确零误差信息需求为 $\Omega(N)$，固定逐问随机误差 $0<\varepsilon<1/2$ 下亦为 $\Omega(N)$（由标准 $\mathrm{INDEX}$ 单向通信下界）。
-2. 反之，若不存在 $\mathrm{HS} \le k$ 的此类模板，则存在仅依赖 $(s, k)$ 的常数 $C(s, k)$，使得对**每一棵**满足 $\mathrm{HS}(S)\le k$ 的固定骨架 $S$，不同单标记答案表总数至多为 $C(s, k)$，故摘要空间与信息需求为 $O_{s,k}(1)$。
+2. 反之，若不存在 $\mathrm{HS} \le k$ 的此类模板，则受限最坏摘要空间为次线性：**$B_{\le, k}(N) = o(N)$**（且对任意固定 $\varepsilon \in (0, 1/2)$ 亦有 $B_{\varepsilon, k}^{\le}(N) = o(N)$）。*勘误说明*：不能加强为 $O_{s,k}(1)$，因为 $A_{\mathrm{first1}}$ 与 $A_{\mathrm{ge1}}$ 在无此类模板时仍达 $\Theta(\log N)$ 精确零误差空间（见 [05m_phase4_repair.md](05m_phase4_repair.md) §2 与 [proofs/Phase4Repair.lean](proofs/Phase4Repair.lean)）。
 3. 因此：
    $$\kappa(A) = \kappa_{\mathrm{template}}(A) \in \{1, 2, \dots\} \cup \{\infty\}.$$
 
 **证明梗概（对 `05g` 定理 2 之 HS 截断适配）**：
 方向 (1) 直接沿用 `05g` 定理 2(1) 与 `repeatCtxHS_stabilize`。注意模板重复 $m \ge 2$ 次后，所有无标记树之 HS 精确稳定于 $\max(h_w, M+1)\le k$；单标记树在标记位点处若在主脊柱上则 HS $\le \max(h_w, M+1)\le k$，若在旁枝内则 HS $\le \max(\max(h_w, M+1), h_{\mathrm{mark}}+1)$（须在模板定义中要求此值 $\le k$）。
 
-方向 (2) 沿用 `05g` 定理 2 修正后的树簇划分（重置为 0 版，见 `TreePair.greedyMark0_bound`）与活跃簇路径界（`TreePair.active_path_bound`）。设骨架 $S$ 满足 $\mathrm{HS}(S)\le k$ 且包含足够多（超过仅依赖 $(s,k)$ 的 Ramsey 阈值 $M(s,k)$）的可区分位点，则必存在一条包含至少 $L = (k+1)R + k$ 个串联活跃单洞段的根叶路径，其沿着路径自底向上计量的 $\mathrm{HS}$ 值函数 $f(0)\le f(1)\le \dots \le f(L) \le k$ 单调不减。由 `Strahler.monotone_const_subinterval`（充分界 $(k+1)R+k$；精确鸽巢界为 $(k+1)R$），必存在长度 $R = 2 R_{\mathrm{Ramsey}}(s)$（其中 $R_{\mathrm{Ramsey}}(s)$ 为 `05g` 定理 2 中提取双分支 8 轨可重复脊柱段所需的仅依赖 $s$ 的常数）的**等 HS 子区间** $[a, a+R]$ 使 $f(i) \equiv h^* \le k$。在此子区间内，所有挂载的旁枝 HS 均不超过 $h^*$，且在最多一处出现 HS $=h^*$ 的旁枝（否则连续两处同阶旁枝迫使 $f$ 升至 $h^*+1$，矛盾！），故在不含 $h^*$ 旁枝的一半子区间（长度仍达 $R_{\mathrm{Ramsey}}(s)$）上提取的重复段 $c$ 满足 $\mathrm{maxSideHS}(c) < h^*$。再由 `repeatCtxHS_stabilize`，重复提取段任意多次仍保持 HS $\le h^* \le k$，且单标记树也保持在 $h^* \le k$ 之内，从而得到合法的 $\mathrm{HS}\le k$ 可分模板，矛盾！
+方向 (2) 对逆否命题 $B_{\le, k}(N) \neq o(N)$ 施以反证：即设存在常数 $\epsilon > 0$ 与无穷多棵满足 $\mathrm{HS}(S_N) \le k$ 的骨架使不同答案表数 $\ge 2^{\epsilon N}$。沿用 `05g` 定理 2 修正后的树簇划分（重置为 0 版，见 `TreePair.greedyMark0_bound`）与活跃簇路径界（`TreePair.active_path_bound`），得包含至少 $L = \Omega(\log N)$ 个串联活跃单洞段的根叶路径。取 $N$ 充分大使得 $L \ge (k+1)R + k$，其沿着路径自底向上计量的 $\mathrm{HS}$ 值函数 $f(0)\le f(1)\le \dots \le f(L) \le k$ 单调不减。由 `Strahler.monotone_const_subinterval`（充分界 $(k+1)R+k$；精确鸽巢界为 $(k+1)R$），必存在长度 $R = R_{\mathrm{Ramsey}}(s)$（其中 $R_{\mathrm{Ramsey}}(s)$ 为 `05g` 定理 2 中提取双分支 8 轨可重复脊柱段所需的仅依赖 $s$ 的常数）的**等 HS 子区间** $[a, a+R]$ 使 $f(i) \equiv h^* \le k$。因主脊柱进入 $D_{a+1}$ 时已携带 $\mathrm{HS} = f(a) = h^*$，该子区间内**任一处**出现 $\mathrm{HS} \ge h^*$ 的旁枝均会立即迫使 `hsStep(h*, ≥ h*) ≥ h* + 1 > h*`，与 $f(i) \equiv h^*$ 矛盾！故整个区间 $[a, a+R]$ 上提取的重复段 $c$ 满足**所有旁枝均严格满足 $\mathrm{HS} < h^*$**（即 $\mathrm{maxSideHS}(c) < h^*$）。再由 `repeatCtxHS_stabilize`，重复提取段任意多次仍保持 HS $\le h^* \le k$，且单标记树也保持在 $h^* \le k$ 之内，从而得到合法的 $\mathrm{HS}\le k$ 可分模板，矛盾！
 
 > **常数警示**：提取阈值 $M(s,k)$ 依赖 $(s,k)$，当自动机 $A$ 固定时属于常数；当 $s$ 变化时，即使模板本身的 HS 界仅为 $O(s^2)$，模板的**树节点数**可高达 $2^{\Theta(s^2)}$（见 [05j_pair_witness.md](05j_pair_witness.md) 的 $A_{m,n}$ 构造）。切勿将固定 $A$ 下的 $\Theta_A(N)$ 混淆为对 $(A, N)$ 一致的多项式常数。
 
@@ -188,6 +191,7 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 1. **Q3.1（$\mathrm{R9}_{\mathrm{tree}}(1, O(\log n))$ 是否属 $\mathrm{LOGCFL}$）**：**已在第四阶段推进**（详见 [05k_logcfl_boundary.md](05k_logcfl_boundary.md)）：已证明对任意固定 $\gamma > 0$，普通语言 $\mathrm{R9}_{\mathrm{tree}}(1, \lfloor \gamma \log_2 n \rfloor)$ 甚至为 **$\mathrm{NC}^2$-hard**（且 $\mathsf{NL}\text{-}\mathsf{Depth}(O(\log n))$-complete），故属 $\mathrm{LOGCFL}$ 将推出 $\mathrm{NC}^2 = \mathrm{AC}^1 = \mathrm{LOGCFL} = \mathrm{SAC}^1$（条件性反驳）。其上界亦已精确收紧至 $\mathrm{SAC}^2 \cap \mathrm{NSPACE}[O(\log^2 n)] \cap \mathrm{DSPACE}[O(\log^3 n)] \cap \mathrm{P}$。
 2. **Q3.2（`05i` 定理 3.1 的完整 Lean 机械化）**：`Strahler.lean` 已核验 `repeatCtxHS_stabilize`、`monotone_const_subinterval` 与分层关系等价，但完整的 Ramsey 提取与通信下界仍为纸面证明。
 3. **Q3.3（多标记 $d \ge 2$ 之分支阶数分层）**：`05g` 已将固定 $d \ge 2$ 之二分性降级为猜想，其在 HS 受限下的分层行为亦未闭合。
+4. **Q3.4（$\mathrm{R6}_{\mathrm{tree,const}}(1, k)$：树历史下 $O(1)$ vs $\omega(1)$ 判定，第四阶段修复新增）**：由反例 $A_{\mathrm{first1}}$ 与 $A_{\mathrm{ge1}}$（[05m_phase4_repair.md](05m_phase4_repair.md) §2），无 8 轨线性模板仍可产生 $\Theta(\log N)$ 精确空间（及 $\Omega_\varepsilon(\log N / \log\log N)$ 随机逐问空间）；树历史 $\mathrm{HS}\le k$ 下精确零误差与随机误差之 $O(1)$ vs $\omega(1)$ 判据及复杂度仍完全开放。
 
 ## 7　Lean 4.19.0 形式化核验清单（`proofs/Strahler.lean`）
 
