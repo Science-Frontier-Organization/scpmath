@@ -51,14 +51,14 @@ $$\mathrm{pascalTree}(0, k) = \mathrm{pascalTree}(d, 0) = \mathrm{leaf}, \qquad 
 ### 3.1　固定常数 $k \ge 1$：精确多项式次数 $2k$
 
 - **上界**：$U = s(s+1)/2 - 1 = \Theta(s^2)$，故 $P(U, k) = \sum_{j=0}^{k} \binom{U}{j} = \frac{1}{2^k k!} s^{2k} + O_k(s^{2k-1})$，即 $W(s, k) \le \frac{2}{2^k k!} s^{2k} + O_k(s^{2k-1})$。
-- **下界**：对一切 **$s \ge 5k + 6$**，取互素对 $(m, n) = (r, r+1)$，其中 $r = \lfloor \frac{s-1}{2(k+1)} - \frac{1}{2} \rfloor \ge 2$，基础状态数 $s_{\mathrm{base}} = (2r+1)(k+1)+1 \le s$；多余 $s - s_{\mathrm{base}}$ 个状态用 **1 节点叶可达死状态**（新增符号 $d_i$ 使 $\mathrm{leaf}(d_i) \mapsto D_i$，内部含任何 $D_i \mapsto \mathrm{dead}$）精确填至 $|Q| = s$，不改变目标对最小见证与全状态可达性。则 $mn - 1 = \frac{s^2}{4(k+1)^2} - O_k(s)$，得：
+- **下界**：对一切 **$s \ge 5k + 6$**，取互素对 $(m, n) = (r, r+1)$，其中 $r = \lfloor \frac{s-1}{2(k+1)} - \frac{1}{2} \rfloor \ge 2$，基础状态数 $s_{\mathrm{base}} = (2r+1)(k+1)+1 \le s$；多余 $s - s_{\mathrm{base}}$ 个状态用 **1 节点叶可达死状态**（新增符号 $d_i$ 使 $\mathrm{leaf}(d_i) \mapsto D_i$，内部含任何 $D_i \mapsto \mathrm{dead}$）精确填至 $|Q| = s$，不改变目标对最小见证与全状态可达性（已在 [src/bounded_witness.py](src/bounded_witness.py) `cp_min_witness_dp_with_pad` 中对 $k = 1, 2, 3$ 共 **9 组**实例实际纳入全部填充状态与完整 $Q_{\mathrm{full}}^2$ 转移表独立验证）。则 $mn - 1 = \frac{s^2}{4(k+1)^2} - O_k(s)$，得：
   $$W(s, k) = \Theta_k(s^{2k}).$$
   （*警示*：下界前导系数相对上界含 $(2(k+1)^2)^{-k} = k^{-\Theta(k)}$ 因子，**绝不可**把固定 $k$ 渐近式直接外推至增长 $k$。）
 
 ### 3.2　对数预算 $k = \lfloor c \log_2 s \rfloor$（固定 $c > 0$）：非渐近紧界与精确次阶项
 
 记 $L = \log_2 s$，取 $k = \lfloor c L \rfloor$（设 $s$ 足够大使得 $k \ge 1$ 且 $s \ge 5k + 6$）：
-- **上界**：$U = s(s+1)/2 - 1 \le s^2 / 2$，由 $P(U, k) \le (k+1) U^k / k!$ 与 $k! \ge (k/e)^k$ 得：
+- **上界**：$U = s(s+1)/2 - 1 \le s^2$（对一切 $s \ge 1$ 成立；注：原初稿误写 $U \le s^2/2$，在 $s > 2$ 时差 $(s-2)/2$，现按复核意见修正），由 $P(U, k) \le (k+1) U^k / k!$ 与 $k! \ge (k/e)^k$ 得：
   $$\log_2 W(s, k) \le k \log_2 \frac{e U}{k} + \log_2(2(k+1)) \le 2c L^2 - c L \log_2 L + O_c(L).$$
 - **下界**：取 $(m, n) = (r, r+1)$ 且 $r = \Theta(s / k)$，则 $D = mn - 1 = \Omega(s^2 / k^2)$。由 $\binom{D}{k} \ge (D / k)^k$ 得：
   $$\log_2 W(s, k) \ge k \log_2 \frac{D}{k} = k \bigl(2 L - 3 \log_2 k - O(1)\bigr) \ge 2c L^2 - 3c L \log_2 L - O_c(L)!$$

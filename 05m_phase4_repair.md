@@ -2,7 +2,11 @@
 
 本报告完整记录对 SCPmath 第四阶段公开提交 `fc30f00`（标签 `phase4-r9-2026-12-22`）及其上游第三阶段/第二阶段依赖链的专项修复与对抗性审查结果。本次审查逐项核验了独立审查指出的两项重大问题（**漏洞 A** 与 **漏洞 B**），并在全链条 `NC²`-hardness 审计中额外检出并修复了一项 `FL` 一致性缺陷（**漏洞 C**），同时完成了 `NL-Depth(O(log n))` 规范定义审查（**审查 D**）与 $W(s, k)$ 紧界常数与量词审查（**审查 E**）。
 
-**状态声明**：本报告保留全部原始错误、成因分析、修复前后对比与证明边界，不掩盖历史缺陷，**不宣称解决一般 $\mathrm{P}$ vs $\mathrm{NL}$**，**不启动第五阶段研究**，**尚无外部同行审定**。所有新增机械化定理见 [proofs/Phase4Repair.lean](proofs/Phase4Repair.lean)（Lean 4.19.0，仅 `import Std`，19 条定理，零 `sorryAx`）。
+**状态声明**：本报告保留全部原始错误、成因分析、修复前后对比与证明边界，不掩盖历史缺陷，**不宣称解决一般 $\mathrm{P}$ vs $\mathrm{NL}$**，**不启动第五阶段研究**，**尚无外部同行审定**。所有新增机械化定理见 [proofs/Phase4Repair.lean](proofs/Phase4Repair.lean)（Lean 4.19.0，仅 `import Std`，**25 条**定理，零 `sorryAx`）。
+
+> **复核修订记录（针对提交 `5abb49a` 的独立复核意见）**：
+> 1. **核心衔接修复（`liftShape` 3 节点樱桃与端到端 Lean 桥接）**：原 `LayeredMagma.lean` 与 `Phase4Repair.lean` 中 `liftShape .leaf` 误取 5 节点树（`.node .leaf (.node .leaf .leaf)`，无法在 `stepU` 下生成 `V`），且原 `pad_lift_spine_hs_bound` 先假定同形树对已有 $\mathrm{HS}\le B+1$ 再做重复提升。现已将两文件中的 `liftShape .leaf` 统一修正为 **3 节点樱桃 `.node .leaf .leaf`**（保留 5 节点树专作脊柱底座 `W`），并在 [Phase4Repair.lean](proofs/Phase4Repair.lean) 中新增 **`magma_to_pad_index_family`** 等 6 条定理：直接从带标签原群生成树（`HS ≤ B + 1`）出发，经单次樱桃提升与 `PadState` 嵌入证出 $(t, V) \in R_{B+2}(A^{(P)})$（与复核报告之 $B=1$ 双守卫边 `v0 → v1 → v2` 最小 `HS = 3` 实例精确吻合！），并将同一对树接上 5 节点 `W` 底座一次证出 `HS ≤ B + 3`、逐位精确读出与单射答案表。
+> 2. **六项精确表述与回归同步修正**：统一漏洞 C 说明（“旧构造依赖精确门深度表，未证明满足 `FL`”）、修正 DFS 顶点数上界为 **$3(3^{H+1}-1)/2$**（完全二叉展开 $H=1\dots 4$ 精确达 `12, 39, 120, 363`）、修正 $U = s(s+1)/2-1 \le s^2$（非 $s^2/2$）、修正 `CoprimePascal` 字母表规模为 $(m+n)(k+1)+1$（仅内部转移忽略标签）、修正 `A_ge1` 随机下界索引为前缀长度 $\ell\in\{0,\dots,m\}$ 与回答 $\mathbf{1}[q<\ell]$、为 `exact_s_checks` 增设真正包含填充死状态的独立 $Q_{\mathrm{full}}^2$ 全状态对 DP，并采用纯整数 $d_0=\lceil\log_2 N\rceil, D=a d_0^{c+1}, B=a d_0^c$ 简化 `FL` 填充参数。
 
 ---
 
@@ -12,7 +16,7 @@
 |---|---|---|---|---|---|
 | **漏洞 A** | [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2.3 | 用“孤立死状态”将自动机规模填充至 $N^K$，直接违反全状态 $\le 5$ 节点显式生成见证要求 | 仅 `05k` §2.3；核查 `05h` 引理 A/E 与 `05j` L6 均独立合法（`05j` L6 偶数 $s$ 已用可达 $D'$） | 改用**可达死状态填充 `PadState`**（5 节点显式见证 + 严格满同态投影）并给出**历史字母表填充 `AlphaPad`** 备选方案；补齐 $\gamma, K, N\ge 4$ 取整与小 $N$ 查表（Lean 已核验 9 条定理） | `NC^{c+1}`-hardness 与全状态 $\le 5$ 节点见证在大字母表显式自动机模型下**严格保留**（明确不得外推至固定常数字母表） |
 | **漏洞 B** | [05i_strahler.md](05i_strahler.md) §1、定理 3.1(2)；传播至 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §1 | 将“不存在产生 $\Theta(N)$ 线性需求的可重复脊柱模板”错误等价于“存在 $O(1)$ 常数摘要界”；`05k` §1 另有一处正否极性反转 | **`05i` §1 与定理 3.1(2)**、**`05k` §1** 命中；`05`/`05b`/`05d`/`05e`、`05g` 定理 2（写明 $\Theta(N)$ vs $o(N)$）、`05h`、`05j` 均未受污染 | 构造并 Lean 形式化两个 5 状态二元反例 $A_{\mathrm{first1}}$、$A_{\mathrm{ge1}}$（及 $\le 3$ 节点全可达变体 $A_{\mathrm{first1}}^{\le 3}$），实证 $\Theta(\log N)$ 精确空间且无 8 轨模板；**将 `05i` 定理 3.1(2) 修正降级为 $B_{\le,k}(N)=o(N)$**；修正 `05k` §1 语言定义与极性 | **实质修正**：原 `05i` 定理 3.1(2) 之 “$O_{s,k}(1)$ 表数上界”撤回；`R9_tree(1,k)` 回到原始线性需求（$\Theta(N)$ vs $o(N)$）口径，**H1–H4、$\kappa=\kappa_{\mathrm{template}}$、$K(s)=\Theta(s^2)$ 与 `NC²`-hardness 严格保留**；另立 `R6_{tree,const}(1,k)` 为开放问题 |
-| **漏洞 C**（扩审新检） | [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2.3 第 1 步；[src/bounded_witness.py](src/bounded_witness.py) `strict_layer_circuit` | 按门深度 $d(g)$ 插入恒等直通门 `ID` 以严格分层；在未分层 DAG 上计算 $d(g)$ **不属 `FL`** | `05k` §2.3 与 `bounded_witness.py` 第 3 部分 | 改用标准 `FL` **`(t, g)`-副本严格分层**（无需算 $d(g)$，规模 $O(DM)$）与无栈 `FL` `(p, ctx)` 路径遍历（Lean 已核验 `copyLayer_correct`） | 补齐完整 `FL` 归约链；`NC^{c+1}`-hardness **无须降级** |
+| **漏洞 C**（扩审新检） | [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2.3 第 1 步；[src/bounded_witness.py](src/bounded_witness.py) `strict_layer_circuit` | 旧构造依赖按门深度 $d(g)$ 构造的整张深度表再插直通门 `ID`，**未证明满足 `FL`** | `05k` §2.3 与 `bounded_witness.py` 第 3 部分 | 改用标准 `FL` **`(t, g)`-副本严格分层**（避免计算精确门深度，规模 $(D+1)M$）与无栈 `FL` `(p, ctx)` 路径遍历；语义由 Lean `copyLayer_correct` 核验，工作空间单独给出论证 | 补齐完整 `FL` 归约链；`NC^{c+1}`-hardness **无须降级** |
 | **审查 D** | [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §3.1 | $\mathsf{NL}\text{-}\mathsf{Depth}(O(\log n))$ 定义过于简略，缺少一致性、扇入、嵌套、否定处理与既有预言机电路文献对照 | `05k` §3.1、`09f` | 补齐完整形式定义、双轨正负线 Immerman–Szelepcsényi 证明、与 Cook (1985) `NC¹(NL)` / Wilson (1987/1990) 之关系及非过度宣称声明 | 仅作描述性简写类定位，不宣称为公认新复杂性类 |
 | **审查 E** | [05l_bounded_witness.md](05l_bounded_witness.md) §3.1–§3.2、§5.2 | 需核验固定 $k$ 隐含常数不可外推至增长 $k$、`CoprimePascal` 真实状态数与精确 $s$ 填充、量词一致性及 DAG vs 显式树区分 | `05l` §3、§5.2 | 改用 1 节点叶可达死状态填充至精确 $s\ge 5k+6$；给出精确非渐近双侧界 $2c\log_2^2 s - 3c\log_2 s\log_2\log_2 s - O_c(\log_2 s) \le \log_2 W \le 2c\log_2^2 s - c\log_2 s\log_2\log_2 s + O_c(\log_2 s)$；精确整数表扩展至 $s=2^{100}$ | 紧界结论全部成立且显著收紧次阶误差项；显式对齐一般 $s$ 状态模型与量词 |
 
@@ -62,18 +66,18 @@
 
 **字母表边界声明**：方案一与方案二**均增大了历史字母表规模 $|\Sigma_X|$**（随输入规模多项式增长），属于显式大字母表自动机模型。**严禁**将此填充结果直接外推至**固定常数历史字母表**（如 $\Sigma_X = \{0, 1\}$）模型；固定字母表下全状态 $\le 5$ 节点可达在计数上本就不可能容纳超过 $O(1)$ 个可达状态（$|Q| \le \sum_{c\in\{1,3,5\}} C_{(c-1)/2} |\Sigma_X|^c = O(1)$）。
 
-### 1.3　任意固定 $\gamma > 0$ 的精确参数算术推导、`FL` 可构造性与小 $N$ 处理
+### 1.3　任意固定 $\gamma > 0$ 的纯整数参数算术、`FL` 可构造性与小 $N$ 处理
 
-对于 `NC^{c+1}`（$c\ge 1$，深度上界 $D \le a \lceil \log_2^c N \rceil \cdot \lceil \log_2 N \rceil$，更直接地写为 $D \le a (\log_2 N)^{c+1}$ 对 $N \ge 4$ 成立）：
+为避免在 `FL` 中对实数对数的高次幂取整，采用纯整数参数（`NC^{c+1}`，$c \ge 1$，$N \ge 4$）：
 
-1. 取切片高 $d_0 = \lceil \log_2 N \rceil$（即 $\beta = 1$），切片数 $B = \lceil D / d_0 \rceil \le \lceil a (\log_2 N)^c \rceil \le a (\log_2 N)^c + 1$，所需总分支阶数：
-   $$k_{\mathrm{need}} = B + 3 \le a (\log_2 N)^c + 4 \le (a + 4)(\log_2 N)^c \qquad (\text{因 } N \ge 4 \implies \log_2 N \ge 2 \implies (\log_2 N)^c \ge 2 > 1).$$
+1. 令 $d_0 := \lceil \log_2 N \rceil$（仅由输入长度位宽直接得出），取充分大固定整数 $a$ 使电路深度上界不超过 $D := a d_0^{c+1}$；切片数精确整除为 $B := a d_0^c$。因 $N \ge 4$ 时 $\log_2 N \ge 2$ 且 $d_0 < \log_2 N + 1 \le \frac{3}{2}\log_2 N$，所需总分支阶数满足：
+   $$k_{\mathrm{need}} = B + 3 \le a \left(\frac{3}{2}\right)^c (\log_2 N)^c + 3 \le \left(a \left(\frac{3}{2}\right)^c + 3\right)(\log_2 N)^c.$$
 2. 固定常数整数：
-   $$K := \left\lceil \left(\frac{a + 5}{\gamma}\right)^{1/c} \right\rceil + 1.$$
-3. 在 `FL` 内设填充量 $P = N^K$（直接输出 $D_0, \dots, D_{N^K - 1}$ 与 $d_0, \dots, d_{N^K - 1}$），此时显式编码长度 $n = |\langle A^{(P)} \rangle| \ge |Q^{(P)}| > N^K$（实际达 $\Theta(|Q^{(P)}|^2 |\Sigma_X^{(P)}| \log |Q^{(P)}|)$，严格为 $\mathrm{poly}(N)$），故 $\log_2 n > K \log_2 N$，从而：
-   $$\gamma (\log_2 n)^c > \gamma K^c (\log_2 N)^c \ge (a + 5)(\log_2 N)^c = (a + 4)(\log_2 N)^c + (\log_2 N)^c > k_{\mathrm{need}} + 1.$$
+   $$K := \left\lceil \left(\frac{a (3/2)^c + 4}{\gamma}\right)^{1/c} \right\rceil + 1.$$
+3. 在 `FL` 内设填充量 $P = N^K$（直接输出 $D_0, \dots, D_{N^K - 1}$ 与 $d_0, \dots, d_{N^K - 1}$），此时显式编码长度 $n = |\langle A^{(P)} \rangle| \ge |Q^{(P)}| > N^K$（严格 $\mathrm{poly}(N)$），故 $\log_2 n > K \log_2 N$，从而：
+   $$\gamma (\log_2 n)^c > \gamma K^c (\log_2 N)^c \ge \left(a \left(\frac{3}{2}\right)^c + 4\right)(\log_2 N)^c > k_{\mathrm{need}} + 1.$$
    取下整即严格得：
-   $$k_{\mathrm{need}} \le \lfloor \gamma (\log_2 n)^c \rfloor \qquad (\text{对一切 } N \ge 4 \text{ 成立，无隐含常数错误！}).$$
+   $$k_{\mathrm{need}} = B + 3 \le \lfloor \gamma (\log_2 n)^c \rfloor \qquad (\text{对一切 } N \ge 4 \text{ 成立}).$$
 4. **小规模实例（$N < 4$）**：输入长度至多 3 位，仅存在有限个实例；`FL` 归约器内置常数规模查表，直接将 $N < 4$ 的正例/否例映射为固定的正例/否例常规模板自动机（其本身亦满足 $\le 5$ 节点可达与 $k_{\mathrm{need}} \le \lfloor \gamma (\log_2 n)^c \rfloor$；若固定常规模板 $n_0$ 不足以令 $\lfloor \gamma (\log_2 n_0)^c \rfloor \ge k_0$，则一次性对其应用方案一 `PadState` 填充至足够大的常数 $n_0'$ 即可！）。
 5. **`FL` 可构造性**：转导器只需维护常数个 $O(\log N)$ 位计数器（遍历 `0 .. N^K - 1`，因 $K$ 为固定常数），逐条吐出状态表、字母表、转移表与每个状态的显式 $\le 5$ 节点见证树。**完全无须计算 $n$ 的精确位长或运行指数级搜索**。
 
@@ -118,10 +122,10 @@
 2. **任意骨架上的对数上界（无线性需求）**：对**任意**骨架 $S$（哪怕 $\mathrm{HS}$ 无界！），$A_{\mathrm{first1}}$ 与 $A_{\mathrm{ge1}}$ 的不同答案表总数均 $\le \mathrm{leftDepth}(S) + 1 \le |S|$（其中 `f1_evalM_unique_Y` 证唯一 `.Y` 位点，`ge1_evalM_downward` 证向下封闭前缀族）。因此对一切 $k \ge 1$：
    $$B_{\le, k}(N) = \Theta(\log N) = o(N), \qquad \text{故 } \kappa = \infty,\ \text{不存在任何 8 轨可重复脊柱模板！}$$
 3. **随机逐问误差下依然排除 $O(1)$（针对 $A_{\mathrm{ge1}}$，自包含证明）**：注意 $A_{\mathrm{first1}}$ 在公币逐问误差 $\varepsilon \in (0, 1/2)$ 下仍存在 $O(1)$ 位指纹协议（只需哈希第一个 `1` 的编号，答 $1$ 当且仅当询问位置指纹匹配，单向碰撞率可控）；**但阈值变体 $A_{\mathrm{ge1}}$ 在左梳 $S_m$ 上编码了单向 Greater-Than（$\mathrm{GT}_m$）问题**，可通过如下 4 步自包含论证给出 $\Omega_\varepsilon(\log m / \log\log m) = \omega(1)$ 位下界：
-   - 设单向公币协议消息长 $b$ 位，对任意 $j^*, q \in \{0, \dots, m\}$ 满足 $\Pr_U[D(E(j^*, U), U, q) \neq \mathbf{1}[q \le j^*]] \le \varepsilon < 1/2$（注意 $j^* = m$ 对应全 `0` 串；若仅取 $j^* \in \{0, \dots, m-1\}$ 则精确对应前缀表 $\mathbf{1}[q \le j^*]$，结果同阶）。
-   - 取独立公币副本数 $t = \lceil \frac{2}{(1 - 2\varepsilon)^2} \ln(4 h) \rceil = O_\varepsilon(\log\log m)$，其中 $h = \lceil \log_2(m+1) \rceil$，并行发送 $t b$ 位消息并做多数投票 $D'$。由 Hoeffding 不等式，对每个固定 $(j^*, q)$，错误概率 $\le 1 / (4 h)$。
-   - 对每个固定 $j^*$，其标准二分查找在正确回答下依次询问的路径 $(q_1(j^*), \dots, q_h(j^*))$ **仅依赖 $j^*$ 而独立于公币 $U'$**。对该路径上的 $h$ 次询问应用并集界，全部答对从而精确恢复 $j^*$ 的概率 $\ge 1 - h \cdot \frac{1}{4h} = \frac{3}{4}$。
-   - 对均匀 $J^* \in \{0, \dots, m-1\}$ 应用 Fano 不等式：$t b \ge I(J^*; M' \mid U') \ge \frac{3}{4}\log_2 m - h_2(1/4)$，故 **$b = \Omega_\varepsilon(\log N / \log\log N) = \omega(1)$**（同时仍严格满足 $O(\log N) = o(N)$ 且无线性模板）！
+   - 设前缀长度 $\ell \in \{0, \dots, m\}$（**$\ell = 0$ 恰对应全零表**；$\ell \in \{1, \dots, m\}$ 对应自根起前 $\ell$ 个脊柱节点输出 $1$ 的前缀表），询问位置 $q \in \{0, \dots, m-1\}$，目标答案为 $\mathbf{1}[q < \ell]$。设单向公币协议消息长 $b$ 位，对任意 $\ell, q$ 满足 $\Pr_U[D(E(\ell, U), U, q) \neq \mathbf{1}[q < \ell]] \le \varepsilon < 1/2$。
+   - 取独立公币副本数 $t = \lceil \frac{2}{(1 - 2\varepsilon)^2} \ln(4 h) \rceil = O_\varepsilon(\log\log m)$，其中 $h = \lceil \log_2(m+1) \rceil$，并行发送 $t b$ 位消息并做多数投票 $D'$。由 Hoeffding 不等式，对每个固定 $(\ell, q)$，错误概率 $\le 1 / (4 h)$。
+   - 对每个固定 $\ell$，其标准二分查找在正确回答下依次询问的路径 $(q_1(\ell), \dots, q_h(\ell))$ **仅依赖 $\ell$ 而独立于公币 $U'$**。对该路径上的 $h$ 次询问应用并集界，全部答对从而精确恢复 $\ell$ 的概率 $\ge 1 - h \cdot \frac{1}{4h} = \frac{3}{4}$。
+   - 对均匀 $L^* \in \{0, \dots, m\}$ 应用 Fano 不等式：$t b \ge I(L^*; M' \mid U') \ge \frac{3}{4}\log_2(m+1) - h_2(1/4)$，故 **$b = \Omega_\varepsilon(\log N / \log\log N) = \omega(1)$**（同时仍严格满足 $O(\log N) = o(N)$ 且无线性模板）！
 
    因此无论采用确定性零误差还是公币逐问随机误差，“无线性模板 $\iff O(1)$”均不成立。
 
@@ -143,29 +147,29 @@
 
 将 `NC^{c+1}`（特别地 $c = 1$ 即 `NC²`）到普通语言 $\mathrm{R9}_{\mathrm{tree}}(1, \lfloor \gamma (\log_2 n)^c \rfloor)$ 的完整归约拆解为 8 个独立步骤逐一审计。
 
-### 3.1　额外检出的漏洞 C：`strict_layer_circuit` 深度计算不属 `FL`
+### 3.1　额外检出的漏洞 C：`strict_layer_circuit` 深度表分层未证明满足 `FL`
 
-在 `fc30f00` 的 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2.3 第 1 步与 [src/bounded_witness.py](src/bounded_witness.py) 中，原实现通过计算每个门的精确深度 $d(g)$ 再插入直通门 `ID` 进行严格分层。**对抗审查发现**：在一般未分层 DAG 电路中计算门深度 $d(g)$ 是经典对数空间未知（需最长路搜索）的问题，**不属 `FL`**！同样，Python 原 `build_dfs_slice_graph` 使用了显式 `stack` 与 `seen_verts`，未演示无栈 `FL` 枚举。
+在 `fc30f00` 的 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2.3 第 1 步与 [src/bounded_witness.py](src/bounded_witness.py) 中，原实现通过预先构造整张门深度表 $d(g)$ 再插入直通门 `ID` 进行严格分层。**对抗审查发现**：旧构造依赖精确门深度表，**未证明满足 `FL`**（仅在有界深度/特殊格式下易于直接求值；在一般未分层 DAG 上计算精确门深度并无已知对数空间算法）。同样，Python 原 `build_dfs_slice_graph` 使用了显式 `stack` 与 `seen_verts`，未演示无栈 `FL` 枚举。
 
 **修复**：
-1. 改用标准 `FL` **`(t, g)`-副本严格分层**（设电路附带深度上界 $D_{\mathrm{bound}} \le a (\log_2 N)^{c+1}$，对每个 $t\in\{0,\dots,D_{\mathrm{bound}}\}$ 与原门 $g\in\{0,\dots,M-1\}$ 均输出一个副本）：
+1. 改用标准 **`(t, g)`-副本严格分层**（避免计算精确门深度！设电路附带整数深度上界 $D = a d_0^{c+1}$，对每个 $t\in\{0,\dots,D\}$ 与原门 $g\in\{0,\dots,M-1\}$ 均输出一个副本）：
    - $t = 0$：输入/常量门保留原类型，其余门置 `const0`；
    - $t \ge 1$：输入/常量门置 `ID((t-1, g))`，`NOT(u)` / `AND(u, v)` / `OR(u, v)` 直接连向上一层副本 `(t-1, u)` / `(t-1, v)`；
-   - 输出门取 `(D_{\mathrm{bound}}, g_{\mathrm{out}})`。
-   转导器只需嵌套循环 `(t, g)`，工作空间 $O(\log(D_{\mathrm{bound}} M)) = O(\log N)$。Lean 4.19.0 定理 `Phase4Repair.copyLayer_correct` 已严格证明只要 `f2Depth C g ≤ t`，即有 `copyLayerEval C x t g = f2Eval C x g`（即使 `D_{\mathrm{bound}}` 大于真实深度亦完全正确！）。
+   - 输出门取 `(D, g_{\mathrm{out}})`。
+   **语义与工作空间分离论证**：Lean 4.19.0 定理 `Phase4Repair.copyLayer_correct` 机械核验了语义等价（只要 `f2Depth C g ≤ t` 即有 `copyLayerEval C x t g = f2Eval C x g`）；转导器工作空间单独由纸面论证——只需维护嵌套循环计数器 `(t, g)` 与原电路读取指针（总位宽 $O(\log(DM)) = O(\log N)$），无须任何门深度表或递归栈。
 2. 切片 DFS 图采用**无栈无集合 `FL` 路径枚举**（已在 `bounded_witness.py::build_dfs_slice_graph_fl` 实现）：枚举所有 $|p| \le H$ 的方向位串 `p` 与长度等于 `popcount(p)` 的左侧返回上下文 `ctx`，每步仅用 $O(1)$ 个寄存器 `(cur_t, cur_g)` 沿 `p` 逐位解析当前门编号。
 
 ### 3.2　8 步全链条逐项审计表
 
 | 步骤 | 映射 | 可靠性与完备性（正/否例） | 输出规模与编码长度 | `FL` 一致性 | $\mathrm{HS}$ 上界 |
 |---|---|---|---|---|---|
-| 1 | `L`-uniform `NC^{c+1}` 电路 $C$（$M = \mathrm{poly}(N)$, 深度 $\le D = \lceil a(\log_2 N)^{c+1}\rceil$） | 保持原布尔语义；输入 $x$ 为 $N$ 位串（$N < 4$ 查表） | $O(M)$ | 给定标准 `L`-uniform `NC^{c+1}` 族定义 | — |
-| 2 | `(t, g)`-副本严格分层电路 $C_{\mathrm{lay}}$（漏洞 C 已修） | `Phase4Repair.copyLayer_correct`：$\mathrm{eval}(t, g) = \mathrm{eval}(g)$（$\forall t \ge d(g)$） | $(D+1)M = \mathrm{poly}(N)$ | 纯嵌套 `(t, g)` 扫描，零深度计算，严格 `FL` | — |
-| 3 | 按 $d_0 = \lceil \log_2 N \rceil$ 切片得 $B = \lceil D / d_0 \rceil$ 层子电路 | 边界值双向传递 | $B \le a(\log_2 N)^c + 1$ | 整数除法 `t // d_0`，`FL` | — |
-| 4 | 无栈有限 DFS 图族 $L = \{H_{j, g}\}$（双极性 `True`/`False` 守卫） | `LayeredMagma.dfs_slice_sound_and_complete` & `dfs_slice_unique_value`：每层每门恰好唯一极性可达 | 每图 $\le \frac{3}{2} \cdot 3^{d_0} + 1 = O(N^{\log_2 3})$ 顶点、$\mathrm{poly}(N)$ 边 | 无栈枚举 `(p, ctx)`（总长 $O(\log N)$ 位）+ 逐位走 `p` 解析门，严格 `FL` | — |
+| 1 | `L`-uniform `NC^{c+1}` 电路 $C$（$M = \mathrm{poly}(N)$, 整数深度界 $D = a d_0^{c+1}$） | 保持原布尔语义；输入 $x$ 为 $N$ 位串（$N < 4$ 查表） | $O(M)$ | 给定标准 `L`-uniform `NC^{c+1}` 族定义 | — |
+| 2 | `(t, g)`-副本严格分层电路 $C_{\mathrm{lay}}$（漏洞 C 已修） | `Phase4Repair.copyLayer_correct`：$\mathrm{eval}(t, g) = \mathrm{eval}(g)$（$\forall t \ge d(g)$） | $(D+1)M = \mathrm{poly}(N)$ | 纯嵌套 `(t, g)` 扫描，避免计算深度，严格 `FL` | — |
+| 3 | 按 $d_0 = \lceil \log_2 N \rceil$ 切片得 $B = a d_0^c$ 层子电路 | 边界值双向传递 | 精确整除 $B = a d_0^c$ | 整数除法 `t // d_0`，`FL` | — |
+| 4 | 无栈有限 DFS 图族 $L = \{H_{j, g}\}$（双极性 `True`/`False` 守卫） | `LayeredMagma.dfs_slice_sound_and_complete` & `dfs_slice_unique_value`：每层每门恰好唯一极性可达 | 每图 **$\le 3(3^{H+1}-1)/2 = O(N^{\log_2 3})$** 顶点（含 `eval`, `ret false`, `ret true` 三类顶点） | 无栈枚举 `(p, ctx)`（总长 $O(\log N)$ 位）+ 逐位走 `p` 解析门，严格 `FL` | — |
 | 5 | 分层守卫图单值原群 $M_{\mathrm{LG}}(L)$ | `LayeredMagma.lg_magma_equiv`：$\mathrm{node}(j, g, u) \in \langle B \rangle \iff \mathrm{ActiveReach}(L, j, g, u)$ | 元素数 $O(|V(L)| + |E(L)|) = \mathrm{poly}(N)$，乘法表 $\mathrm{poly}(N)$ | 按边索引 `idx` 独立打标，常数寄存器逐对输出，严格 `FL` | $C(x)=1 \implies \exists T,\ \mathrm{HS}(T) \le B + 1$（`lg_completeness_hs_bound`） |
-| 6 | 第二阶段树自动机 $A(M_{\mathrm{LG}}, \mathrm{target})$（[05h](05h_tree_pair.md)） | `TreeGen` 引理 A/B/C/D：正例得同形 $(t, V)$ 与线性 `INDEX`，否例全骨架 $\le 3$ 表 | 状态数 $|S| + 5 = \mathrm{poly}(N)$，字母表 $|S| + 4$ | 逐三元组输出表，严格 `FL` | 正例经 `liftShape` 与左脊柱得 $\mathrm{HS} \le B + 3$（`r9_spine_hs_bound`） |
-| 7 | `PadState` 可达死状态填充 $A^{(P)}$（$P = N^K$，漏洞 A 已修） | `Phase4Repair`：`pad_all_states_reachable_le_5`、`pad_ansTable_set_eq`、`pad_rpairLe_orig_iff` | $n = |\langle A^{(P)} \rangle| > N^K = \mathrm{poly}(N)$ | 常数个 $O(\log N)$ 位计数器输出 $D_i, d_i$ 与 5 节点见证，严格 `FL` | 正例仍 $\mathrm{HS} \le B + 3 \le \lfloor \gamma (\log_2 n)^c \rfloor$（`pad_lift_spine_hs_bound`） |
+| 6 | 第二阶段树自动机 $A(M_{\mathrm{LG}}, \mathrm{target})$（[05h](05h_tree_pair.md)） | `TreeGen` 引理 A/B/C/D：正例经 **3 节点樱桃** `liftGenTree` 得同形 $(t, V)$，否例全骨架 $\le 3$ 表 | 状态数 $|S| + 5 = \mathrm{poly}(N)$，字母表 $|S| + 4$ | 逐三元组输出表，严格 `FL` | 同形 $(t, V)$ 精确落于 **$R_{B+2}$**（`magma_to_pad_rpair`）；接 5 节点 `W` 底座得 **`HS ≤ B + 3`** |
+| 7 | `PadState` 可达死状态填充 $A^{(P)}$（$P = N^K$，漏洞 A 已修） | `Phase4Repair`：`pad_all_states_reachable_le_5`、`pad_ansTable_set_eq`、`pad_rpairLe_orig_iff` | $n = |\langle A^{(P)} \rangle| > N^K = \mathrm{poly}(N)$ | 常数个 $O(\log N)$ 位计数器输出 $D_i, d_i$ 与 5 节点见证，严格 `FL` | 端到端 **`magma_to_pad_index_family`**：$R_{B+2}$ 与 `HS ≤ B + 3 ≤ ⌊γ (log₂ n)^c⌋` |
 | 8 | 标准线性需求普通语言 $\mathrm{R9}_{\mathrm{tree}}(1, \lfloor \gamma (\log_2 n)^c \rfloor)$（漏洞 B 已修） | YES ($C(x)=1$) $\implies$ $\Theta(N')$ 线性信息需求；NO ($C(x)=0$) $\implies \le 3$ 表 $= O(1) \subset o(N')$ | 显式输入即 $A^{(P)}$ 与每状态 $\le 5$ 节点见证表 | 前 7 步皆为 `FL`，有限复合仍严格 `FL`（标准日志空间转导器复合定理） | $k_{\mathrm{need}} \le \lfloor \gamma (\log_2 n)^c \rfloor$ |
 
 **对抗隐患排雷检查**：
@@ -216,7 +220,7 @@
 
 逐项核验 [05l_bounded_witness.md](05l_bounded_witness.md) 的五项关键细节：
 
-1. **模型与量词完全对齐**：$W(s, k)$ 对**全部**状态数 $|Q| \le s$ 的全定义确定性自底向上二叉树自动机（**无** $\le 5$ 节点可达限制、**无**字母表大小限制）及全部 $(p, q)\in R_k(A)$ 取极大-极小。上界 `BoundedWitness.rpairLe_min_witness_size_le_pascal` 对任意 $|Q| \le s$ 成立；下界 `CoprimePascal(m, n, k)` 是状态数 $s_{\mathrm{base}} = (m+n)(k+1)+1$ 的合法全定义确定性自动机（字母表仅大小 $1$，即与符号无关！）。若额外要求全状态可达，只需在 [05l](05l_bounded_witness.md) §3.1 中用 **1 节点叶可达死状态**（引入符号 $d_i$ 使 $\mathrm{leaf}(d_i) \mapsto D_i$，内部含任何 $D_i \mapsto \mathrm{dead}$）替代原“孤立死状态”表述，即可在精确 $|Q| = s$ 下保持 `min_size`、`min_hs` 不变且全状态可达。（注：若在 $W(s, k)$ 定义中额外强加 $\le 5$ 节点全状态可达，即 $W^{\le 5}(s, k)$，`CoprimePascal` 本身尚未完成 $\le 5$ 节点可达化嵌入，故 [05l](05l_bounded_witness.md) §7 第 2 条继续保留为开放工作。）
+1. **模型与量词完全对齐**：$W(s, k)$ 对**全部**状态数 $|Q| \le s$ 的全定义确定性自底向上二叉树自动机（**无** $\le 5$ 节点可达限制、**无**字母表大小限制）及全部 $(p, q)\in R_k(A)$ 取极大-极小。上界 `BoundedWitness.rpairLe_min_witness_size_le_pascal` 对任意 $|Q| \le s$ 成立；下界 `CoprimePascal(m, n, k)` 是状态数 $s_{\mathrm{base}} = (m+n)(k+1)+1$ 的合法全定义确定性自动机，**历史字母表 `CPSym` 大小为 $(m+n)(k+1)+1$（包含 `symA`、`symB`、`symD`，叶转移 `cpLeaf` 依赖标签，仅内部转移 `cpInt` 忽略标签**；*勘误*：原误称字母表仅 1 个符号，但单符号确定性自动机在每一骨架上仅有一种历史，不可能产生非对角状态对！）。若额外要求全状态可达，只需在 [05l](05l_bounded_witness.md) §3.1 中用 **1 节点叶可达死状态**（引入符号 $d_i$ 使 $\mathrm{leaf}(d_i) \mapsto D_i$，内部含任何 $D_i \mapsto \mathrm{dead}$）替代原“孤立死状态”表述，即可在精确 $|Q| = s$ 下保持 `min_size`、`min_hs` 不变且全状态可达（已在 `bounded_witness.py::cp_min_witness_dp_with_pad` 中以完整 $Q_{\mathrm{full}}^2$ 转移表独立验证 9 组实例）。
 2. **`CoprimePascal(m, n, k)` 真实状态数与最小 $s$ 阈值**：
    - 状态数 $s_{\mathrm{base}} = (m+n)(k+1)+1$（Lean `cpStateList_length` 已核验）。
    - 取 $(m, n) = (r, r+1)$（$r \ge 2$，保证 $\gcd(r, r+1)=1$ 且 $m, n \ge 2$），则 $s_{\mathrm{base}} = (2r+1)(k+1)+1$。
@@ -226,7 +230,7 @@
    - 因此固定 $k$ 的 $\Theta_k(s^{2k})$ **绝不能**直接代入 $k = \lfloor c \log_2 s \rfloor$。
 4. **对数预算 $k = \lfloor c \log_2 s \rfloor$ 的精确非渐近证明（收紧次阶误差项）**：
    直接从 Lean 已核验的精确 Pascal 双侧界出发（记 $L = \log_2 s$，$k = \lfloor c L \rfloor$，要求 $s$ 足够大使得 $r \ge 2$ 且 $k \ge 1$）：
-   - **上界**：$U = s(s+1)/2 - 1 \le s^2/2$，由 $\sum_{j=0}^{k} \binom{U}{j} \le (k+1) \frac{U^k}{k!}$ 及 $k! \ge (k/e)^k$ 得：
+   - **上界**：$U = s(s+1)/2 - 1 \le s^2$（对一切 $s \ge 1$ 成立；*勘误*：原误写 $U \le s^2/2$，对所有 $s > 2$ 差 $(s-2)/2$），由 $\sum_{j=0}^{k} \binom{U}{j} \le (k+1) \frac{U^k}{k!}$ 及 $k! \ge (k/e)^k$ 得：
      $$\log_2 W(s, k) \le k \log_2 \frac{e U}{k} + \log_2(2(k+1)) \le 2c L^2 - c L \log_2 L + O_c(L).$$
    - **下界**：$r = \Theta(s/k)$ 满足 $D = r(r+1)-1 = \Omega(s^2 / k^2)$，由 $\binom{D}{k} \ge (D/k)^k$ 得：
      $$\log_2 W(s, k) \ge k \log_2 \frac{D}{k} = k (2 L - 3 \log_2 k - O(1)) \ge 2c L^2 - 3c L \log_2 L - O_c(L).$$
@@ -255,9 +259,9 @@
 
 ## 7　验证清单
 
-### 7.1　`proofs/Phase4Repair.lean`（Lean 4.19.0，`import Std`，19 条核心定理）
+### 7.1　`proofs/Phase4Repair.lean`（Lean 4.19.0，`import Std`，**25 条**核心定理）
 
-独立编译退出码 `0`，零错误、零警告、零 `sorryAx`：
+独立编译退出码 `0`，零错误、零警告、零 `sorryAx`（另 `proofs/LayeredMagma.lean` 同步修正 `liftShape .leaf` 为 3 节点樱桃，12 条定理亦零警告、零 `sorryAx`）：
 
 | 定理 | 依赖公理 |
 |---|---|
@@ -279,19 +283,25 @@
 | `Phase4Repair.ge1_ansTable_in_list` | `[propext, Classical.choice, Quot.sound]` |
 | `Phase4Repair.ge1_leftComb_exact_lower` | `[propext, Quot.sound]` |
 | `Phase4Repair.copyLayer_correct` | `[propext, Quot.sound]` |
-| `Phase4Repair.pad_lift_spine_hs_bound` | `[propext, Quot.sound]` |
+| `Phase4Repair.allVTree_liftShape_evalU` | *不依赖任何公理* |
+| `Phase4Repair.liftGenTree_evalU` | `[propext]` |
+| `Phase4Repair.magma_to_pad_rpair` | `[propext, Quot.sound]` |
+| `Phase4Repair.padEncodeTree_hs_le` | `[propext, Quot.sound]` |
+| `Phase4Repair.padEncodeTree_readout` | `[propext, Quot.sound]` |
+| `Phase4Repair.padEncodeTree_ansTable_injective` | `[propext, Classical.choice, Quot.sound]` |
+| `Phase4Repair.magma_to_pad_index_family` | `[propext, Classical.choice, Quot.sound]` |
 
-### 7.2　Python 回归核验（`src/bounded_witness.py` → `data/bounded_witness.json`，8,506 字节）
+### 7.2　Python 回归核验（`src/bounded_witness.py` → `data/bounded_witness.json`，9,484 字节）
 
 全部断言通过（退出码 `0`）：
 
-- **`bug_a_reachable_padding`**：8 组正/否 `GEN` 实例 × `PadState`/`PadAlpha` 配置均通过（`max_witness_size = 5`，1–5 叶全部 **23 种**满二叉树骨架之答案表集合与原机完全一致，否例表数 `≤ 3`，`R_0/R_1/R_2` 限制到原状态对上完全相等）；**25 组**显式 `(γ, a, c, K, N)` 预算取整算术检查全过。
+- **`bug_a_reachable_padding`**：8 组正/否 `GEN` 实例 × `PadState`/`PadAlpha` 配置均通过（`max_witness_size = 5`，1–5 叶全部 **23 种**满二叉树骨架之答案表集合与原机完全一致，否例表数 `≤ 3`，`R_0/R_1/R_2` 限制到原状态对上完全相等）；**25 组**纯整数 `d_0 = ⌈log₂ N⌉, D = a d_0^{c+1}, B = a d_0^c` 预算取整算术检查全过；另纳入 `5abb49a` 复核报告三组回归——（i）3 节点樱桃 vs 5 节点梳树（仅樱桃可出 `V`）；（ii）`B = 1` 双守卫边 `v0 → v1 → v2`（`pad = 0, 2` 均精确 `[False, False, True, True]`，即 `R_pair` 首次在 `HS = 3 = B + 2` 出现）；（iii）两元素 `GEN` 5 节点底座 + 7 节点旁枝重复 `1..5` 次（4 种填充配置均得正例 `[3, 5, 9, 17, 33]`、否例 `[3, 3, 3, 3, 3]`）。
 - **`bug_b_log_counterexamples`**：
   - `A_first1`、`A_ge1` 在 `leftComb(1..10)`（`HS = 1`）上精确产生 `[2, 3, 4, 5, 6, 7, 8, 9, 10, 11]` 张答案表（`m = 1..6` 亦经全 $2^m$ 树穷举核对），`A_first1_reach`（全 5 状态 `≤ 3` 节点可达）精确产生 `[3, 4, 5, 6, 7, 8, 9, 10, 11, 12]` 张表；
   - 全部 23 种 1–5 叶骨架（含 `HS = 2`）上界 `≤ leftDepth(S) + 1`（`A_first1_reach` 为 `+ 2`）零违例（`max_count_minus_bound = 0`）；
   - 通用 8 轨可重复脊柱模板精确 BFS：`A_first1 = false`、`A_ge1 = false`、`A_first1_reach = false`、3 状态 `INDEX` 对照机 `= true`。
-- **`nc2_dfs_slice_magma`（纯 `FL` `(t, g)`-副本严格分层 + 无栈 DFS 枚举）**：`depth4_d0_2`（16 赋值，5 真 / 11 假，416 边界检查，含 4 次过估 `D_bound`）与非平凡 `depth6_d0_3`（16 赋值，1 真 / 15 假，`max_out_hs = 3 < 6`，736 边界检查，含 4 次过估 `D_bound`）全过；40 个随机电路 × 8 赋值（320 运行、**10,200** 次边界双极性检查）零违例。
-- **`coprime_pascal` 扩验**：`k = 1, 2, 3` 下 **9 组** 1 节点叶可达精确 `s ≥ 5k + 6` 填充核验全过；`c = 1` 精确整数渐近比 $\log_2 W_{\mathrm{lo}} / \log_2^2 s$ 与 $\log_2 W_{\mathrm{hi}} / \log_2^2 s$ 如下：
+- **`nc2_dfs_slice_magma`（纯 `FL` `(t, g)`-副本严格分层 + 无栈 DFS 枚举 + 精确上界 `3(3^{H+1}-1)/2`）**：`depth4_d0_2`（16 赋值，5 真 / 11 假，416 边界检查，含 4 次过估 `D_bound`）与非平凡 `depth6_d0_3`（16 赋值，1 真 / 15 假，`max_out_hs = 3 < 6`，736 边界检查，含 4 次过估 `D_bound`）全过；40 个随机电路 × 8 赋值（320 运行、**10,200** 次边界双极性检查）零违例；完全二叉展开 `H = 1, 2, 3, 4` 精确顶点数验证为 **`12, 39, 120, 363`**。
+- **`coprime_pascal` 扩验**：`k = 1, 2, 3` 下 **9 组** 1 节点叶可达精确 `s ≥ 5k + 6` 填充核验（改用**真正纳入全部填充死状态与完整 $Q_{\mathrm{full}}^2$ 转移表**的 `cp_min_witness_dp_with_pad`）全过；`c = 1` 精确整数渐近比如下：
 
 | $s_{\mathrm{target}}$ | $k$ | $\log_2 W_{\mathrm{lo}}$ | $\log_2 W_{\mathrm{hi}}$ | `ratio_lo` | `ratio_hi` |
 |---:|---:|---:|---:|---:|---:|

@@ -2,6 +2,12 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-22　R9 第四阶段复核修订（针对 `5abb49a` 独立复核）
+
+- **核心衔接修复（[proofs/LayeredMagma.lean](proofs/LayeredMagma.lean)、[proofs/Phase4Repair.lean](proofs/Phase4Repair.lean)）**：将两文件中 `liftShape .leaf` 由 5 节点梳树（无法生成 `V`）修正为 **3 节点樱桃 `.node .leaf .leaf`**（保留 5 节点树专作脊柱底座 `W`）；移除存在前提偏差的 `pad_lift_spine_hs_bound`，新增 `allVTree_liftShape_evalU`、`liftGenTree_evalU`、`magma_to_pad_rpair`、`padEncodeTree_hs_le`、`padEncodeTree_readout`、`padEncodeTree_ansTable_injective` 与端到端总定理 **`magma_to_pad_index_family`**（`Phase4Repair.lean` 增至 **25 条**定理，全仓 R9 Lean 定理累计 **127 条**，零 `sorryAx`），直接从原群生成树（`HS ≤ B + 1`）经单次提升与填充嵌入证出 `RPairLePad` 精确达 **`B + 2`** 及同一对树拼接 5 节点 `W` 底座得 `HS ≤ B + 3` 单射 `INDEX` 族。
+- **六项精确修正与纯整数简化（[05m_phase4_repair.md](05m_phase4_repair.md)、[05k_logcfl_boundary.md](05k_logcfl_boundary.md)、[05l_bounded_witness.md](05l_bounded_witness.md)）**：统一漏洞 C 表述（“旧构造依赖精确门深度表，未证明满足 `FL`”），修正 DFS 顶点数精确上界为 **`3(3^{H+1}-1)/2`**（完全展开 `H=1..4` 精确 `12, 39, 120, 363`），修正 $U = s(s+1)/2-1 \le s^2$，修正 `CoprimePascal` 字母表规模为 `(m+n)(k+1)+1`（仅内部转移忽略标签），修正 `A_ge1` 随机下界索引为前缀长度 `ℓ ∈ {0..m}` 与 `1[q < ℓ]`，并改用纯整数 `d₀ = ⌈log₂ N⌉, D = a d₀^{c+1}, B = a d₀^c` 简化 `FL` 填充参数。
+- **回归强化（[src/bounded_witness.py](src/bounded_witness.py) → [data/bounded_witness.json](data/bounded_witness.json)，9,484 字节）**：新增独立全状态对填充 DP `cp_min_witness_dp_with_pad`（9 组 `Q_full²` 实测通过）、完全二叉展开 DFS 计数 `H = 1..4`、3 节点樱桃 vs 5 节点梳树测试、`B = 1` 双守卫边 `v0→v1→v2` 最小 `HS = 3` 闭包测试、两元素 `GEN` 重复脊柱 `1..5` 次（4 种填充配置均正例 `[3,5,9,17,33]`、否例 `[3,3,3,3,3]`）。
+
 ## 2026-12-22　R9 第四阶段专项修复　漏洞 A/B/C 修复、`AC^c[NL]` 规范化与 `Phase4Repair.lean`
 
 - **漏洞 A 修复（可达死状态填充 `PadState` 与字母表填充 `AlphaPad`，[05m_phase4_repair.md](05m_phase4_repair.md) §1）**：修复提交 `fc30f00` 之 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2.3 使用“孤立死状态”破坏全状态 $\le 5$ 节点可达性的缺陷。改用 5 节点显式可达死状态 `D_i`（`(L, V, d_i) ↦ D_i`，严格满同态投影不变）并给出 `AlphaPad` 备选方案，补全 $N \ge 4$ 之精确 $K$ 取整公式与小 $N$ 查表，显式限定于大字母表模型（不外推至固定常数字母表）。

@@ -75,7 +75,7 @@ def Shape.hs : Shape → Nat
   | .node l r => hsStep l.hs r.hs
 
 def liftShape : Shape → Shape
-  | .leaf => .node .leaf (.node .leaf .leaf)
+  | .leaf => .node .leaf .leaf
   | .node l r => .node (liftShape l) (liftShape r)
 
 theorem liftShape_hs (s : Shape) : (liftShape s).hs = s.hs + 1 := by

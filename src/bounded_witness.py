@@ -219,6 +219,88 @@ def cp_build_and_verify_dag(m: int, n: int, k: int) -> dict:
     return {"dag_nodes": len(nodes), "expanded_size": root["size"], "root_hs": root["hs"]}
 
 
+def cp_min_witness_dp_with_pad(m: int, n: int, k: int, pad_cnt: int) -> tuple[int, int]:
+    """Independent full-state-pair DP for CoprimePascal(m, n, k) WITH pad_cnt actual
+    1-node leaf-reachable dead states ('PD', idx) and complete transition table on
+    Q_full x Q_full (no shortcut restricting to (A, B) pairs)."""
+    import heapq
+    dead = ("D",)
+    leaf_states = []
+    for i in range(m):
+        leaf_states.append(("A", i, 0))
+    for j in range(n):
+        leaf_states.append(("B", j, 0))
+    for c in range(1, k + 1):
+        leaf_states.append(("A", 0, c))
+        leaf_states.append(("B", 0, c))
+    for idx in range(pad_cnt):
+        leaf_states.append(("PD", idx))
+
+    def step_u(ql, qr):
+        if ql[0] == "A" and qr[0] == "A" and ql[1] == qr[1] and ql[2] == qr[2] + 1:
+            return ("A", (ql[1] + 1) % m, ql[2])
+        if ql[0] == "B" and qr[0] == "B" and ql[1] == qr[1] and ql[2] == qr[2] + 1:
+            return ("B", (ql[1] + 1) % n, ql[2])
+        return dead
+
+    dist: dict[tuple, int] = {}
+    pq: list[tuple[int, int, tuple, tuple]] = []
+    for p in leaf_states:
+        for q in leaf_states:
+            key = (p, q, 0)
+            dist[key] = 1
+            heapq.heappush(pq, (1, 0, p, q))
+
+    settled_by_h: list[list[tuple]] = [[] for _ in range(k + 1)]
+    target = (("A", m - 1, k), ("B", n - 1, k))
+    best_target: tuple[int, int] | None = None
+    best_sz: int | None = None
+
+    while pq:
+        sz, h, p, q = heapq.heappop(pq)
+        key = (p, q, h)
+        if dist.get(key, 10**30) < sz:
+            continue
+        if best_sz is not None and sz > best_sz:
+            break
+        if (p, q) == target:
+            if best_target is None or (sz, h) < best_target:
+                best_target = (sz, h)
+                best_sz = sz
+        cur_pair = (p, q, sz)
+        for h2 in range(k + 1):
+            nh = hs_step(h, h2)
+            if nh > k:
+                continue
+            for (p2, q2, sz2) in settled_by_h[h2]:
+                nsz = 1 + sz + sz2
+                np = step_u(p, p2)
+                nq = step_u(q, q2)
+                nk = (np, nq, nh)
+                if nsz < dist.get(nk, 10**30):
+                    dist[nk] = nsz
+                    heapq.heappush(pq, (nsz, nh, np, nq))
+                np2 = step_u(p2, p)
+                nq2 = step_u(q2, q)
+                nk2 = (np2, nq2, nh)
+                if nsz < dist.get(nk2, 10**30):
+                    dist[nk2] = nsz
+                    heapq.heappush(pq, (nsz, nh, np2, nq2))
+        nh = hs_step(h, h)
+        if nh <= k:
+            np = step_u(p, p)
+            nq = step_u(q, q)
+            nsz = 1 + sz + sz
+            nk = (np, nq, nh)
+            if nsz < dist.get(nk, 10**30):
+                dist[nk] = nsz
+                heapq.heappush(pq, (nsz, nh, np, nq))
+        settled_by_h[h].append(cur_pair)
+
+    assert best_target is not None, f"Target unreachable with pad_cnt={pad_cnt}"
+    return best_target
+
+
 def check_coprime_pascal() -> dict:
     cases = [(2, 3, 1), (2, 3, 2), (2, 3, 3), (2, 5, 2), (3, 4, 2), (3, 4, 3), (3, 5, 2), (4, 5, 2)]
     results = []
@@ -257,15 +339,15 @@ def check_coprime_pascal() -> dict:
             s_base = (m + n) * (k + 1) + 1
             pad_cnt = s_target - s_base
             assert pad_cnt >= 0
-            # Adding pad_cnt leaf-reachable dead states D_i (leaf(d_i) -> D_i,
-            # internal with any D_i -> dead) never changes A/B transitions or min witness.
-            min_sz, min_hs = cp_min_witness_dp(m, n, k)
+            # Independent FULL Q_full x Q_full DP actually containing pad_cnt leaf-reachable dead states!
+            min_sz, min_hs = cp_min_witness_dp_with_pad(m, n, k, pad_cnt)
             expected_sz = 2 * pascal_sum(m * n - 1, k) - 1
             assert min_sz == expected_sz and min_hs == min(m * n - 1, k)
             exact_s_checks.append({
                 "k": k, "s_target": s_target, "m": m, "n": n,
                 "s_base": s_base, "leaf_pad_states": pad_cnt,
                 "min_size": min_sz, "min_hs": min_hs,
+                "full_padded_dp_verified": True,
             })
 
     # Exact-integer asymptotic table at k = floor(log2 s) (c = 1), up to s = 2^100
@@ -709,8 +791,8 @@ def eval_sliced_dfs_magma(gates: list[tuple], x: list[bool], d0: int, D_bound: i
         for gidx in range(len(layers[t_end])):
             edges, nv = build_dfs_slice_graph_fl(layers, t_start, t_end, gidx)
             max_graph_verts = max(max_graph_verts, nv)
-            # Theoretical CDfsReach bound check (<= 2 * (3^(d0+1)))
-            assert nv <= 2 * (3 ** (t_end - t_start + 1)) + 4
+            # Exact sharp CDfsReach bound: 3 * (3^(H+1) - 1) // 2
+            assert nv <= 3 * (3 ** (t_end - t_start + 1) - 1) // 2
             slice_graphs[(j, gidx)] = edges
             base.append(("N", j, gidx, None, ("E", (), ())))
             for eidx, e in enumerate(edges):
@@ -923,8 +1005,18 @@ def check_nc2_dfs_slice_magma() -> dict:
             else:
                 rand_false += 1
     assert rand_max_ratio_violation == 0
+    # Reviewer regression: maximal DFS vertex counts on complete binary unfoldings (H = 1..4)
+    unfolding_counts = []
+    for H in (1, 2, 3, 4):
+        C_un = [("POS", 0), ("POS", 1), ("AND", 0, 1)] + [("AND", i, i) for i in range(2, H + 1)]
+        layers_un, _, (t_un, g_un) = fl_copy_layer_circuit(C_un, H)
+        _, nv_un = build_dfs_slice_graph_fl(layers_un, 0, t_un, g_un)
+        sharp_bd = 3 * (3 ** (H + 1) - 1) // 2
+        assert nv_un == sharp_bd, (H, nv_un, sharp_bd)
+        unfolding_counts.append({"H": H, "vertices": nv_un, "exact_bound": sharp_bd})
     return {
         "exhaustive": exh_summaries,
+        "complete_unfolding_dfs_counts": unfolding_counts,
         "random_circuits": 40,
         "random_runs": rand_runs,
         "random_boundary_checks": rand_checks,
@@ -1460,22 +1552,88 @@ def check_bug_a_reachable_padding() -> dict:
                 "max_tables": max_no_tables,
             })
 
-    # Verify explicit gamma-padding arithmetic for NC^{c+1} (c=1,2) and arbitrary gamma > 0
+    # Verify pure-integer gamma-padding arithmetic (no real log-power rounding in FL):
+    # d_0 = ceil(log2 N), D = a * d_0^(c+1), B = a * d_0^c, N >= 4 => d_0 <= (3/2) log2 N,
+    # K = ceil(((a * (3/2)^c + 4) / gamma)^(1/c)) + 1.
     gamma_checks = []
     for gamma, a_const, c_exp in [(1.0, 2, 1), (0.5, 2, 1), (0.25, 3, 1), (0.1, 2, 1), (0.5, 2, 2)]:
-        K = math.ceil(((a_const + 5) / gamma) ** (1.0 / c_exp)) + 1
+        K = math.ceil(((a_const * (1.5 ** c_exp) + 4.0) / gamma) ** (1.0 / c_exp)) + 1
         for N in (4, 8, 16, 64, 256):
-            logN = math.log2(N)
-            B_slices = math.ceil(a_const * (logN ** c_exp))
+            d0 = (N - 1).bit_length()
+            assert (1 << (d0 - 1)) < N <= (1 << d0)
+            D_int = a_const * (d0 ** (c_exp + 1))
+            B_slices = a_const * (d0 ** c_exp)
+            assert D_int == B_slices * d0
             k_need = B_slices + 3
             n_padded = (N ** K) + 1  # explicit encoding length strictly exceeds N^K
             k_budget = math.floor(gamma * (math.log2(n_padded) ** c_exp))
             assert k_need <= k_budget, (gamma, a_const, c_exp, K, N, k_need, k_budget)
             gamma_checks.append({
                 "gamma": gamma, "a": a_const, "c": c_exp, "K": K,
-                "N": N, "k_need": k_need, "k_budget": k_budget,
+                "N": N, "d0": d0, "B_slices": B_slices, "k_need": k_need, "k_budget": k_budget,
             })
-    return {"configs": checked_configs, "gamma_arithmetic_checks": len(gamma_checks), "gamma_sample": gamma_checks[:5]}
+
+    # Reviewer regression 1: 3-node cherry vs 5-node comb for V generation
+    leaf_sh = ("L",)
+    cherry_sh = ("N", leaf_sh, leaf_sh)
+    comb5_sh = ("N", leaf_sh, cherry_sh)
+    for pad in (0, 2):
+        _, alphabet, lu, _, iu, *_ = _make_gen_aut(["a"], {("a", "a"): "a"}, {"a"}, "a", pad_states=pad)
+        for sh in (cherry_sh, comb5_sh):
+            roots = {_eval_tree_u(lu, iu, tr) for tr in _shape_assign_trees(sh, tuple(alphabet))}
+            assert (("E", "a") in roots) and (("V" in roots) == (sh == cherry_sh))
+
+    # Reviewer regression 2: B = 1 two-guarded-edge graph (v0 -> v1 -> v2, guarded by u)
+    # Magma HS is 2 = B + 1, whereas same-shape (v2, V) first appears at HS = 3 = B + 2!
+    Sg = ["bot", "u", "v0", "v1", "v2", "g0", "g1", "w0", "w1"]
+    base_g = {"u", "v0", "g0", "g1"}
+    op_g = {(a, b): "bot" for a in Sg for b in Sg}
+    op_g.update({("g0", "u"): "w0", ("g1", "u"): "w1", ("v0", "w0"): "v1", ("v1", "w1"): "v2"})
+    guarded_hs_results = {}
+    for pad in (0, 2):
+        Qg, alg, lug, _, iug, *_ = _make_gen_aut(Sg, op_g, base_g, "v2", pad_states=pad)
+        img = {(a, b): frozenset(iug(a, b, x) for x in alg) for a in Qg for b in Qg}
+        def comb_set(ls, rs):
+            return frozenset.union(*(img[a, b] for a in ls for b in rs))
+        sh_sets = {frozenset(lug(x) for x in alg)}
+        found = []
+        for _h in range(1, 5):
+            lower = sh_sets.copy()
+            while True:
+                ext = sh_sets | {comb_set(x, y) for a in sh_sets for b in lower for x, y in ((a, b), (b, a))}
+                if ext == sh_sets:
+                    break
+                sh_sets = ext
+            found.append(any(("E", "v2") in X and "V" in X for X in sh_sets))
+        assert found == [False, False, True, True], (pad, found)
+        guarded_hs_results[f"pad_{pad}"] = found
+
+    # Reviewer regression 3: repeated left spine (5-node W base + 7-node cherry-lifted side, m = 1..5)
+    side7_sh = ("N", cherry_sh, cherry_sh)
+    base5_sh = ("N", leaf_sh, cherry_sh)
+    spine_counts = {}
+    for label, op_d, expected_cnts in [
+        ("gen_yes", op_pos, [3, 5, 9, 17, 33]),
+        ("gen_no", op_neg, [3, 3, 3, 3, 3]),
+    ]:
+        for p_st, p_al in [(0, 0), (2, 0), (0, 3), (2, 2)]:
+            st, sy, lu, lm, iu, im, out, _ = _make_gen_aut(S, op_d, {"a"}, "b", pad_states=p_st, pad_alpha=p_al)
+            cur_sh = base5_sh
+            cnts = []
+            for _m in range(1, 6):
+                cur_sh = ("N", cur_sh, side7_sh)
+                cnts.append(len(_ans_tables_symbolic(st, sy, lu, lm, iu, im, out, cur_sh)))
+            assert cnts == expected_cnts, (label, p_st, p_al, cnts, expected_cnts)
+            spine_counts[f"{label}_ps{p_st}_pa{p_al}"] = cnts
+
+    return {
+        "configs": checked_configs,
+        "gamma_arithmetic_checks": len(gamma_checks),
+        "gamma_sample": gamma_checks[:5],
+        "cherry_vs_comb5_checked": True,
+        "two_guarded_edges_pair_hs_1_to_4": guarded_hs_results,
+        "repeated_spine_m1_to_5": spine_counts,
+    }
 
 
 # --- Part 7: Bug B regression — Theta(log N) counterexamples A_first1 & A_ge1 ---

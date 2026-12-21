@@ -1333,10 +1333,36 @@ theorem copyLayer_correct {n : Nat} (C : F2Circ n) (x : Fin n → Bool) (hacyc :
         simp only [copyLayerEval, hget, f2Eval, f2EvalAux]
         rw [ih u (by omega) hdu, ih v (by omega) hdv, heu, hev]; rfl
 
-/-! ### Preservation of HS ≤ B + 3 on padded R9_tree(1) YES-instances -/
+/-! ### End-to-end bridge: magma generation tree → 3-node cherry lift → padded R_pair & INDEX family -/
 
+inductive GenTree (α : Type) where
+  | leaf (a : α) : GenTree α
+  | node (l r : GenTree α) : GenTree α
+
+def GenTree.hs {α : Type} : GenTree α → Nat
+  | .leaf _ => 0
+  | .node l r => hsStep l.hs r.hs
+
+def genShape {α : Type} : GenTree α → Shape
+  | .leaf _ => .leaf
+  | .node l r => .node (genShape l) (genShape r)
+
+theorem genShape_hs {α : Type} (gt : GenTree α) : (genShape gt).hs = gt.hs := by
+  induction gt with
+  | leaf _ => rfl
+  | node l r ihl ihr => simp [genShape, Shape.hs, GenTree.hs, ihl, ihr]
+
+def ValidGen {α : Type} (B : α → Bool) : GenTree α → Prop
+  | .leaf a => B a = true
+  | .node l r => ValidGen B l ∧ ValidGen B r
+
+def evalGen {α : Type} (op : α → α → α) : GenTree α → α
+  | .leaf a => a
+  | .node l r => op (evalGen op l) (evalGen op r)
+
+/-- 3-node cherry lift matching `05h` Lemma B and `SacMagma.lean` (so both sides can produce `V`). -/
 def liftShape : Shape → Shape
-  | .leaf => .node .leaf (.node .leaf .leaf)
+  | .leaf => .node .leaf .leaf
   | .node l r => .node (liftShape l) (liftShape r)
 
 theorem liftShape_hs (s : Shape) : (liftShape s).hs = s.hs + 1 := by
@@ -1345,35 +1371,251 @@ theorem liftShape_hs (s : Shape) : (liftShape s).hs = s.hs + 1 := by
   | node l r ihl ihr =>
     by_cases h : l.hs = r.hs <;> simp [liftShape, Shape.hs, ihl, ihr, hsStep, h] <;> omega
 
+def allVTree {S : Type} : Shape → Tree (GSym S)
+  | .leaf => .leaf .V
+  | .node l r => .node .V (allVTree l) (allVTree r)
+
+theorem allVTree_shape {S : Type} (sh : Shape) : (allVTree (S := S) sh).shape = sh := by
+  induction sh with
+  | leaf => rfl
+  | node l r ihl ihr => simp [allVTree, Tree.shape, ihl, ihr]
+
+theorem allVTree_liftShape_evalU {S : Type} [DecidableEq S]
+    (B : S → Bool) (op : S → S → S) (t : S) (sh : Shape) :
+    evalU B op t (allVTree (liftShape sh)) = .V := by
+  induction sh with
+  | leaf => rfl
+  | node l r ihl ihr =>
+    change stepU B op t (evalU B op t (allVTree (liftShape l)))
+      (evalU B op t (allVTree (liftShape r))) .V = .V
+    rw [ihl, ihr]; rfl
+
+def liftGenTree {S : Type} : GenTree S → Tree (GSym S)
+  | .leaf b => .node (.elem b) (.leaf .V) (.leaf .V)
+  | .node l r => .node .V (liftGenTree l) (liftGenTree r)
+
+theorem liftGenTree_shape {S : Type} (gt : GenTree S) :
+    (liftGenTree gt).shape = liftShape (genShape gt) := by
+  induction gt with
+  | leaf _ => rfl
+  | node l r ihl ihr => simp [liftGenTree, Tree.shape, liftShape, genShape, ihl, ihr]
+
+theorem liftGenTree_hs {S : Type} (gt : GenTree S) :
+    (liftGenTree gt).shape.hs = gt.hs + 1 := by
+  rw [liftGenTree_shape, liftShape_hs, genShape_hs]
+
+theorem liftGenTree_evalU {S : Type} [DecidableEq S]
+    (B : S → Bool) (op : S → S → S) (t : S)
+    {gt : GenTree S} (hv : ValidGen B gt) :
+    evalU B op t (liftGenTree gt) = .elem (evalGen op gt) := by
+  induction gt with
+  | leaf b =>
+    simp only [liftGenTree, evalU, stepU, ValidGen] at hv ⊢
+    simp [hv, evalGen]
+  | node l r ihl ihr =>
+    change stepU B op t (evalU B op t (liftGenTree l)) (evalU B op t (liftGenTree r)) .V =
+      .elem (op (evalGen op l) (evalGen op r))
+    rw [ihl hv.1, ihr hv.2]; rfl
+
+theorem magma_to_pad_rpair {S : Type} [DecidableEq S] {P : Nat}
+    (B : S → Bool) (op : S → S → S) (t : S)
+    {gt : GenTree S} {Bslices : Nat}
+    (hv : ValidGen B gt) (heval : evalGen op gt = t) (hhs : gt.hs ≤ Bslices + 1) :
+    let sideT := embedTree (P := P) (liftGenTree gt)
+    let sideV := embedTree (P := P) (allVTree (liftShape (genShape gt)))
+    sideT.shape = sideV.shape ∧
+    sideT.shape.hs = gt.hs + 1 ∧
+    sideT.shape.hs ≤ Bslices + 2 ∧
+    padEvalU B op t sideT = .orig (.elem t) ∧
+    padEvalU B op t sideV = .orig .V ∧
+    RPairLePad (P := P) B op t (Bslices + 2) (.orig (.elem t)) (.orig .V) := by
+  intro sideT sideV
+  have hsh : sideT.shape = sideV.shape := by
+    simp only [sideT, sideV, embedTree, mapTree_shape, liftGenTree_shape, allVTree_shape]
+  have hhs_eq : sideT.shape.hs = gt.hs + 1 := by
+    simp only [sideT, embedTree, mapTree_shape, liftGenTree_hs]
+  have hhs_le : sideT.shape.hs ≤ Bslices + 2 := by omega
+  have heT : padEvalU B op t sideT = .orig (.elem t) := by
+    simp only [sideT, pad_evalU_embed, liftGenTree_evalU B op t hv, heval]
+  have heV : padEvalU B op t sideV = .orig .V := by
+    simp only [sideV, pad_evalU_embed, allVTree_liftShape_evalU]
+  exact ⟨hsh, hhs_eq, hhs_le, heT, heV, ⟨sideT, sideV, hsh, hhs_le, heT, heV⟩⟩
+
 def repeatLeftShape (side : Shape) : Nat → Shape → Shape
   | 0, acc => acc
-  | m + 1, acc => repeatLeftShape side m (.node acc side)
+  | m + 1, acc => .node (repeatLeftShape side m acc) side
 
 theorem repeatLeftShape_hs_le (side : Shape) (m : Nat) (acc : Shape) :
     (repeatLeftShape side m acc).hs ≤ max acc.hs (side.hs + 1) := by
-  induction m generalizing acc with
+  induction m with
   | zero => exact Nat.le_max_left _ _
   | succ m ih =>
-    simp only [repeatLeftShape]
-    have hstep := hsStep_le_max_succ acc.hs side.hs
-    have hrec := ih (.node acc side)
-    simp only [Shape.hs] at hrec
+    simp only [repeatLeftShape, Shape.hs]
+    have hstep := hsStep_le_max_succ (repeatLeftShape side m acc).hs side.hs
     omega
 
-theorem pad_lift_spine_hs_bound {S : Type} [DecidableEq S] {P : Nat}
+def getBit : List Bool → Nat → Bool
+  | [], _ => false
+  | b :: _, 0 => b
+  | _ :: bs, j + 1 => getBit bs j
+
+theorem getBit_ext {l₁ l₂ : List Bool} (hlen : l₁.length = l₂.length)
+    (h : ∀ j < l₁.length, getBit l₁ j = getBit l₂ j) : l₁ = l₂ := by
+  induction l₁ generalizing l₂ with
+  | nil =>
+    cases l₂ with
+    | nil => rfl
+    | cons _ _ => simp at hlen
+  | cons a t₁ ih =>
+    cases l₂ with
+    | nil => simp at hlen
+    | cons b t₂ =>
+      simp only [List.length_cons, Nat.add_right_cancel_iff] at hlen
+      have hhead : a = b := h 0 (by simp)
+      have htail : t₁ = t₂ := ih hlen (fun j hj => h (j + 1) (by simp; omega))
+      rw [hhead, htail]
+
+/-- Concrete padded INDEX family keeping the 5-node `W` witness as spine base (HS = 1). -/
+def padEncodeTree {S : Type} {P : Nat}
+    (sideT sideV : Tree (PadSym S P)) : List Bool → Tree (PadSym S P)
+  | [] => padWitnessTree (.orig .W)
+  | b :: bs => .node (.orig .V) (padEncodeTree sideT sideV bs) (if b then sideV else sideT)
+
+theorem padEncodeTree_shape {S : Type} {P : Nat}
+    {sideT sideV : Tree (PadSym S P)} (hsh : sideT.shape = sideV.shape) (bits : List Bool) :
+    (padEncodeTree sideT sideV bits).shape =
+      repeatLeftShape sideT.shape bits.length (padWitnessTree (S := S) (P := P) (.orig .W)).shape := by
+  induction bits with
+  | nil => rfl
+  | cons b bs ih =>
+    cases b <;> simp [padEncodeTree, Tree.shape, repeatLeftShape, ih, hsh]
+
+theorem padEncodeTree_hs_le {S : Type} {P : Nat}
+    {sideT sideV : Tree (PadSym S P)} (hsh : sideT.shape = sideV.shape) (bits : List Bool) :
+    (padEncodeTree sideT sideV bits).shape.hs ≤ max 1 (sideT.shape.hs + 1) := by
+  rw [padEncodeTree_shape hsh bits]
+  have hrep := repeatLeftShape_hs_le sideT.shape bits.length
+    (padWitnessTree (S := S) (P := P) (.orig .W)).shape
+  have hw : (padWitnessTree (S := S) (P := P) (.orig .W)).shape.hs = 1 := rfl
+  omega
+
+theorem padEncodeTree_evalU {S : Type} [DecidableEq S] {P : Nat}
     (B : S → Bool) (op : S → S → S) (t : S)
-    {T₁ T₂ : Tree (GSym S)} {Bslices : Nat}
-    (hsh : T₁.shape = T₂.shape) (hhs : T₁.shape.hs ≤ Bslices + 1)
-    (h1 : evalU B op t T₁ = .elem t) (h2 : evalU B op t T₂ = .V) (m : Nat) :
-    RPairLePad (P := P) B op t (Bslices + 1) (.orig (.elem t)) (.orig .V) ∧
-    (repeatLeftShape (liftShape T₁.shape) m (.node .leaf (.node .leaf .leaf))).hs ≤ Bslices + 3 := by
-  constructor
-  · exact (pad_rpairLe_orig_iff B op t (Bslices + 1) (.elem t) .V).mpr
-      ⟨T₁, T₂, hsh, hhs, h1, h2⟩
-  · have hrep := repeatLeftShape_hs_le (liftShape T₁.shape) m (.node .leaf (.node .leaf .leaf))
-    have hlift := liftShape_hs T₁.shape
-    have hbase : (Shape.node .leaf (.node .leaf .leaf)).hs = 1 := by decide
+    {sideT sideV : Tree (PadSym S P)}
+    (heT : padEvalU B op t sideT = .orig (.elem t))
+    (heV : padEvalU B op t sideV = .orig .V)
+    (bits : List Bool) :
+    padEvalU B op t (padEncodeTree sideT sideV bits) = .orig .W := by
+  induction bits with
+  | nil => exact padWitnessTree_evalU B op t (.orig .W)
+  | cons b bs ih =>
+    cases b with
+    | false =>
+      change padStepU B op t (padEvalU B op t (padEncodeTree sideT sideV bs))
+        (padEvalU B op t sideT) (.orig .V) = .orig .W
+      rw [ih, heT]; simp [padStepU, projState, projSym, stepU]
+    | true =>
+      change padStepU B op t (padEvalU B op t (padEncodeTree sideT sideV bs))
+        (padEvalU B op t sideV) (.orig .V) = .orig .W
+      rw [ih, heV]; simp [padStepU, projState, projSym, stepU]
+
+private theorem padEncodeTree_evalM_AD {S : Type} [DecidableEq S] {P : Nat}
+    (B : S → Bool) (op : S → S → S) (t : S)
+    {sideT sideV : Tree (PadSym S P)}
+    (heT : padEvalU B op t sideT = .orig (.elem t))
+    (heV : padEvalU B op t sideV = .orig .V)
+    (bits : List Bool) {j : Nat} (hj : j < bits.length) :
+    padEvalM B op t (padEncodeTree sideT sideV bits) (spinePath j) =
+      if getBit bits j then .orig .A else .orig .D := by
+  induction bits generalizing j with
+  | nil => simp at hj
+  | cons b bs ih =>
+    cases j with
+    | zero =>
+      have hw := padEncodeTree_evalU B op t heT heV bs
+      cases b with
+      | false =>
+        change padStepM (padEvalU B op t (padEncodeTree sideT sideV bs)) (padEvalU B op t sideT) = .orig .D
+        rw [hw, heT]; rfl
+      | true =>
+        change padStepM (padEvalU B op t (padEncodeTree sideT sideV bs)) (padEvalU B op t sideV) = .orig .A
+        rw [hw, heV]; rfl
+    | succ j' =>
+      have hj' : j' < bs.length := by simp at hj; omega
+      have hrec := ih hj'
+      cases b with
+      | false =>
+        change padStepU B op t (padEvalM B op t (padEncodeTree sideT sideV bs) (spinePath j'))
+          (padEvalU B op t sideT) (.orig .V) = if getBit bs j' then .orig .A else .orig .D
+        rw [hrec, heT]; cases getBit bs j' <;> simp [padStepU, projState, projSym, stepU]
+      | true =>
+        change padStepU B op t (padEvalM B op t (padEncodeTree sideT sideV bs) (spinePath j'))
+          (padEvalU B op t sideV) (.orig .V) = if getBit bs j' then .orig .A else .orig .D
+        rw [hrec, heV]; cases getBit bs j' <;> simp [padStepU, projState, projSym, stepU]
+
+theorem padEncodeTree_readout {S : Type} [DecidableEq S] {P : Nat}
+    (B : S → Bool) (op : S → S → S) (t : S)
+    {sideT sideV : Tree (PadSym S P)}
+    (heT : padEvalU B op t sideT = .orig (.elem t))
+    (heV : padEvalU B op t sideV = .orig .V)
+    (bits : List Bool) {j : Nat} (hj : j < bits.length) :
+    padOut (padEvalM B op t (padEncodeTree sideT sideV bits) (spinePath j)) = getBit bits j := by
+  rw [padEncodeTree_evalM_AD B op t heT heV bits hj]
+  cases getBit bits j <;> rfl
+
+theorem padEncodeTree_ansTable_injective {S : Type} [DecidableEq S] {P : Nat}
+    (B : S → Bool) (op : S → S → S) (t : S)
+    {sideT sideV : Tree (PadSym S P)}
+    (heT : padEvalU B op t sideT = .orig (.elem t))
+    (heV : padEvalU B op t sideV = .orig .V)
+    {bits₁ bits₂ : List Bool} (hlen : bits₁.length = bits₂.length)
+    (htab : padAnsTable B op t (padEncodeTree sideT sideV bits₁) =
+            padAnsTable B op t (padEncodeTree sideT sideV bits₂)) :
+    bits₁ = bits₂ := by
+  apply getBit_ext hlen
+  intro j hj
+  have h1 := padEncodeTree_readout B op t heT heV bits₁ hj
+  have h2 := padEncodeTree_readout B op t heT heV bits₂ (hlen ▸ hj)
+  have heq := congrFun htab (some (spinePath j))
+  change padOut (padEvalM B op t (padEncodeTree sideT sideV bits₁) (spinePath j)) =
+         padOut (padEvalM B op t (padEncodeTree sideT sideV bits₂) (spinePath j)) at heq
+  rw [h1, h2] at heq
+  exact heq
+
+/-- Complete end-to-end Lean bridge: from any valid magma derivation tree of HS ≤ B + 1,
+    single 3-node cherry lift + padding embedding gives R_pair^(≤ B+2)(t, V) directly,
+    and attaching the SAME pair to the 5-node W base gives an HS ≤ B + 3 injective INDEX family. -/
+theorem magma_to_pad_index_family {S : Type} [DecidableEq S] {P : Nat}
+    (B : S → Bool) (op : S → S → S) (t : S)
+    {gt : GenTree S} {Bslices : Nat}
+    (hv : ValidGen B gt) (heval : evalGen op gt = t) (hhs : gt.hs ≤ Bslices + 1) :
+    let sideT := embedTree (P := P) (liftGenTree gt)
+    let sideV := embedTree (P := P) (allVTree (liftShape (genShape gt)))
+    RPairLePad (P := P) B op t (Bslices + 2) (.orig (.elem t)) (.orig .V) ∧
+    (∀ bits₁ bits₂ : List Bool, bits₁.length = bits₂.length →
+      (padEncodeTree sideT sideV bits₁).shape = (padEncodeTree sideT sideV bits₂).shape) ∧
+    (∀ bits : List Bool, (padEncodeTree sideT sideV bits).shape.hs ≤ Bslices + 3) ∧
+    (∀ bits : List Bool, padEvalU B op t (padEncodeTree sideT sideV bits) = .orig .W) ∧
+    (∀ bits : List Bool, ∀ j < bits.length,
+      padOut (padEvalM B op t (padEncodeTree sideT sideV bits) (spinePath j)) = getBit bits j) ∧
+    (∀ bits₁ bits₂ : List Bool, bits₁.length = bits₂.length →
+      padAnsTable B op t (padEncodeTree sideT sideV bits₁) =
+      padAnsTable B op t (padEncodeTree sideT sideV bits₂) → bits₁ = bits₂) := by
+  intro sideT sideV
+  obtain ⟨hsh, _, hhs_le, heT, heV, hrp⟩ := magma_to_pad_rpair (P := P) B op t hv heval hhs
+  refine ⟨hrp, ?_, ?_, ?_, ?_, ?_⟩
+  · intro b1 b2 hlen
+    rw [padEncodeTree_shape hsh b1, padEncodeTree_shape hsh b2, hlen]
+  · intro b
+    have hbd : (padEncodeTree sideT sideV b).shape.hs ≤ max 1 (sideT.shape.hs + 1) :=
+      padEncodeTree_hs_le hsh b
+    have hle : sideT.shape.hs ≤ Bslices + 2 := hhs_le
     omega
+  · exact padEncodeTree_evalU B op t heT heV
+  · intro b j hj
+    exact padEncodeTree_readout B op t heT heV b hj
+  · intro b1 b2 hlen htab
+    exact padEncodeTree_ansTable_injective B op t heT heV hlen htab
 
 /-! ## Axiom audit -/
 
@@ -1395,6 +1637,12 @@ theorem pad_lift_spine_hs_bound {S : Type} [DecidableEq S] {P : Nat}
 #print axioms Phase4Repair.ge1_ansTable_in_list
 #print axioms Phase4Repair.ge1_leftComb_exact_lower
 #print axioms Phase4Repair.copyLayer_correct
-#print axioms Phase4Repair.pad_lift_spine_hs_bound
+#print axioms Phase4Repair.allVTree_liftShape_evalU
+#print axioms Phase4Repair.liftGenTree_evalU
+#print axioms Phase4Repair.magma_to_pad_rpair
+#print axioms Phase4Repair.padEncodeTree_hs_le
+#print axioms Phase4Repair.padEncodeTree_readout
+#print axioms Phase4Repair.padEncodeTree_ansTable_injective
+#print axioms Phase4Repair.magma_to_pad_index_family
 
 end Phase4Repair
