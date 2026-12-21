@@ -14,11 +14,17 @@ $$\mathrm{HS}(\mathrm{leaf}) = 0, \qquad \mathrm{HS}(\mathrm{node}(l, r)) = \mat
 
 | 层级 | 含义 | 本报告涵盖内容 |
 |---|---|---|
-| **Lean 已核验** | 无 `sorry`/`admit`/自设公理，仅依赖 `[propext, Classical.choice, Quot.sound]` 子集 | [proofs/Strahler.lean](proofs/Strahler.lean) 的 15 条定理（见 §7） |
+| **Lean 已核验** | 无 `sorry`/`admit`/自设公理，仅依赖 `[propext, Classical.choice, Quot.sound]` 子集 | [proofs/Strahler.lean](proofs/Strahler.lean)（15 条）与 [proofs/SacMagma.lean](proofs/SacMagma.lean)（9 条，见 §7） |
 | **Python 复算** | 离线确定性脚本，与规范 JSON 逐字节比对 | [src/strahler.py](src/strahler.py) / [data/strahler.json](data/strahler.json) |
-| **纸面证明** | 完整推导并经对抗性复查，尚未接入 Lean | §2 空间上界、§3 Ramsey 提取与 $\kappa=\kappa_{\mathrm{template}}$、§4 H1–H4 完整归约、§5 层级与 DAG/TSLP 刻画 |
+| **纸面证明** | 完整推导并经对抗性复查，尚未接入 Lean | §2 空间上界、§3 Ramsey 提取与 $\kappa=\kappa_{\mathrm{template}}$、§4 H1–H4 完整归约、§5 `FL` 归约与 DAG/TSLP 刻画 |
 | **条件性推论** | 依赖未证复杂性假设 | 若 $\mathrm{P}\neq\mathrm{NL}$，则固定 $k$ 与可变 $k$ 的判定边界不可坍缩 |
 | **开放猜想** | 明确未闭合问题 | $\mathrm{R9}_{\mathrm{tree}}(1, O(\log n))\in\mathrm{LOGCFL}$？；一般 $\mathrm{P}$ vs $\mathrm{NL}$；固定 $d\ge 2$ 之分支分层 |
+
+> **修复勘误注记（针对提交 `4aa960d` 的独立审查）**：
+> 1. **`src/strahler.py::check_sac_magma` 编码缺陷（已修复）**：初版测试用 `op[('x0','x1')]='o1_1'` 等双输入规则编码 OR 门，实际具有 AND 语义；原测试将全部输入设为真掩盖了该问题。反例：取 $B=\{x_0\}$、其余为假，原电路真值为 $1$，而旧闭包仅为 `['bot', 'x0']`（不含 `top`）。现已在 [src/strahler.py](src/strahler.py) 将该反例永久纳入回归测试，改用带独立辅助元素 `(sel_g, tag_g, wire_g)` 的全定义单值原群编码（§5.1），并在 [proofs/SacMagma.lean](proofs/SacMagma.lean) 中完成可靠性、完备性、HS 界与反例的 Lean 4.19.0 形式化核验。
+> 2. **§4.2 `A_G` 位块长度笔误修正**：原记每块 $r+1$ 个节点漏计了底层锚点步（`stepM(W, L0) = s`）；精确长度应为 **$r+2$** 个节点（锚点 1 + 转移步 $r$ + 终步 `A`），树总规模 $3 + 2N(r+2)$。
+> 3. **§3 常量与鸽巢界表述收紧**：`Strahler.monotone_const_subinterval` 所证的 $L=(k+1)R+k$ 为干净的充分界（精确鸽巢紧界为 $(k+1)R$ 个下标，已在 `strahler.py` 补测 16 组紧性反例）；且等 HS 子区间内所需的重复段长度应写为与 `05g` 定理 2 一致的 Ramsey 阈值 $R = R_{\mathrm{Ramsey}}(s)$，而非误写的 $s^8+1$。
+> 4. **结论影响评估**：经复核，`SAC^c`-hardness、`LOGCFL`-hardness、H1–H4 与两项渐近紧界（$K(s)=\Theta(s^2)$、$W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$）**均严格保留，无须降级**；受影响的仅是初版 `src/strahler.py` 的样例编码与两处正文常数笔误。
 
 ### 1.1　基础结构引理（Lean 已核验）
 
@@ -79,7 +85,7 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 **证明梗概（对 `05g` 定理 2 之 HS 截断适配）**：
 方向 (1) 直接沿用 `05g` 定理 2(1) 与 `repeatCtxHS_stabilize`。注意模板重复 $m \ge 2$ 次后，所有无标记树之 HS 精确稳定于 $\max(h_w, M+1)\le k$；单标记树在标记位点处若在主脊柱上则 HS $\le \max(h_w, M+1)\le k$，若在旁枝内则 HS $\le \max(\max(h_w, M+1), h_{\mathrm{mark}}+1)$（须在模板定义中要求此值 $\le k$）。
 
-方向 (2) 沿用 `05g` 定理 2 修正后的树簇划分（重置为 0 版，见 `TreePair.greedyMark0_bound`）与活跃簇路径界（`TreePair.active_path_bound`）。设骨架 $S$ 满足 $\mathrm{HS}(S)\le k$ 且包含足够多（超过仅依赖 $(s,k)$ 的 Ramsey 阈值 $M(s,k)$）的可区分位点，则必存在一条包含至少 $L = (k+1)R + k$ 个串联活跃单洞段的根叶路径，其沿着路径自底向上计量的 $\mathrm{HS}$ 值函数 $f(0)\le f(1)\le \dots \le f(L) \le k$ 单调不减。由 `Strahler.monotone_const_subinterval`，必存在长度 $R = s^8 + 1$（覆盖 8 轨上下文态空间）的**等 HS 子区间** $[a, a+R]$ 使 $f(i) \equiv h^* \le k$。在此子区间内，所有挂载的旁枝 HS 均不超过 $h^*$，且在重复 8 轨状态对出现的子段 $c$ 中，因输入输出 HS 均为 $h^*$ 且未触发阶数跃升，将 $c$ 的旁枝最大阶数 $M$ 代入 `evalCtxHS_bump_at_maxSide` 可得 $M < h^*$（否则连续经过两个含 $M$ 旁枝的段将迫使 $f$ 至少升至 $M+1 > h^*$，矛盾！除非仅有一处含 $M$ 旁枝，此时将 $R$ 扩大一倍至 $2(s^8+1)$ 即可在不含 $M$ 旁枝的一半上提取重复段）。再由 `repeatCtxHS_stabilize`，重复提取段任意多次仍保持 HS $\le h^* \le k$，且单标记树也保持在 $h^* \le k$ 之内，从而得到合法的 $\mathrm{HS}\le k$ 可分模板，矛盾！
+方向 (2) 沿用 `05g` 定理 2 修正后的树簇划分（重置为 0 版，见 `TreePair.greedyMark0_bound`）与活跃簇路径界（`TreePair.active_path_bound`）。设骨架 $S$ 满足 $\mathrm{HS}(S)\le k$ 且包含足够多（超过仅依赖 $(s,k)$ 的 Ramsey 阈值 $M(s,k)$）的可区分位点，则必存在一条包含至少 $L = (k+1)R + k$ 个串联活跃单洞段的根叶路径，其沿着路径自底向上计量的 $\mathrm{HS}$ 值函数 $f(0)\le f(1)\le \dots \le f(L) \le k$ 单调不减。由 `Strahler.monotone_const_subinterval`（充分界 $(k+1)R+k$；精确鸽巢界为 $(k+1)R$），必存在长度 $R = 2 R_{\mathrm{Ramsey}}(s)$（其中 $R_{\mathrm{Ramsey}}(s)$ 为 `05g` 定理 2 中提取双分支 8 轨可重复脊柱段所需的仅依赖 $s$ 的常数）的**等 HS 子区间** $[a, a+R]$ 使 $f(i) \equiv h^* \le k$。在此子区间内，所有挂载的旁枝 HS 均不超过 $h^*$，且在最多一处出现 HS $=h^*$ 的旁枝（否则连续两处同阶旁枝迫使 $f$ 升至 $h^*+1$，矛盾！），故在不含 $h^*$ 旁枝的一半子区间（长度仍达 $R_{\mathrm{Ramsey}}(s)$）上提取的重复段 $c$ 满足 $\mathrm{maxSideHS}(c) < h^*$。再由 `repeatCtxHS_stabilize`，重复提取段任意多次仍保持 HS $\le h^* \le k$，且单标记树也保持在 $h^* \le k$ 之内，从而得到合法的 $\mathrm{HS}\le k$ 可分模板，矛盾！
 
 > **常数警示**：提取阈值 $M(s,k)$ 依赖 $(s,k)$，当自动机 $A$ 固定时属于常数；当 $s$ 变化时，即使模板本身的 HS 界仅为 $O(s^2)$，模板的**树节点数**可高达 $2^{\Theta(s^2)}$（见 [05j_pair_witness.md](05j_pair_witness.md) 的 $A_{m,n}$ 构造）。切勿将固定 $A$ 下的 $\Theta_A(N)$ 混淆为对 $(A, N)$ 一致的多项式常数。
 
@@ -107,7 +113,7 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 
   **核验四步**：
   1. **全状态 $\le 3$ 节点显式见证（H4）**：$L_0$ 由单个叶节点生成（规模 1）；每个 $q \in V \cup \{W, A, D\}$ 由 $\mathrm{node}(q, \mathrm{leaf}, \mathrm{leaf})$ 生成（规模 3），可由对数空间归约器显式写出。
-  2. **正例（$s \to^* t$）在 $\mathrm{HS}=1$ 处实现线性 $\mathrm{INDEX}$**：设 $r = |V| - 1$。因允许 $v = u$ 自环，若 $s \to^* t$ 则必存在长度**恰好**为 $r$ 的路径 $s = v_0 \to v_1 \to \dots \to v_r = t$（归约器无须知道该路径）。沿左梳骨架构造长度为 $N$ 位的编码树：底层为 $\mathrm{node}(W, \mathrm{leaf}, \mathrm{leaf})$（HS = 1），每 1 位对应 $r+1$ 个左梳内部节点（右孩子恒为叶，HS 保持为 1）：若 $b_j = 1$，依次贴标签 $v_1, \dots, v_r, A$；若 $b_j = 0$，依次贴标签 $W, W, \dots, W$（立刻转入 $D$）。无标记根恒为 $W$（输出 0）；在位 $j$ 块底打标记产生 $s$，沿左脊柱上行至块顶若 $b_j=1$ 则达 $A$ 并由规则 3 吸收至根（输出 1），若 $b_j=0$ 则入 $D$（输出 0）。树规模为 $3 + 2N(r+1) = \Theta_G(N)$，HS $= 1 \le k$，形成 $2^N$ 张不同答案表与精确 $\mathrm{INDEX}$ 读出。
+  2. **正例（$s \to^* t$）在 $\mathrm{HS}=1$ 处实现线性 $\mathrm{INDEX}$**：设 $r = |V| - 1$。因允许 $v = u$ 自环，若 $s \to^* t$ 则必存在长度**恰好**为 $r$ 的路径 $s = v_0 \to v_1 \to \dots \to v_r = t$（归约器无须知道该路径）。沿左梳骨架构造长度为 $N$ 位的编码树：底层为 $\mathrm{node}(W, \mathrm{leaf}, \mathrm{leaf})$（规模 3，HS = 1），每 1 位对应 **$r+2$** 个左梳内部节点（右孩子恒为叶，HS 保持为 1）：若 $b_j = 1$，依次贴标签 $W$（锚点节点，标记在此处将 $W$ 转为 $s$）、$v_1, \dots, v_r$（沿路径达 $t$）、$A$（将 $t$ 转为 $A$）；若 $b_j = 0$，全部 $r+2$ 个节点均贴标签 $W$（锚点打标产生 $s$ 后立刻转入 $D$）。无标记根恒为 $W$（输出 0）；在位 $j$ 块底锚点打标记产生 $s$，沿左脊柱上行至块顶若 $b_j=1$ 则达 $A$ 并由规则 3 吸收至根（输出 1），若 $b_j=0$ 则入 $D$（输出 0）。树规模为 $3 + 2N(r+2) = \Theta_G(N)$，HS $= 1 \le k$，形成 $2^N$ 张不同答案表与精确 $\mathrm{INDEX}$ 读出（已在 [src/strahler.py](src/strahler.py) `check_stcon_h2_h4` 中验证 `path1`/`path2`/`cyclic_pos` 与 3 个否例图 `dead_end`/`reverse_edge`/`unreach_cycle`，其中否例对 1–4 叶共 9 种骨架作精确联合符号 DP，最大表数均为 2 且标记永不到达 `A`）。
   3. **否例（$s \not\to^* t$）在任意骨架（乃至无界 HS）上至多 2 张答案表**：注意到规则 5 强制任何非叶右孩子（其状态 $\neq L_0$）上的单标记直接坍缩为 $D$。因此 $\mathrm{eval}_1(T, p) \neq D$ 仅可能发生在左脊柱节点 $p$，且 $p$ 处及 $p$ 以上所有右孩子必为叶（状态 $L_0$），$p$ 处左孩子无标记值必为 $W$，标记将 $W$ 变为 $s$。此后的向上转移仅沿规则 4（及到达 $A$ 后规则 3）推进；归纳可得沿途状态始终落在 $\{u \in V : s \to^* u\} \cup \{D\}$ 中。因为 $s \not\to^* t$，故永不触发 $(t, L_0, A) \mapsto A$，从而对**一切**树 $T$ 与一切位点 $p$ 恒有 $\mathrm{eval}_1(T, p) \neq A$（全为 0）。叠加无标记根输出（$0$ 或 $1$），任意固定骨架上的不同答案表数至多为 **$2$**（更强于 $O(|V|)$ 界），信息需求恒为 $O(1)$。
   4. **对所有固定 $k \ge 1$ 成立**：因正例仅用 HS $=1 \le k$，否例对任意 HS 均恒为 $\le 2$ 表，同一归约同时确立一切固定 $k \ge 1$ 的 $\mathrm{NL}$-completeness。
 
@@ -137,7 +143,27 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 | $k = O(\log^c n)$ | $\mathrm{NSPACE}[O(\log^{c+1} n)] \cap \mathrm{P}$ | $\mathrm{SAC}^c$-hard | 介于 $\mathrm{NL}$ 与 $\mathrm{P}$ 之间的精细阶梯 |
 | 可变 $k$（一元或二进制） | $\mathrm{P}$ | $\mathrm{P}$-complete（$\le 5$ 节点见证） | H3 + H4（借助 `05j` 的 $O(s^2)$ 安全截断） |
 
-**关于 $\mathrm{SAC}^c$-hardness 的构造边界**：对深度 $O(\log^c n)$、扇入无界的单调 OR 层与扇入 2 的单调 AND 层交替电路，将每个无界 OR 门改写为左梳二叉树（新增节点使 HS 至多加 1，而不是按 $\log n$ 增长），每个二元 AND 门将左右孩子 HS 合并至多加 1。因此在 `05h` 的单值 `GEN` 编码中，电路求值为真等价于 $t \in \langle B \rangle$ 存在 HS 至多 $O(\log^c n)$ 的推导树。`src/strahler.py` 的 `sac_magma` 在一个 13 门（$d_{\mathrm{AND}}=2, d_{\mathrm{OR}}=2$）样例上实测 `or1_hs=1, or2_hs=2, top_hs=2`。
+**严格单值 `GEN` 编码与 `SAC^c`-hardness 完整证明（已修复并经 Lean 形式化）**：
+给定带拓扑序的无环电路 $C$（共 $m$ 个门，索引 $0 \le g < m$，允许常量 `CONST0`/`CONST1`、正负输入文字 `POS i`/`NEG i`、二元 AND 门 `AND(u, v)` 及任意扇入 OR 门 `OR(u_1, ..., u_r)`，允许共享输入、扇出、重复操作数、相同输入对的多个 AND 门以及空 `OR()`）与布尔赋值 $x \in \{0, 1\}^n$。构造如下**不相交载体上的全定义单值原群** $M(C, x) = (S, \star, B)$：
+
+- 载体：$S = \{\mathrm{bot}\} \sqcup \{(\mathrm{G}, g)\}_{g<m} \sqcup \{(\mathrm{SEL}, g)\}_{g\in\mathrm{OR}} \sqcup \{(\mathrm{TAG}, g), (\mathrm{WIRE}, g)\}_{g\in\mathrm{AND}}$，至多 $3m+1$ 个元素。
+- 基集 $B$：包含一切真叶门（`CONST1`，满足 $x_i=1$ 的 `POS i`，满足 $x_i=0$ 的 `NEG i`），以及每个 OR 门的辅助选择元素 $(\mathrm{SEL}, g)$ 和每个 AND 门的辅助标签 $(\mathrm{TAG}, g)$。
+- 全定义单值二元运算 $\star$：
+  1. **OR 门 $g$**：对每个 $u \in \mathrm{inputs}(g)$，定义 $(\mathrm{G}, u) \star (\mathrm{SEL}, g) = (\mathrm{G}, g)$。（重复 $u$ 映射到同一结果，无冲突；不同 OR 门 $g_1 \neq g_2$ 使用互不相交的 $(\mathrm{SEL}, g_1) \neq (\mathrm{SEL}, g_2)$，无冲突。）
+  2. **AND 门 $g = \mathrm{AND}(u, v)$**：定义 $(\mathrm{G}, u) \star (\mathrm{TAG}, g) = (\mathrm{WIRE}, g)$ 与 $(\mathrm{WIRE}, g) \star (\mathrm{G}, v) = (\mathrm{G}, g)$。（即便 $u = v$ 或另一门 $g'$ 也计算 $\mathrm{AND}(u, v)$，因 $(\mathrm{TAG}, g)$ 与 $(\mathrm{WIRE}, g)$ 唯一绑定门索引 $g$，绝无跨门冲突。）
+  3. **其余一切二元对**（含所有含 $\mathrm{bot}$ 之输入）均映射到 $\mathrm{bot}$。
+
+**五项严格核验**（前三项及抬升/脊柱界已在 [proofs/SacMagma.lean](proofs/SacMagma.lean) 机械化核验）：
+1. **可靠性**（`SacMagma.soundness`）：对所有 $g$，$(\mathrm{G}, g) \in \langle B \rangle \implies \mathrm{eval}(C, x, g) = 1$；关键在于 $(\mathrm{WIRE}, g)$ 只能由 $(\mathrm{G}, u) \star (\mathrm{TAG}, g)$ 生成且永不在 $B$ 中，故 $(\mathrm{WIRE}, g) \star (\mathrm{G}, v) = (\mathrm{G}, g)$ 必同时要求 $u, v$ 均为真。
+2. **完备性与精确 HS 界**（`SacMagma.completeness_with_hs_bound`）：设 $d_{\land}(g)$ 为门 $g$ 的 AND 深度（叶/常量为 $0$，OR 取子门最大值，AND 取 $1 + \max$）。若 $\mathrm{eval}(C, x, g) = 1$，则存在生成树 $T$ 满足 $\mathrm{HS}(T) \le d_{\land}(g) + 1$：
+   - 叶门：$\mathrm{leaf}(\mathrm{G}, g)$，$\mathrm{HS} = 0 \le 1$；
+   - OR 门：只需**任一**真输入 $u$，构造 $\mathrm{node}(T_u, \mathrm{leaf}(\mathrm{SEL}, g))$，因 $\mathrm{hsStep}(h, 0) \le \max(h, 1)$，故**无论扇入多大**均保持 $\mathrm{HS} \le d_{\land}(u) + 1 \le d_{\land}(g) + 1$；
+   - AND 门：构造 $\mathrm{node}(\mathrm{node}(T_u, \mathrm{leaf}(\mathrm{TAG}, g)), T_v)$，第一步 $\mathrm{hsStep}(h_u, 0) \le d_{\land}(u)+1$，第二步 $\mathrm{hsStep} \le \max(d_{\land}(u)+1, d_{\land}(v)+1)+1 = d_{\land}(g)+1$。
+3. **语义等价**（`SacMagma.sac_magma_equiv`）：$(\mathrm{G}, g) \in \langle B \rangle \iff \mathrm{eval}(C, x, g) = 1$。
+4. **向 $\mathrm{R9}_{\mathrm{tree}}(1, k)$ 的 HS 偏移**（`SacMagma.liftShape_hs`、`SacMagma.spine_hs_bound`、`SacMagma.sac_to_r9_hs_bound`）：接入 `05h` 的常数可达性自动机 $A(M(C, x), (\mathrm{G}, t))$ 后，叶节点变为 3 节点 `V`-树（HS 加 1，达 $\le d_{\land}(t)+2$）；沿左脊柱重复拼接时，由 `spine_hs_bound` 稳恒在 $\le d_{\land}(t)+3$。因此对 AND 深度 $O(\log^c n)$ 的单调/半无界 $\mathrm{SAC}^c$ 电路（含 $\mathrm{SAC}^1 = \mathrm{LOGCFL}$），取 $k = d_{\land}(t) + 3 = O(\log^c n)$ 严格保持等价性。
+5. **确定性对数空间归约（`FL`）**：输出 $M(C, x)$ 的载体表（规模 $\le 3m+1$）、基集 $B$、全定义乘法表（规模 $\le (3m+1)^2$）及 $A(M(C,x), (\mathrm{G}, t))$ 时，转换器仅需维护常数个门索引 $g, g_1, g_2$、元素类型标记（共 5 种）及输入位置指针，逐对查表输出，工作空间严格为 $O(\log |C|)$；计算并写出 $k = d_{\land}(t) + 3$（若电路已按分层 $\mathrm{SAC}^c$ 格式给出，或按已知深度上界 $c_{\mathrm{depth}} \log^c n + 3$ 直接写出，均属 `FL`）。
+
+因此，**$\mathrm{SAC}^c$-hardness（特别是 $c=1$ 的 $\mathrm{LOGCFL}$-hardness）严格成立**。配套 [src/strahler.py](src/strahler.py) `check_sac_magma()` 已通过：原 `4aa960d` 反例回归、原四输入电路全部 **16** 种真值组合逐门核验（10 真 / 6 假）、**8** 个边界电路共 36 次运行（含 `AND(x0,x0)`、重复 AND 输入对、共享 OR 输入、重复 OR 操作数、空 `OR()`、`CONST0`/`CONST1`、负文字、`fanin8_or` 实测 `min_hs=1`），以及确定性种子 `20261221` 下 **80** 个随机 DAG 电路共 **640** 次运行、**10,168** 次逐门闭包与 HS 界检查（303 真 / 337 假）。
 
 ### 5.2　对任务第五节六个 $\mathrm{P}$ vs $\mathrm{NL}$ 问题的逐项回应
 
@@ -184,3 +210,19 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 | `Strahler.rmarkExact_iff_path` | `[propext]` |
 | `Strahler.rmarkLe_iff_exact_path` | `[propext]` |
 | `Strahler.qsepHS_iff_path` | *不依赖任何公理* |
+
+### 7.2　`proofs/SacMagma.lean`（修复新增，9 条核心定理）
+
+在 Lean 4.19.0（无 mathlib，仅 `import Std`）下独立编译退出码 `0`，零错误、零警告、零 `sorryAx`：
+
+| 定理 | 依赖公理 |
+|---|---|
+| `SacMagma.soundness` | `[propext, Quot.sound]` |
+| `SacMagma.completeness_with_hs_bound` | `[propext, Classical.choice, Quot.sound]` |
+| `SacMagma.sac_magma_equiv` | `[propext, Classical.choice, Quot.sound]` |
+| `SacMagma.liftShape_hs` | `[propext, Quot.sound]` |
+| `SacMagma.spine_hs_bound` | `[propext, Classical.choice, Quot.sound]` |
+| `SacMagma.sac_to_r9_hs_bound` | `[propext, Classical.choice, Quot.sound]` |
+| `SacMagma.origCircuit_acyclic` | `[propext, Classical.choice, Quot.sound]` |
+| `SacMagma.reviewer_counterexample_verified` | `[propext, Classical.choice, Quot.sound]` |
+| `SacMagma.origCircuit_all_zero_false` | `[propext, Classical.choice, Quot.sound]` |

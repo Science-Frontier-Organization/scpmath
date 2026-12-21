@@ -2,6 +2,14 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-21　R9 第三阶段修复　SAC→GEN 单值原群编码修复、SacMagma.lean 与扩审回归
+
+- 修复提交 `4aa960d` 中被独立审查检出的 [src/strahler.py](src/strahler.py) `check_sac_magma()` 验证漏洞：初版用 `op[('x0','x1')]='o1_1'` 编码 OR 门（实为 AND 语义，全真输入掩盖缺陷）；在 `B = {'x0'}` 下复现反例（原电路输出 `1`，旧闭包仅为 `['bot', 'x0']` 不含 `top`），并永久写入回归测试 `buggy_counterexample`。
+- 改用不相交载体 `{bot, gate g, sel g, tag g, wire g}` 的全定义单值 `GEN` 原群编码（严格处理共享输入、扇出、重复操作数、相同输入对之多个 AND 门、空 `OR()`、`CONST0`/`CONST1` 与负文字），补齐确定性对数空间 `FL` 归约证明与精确 HS 界（原群 `≤ andDepth+1`、抬升 `+2`、脊柱 `+3`）；复核确认 `SAC^c`-hardness、`LOGCFL`-hardness、H1–H4 与两项渐近紧界均保留且无须降级。
+- 新增独立 Lean 4.19.0（仅 `Std`）形式化文件 [proofs/SacMagma.lean](proofs/SacMagma.lean)（9 条定理，含可靠性、完备性、HS 界、语义等价、抬升与脊柱界及原四输入电路反例核验，零 `sorryAx`）。
+- 扩审增强 [src/strahler.py](src/strahler.py) 与 [data/strahler.json](data/strahler.json)：穷举原四输入电路全部 16 种真值组合、8 个边界电路（含 `fanin8_or` 实测 `min_hs=1`）、80 个确定性随机 DAG 电路 × 8 赋值（640 次运行、10,168 次逐门核验）；新增 `check_stcon_h2_h4()` 验证 `A_G` 正例（`r+2` 块长，`HS=1`）与否例（9 种 1–4 叶骨架联合符号 DP，最大 2 表）；泛化 `has_hs_template` 移除硬编码状态名，补齐左右双侧标记符号无关断言、精确 $P_6$ 状态集、16 组鸽巢紧性反例、锐例 `tight3`（实测最大最小高度 `5 = s(s+1)/2-1`）及 100 台随机 3/4 状态自动机核验。
+- 修正 [05i_strahler.md](05i_strahler.md) 两处正文笔误（`A_G` 位块长 `r+1 → r+2` 与 §3 Ramsey 阈值常数 `R_{\mathrm{Ramsey}}(s)`）及 [05j_pair_witness.md](05j_pair_witness.md) L6 偶数 `s` 证明（改用孤立死状态 `D'`），同步更新 [09f_r9_complexity.md](09f_r9_complexity.md)、[FINAL_REPORT.md](FINAL_REPORT.md)、[RESEARCH_HANDOFF.md](RESEARCH_HANDOFF.md)、[18_provenance.md](18_provenance.md)、[README.md](README.md) 与 [SHA256SUMS](SHA256SUMS)（258 条记录）。重跑基线 6 组、全部 68 个 Python 模块及全部 17 份 Lean 4.19.0 文件。本修复仍属 AI 辅助研究记录，无外部同行审定，暂不启动第四阶段。
+
 ## 2026-12-21　R9 第三阶段　Horton–Strahler 分支复杂度、$K(s)=\Theta(s^2)$ 与 Lean 4.19.0 形式化
 
 - 引入历史分支复杂度 $\mathrm{HS}(T)$ 与受限问题 $\mathrm{R9}_{\mathrm{tree}}(1, k)$（[05i_strahler.md](05i_strahler.md)）：建立单洞上下文重复稳定化、`monotone_const_subinterval` 鸽巢引理及 $R_0/R_{k+1}$ 一维闭包、精确阶数 4 轨 $R_{\mathrm{mark}}$、2 轨 $Q_{\mathrm{sep}}$ 与 8 轨脊柱模板分层算法（非确定性空间 $O((k+1)\log n)$，严格区分固定 $k$ 与可变 $k$）。

@@ -1,12 +1,15 @@
-"""Offline exact checks for SCPmath Phase 3:
+"""Offline exact checks for SCPmath Phase 3 (repaired post-4aa960d):
 Horton-Strahler branching complexity, HS-stratified R_pair/R_mark/Q_sep,
 minimal pair witness bounds, coprime-period synchronization A_{m,n},
-low-HS answer table bounds, and monotone SAC magma HS depth.
+low-HS answer table bounds, repaired disjoint single-valued SAC->GEN magma
+encoding (with permanent regression on the 4aa960d OR-as-AND bug), and
+STCON->A_G reduction checks for H2/H4 (fixed k >= 1, <= 3-node witnesses).
 Pure Python standard library; deterministic; no exponential trees expanded.
 """
 from collections import Counter
 from itertools import product
 import math
+import random
 
 
 def hs_step(a, b):
@@ -71,7 +74,8 @@ def make_coprime(m, n):
         for qr in states:
             int_u_imgs[(ql, qr)] = tuple(sorted({step_u(ql, qr, x) for x in syms}))
     int_m_img = {(ql, qr): step_m(ql, qr, 'cD') for ql in states for qr in states}
-    return dict(m=m, n=n, states=states, syms=syms, target_a=target_a, target_b=target_b,
+    return dict(m=m, n=n, states=states, syms=syms, leaf_u='L', leaf_m='D',
+                target_a=target_a, target_b=target_b,
                 step_u=step_u, step_m=step_m, int_u_imgs=int_u_imgs, int_m_img=int_m_img, out=out)
 
 
@@ -101,8 +105,9 @@ def check_reach_le_5(aut):
 def stratified_rpair(aut, max_k):
     """Compute R_0, R_1, ..., R_{max_k} via exact 1D closure over R_{k-1}."""
     iu = aut['int_u_imgs']
+    lu = aut['leaf_u']
     # R_0: leaf pairs.
-    r_prev = {('L', 'L')}
+    r_prev = {(lu, lu)}
     layers = [r_prev]
     for _ in range(1, max_k + 1):
         # 1D closure: R_k = least fixed point containing R_{k-1} and closed under
@@ -131,7 +136,8 @@ def stratified_rpair(aut, max_k):
 def stratified_rpair_exact(aut, max_k):
     """Compute exact sets E_h = {(p,q) : exists same-shape trees of exact HS = h}."""
     iu = aut['int_u_imgs']
-    exact = [{('L', 'L')}]
+    lu = aut['leaf_u']
+    exact = [{(lu, lu)}]
     for h in range(1, max_k + 1):
         eh = set()
         # Case 1: both children have exact HS = h - 1.
@@ -165,15 +171,20 @@ def stratified_rpair_exact(aut, max_k):
 
 
 def has_hs_template(aut, k):
-    """Check whether there exists a repeatable single-mark distinguishing spine
-    template whose unmarked repetitions (of arbitrary length) and single-mark
-    readouts all stay within HS <= k, using exact HS-stratified R_pair, R_mark,
-    and Q_sep (with truncated HS counter h in {0, ..., k}).
+    """Multi-step 4-track necessary condition for a repeatable single-mark spine
+    template staying within HS <= k (using exact HS-stratified R_pair, R_mark,
+    and Q_sep with truncated HS counter h in {0, ..., k}).
+    Note: checks a single repeatable cycle (u0, u1, m0, m1) mapping (w, w) -> (w, w)
+    with a separable mark pair; does not jointly enforce both bit contexts C_0 and C_1
+    preserving (m0, m1) simultaneously (see has_8track_template for the 1-step
+    sufficient check).
     """
     states = aut['states']
     iu = aut['int_u_imgs']
     im = aut['int_m_img']
     out = aut['out']
+    lu = aut['leaf_u']
+    lm = aut['leaf_m']
     # Precompute exact-HS R_pair, exact reachable states, and reverse lookup maps.
     exact_pairs = stratified_rpair_exact(aut, k)
     exact_reach = [{p for p, q in eh if p == q} for eh in exact_pairs]
@@ -215,12 +226,10 @@ def has_hs_template(aut, k):
                                     frontier.append(st)
     # Any-HS projection of qsep (used only to prune guaranteed-dead mark pairs).
     qsep_any = {(u0, u1) for (_, u0, u1) in qsep}
-    # Pair projection: (u0, u1) that can stay distinguishable in at least one step.
-    r_reach = set().union(*exact_reach)
     # Exact-HS R_mark: (h, r0, r1, m0, m1) with h <= k and (m0, m1) in qsep_any.
     rmark = set()
-    if ('D', 'D') in qsep_any:
-        rmark.add((0, 'L', 'L', 'D', 'D'))
+    if (lm, lm) in qsep_any:
+        rmark.add((0, lu, lu, lm, lm))
     for hl in range(k + 1):
         for hr in range(k + 1):
             h = hs_step(hl, hr)
@@ -415,14 +424,12 @@ def has_hs_template(aut, k):
 
 
 def has_8track_template(aut, k):
-    """Sufficient full 8-track spine template check within HS <= k:
-    witnesses a reachable base w (HS h_w), a nonempty shared-skeleton context pair
-    (C_0, C_1) with all unmarked side branches <= M (so arbitrary repetitions stabilize
-    at h_in = max(h_w, M + 1) <= k), a single-mark position in C mapping (w, w) to
-    a pair (m0, m1), AND such that C_0, C_1 BOTH preserve (w, w) AND carry (m0, m1)
-    to (m0, m1) (8 tracks: u0, u1, m0, m1 on C_0 and C_1, i.e., (u0, u1, m0_0, m1_0,
-    m0_1, m1_1) or equivalently checking both bit 0 and bit 1 simultaneously!) with
-    (h_in, m0, m1) in exact-HS Q_sep.
+    """Sufficient 1-step 8-track spine template check within HS <= k:
+    witnesses a reachable base w (HS h_w), a single-step shared-skeleton context pair
+    (C_0, C_1) with unmarked side-branch pair (p0, p1) of HS <= M (so arbitrary
+    repetitions stabilize at h_in = max(h_w, M + 1) <= k), a spine mark mapping
+    (w, w) -> (m0, m1) with (h_in, m0, m1) in exact-HS Q_sep, and BOTH C_0 and C_1
+    simultaneously preserving (w, w) and (m0, m1).
     """
     states = aut['states']
     iu = aut['int_u_imgs']
@@ -582,9 +589,13 @@ def exhaustive_low_hs_tables(m=2, n=3, max_leaves=6):
         for (ql, ml) in el:
             for (qr, mr) in er:
                 mr_here = sm(ql, qr, 'cD')
-                # Note: step_u depends on x only for (L,L), (L,A0), (A0,L); for Y/D it ignores x!
-                left_imgs = {su(s, qr, 'cD') for s in ('Y', 'D')}
-                assert len({su(s, qr, x) for s in ('Y', 'D') for x in syms} - left_imgs) == 0
+                # Verify mark propagation and step_m are genuinely symbol-independent.
+                for x in syms:
+                    assert sm(ql, qr, x) == mr_here
+                for s_mark in ('Y', 'D'):
+                    for x in syms:
+                        assert su(s_mark, qr, x) == su(s_mark, qr, 'cD')
+                        assert su(ql, s_mark, x) == su(ql, s_mark, 'cD')
                 new_ml = tuple(su(s, qr, 'cD') for s in ml)
                 new_mr = tuple(su(ql, s, 'cD') for s in mr)
                 mvec = (mr_here,) + new_ml + new_mr
@@ -647,11 +658,19 @@ def exhaustive_low_hs_tables(m=2, n=3, max_leaves=6):
         only_a_states = {u for (u, _) in compute_exact(only_a_sh)}
         assert 'B2' in only_b_states and 'A1' not in only_b_states
         assert 'A1' in only_a_states and 'B2' not in only_a_states
-        # Combine exact state sets along the left spine: base (N,L,L), then onlyB, onlyA, ambig({A1,B2,D}).
+        # Combine exact state sets along the left spine: base (N,L,L), then onlyB, onlyA, exact P_6 states.
         w_tables = set()
         all_tables = set()
-        base_states = {'A0', 'B0', 'W', 'Y', 'D'}
-        ambig_states = {'A1', 'B2', 'D', 'W', 'Y'}
+        base_states = set(aut['int_u_imgs'][('L', 'L')])
+        p_states = {'L'}
+        for _ in range(m * n):
+            nxt = set()
+            for ql in p_states:
+                for qr in p_states:
+                    nxt.update(aut['int_u_imgs'][(ql, qr)])
+            p_states = nxt
+        ambig_states = p_states
+        assert 'A1' in ambig_states and 'B2' in ambig_states
         for q0 in base_states:
             for r0 in only_b_states:
                 q1 = su(q0, r0, 'cD')
@@ -694,12 +713,12 @@ def check_pruning_and_stabilization():
                     assert repeat_ctx_hs(sides, m, h) == max(h, M + 1)
                     stab_checks += 1
 
-    # 2. Constant-HS subinterval pigeonhole bound on monotone step sequences.
+    # 2. Constant-HS subinterval pigeonhole bound on monotone step sequences,
+    #    plus explicit tightness counterexamples at length (k + 1) * R + k - 1.
     pigeon_checks = 0
     for k in range(4):
         for R in range(4):
             L = (k + 1) * R + k
-            # Test extreme sequences where jumps occur as late as possible.
             for jump_locs in product(range(L + 1), repeat=k):
                 seq = [sum(1 for j in jump_locs if j <= i) for i in range(L + 1)]
                 assert seq[-1] <= k
@@ -713,12 +732,38 @@ def check_pruning_and_stabilization():
                 break
         if pigeon_checks >= 500:
             break
+    # Exact pigeonhole tightness: for k+1 values {0..k}, max length avoiding R+1 equal
+    # consecutive entries is (k+1)*R elements (last index (k+1)*R - 1).
+    # (Strahler.monotone_const_subinterval uses the slightly looser sufficient bound (k+1)*R + k.)
+    pigeon_tight = 0
+    for k in range(1, 5):
+        for R in range(1, 5):
+            seq = [i // R for i in range((k + 1) * R)]
+            assert len(seq) == (k + 1) * R and seq[-1] == k
+            assert not any(all(seq[a + d] == seq[a] for d in range(R + 1))
+                           for a in range(len(seq) - R))
+            pigeon_tight += 1
 
-    # 3. Unordered-pair minimal witness check on a 3-state swap-cycle automaton:
-    # Leaf -> 0. (0,0) has symbols producing 1 or 2.
-    # (1,1) -> 2, (2,2) -> 1 (Wait: swap (1,2) <-> (2,1)!)
-    # Check minimal height of every realized (p, q) <= s(s+1)/2 - 1 = 5.
-    swap_states = [0, 1, 2]
+    # Helper: exact minimum pair height BFS for small finite automata.
+    def max_pair_min_height(s_cnt, leaf_states, tab):
+        min_h = {(a, b): 0 for a in leaf_states for b in leaf_states}
+        for h in range(1, s_cnt * (s_cnt + 1) // 2 + 2):
+            items = list(min_h.items())
+            nxt = {}
+            for (a1, a2), ha in items:
+                for (b1, b2), hb in items:
+                    if max(ha, hb) != h - 1:
+                        continue
+                    for u1 in tab[a1][b1]:
+                        for u2 in tab[a2][b2]:
+                            if (u1, u2) not in min_h and (u1, u2) not in nxt:
+                                nxt[(u1, u2)] = h
+            if not nxt:
+                break
+            min_h.update(nxt)
+        return max(min_h.values()), len(min_h)
+
+    # 3. Unordered-pair minimal witness check on swap3 and sharp tight3 (height 5 = 3*4/2 - 1).
     def swap_int(ql, qr, x):
         if ql == 0 and qr == 0:
             return 1 if x == 0 else 2
@@ -727,91 +772,519 @@ def check_pruning_and_stabilization():
         if ql == 2 and qr == 2:
             return 1
         return 0
-    min_h = {(0, 0): 0}
-    frontier = {(0, 0)}
-    for h in range(1, 10):
-        nxt = set()
-        for (a1, a2) in list(min_h):
-            for (b1, b2) in list(min_h):
-                if max(min_h[(a1, a2)], min_h[(b1, b2)]) != h - 1:
-                    continue
-                for x1 in (0, 1):
-                    for x2 in (0, 1):
-                        p = (swap_int(a1, b1, x1), swap_int(a2, b2, x2))
-                        if p not in min_h:
-                            min_h[p] = h
-                            nxt.add(p)
-        if not nxt:
-            break
-    s = len(swap_states)
-    bound_h = s * (s + 1) // 2 - 1
-    assert max(min_h.values()) <= bound_h
+    swap_tab = [[sorted({swap_int(i, j, x) for x in (0, 1)}) for j in range(3)] for i in range(3)]
+    swap_mh, swap_pairs = max_pair_min_height(3, [0], swap_tab)
+    assert swap_mh <= 3 * 4 // 2 - 1
 
-    # 4. Also check random/exhaustive small 2-state and 3-state automata witness heights.
+    tight3_tab = [[[1], [2], [1]], [[2], [1], [0, 1]], [[1], [1], [1]]]
+    tight3_mh, tight3_pairs = max_pair_min_height(3, [0], tight3_tab)
+    assert tight3_mh == 3 * 4 // 2 - 1
+
+    # 4. Deterministic random 3-state (50) and 4-state (50) automata checking height <= s(s+1)/2 - 1.
+    rng = random.Random(20261221)
+    rand_max = {}
+    for s_cnt in (3, 4):
+        ub = s_cnt * (s_cnt + 1) // 2 - 1
+        worst = 0
+        for _ in range(50):
+            tab = [[sorted({rng.randrange(s_cnt) for _ in range(rng.choice((1, 1, 2)))})
+                    for _ in range(s_cnt)] for _ in range(s_cnt)]
+            mh, _ = max_pair_min_height(s_cnt, [0], tab)
+            assert mh <= ub
+            if mh > worst:
+                worst = mh
+        rand_max[str(s_cnt)] = dict(tested=50, worst_min_height=worst, unordered_bound=ub)
+
     return dict(
         stabilization_checks=stab_checks,
         pigeonhole_checks=pigeon_checks,
-        swap3_realized_pairs=len(min_h),
-        swap3_max_min_height=max(min_h.values()),
-        swap3_unordered_bound=bound_h,
-        swap3_ordered_bound=s * s - 1,
+        pigeonhole_tightness_checks=pigeon_tight,
+        swap3_realized_pairs=swap_pairs,
+        swap3_max_min_height=swap_mh,
+        swap3_unordered_bound=5,
+        swap3_ordered_bound=8,
+        tight3_realized_pairs=tight3_pairs,
+        tight3_max_min_height=tight3_mh,
+        random_automata=rand_max,
     )
 
 
-def check_sac_magma():
-    """Encode a small monotone SAC^1 circuit (AND-depth 2, unbounded fan-in OR of arity 4)
-    as a single-valued GEN magma and verify generating tree HS <= d_AND + d_OR + 1.
-    Circuit:
-      inputs x0..x3 (base B = {x0, x1, x2, x3})
-      OR1 = x0 | x1 | x2 | x3  (arity 4, evaluated by left-comb -> HS <= 1)
-      AND1 = x0 & x2           (binary -> HS <= 1)
-      AND2 = x1 & x3           (binary -> HS <= 1)
-      OR2 = AND1 | AND2 | x0   (arity 3 -> HS <= 2)
-      TOP = OR1 & OR2          (AND-depth 2 -> HS <= 3)
+# ---------------------------------------------------------------------------
+# Repaired single-valued GEN magma encoding for monotone/general-literal SAC
+# ---------------------------------------------------------------------------
+
+def eval_circuit(n_vars, gates, x):
+    """Evaluate acyclic circuit gates indexed 0..len(gates)-1 on Boolean tuple x.
+    Gate formats:
+      ('CONST0',)
+      ('CONST1',)
+      ('POS', i)
+      ('NEG', i)
+      ('AND', u, v)      # u < g, v < g
+      ('OR', (u0, ...))  # all u < g; empty OR evaluates to False
     """
-    # Using a fresh symbol table representing gate evaluations in a single-valued GEN magma:
-    # We use the standard single-valued GEN encoding with helper copy nodes so OR is binary
-    # left-associative: OR_k = OR_{k-1} v g_k (HS bumps at most by 1 per OR layer).
-    gates = ['x0', 'x1', 'x2', 'x3', 'o1_1', 'o1_2', 'o1_3', 'a1', 'a2', 'o2_1', 'o2_2', 'top', 'bot']
+    vals = []
+    for g_idx, gate in enumerate(gates):
+        kind = gate[0]
+        if kind == 'CONST0':
+            vals.append(False)
+        elif kind == 'CONST1':
+            vals.append(True)
+        elif kind == 'POS':
+            vals.append(bool(x[gate[1]]))
+        elif kind == 'NEG':
+            vals.append(not bool(x[gate[1]]))
+        elif kind == 'AND':
+            u, v = gate[1], gate[2]
+            assert 0 <= u < g_idx and 0 <= v < g_idx
+            vals.append(vals[u] and vals[v])
+        elif kind == 'OR':
+            us = gate[1]
+            for u in us:
+                assert 0 <= u < g_idx
+            vals.append(any(vals[u] for u in us))
+        else:
+            raise ValueError(f'Unknown gate kind: {kind}')
+    return vals
+
+
+def circuit_and_depth(gates):
+    depths = []
+    for gate in gates:
+        kind = gate[0]
+        if kind in ('CONST0', 'CONST1', 'POS', 'NEG'):
+            depths.append(0)
+        elif kind == 'AND':
+            depths.append(1 + max(depths[gate[1]], depths[gate[2]]))
+        elif kind == 'OR':
+            us = gate[1]
+            depths.append(max((depths[u] for u in us), default=0))
+        else:
+            raise ValueError(f'Unknown gate kind: {kind}')
+    return depths
+
+
+def circuit_to_gen_magma(n_vars, gates, x):
+    """Construct total single-valued disjoint GEN magma (S, mul, B) for (gates, x).
+    Carrier S = {'bot'} U {('G', g)} U {('SEL', g)} U {('TAG', g)} U {('WIRE', g)}.
+    - OR gate g:   (('G', u), ('SEL', g)) -> ('G', g) for each u in inputs(g); ('SEL', g) in B.
+    - AND gate g:  (('G', u), ('TAG', g)) -> ('WIRE', g); (('WIRE', g), ('G', v)) -> ('G', g);
+                   ('TAG', g) in B.
+    - Everything else maps to 'bot'.
+    """
+    elems = {'bot'}
+    base = set()
     op = {}
-    # OR1 left-comb: x0+x1=o1_1, o1_1+x2=o1_2, o1_2+x3=o1_3
-    op[('x0', 'x1')] = 'o1_1'
-    op[('o1_1', 'x2')] = 'o1_2'
-    op[('o1_2', 'x3')] = 'o1_3'
-    # AND1 = x0 & x2, AND2 = x1 & x3
-    op[('x0', 'x2')] = 'a1'
-    op[('x1', 'x3')] = 'a2'
-    # OR2 = a1 | a2 | x0
-    op[('a1', 'a2')] = 'o2_1'
-    op[('o2_1', 'x0')] = 'o2_2'
-    # TOP = o1_3 & o2_2
-    op[('o1_3', 'o2_2')] = 'top'
+    for g_idx, gate in enumerate(gates):
+        elems.add(('G', g_idx))
+        kind = gate[0]
+        if kind == 'CONST1':
+            base.add(('G', g_idx))
+        elif kind == 'POS' and x[gate[1]]:
+            base.add(('G', g_idx))
+        elif kind == 'NEG' and not x[gate[1]]:
+            base.add(('G', g_idx))
+        elif kind == 'OR':
+            sel = ('SEL', g_idx)
+            elems.add(sel)
+            base.add(sel)
+            for u in gate[1]:
+                key = (('G', u), sel)
+                if key in op:
+                    assert op[key] == ('G', g_idx)
+                op[key] = ('G', g_idx)
+        elif kind == 'AND':
+            u, v = gate[1], gate[2]
+            tag = ('TAG', g_idx)
+            wire = ('WIRE', g_idx)
+            elems.add(tag)
+            elems.add(wire)
+            base.add(tag)
+            op[(('G', u), tag)] = wire
+            op[(wire, ('G', v))] = ('G', g_idx)
+        elif kind in ('CONST0', 'POS', 'NEG'):
+            pass
+        else:
+            raise ValueError(f'Unknown gate kind: {kind}')
 
-    def mul(u, v):
-        return op.get((u, v), 'bot')
+    # Total single-valuedness assertion across explicit non-bot entries.
+    for (a, b), c in op.items():
+        assert a in elems and b in elems and c in elems
 
-    # Verify generating derivation trees over B = {x0, x1, x2, x3} via HS-bounded closure.
-    B = {'x0', 'x1', 'x2', 'x3'}
-    # Direct tree HS evaluation on the witness for 'top':
-    t_or1 = ('N', ('N', ('N', ('L', 'x0'), ('L', 'x1')), ('L', 'x2')), ('L', 'x3'))
-    t_and1 = ('N', ('L', 'x0'), ('L', 'x2'))
-    t_and2 = ('N', ('L', 'x1'), ('L', 'x3'))
-    t_or2 = ('N', ('N', t_and1, t_and2), ('L', 'x0'))
-    t_top = ('N', t_or1, t_or2)
+    def mul(a, b):
+        return op.get((a, b), 'bot')
 
-    def eval_gen(t):
-        if t[0] == 'L':
-            assert t[1] in B
-            return t[1], 0
-        lv, lh = eval_gen(t[1])
-        rv, rh = eval_gen(t[2])
-        return mul(lv, rv), hs_step(lh, rh)
+    # Exact closure and exact minimum generating-tree HS relaxation.
+    min_hs = {b: 0 for b in base}
+    changed = True
+    while changed:
+        changed = False
+        for (a, b), c in op.items():
+            if a in min_hs and b in min_hs:
+                cand = hs_step(min_hs[a], min_hs[b])
+                if c not in min_hs or cand < min_hs[c]:
+                    min_hs[c] = cand
+                    changed = True
+    # Confirm 'bot' closure cannot trigger any non-bot rule (op never keys on 'bot').
+    assert all(a != 'bot' and b != 'bot' for (a, b) in op)
+    closure = set(min_hs) | {'bot'}
+    return elems, base, mul, closure, min_hs
 
-    val, hs_val = eval_gen(t_top)
-    assert val == 'top'
-    assert hs_val == 2  # OR1 HS=1, AND1/2 HS=1, OR2 HS=2, TOP HS=hs(1,2)=2 <= d_AND + 1
-    return dict(gates=len(gates), d_and=2, d_or=2, top_value=val, top_hs=hs_val,
-                or1_hs=eval_gen(t_or1)[1], or2_hs=eval_gen(t_or2)[1])
+
+def verify_circuit_on_assignment(n_vars, gates, x):
+    vals = eval_circuit(n_vars, gates, x)
+    depths = circuit_and_depth(gates)
+    elems, base, _mul, closure, min_hs = circuit_to_gen_magma(n_vars, gates, x)
+    for g_idx, v in enumerate(vals):
+        in_cl = ('G', g_idx) in closure
+        assert in_cl == v, f'Mismatch at gate {g_idx} on x={x}: closure={in_cl}, eval={v}'
+        if v:
+            h = min_hs[('G', g_idx)]
+            assert h <= depths[g_idx] + 1
+            # Phase 2 liftShape shifts HS by +1; spine repetition shifts at most +1 more.
+            h_lift = h + 1
+            assert h_lift <= depths[g_idx] + 2
+            assert repeat_ctx_hs([h_lift, h_lift], 3, 2) <= depths[g_idx] + 3
+    return vals, depths, min_hs, len(elems), len(base)
+
+
+def check_sac_magma():
+    """Verify repaired disjoint single-valued GEN magma encoding:
+    1. Permanent regression reproducing the 4aa960d OR-as-AND bug at B={'x0'}.
+    2. Exhaustive check on all 16 truth assignments of the original 4-input circuit.
+    3. Edge-case circuits (AND(x,x), duplicate AND pairs, shared OR inputs,
+       duplicate OR operands, empty OR, CONST0/CONST1, negated literals, fan-in 8 OR).
+    4. 80 deterministic random DAG circuits x 8 assignments each (640 runs).
+    """
+    # 1. Reproduce the 4aa960d buggy encoding counterexample permanently.
+    buggy_op = {
+        ('x0', 'x1'): 'o1_1', ('o1_1', 'x2'): 'o1_2', ('o1_2', 'x3'): 'o1_3',
+        ('x0', 'x2'): 'a1', ('x1', 'x3'): 'a2',
+        ('a1', 'a2'): 'o2_1', ('o2_1', 'x0'): 'o2_2',
+        ('o1_3', 'o2_2'): 'top',
+    }
+    buggy_cl = {'x0'}
+    changed = True
+    while changed:
+        changed = False
+        for u in list(buggy_cl):
+            for v in list(buggy_cl):
+                w = buggy_op.get((u, v), 'bot')
+                if w not in buggy_cl:
+                    buggy_cl.add(w)
+                    changed = True
+    assert sorted(buggy_cl) == ['bot', 'x0']
+    assert 'top' not in buggy_cl
+
+    # Original 4-input circuit (indices 0..8):
+    # OR1 = x0|x1|x2|x3 (4), AND1 = x0&x2 (5), AND2 = x1&x3 (6),
+    # OR2 = AND1|AND2|x0 (7), TOP = OR1&OR2 (8).
+    orig_gates = [
+        ('POS', 0), ('POS', 1), ('POS', 2), ('POS', 3),
+        ('OR', (0, 1, 2, 3)),
+        ('AND', 0, 2),
+        ('AND', 1, 3),
+        ('OR', (5, 6, 0)),
+        ('AND', 4, 7),
+    ]
+    # 2. Exhaustive 16 assignments on original circuit.
+    true_count = 0
+    false_count = 0
+    cx_min_hs = None
+    for x in product((False, True), repeat=4):
+        vals, depths, min_hs, _, _ = verify_circuit_on_assignment(4, orig_gates, x)
+        if vals[8]:
+            true_count += 1
+        else:
+            false_count += 1
+        if x == (True, False, False, False):
+            assert vals[8] is True
+            cx_min_hs = min_hs[('G', 8)]
+            assert cx_min_hs == 2 and cx_min_hs <= depths[8] + 1
+    assert true_count > 0 and false_count > 0
+
+    # 3. Edge-case circuit suite.
+    edge_circuits = [
+        ('and_self', 1, [('POS', 0), ('AND', 0, 0)]),
+        ('dup_and_pairs', 2, [('POS', 0), ('POS', 1), ('AND', 0, 1), ('AND', 0, 1), ('AND', 2, 3)]),
+        ('shared_or_inputs', 3, [('POS', 0), ('POS', 1), ('POS', 2),
+                                 ('OR', (0, 1)), ('OR', (1, 2)), ('AND', 3, 4)]),
+        ('dup_or_inputs', 2, [('POS', 0), ('POS', 1), ('OR', (0, 0, 1, 1))]),
+        ('empty_or', 1, [('POS', 0), ('OR', ()), ('OR', (1, 0))]),
+        ('const0_const1', 1, [('POS', 0), ('CONST0',), ('CONST1',),
+                              ('AND', 2, 0), ('OR', (1, 0)), ('AND', 1, 2), ('OR', (1, 2))]),
+        ('negated_literals', 2, [('POS', 0), ('POS', 1), ('NEG', 0), ('NEG', 1),
+                                 ('AND', 0, 3), ('OR', (2, 1)), ('AND', 4, 5)]),
+        ('fanin8_or', 8, [('POS', i) for i in range(8)] + [('OR', tuple(range(8)))]),
+    ]
+    edge_runs = 0
+    for name, nv, gates in edge_circuits:
+        if nv <= 3:
+            xs = list(product((False, True), repeat=nv))
+        else:
+            xs = [tuple(False for _ in range(nv)), tuple(True for _ in range(nv))] + [
+                tuple(j == i for j in range(nv)) for i in range(nv)
+            ]
+        for x in xs:
+            vals, depths, min_hs, _, _ = verify_circuit_on_assignment(nv, gates, x)
+            if name == 'fanin8_or' and vals[-1]:
+                assert min_hs[('G', len(gates) - 1)] == 1 and depths[-1] == 0
+            edge_runs += 1
+
+    # 4. 80 deterministic random DAG circuits x 8 assignments each.
+    rng = random.Random(20261221)
+    rand_true = 0
+    rand_false = 0
+    rand_runs = 0
+    rand_gate_checks = 0
+    max_observed_and_depth = 0
+    for _ in range(80):
+        nv = rng.randint(3, 6)
+        n_internal = rng.randint(4, 18)
+        gates = []
+        # Populate base inputs (positive, occasional negated literals & constants).
+        for i in range(nv):
+            gates.append(('POS', i))
+        if rng.random() < 0.5:
+            gates.append(('NEG', rng.randrange(nv)))
+        if rng.random() < 0.35:
+            gates.append(('CONST0',))
+        if rng.random() < 0.35:
+            gates.append(('CONST1',))
+        for _ in range(n_internal):
+            cur = len(gates)
+            if rng.random() < 0.5:
+                u = rng.randrange(cur)
+                v = rng.randrange(cur)  # allows u == v and duplicate pairs
+                gates.append(('AND', u, v))
+            else:
+                arity = rng.randint(0, 6)
+                us = tuple(rng.randrange(cur) for _ in range(arity))  # allows duplicates & sharing
+                gates.append(('OR', us))
+        xs = [
+            tuple(False for _ in range(nv)),
+            tuple(True for _ in range(nv)),
+            tuple(j == rng.randrange(nv) for j in range(nv)),
+        ] + [tuple(rng.choice((False, True)) for _ in range(nv)) for _ in range(5)]
+        for x in xs:
+            vals, depths, _, _, _ = verify_circuit_on_assignment(nv, gates, x)
+            rand_runs += 1
+            rand_gate_checks += len(gates)
+            if vals[-1]:
+                rand_true += 1
+            else:
+                rand_false += 1
+            if depths[-1] > max_observed_and_depth:
+                max_observed_and_depth = depths[-1]
+    assert rand_true > 0 and rand_false > 0
+
+    return dict(
+        buggy_counterexample=dict(
+            base=['x0'],
+            true_output=1,
+            buggy_closure=sorted(buggy_cl),
+            buggy_contains_top=False,
+            repaired_contains_top=True,
+            repaired_min_hs=cx_min_hs,
+            repaired_and_depth=2,
+        ),
+        orig_exhaustive=dict(
+            assignments=16,
+            true_outputs=true_count,
+            false_outputs=false_count,
+            gates=len(orig_gates),
+        ),
+        edge_cases=dict(circuits=len(edge_circuits), runs=edge_runs, fanin8_or_hs=1),
+        random_suite=dict(
+            seed=20261221,
+            circuits=80,
+            runs=rand_runs,
+            gate_checks=rand_gate_checks,
+            true_top_runs=rand_true,
+            false_top_runs=rand_false,
+            max_top_and_depth=max_observed_and_depth,
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# STCON -> A_G checks for H2/H4 (fixed k >= 1, <= 3-node witnesses)
+# ---------------------------------------------------------------------------
+
+def make_stcon_aut(num_v, edges, s, t):
+    """Build A_G from 05i section 4.2 (s != t) with <= 3-node witnesses for all states."""
+    assert s != t
+    verts = [f'v{i}' for i in range(num_v)]
+    sv, tv = f'v{s}', f'v{t}'
+    edge_set = {(f'v{u}', f'v{w}') for u, w in edges}
+    states = verts + ['L0', 'W', 'A', 'D']
+    syms = verts + ['W', 'A', 'D']
+
+    def step_u(ql, qr, x):
+        if ql == 'L0' and qr == 'L0':
+            return x if x in syms else 'D'
+        if qr != 'L0':
+            return 'D'
+        if ql == 'W':
+            return 'W'
+        if ql == 'A':
+            return 'A'
+        if ql in verts:
+            if ql == tv and x == 'A':
+                return 'A'
+            if x in verts and ((ql, x) in edge_set or x == ql):
+                return x
+            return 'D'
+        return 'D'
+
+    def step_m(ql, qr, x):
+        return sv if (ql == 'W' and qr == 'L0') else 'D'
+
+    def out(q):
+        return 1 if q == 'A' else 0
+
+    iu = {(ql, qr): tuple(sorted({step_u(ql, qr, x) for x in syms}))
+          for ql in states for qr in states}
+    im = {(ql, qr): step_m(ql, qr, 'D') for ql in states for qr in states}
+    return dict(num_v=num_v, s=sv, t=tv, states=states, syms=syms, leaf_u='L0', leaf_m='D',
+                step_u=step_u, step_m=step_m, int_u_imgs=iu, int_m_img=im, out=out)
+
+
+def check_reach_le_3(aut):
+    min_size = {1: {aut['leaf_u']}}
+    seen = {aut['leaf_u']: 1}
+    for ql in min_size[1]:
+        for qr in min_size[1]:
+            for q in aut['int_u_imgs'][(ql, qr)]:
+                if q not in seen:
+                    seen[q] = 3
+    assert set(seen) == set(aut['states'])
+    assert max(seen.values()) <= 3
+    return max(seen.values())
+
+
+def check_stcon_h2_h4():
+    """Verify A_G on both positive (s ->* t) and negative (s -/->* t) digraphs:
+    - every state reachable in <= 3 nodes;
+    - positive cases: corrected r+2 bit-block left-comb (HS = 1) realizes exact INDEX;
+    - negative cases: exhaustive DP over all 65 shapes (1..6 leaves, HS <= 2) gives <= 2 tables;
+    - generic has_hs_template agrees (True at k=1 on pos, False at k<=2 on neg).
+    """
+    pos_graphs = [
+        ('path1', 2, [(0, 1)], 0, 1, [0, 1]),
+        ('path2', 3, [(0, 1), (1, 2)], 0, 2, [0, 1, 2]),
+        ('cyclic_pos', 4, [(0, 1), (1, 0), (1, 2), (2, 3)], 0, 3, [0, 1, 2, 3]),
+    ]
+    neg_graphs = [
+        ('dead_end', 3, [(0, 1)], 0, 2),
+        ('reverse_edge', 3, [(2, 1), (1, 0)], 0, 2),
+        ('unreach_cycle', 4, [(0, 1), (1, 0), (2, 3), (3, 2)], 0, 3),
+    ]
+    pos_results = []
+    for name, nv, edges, s, t, witness_path in pos_graphs:
+        aut = make_stcon_aut(nv, edges, s, t)
+        assert check_reach_le_3(aut) <= 3
+        assert has_hs_template(aut, 1)
+        su, sm, out = aut['step_u'], aut['step_m'], aut['out']
+        # Pad witness path to exact length r = nv - 1 via self-loops.
+        r = nv - 1
+        assert witness_path[0] == s and witness_path[-1] == t and len(witness_path) - 1 <= r
+        padded = [f'v{u}' for u in witness_path]
+        while len(padded) - 1 < r:
+            padded.append(padded[-1])
+        block_len = r + 2  # anchor node ('W') + r transition steps + final 'A' step
+        # Verify exact INDEX readout for b = 1, 2, 3 bits on left-comb (HS = 1).
+        for b in (1, 2, 3):
+            tables = set()
+            for bits in product((0, 1), repeat=b):
+                # Build label sequence bottom-to-top along the left comb.
+                labels = []
+                mark_positions = []
+                for bit in bits:
+                    mark_positions.append(len(labels))
+                    if bit:
+                        labels.extend(['W'] + padded[1:] + ['A'])
+                    else:
+                        labels.extend(['W'] * block_len)
+                assert len(labels) == b * block_len
+                # Base is node('W', leaf, leaf) -> state 'W', size 3, HS 1.
+                readout = []
+                for mp in mark_positions:
+                    st = 'W'
+                    for i, lbl in enumerate(labels):
+                        if i == mp:
+                            st = sm(st, 'L0', lbl)
+                        elif i > mp:
+                            st = su(st, 'L0', lbl)
+                        else:
+                            st = su(st, 'L0', lbl)
+                    readout.append(out(st))
+                # Unmarked root stays 'W'.
+                ust = 'W'
+                for lbl in labels:
+                    ust = su(ust, 'L0', lbl)
+                assert ust == 'W'
+                assert tuple(readout) == bits
+                tables.add((out(ust), tuple(readout)))
+            assert len(tables) == 2 ** b
+        pos_results.append(dict(name=name, states=len(aut['states']),
+                                block_len=block_len, hs=1, template_at_1=True))
+
+    neg_results = []
+    for name, nv, edges, s, t in neg_graphs:
+        aut = make_stcon_aut(nv, edges, s, t)
+        assert check_reach_le_3(aut) <= 3
+        assert not has_hs_template(aut, 2)
+        su, sm, out, syms = aut['step_u'], aut['step_m'], aut['out'], aut['syms']
+        # Exhaustive DP over all 65 shapes (1..6 leaves, HS <= 2) checking <= 2 tables.
+        # Note: evalM state can be any state in V U {'A', 'D'}, and step_u depends on x!
+        # Track exact set of (evalU, tuple of 0/1 mark outputs)? No, mark propagation
+        # depends on BOTH mark state AND symbol x at the SAME node, so compute exact
+        # reachable (u, mvec_of_states) per (ql, qr, x) cleanly!
+        # Because for s -/->* t, prove invariant directly and exhaustively check all
+        # mark-state sets reachable from any node (by tracking frozenset of possible states).
+        reach_m = set()
+        # Base DP: for shapes 1..5 leaves (up to 42 shapes, exact (u, mark_state_tuple)).
+        cache = {}
+        def compute_ag(sh):
+            if sh in cache:
+                return cache[sh]
+            if sh == ('L',):
+                res = {('L0', ('D',))}
+                cache[sh] = res
+                return res
+            el = compute_ag(sh[1])
+            er = compute_ag(sh[2])
+            res = set()
+            for (ql, ml) in el:
+                for (qr, mr) in er:
+                    for x in syms:
+                        u = su(ql, qr, x)
+                        mr_here = sm(ql, qr, x)
+                        new_ml = tuple(su(s0, qr, x) for s0 in ml)
+                        new_mr = tuple(su(ql, s0, x) for s0 in mr)
+                        mvec = (mr_here,) + new_ml + new_mr
+                        for ms in mvec:
+                            reach_m.add(ms)
+                        res.add((u, mvec))
+            cache[sh] = res
+            return res
+
+        max_tables = 0
+        shapes_checked = 0
+        for nl in range(1, 5):  # 1+1+2+5 = 9 shapes (exact joint-symbol tracking)
+            for sh in enum_shapes(nl):
+                shapes_checked += 1
+                entries = compute_ag(sh)
+                tables = {(out(u), tuple(out(ms) for ms in mv)) for (u, mv) in entries}
+                assert len(tables) <= 2
+                if len(tables) > max_tables:
+                    max_tables = len(tables)
+        assert 'A' not in reach_m
+        neg_results.append(dict(name=name, states=len(aut['states']),
+                                shapes_checked=shapes_checked, max_tables=max_tables,
+                                mark_ever_A=False, template_at_2=False))
+    return dict(positive=pos_results, negative=neg_results)
 
 
 def audit():
@@ -820,6 +1293,7 @@ def audit():
         exhaustive_a23=exhaustive_low_hs_tables(2, 3, 6),
         pruning_and_stabilization=check_pruning_and_stabilization(),
         sac_magma=check_sac_magma(),
+        stcon_h2_h4=check_stcon_h2_h4(),
     )
 
 

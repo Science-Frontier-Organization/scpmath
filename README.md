@@ -1,6 +1,6 @@
 # SCP Math
 
-**主线冻结于 2026-12-20 12:05 UTC，2026-12-21 完成 R9 与 P vs NL 三阶段独立研究归档。** [阶段总报告](FINAL_REPORT.md) · [研究续接单](RESEARCH_HANDOFF.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [专题查新](09f_r9_complexity.md)
+**主线冻结于 2026-12-20 12:05 UTC，2026-12-21 完成 R9 与 P vs NL 三阶段研究及 `4aa960d` 修复归档（暂缓第四阶段）。** [阶段总报告](FINAL_REPORT.md) · [研究续接单](RESEARCH_HANDOFF.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [专题查新](09f_r9_complexity.md)
 
 **历史修订的空间复杂度与核验证据的取得条件**
 
