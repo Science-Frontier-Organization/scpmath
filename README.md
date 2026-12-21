@@ -1,6 +1,6 @@
 # SCP Math
 
-**主线冻结于 2026-12-20 12:05 UTC，2026-12-21 完成 R9 与 P vs NL 三阶段研究及 `4aa960d` 修复归档（暂缓第四阶段）。** [阶段总报告](FINAL_REPORT.md) · [研究续接单](RESEARCH_HANDOFF.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [专题查新](09f_r9_complexity.md)
+**主线冻结于 2026-12-20 12:05 UTC，2026-12-22 完成 R9 与 P vs NL 第四阶段归档（`LOGCFL` 边界、`NC²`-hardness、$W(s,k)$ 紧界与 Bienvenu et al. 2017 对照审查）。** [阶段总报告](FINAL_REPORT.md) · [研究续接单](RESEARCH_HANDOFF.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [LOGCFL 边界与 NC²](05k_logcfl_boundary.md) · [W(s,k) 与压缩](05l_bounded_witness.md) · [专题查新](09f_r9_complexity.md)
 
 **历史修订的空间复杂度与核验证据的取得条件**
 
@@ -13,7 +13,7 @@
 | 问题 | 可直接检查的证据 |
 |---|---|
 | 同向表全相同，为什么两次修订可读出一位 | [P/Q 轨迹与实数范围](03_blocks.md)，[完整宽度分类](03b_width.md) |
-| R9 能否反推 | [多区间证书](05_local_codes.md)，[显式机的确定性时间上界与 NL 完全性](05b_anchors.md)，[另证与增长预算](05c_growth.md)，[降至 O(L+s¹⁰+E¹⁰)](05d_background.md)，[全定义稠密随机判定](05e_dense.md)，[R9 与 P vs NL 相变及障碍](05g_p_vs_nl.md)，[同形兼容性与 Lean 形式化](05h_tree_pair.md)，[Strahler 分层](05i_strahler.md)，[最小见证与互素周期](05j_pair_witness.md) |
+| R9 能否反推 | [多区间证书](05_local_codes.md)，[显式机的确定性时间上界与 NL 完全性](05b_anchors.md)，[另证与增长预算](05c_growth.md)，[降至 O(L+s¹⁰+E¹⁰)](05d_background.md)，[全定义稠密随机判定](05e_dense.md)，[R9 与 P vs NL 相变及障碍](05g_p_vs_nl.md)，[同形兼容性与 Lean 形式化](05h_tree_pair.md)，[Strahler 分层](05i_strahler.md)，[最小见证与互素周期](05j_pair_witness.md)，[LOGCFL 边界与 NC²](05k_logcfl_boundary.md)，[W(s,k) 与压缩](05l_bounded_witness.md) |
 | 一个允许重做的历史和只走一遍的世界有什么差别 | [证据与权限](08_evidence.md)，[不可回滚](08b_adaptive.md)，[时间和记忆](08j_joint.md) |
 | 更正旧决定后，补内容和重开机会相差多少 | [反向结果](12b_gates.md)，[实际机会与后果](10q_access.md)，[三档判据](10r_staircase.md)，[档案位数](10s_ownership.md)，[独立抽样](10t_sampling.md) |
 | 没有直接写权，如何检验建议经由人改变规则 | [整链](19_path.md)，[相邻表](19b_adjacent.md)，[缺一列的精确损失](19c_missing.md) |
@@ -74,6 +74,8 @@ SCP Math 提出研究问题、选择检验目标并授权发布。此前的 Code
 - [05h　R9 第二阶段：同形兼容性、常数可达性 P 完全性与 Lean 形式化](05h_tree_pair.md)
 - [05i　R9 第三阶段：Horton–Strahler 分支复杂度分层与 R9_tree(1,k) 谱系](05i_strahler.md)
 - [05j　R9 第三阶段：同形状态对最小见证、互素周期同步与 K(s)=Θ(s²)](05j_pair_witness.md)
+- [05k　R9 第四阶段：LOGCFL 边界、NC²-困难性与 Bienvenu 等 (2017) 严格对照](05k_logcfl_boundary.md)
+- [05l　R9 第四阶段：受限分支阶数下的最小共同见证规模 W(s,k) 与压缩验证](05l_bounded_witness.md)
 - [06　混淆图、承诺与最优摘要判定](06_graphs.md)
 - [06b　部分接口什么时候只需再取几次对数](06b_type_levels.md)
 - [06c　一个位置的问题，为什么会有五种不同成本](06c_onepoint.md)

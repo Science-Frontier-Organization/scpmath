@@ -1,6 +1,6 @@
 # 补充查新　R9 复杂性相变、同形兼容性、Strahler 分层与障碍文献
 
-检索与复核截面为 2026-12-21 UTC。沿用[主表](09_prior_art.md)相同的 A–D 覆盖口径：A 表示已有同一定理、公式或经典等价表述；B 表示已有一般定理加短特化、编码或标准组合即可得到；C 表示已有相关方法，但仍需实质构造、判据或证明；D 仅表示在本次检索范围内未找到直接覆盖，**不等于全球首创**。本文件统一收束 [05g_p_vs_nl.md](05g_p_vs_nl.md)（第一阶段）、[05h_tree_pair.md](05h_tree_pair.md)（第二阶段）与 [05i_strahler.md](05i_strahler.md) / [05j_pair_witness.md](05j_pair_witness.md)（第三阶段）的外部文献与原创性审查记录，**尚无外部同行审定**。
+检索与复核截面为 2026-12-22 UTC。沿用[主表](09_prior_art.md)相同的 A–D 覆盖口径：A 表示已有同一定理、公式或经典等价表述；B 表示已有一般定理加短特化、编码或标准组合即可得到；C 表示已有相关方法，但仍需实质构造、判据或证明；D 仅表示在本次检索范围内未找到直接覆盖，**不等于全球首创**。本文件统一收束 [05g_p_vs_nl.md](05g_p_vs_nl.md)（第一阶段）、[05h_tree_pair.md](05h_tree_pair.md)（第二阶段）、[05i_strahler.md](05i_strahler.md) / [05j_pair_witness.md](05j_pair_witness.md)（第三阶段）与 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) / [05l_bounded_witness.md](05l_bounded_witness.md)（第四阶段）的外部文献与原创性审查记录，**尚无外部同行审定**。
 
 ## 1　外部核心先例与相关仓库对照
 
@@ -23,7 +23,10 @@
 | Strahler 数计算复杂度（DAG / TSLP） | Ganardi & Lohrey, *On the Complexity of Computing Strahler Numbers* | 证明 DAG/TSLP 压缩树上精确 Strahler 数判定为 $\mathrm{P}$-complete，固定 $k\ge 2$ 时 TSLP 上 $\mathrm{st}(t)\ge k$ 为 $\mathrm{NL}$-complete、DAG 上固定 $k\ge 3$ 为 $\mathrm{L}$-complete（A/B）；与 `05i` §5.2 对压缩见证求值 vs 局部标注验证的复杂度区分高度契合 |
 | Strahler 数与不动点牛顿迭代 | Esparza, Kiefer & Luttenberger (2010), *Newtonian Program Analysis*, JACM 57(6): Art. 33；Esparza, Luttenberger & Schlund (2014), *A Brief History of Strahler Numbers*, LATA 2014, LNCS 8370: 1–13 | 以 Strahler 数分层刻画上下文无关方程最小不动点及牛顿迭代轮次（A/B）；`05i` §2 将该思想迁移至同形树对 $R_k$ 二维关系的一维闭包与 4/2/8 轨搜索 |
 | 上下文无关推导维数与有界指数 | Salomaa (1969), *On the Index of a Context-Free Grammar and Language*, I&C 14(5): 474–477；Gruska (1971), *A Few Remarks on the Index of Context-Free Grammars and Languages*, I&C 19(3): 216–223 | 文法 index / derivation dimension 与受限分支阶数同源（A/B），但不直接刻画全定义树自动机的离线单标记通信摘要与 $R_{\mathrm{pair}}$ 最小见证 |
-| 半无界电路 $\mathrm{SAC}^c$ 与 $\mathrm{LOGCFL}$ | Ruzzo (1980), *Tree-size Bounded Alternation*, JCSS 21(2): 218–235；Venkateswaran (1991), *Properties that Characterize LOGCFL*, JCSS 43(2): 380–404；Borodin, Cook, Dymond, Ruzzo & Tompa (1989) | 定义 $\mathrm{LOGCFL}=\mathrm{SAC}^1$ 并证其对补封闭（A/B），直接支撑 `05i` §5.1 的 $k=O(\log^c n)$ 插值下界与开放问题 Q3.1 |
+| 半无界电路 $\mathrm{SAC}^c$ 与 $\mathrm{LOGCFL}$ | Ruzzo (1980), *Tree-size Bounded Alternation*, JCSS 21(2): 218–235；Venkateswaran (1991), *Properties that Characterize LOGCFL*, JCSS 43(2): 380–404；Borodin, Cook, Dymond, Ruzzo & Tompa (1989) | 定义 $\mathrm{LOGCFL}=\mathrm{SAC}^1$ 并证 $\mathrm{SAC}^k = \mathrm{NAuxPDA}(\log n, 2^{O(\log^k n)})$ 及补封闭（A/B），支撑 `05i` §5.1 与 `05k` §3 的 $\mathrm{SAC}^2$ 上界及 `NAuxPDA` 准多项式时间分析 |
+| **线性 TGD 与对数 `skinny depth`（第四阶段重点审查）** | **Bienvenu, Kikot, Kontchakov, Ryzhikov & Zakharyaschev (DL 2017)**, *Optimal Nonrecursive Datalog Rewritings of Linear TGDs and Bounded (Hyper)Tree-Width Queries*, CEUR-WS Vol-1879/paper64.pdf；完整证明版 **arXiv:1702.03358v2**（PODS 2017 扩展版，pp. 1–51）；以及 JACM 2018 姊妹篇 | 定理 1（有界宽度线性 NDL ∈ `NL`）、定理 2（有界宽度 + 对数 `skinny depth` ∈ `LOGCFL`）、引理 5（Huffman 编码转 skinny NDL）（A/B）；已完整通读并逐问核验于 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §4：**不能**直接迁移至 `R9_tree(1, O(log n))`（重现其第 5 页右图指数权重菱形梯子，`sd = Θ(log² n)`，且受 `NC²`-hardness 阻挡） |
+| 平行电路分层与 `NC` 包含链 | Sudborough (1978), JACM 25(3): 405–414；Vollmer (1999), *Introduction to Circuit Complexity* | $\mathrm{NL} \subseteq \mathrm{LOGCFL} = \mathrm{SAC}^1 \subseteq \mathrm{AC}^1 \subseteq \mathrm{NC}^2 \subseteq \mathrm{SAC}^2 \subseteq \mathrm{P}$ 及 `NAuxPDA` 时间-深度对应（A），构成 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) 定理 3.2 条件反驳的基础 |
+| 催化空间树求值 | Cook & Mertz (STOC 2024), *Tree Evaluation is in Space $O(\log n \cdot \log \log n)$* | 对定高显式单树的黑盒函数求值有效（A），但 `05k` §5 指出 `R9` 分层为带剧烈扇出与重用的自适应 `STCON` DAG，无法直接套用（否则坍缩 `NC²` 至 `NL`） |
 
 ## 2　三阶段逐项原创性与覆盖边界总表
 
@@ -42,6 +45,9 @@
 | 无序对正反序剪枝得 $R_{\mathrm{pair}}$ 最小见证 $\mathrm{HS}\le \binom{s+1}{2}-1$、$R_{\mathrm{mark}}\le \binom{s+1}{2}$、模板 $\le \binom{s+1}{2}+1$ | [05j](05j_pair_witness.md) §1、[PairWitness](proofs/PairWitness.lean) | **B/C** | 标准路径剪枝为 A/B；显式利用交换 $(p,q)\leftrightarrow(q,p)$ 对称性把上界从 $s^2-1$ 压至 $s(s+1)/2-1$ 并机械化至 `template_hs_upper_bound`（区分脊柱打标与旁枝打标）属扎实细化 |
 | 互素周期同步自动机 $A_{m,n}$（全状态 $\le 5$ 节点可达）与 $K(s)=\Theta(s^2)$、$W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$（L1–L6） | [05j](05j_pair_witness.md) §2–§3、[CoprimePeriod](proofs/CoprimePeriod.lean) | **C/D** | 中国剩余定理/互素周期为 A；在全状态 $\le 5$ 节点显式可达且消去双向捷径前提下，同时精确给出 $\mathrm{HS}\le mn$ 至多 4 张答案表、`HS=mn+1` 线性 `INDEX` 编码（严格分离固定 $A_{m,n}$ 与 $2^{\Theta(s^2)}$ 模板常数）及 $s^2/4-O(s)\le K(s)\le s^2/2+O(s)$，本次检索未见同一覆盖 |
 | `Strahler.lean`、`PairWitness.lean`、`CoprimePeriod.lean`、`SacMagma.lean` 独立机械化 | [proofs/](proofs/Strahler.lean) | **B/C** | 共 50 条无 `sorryAx` 核心定理（仅 Lean 4.19.0 + `Std`），涵盖 HS 基础、稳定化、分层等价、无序对剪枝、$A_{m,n}$ 之 L1–L5 及修复后的 `SAC→GEN` 单值原群等价与 HS 界 |
+| 受限分支阶数最小共同见证规模 $W(s, k)$ 的精确 Pascal 上下界与 `CoprimePascal(m,n,k)` | [05l](05l_bounded_witness.md) §1–§4、[BoundedWitness](proofs/BoundedWitness.lean) | **C/D** | 组合叶数 Pascal 界本身属经典计数（A/B）；保 `HS` 无序对剪枝 + 互素周期 Pascal 自动机族精确匹配上下界（固定 $k$ 达 $\Theta_k(s^{2k})$、$k=\lfloor c\log_2 s\rfloor$ 达 $\log_2 W = (2c \pm o(1))\log_2^2 s$ 且首项常数 $2c$ 紧匹配）与 $W_{\mathrm{DAG}}(s,k)\le s^2(k+1)$ 压缩分离，本次检索未见同一覆盖 |
+| 无界扇入 `AC^c` 左梳原群、分层守卫图 `STCON` 原群、无栈 DFS 切片及 `NC^{c+1}`-hardness / `LOGCFL` 条件反驳 | [05k](05k_logcfl_boundary.md) §2–§3、[LayeredMagma](proofs/LayeredMagma.lean) | **C/D** | 左梳/DFS 模拟为标准技巧（B）；利用 Strahler 阶数对无界扇入 `AND` 与 `d₀ = β log N` 切片 `STCON` 图均仅 `+1` 的特性，在全状态 `≤5` 节点见证下证明普通语言 $\mathrm{R9}_{\mathrm{tree}}(1, \lfloor\gamma\log_2 n\rfloor)$ 对任意固定 $\gamma>0$ 均为 `NC²`-hard 且 `NL-Depth(O(log n))`-complete（从而 `∈ LOGCFL ⟹ NC² = LOGCFL`），未见现成同一定理 |
+| Bienvenu et al. (2017) 完整正文逐问审查与 `Π^{sq}_{A,k}` 的 `skinny depth = Θ(k log s)` 分析 | [05k](05k_logcfl_boundary.md) §4 | **B** | 基于 Bienvenu et al. (2017) 原文 `paper64.pdf` 与 `arXiv:1702.03358v2` 的严格迁移性审查与反例/嵌入核验 |
 
 ## 3　查新盲区与后续排重清单
 

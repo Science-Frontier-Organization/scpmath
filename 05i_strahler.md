@@ -139,8 +139,8 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 |---|---|---|---|
 | $k = 0$ | $O(1)$ 摘要空间 | — | 仅叶骨架（H1） |
 | 固定常数 $k \ge 1$ | $\mathrm{NL}$ | $\mathrm{NL}$-complete（$\le 3$ 节点见证） | H2 + H4 |
-| $k = O(\log n)$ | $\mathrm{NSPACE}[O(\log^2 n)] \cap \mathrm{P}$ | $\mathrm{LOGCFL}$-hard（$\mathrm{SAC}^1$） | $\in \mathrm{LOGCFL}$？**开放** |
-| $k = O(\log^c n)$ | $\mathrm{NSPACE}[O(\log^{c+1} n)] \cap \mathrm{P}$ | $\mathrm{SAC}^c$-hard | 介于 $\mathrm{NL}$ 与 $\mathrm{P}$ 之间的精细阶梯 |
+| $k = O(\log n)$ | $\mathrm{SAC}^2 \cap \mathrm{NSPACE}[O(\log^2 n)] \cap \mathrm{DSPACE}[O(\log^3 n)] \cap \mathrm{P}$ | $\mathrm{NC}^2$-hard（$\le 5$ 节点见证；且 $\mathsf{NL}\text{-}\mathsf{Depth}(O(\log n))$-complete） | **阶段四升级**：原 `SAC^1`-hard 已升为 $\mathrm{NC}^2$-hard，详见 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) |
+| $k = O(\log^c n)$ | $\mathrm{SAC}^{c+1} \cap \mathrm{NSPACE}[O(\log^{c+1} n)] \cap \mathrm{DSPACE}[O(\log^{c+2} n)] \cap \mathrm{P}$ | $\mathrm{NC}^{c+1}$-hard（$\mathsf{NL}\text{-}\mathsf{Depth}(O(\log^c n))$-complete） | **阶段四升级**：见 [05k_logcfl_boundary.md](05k_logcfl_boundary.md) §2–§3 |
 | 可变 $k$（一元或二进制） | $\mathrm{P}$ | $\mathrm{P}$-complete（$\le 5$ 节点见证） | H3 + H4（借助 `05j` 的 $O(s^2)$ 安全截断） |
 
 **严格单值 `GEN` 编码与 `SAC^c`-hardness 完整证明（已修复并经 Lean 形式化）**：
@@ -185,7 +185,7 @@ $$R_k(A) = \bigcup_{h=0}^k E_h(A).$$
 
 ## 6　主要风险、未闭合缺口与开放命题
 
-1. **Q3.1（$\mathrm{R9}_{\mathrm{tree}}(1, O(\log n))$ 是否属 $\mathrm{LOGCFL}$）**：当前仅证得 $\mathrm{SAC}^1$-hard 与 $\in \mathrm{NSPACE}[O(\log^2 n)] \cap \mathrm{P}$；因 8 轨模板存在性涉及递归一维可达与补判定（$\mathrm{coNSPACE}$），而 $\mathrm{LOGCFL}$ 对补封闭（Borodin–Cook–Dymond–Ruzzo–Tompa 1989），尚待核验是否可用半无界电路直接模拟 `R_k` 分层。
+1. **Q3.1（$\mathrm{R9}_{\mathrm{tree}}(1, O(\log n))$ 是否属 $\mathrm{LOGCFL}$）**：**已在第四阶段推进**（详见 [05k_logcfl_boundary.md](05k_logcfl_boundary.md)）：已证明对任意固定 $\gamma > 0$，普通语言 $\mathrm{R9}_{\mathrm{tree}}(1, \lfloor \gamma \log_2 n \rfloor)$ 甚至为 **$\mathrm{NC}^2$-hard**（且 $\mathsf{NL}\text{-}\mathsf{Depth}(O(\log n))$-complete），故属 $\mathrm{LOGCFL}$ 将推出 $\mathrm{NC}^2 = \mathrm{AC}^1 = \mathrm{LOGCFL} = \mathrm{SAC}^1$（条件性反驳）。其上界亦已精确收紧至 $\mathrm{SAC}^2 \cap \mathrm{NSPACE}[O(\log^2 n)] \cap \mathrm{DSPACE}[O(\log^3 n)] \cap \mathrm{P}$。
 2. **Q3.2（`05i` 定理 3.1 的完整 Lean 机械化）**：`Strahler.lean` 已核验 `repeatCtxHS_stabilize`、`monotone_const_subinterval` 与分层关系等价，但完整的 Ramsey 提取与通信下界仍为纸面证明。
 3. **Q3.3（多标记 $d \ge 2$ 之分支阶数分层）**：`05g` 已将固定 $d \ge 2$ 之二分性降级为猜想，其在 HS 受限下的分层行为亦未闭合。
 

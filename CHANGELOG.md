@@ -2,6 +2,14 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-22　R9 第四阶段　`LOGCFL` 边界、`NC²`-hardness、$W(s, k)$ 紧界与 Bienvenu 等 (2017) 对照
+
+- **困难性升级与 `LOGCFL` 条件反驳**（[05k_logcfl_boundary.md](05k_logcfl_boundary.md)）：将第三阶段 `SAC^c`-hardness 提升至无界扇入 `AC^c`-hardness（左梳 `AND` 仅令 `HS` 加 `+1`），并进一步通过 `FL` 严格分层 + 深度 `d₀ = ⌈β log₂ N⌉` 无栈有限 DFS 切片图 + 分层守卫图（`STCON`）原群证明：对**任意固定常数 $\gamma > 0$**，普通语言 $\mathrm{R9}_{\mathrm{tree}}(1, \lfloor \gamma \log_2 n \rfloor)$ 均为 **$\mathrm{NC}^2$-hard**（保留 $\le 5$ 节点全状态显式见证），且精确刻画为 $\mathsf{NL}\text{-}\mathsf{Depth}(O(\log n))$-complete，夹在 $\mathrm{NC}^2 \subseteq \mathsf{NL}\text{-}\mathsf{Depth}(O(\log n)) \subseteq \mathrm{SAC}^2 \cap \mathrm{NSPACE}[O(\log^2 n)] \cap \mathrm{DSPACE}[O(\log^3 n)] \cap \mathrm{P}$ 之间；故若属 `LOGCFL` 则推出 $\mathrm{NC}^2 = \mathrm{AC}^1 = \mathrm{LOGCFL} = \mathrm{SAC}^1$。
+- **Bienvenu et al. (2017) 完整正文逐问审查**（[05k_logcfl_boundary.md](05k_logcfl_boundary.md) §4）：核验 `Vol-1879/paper64.pdf` 及完整证明版 `arXiv:1702.03358v2` 的定理 1、定理 2、引理 4/5（Huffman 编码）与 `logarithmic skinny depth`；给出固定 $k$ 线性化与一般 $k$ 重复平方 $\Pi_{A,k}^{\mathrm{sq}}$（宽度 `6`、`sd = Θ(k log s)`、在 $k = \Theta(\log n)$ 处重现第 5 页右图指数权重梯子得 `sd = Θ(log² n)`）的精确映射，并逐条回答五项迁移性与原创性问题。
+- **$W(s, k)$ 精确 Pascal 双侧紧界与压缩分离**（[05l_bounded_witness.md](05l_bounded_witness.md)）：建立保 `HS` 无序对剪枝上界 $W(s, k) \le 2 \sum_{j=0}^{k} \binom{s(s+1)/2-1}{j} - 1$ 与 `CoprimePascal(m, n, k)` 匹配下界（`pascalTree(mn-1, k)` 精确打满），确立固定 $k \ge 1$ 时 $W(s, k) = \Theta_k(s^{2k})$、$k = \lfloor c \log_2 s \rfloor$ 时 $\log_2 W(s, k) = (2c \pm o(1)) \log_2^2 s$（首项常数 $2c$ 紧匹配）；同时证明共享骨架 DAG 见证仅需 $\le s^2(k+1)$ 节点，严格区分显式树 / 压缩 DAG / 带标注 `L` 验证 / 无标注 `P`-complete 求值 / 构造与 `NAuxPDA` 无法使用工作带随机查询的机理。
+- 新增两份无 mathlib Lean 4.19.0（仅 `Std`）形式化文件：[proofs/BoundedWitness.lean](proofs/BoundedWitness.lean)（13 条定理）与 [proofs/LayeredMagma.lean](proofs/LayeredMagma.lean)（12 条定理），零错误、零警告、零 `sorryAx`；新增独立 Python 验证模块 [src/bounded_witness.py](src/bounded_witness.py) 与 [data/bounded_witness.json](data/bounded_witness.json)（注册入 [run.py](run.py)），涵盖 `CoprimePascal` 精确 DP、7 边界 + 60 随机 `AC` 电路、`depth4_d0_2`/非平凡 `depth6_d0_3`（实测 `max_out_hs = 3 < 6`）+ 40 随机 `NC²` 切片电路、Bienvenu `skinny depth` 实算及 20 台随机 3/4 状态机共享 DAG 检验。
+- 同步更新 [05i_strahler.md](05i_strahler.md)、[09f_r9_complexity.md](09f_r9_complexity.md)、[README.md](README.md)、[FINAL_REPORT.md](FINAL_REPORT.md)、[RESEARCH_HANDOFF.md](RESEARCH_HANDOFF.md)、[18_provenance.md](18_provenance.md) 与 [SHA256SUMS](SHA256SUMS)。全量重跑基线 6 组、全部 69 个 Python 主实验模块及全部 19 份 Lean 4.19.0 文件。本阶段仍属 AI 辅助研究记录，无外部同行审定，未宣称解决一般 `P vs NL`。
+
 ## 2026-12-21　R9 第三阶段修复　SAC→GEN 单值原群编码修复、SacMagma.lean 与扩审回归
 
 - 修复提交 `4aa960d` 中被独立审查检出的 [src/strahler.py](src/strahler.py) `check_sac_magma()` 验证漏洞：初版用 `op[('x0','x1')]='o1_1'` 编码 OR 门（实为 AND 语义，全真输入掩盖缺陷）；在 `B = {'x0'}` 下复现反例（原电路输出 `1`，旧闭包仅为 `['bot', 'x0']` 不含 `top`），并永久写入回归测试 `buggy_counterexample`。

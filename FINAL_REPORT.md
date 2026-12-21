@@ -1,6 +1,6 @@
 # 阶段总报告　过去的作用与修订成本
 
-**2026-12-21 第三阶段修复归档版（修复 `4aa960d` 之 `check_sac_magma` 漏洞并补齐 `SacMagma.lean`）**　[交接单](RESEARCH_HANDOFF.md) · [逐项复核](01_review.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性与 Lean](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [R9 查新](09f_r9_complexity.md) · [九问重审](11b_reappraisal.md) · [来源与证据边界](18_provenance.md)
+**2026-12-22 第四阶段归档版（`LOGCFL` 边界、`NC²`-hardness、$W(s,k)$ 紧界与 Bienvenu 等 2017 对照审查）**　[交接单](RESEARCH_HANDOFF.md) · [逐项复核](01_review.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性与 Lean](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [LOGCFL 边界与 NC²](05k_logcfl_boundary.md) · [W(s,k) 与压缩](05l_bounded_witness.md) · [R9 查新](09f_r9_complexity.md) · [九问重审](11b_reappraisal.md) · [来源与证据边界](18_provenance.md)
 
 **结论。** 一段历史在一个完整实验族中都无法被辨认，换到只动两个位置的新实验，仍可能必须保留线性位才能逐问回答。反过来，保留所有已经生产的证据，也可能无法回答当时未曾开放的机会会产生什么。前一个问题计量编码，后一个问题还要计量谁能观察、能否重开、重开后是否仍是同一目标。
 
@@ -27,16 +27,16 @@ s 为状态数，E 为显式边数，L 为输入表示长度。下表为字操�
 
 C10 核对 4,816 个局部成本、308 个整体判定。C11 的 296 台机、32,294 份关系与逐锚搜索相符。另核对 560 次搜索。920 组合成解码有 5,707 个局部位置仍不唯一，8,620 个要求的乘积都唯一。[Hybrid](proofs/Hybrid.lean)证明给定降秩与局部修补条件的整体替换，不涵盖分解森林、误差和路径构造。
 
-### 2026-12-21 追加阶段：R9 与 P vs NL（第一至三阶段归档）
+### 2026-12-21–2026-12-22 追加阶段：R9 与 P vs NL（第一至四阶段归档）
 
-三阶段研究未解决一般 `≤_m^L` 下的 `P vs NL`。按四级证据边界分别列示如下：
+四阶段研究未解决一般 `≤_m^L` 下的 `P vs NL`（亦未无条件分离 `NC²` 与 `LOGCFL`）。按四级证据边界分别列示如下：
 
 | 证据级别 | 结论范围 | 主要定位 |
 |---|---|---|
-| **Lean 4.19.0 形式化验证**（仅 `Std`，零 `sorryAx`） | 第二阶段 27 条定理（`R_pair` 不动点、4/2 轨坍缩、贪心簇计数与反例、候选 `GEN` 引理 A–D 与 `A'` 不动点分离）；第三阶段及修复 **50 条新定理**（`Strahler`/`PairWitness`/`CoprimePeriod` 共 41 条 + 修复新增 `SacMagma` 9 条，覆盖 `SAC→GEN` 单值原群可靠性、完备性、精确 HS 界、抬升/脊柱界及 `4aa960d` 反例核验） | [TreePair](proofs/TreePair.lean)、[TreeGen](proofs/TreeGen.lean)、[TreeIndex](proofs/TreeIndex.lean)、[Strahler](proofs/Strahler.lean)、[PairWitness](proofs/PairWitness.lean)、[CoprimePeriod](proofs/CoprimePeriod.lean)、[SacMagma](proofs/SacMagma.lean) |
-| **人工纸笔证明**（未获外部同行审定） | `05g` 定理 1–5；`05h` 引理 C/E 与定理 F；`05i` 分层 $O((k+1)\log n)$ 空间上界、$\kappa=\kappa_{\mathrm{template}}$ 二分、H1–H4（含固定 $k\ge 1$ 下 $\le 3$ 节点见证 `STCON` 归约及二进制 $k$ 安全截断）、$k=O(\log^c n)$ 之 $\mathrm{SAC}^c$-hardness 与 DAG/TSLP 构造/验证/求值三分；`05j` 引理 L6（$s^2/4-O(s)\le K(s)\le s^2/2+O(s)$ 与 $W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$） | [05g](05g_p_vs_nl.md)、[05h](05h_tree_pair.md)、[05i](05i_strahler.md)、[05j](05j_pair_witness.md) |
-| **离线 Python 复算** | `src/strahler.py`（修复增强版）核验 $(2,3)\text{–}(6,7)$ 互素族、`A_{2,3}` 65 种低阶骨架全枚举、混合 $\mathrm{HS}=6$ 极值 4 表、10,200 次稳定化、500 次鸽巢 + 16 组紧性反例、锐例 `tight3`（`5`）、100 台随机 3/4 状态机、`4aa960d` 反例回归、四输入电路全 16 赋值、8 个边界电路、80 个随机 DAG 电路（640 运行 / 10,168 逐门核验）及 `STCON→A_G` 正否例 | [strahler.py](src/strahler.py)、[strahler.json](data/strahler.json) |
-| **开放猜想与剩余缺口** | 一般 `P vs NL`；$\mathrm{R9}_{\mathrm{tree}}(1, O(\log n))\in\mathrm{LOGCFL}$？；$K(s)/s^2$ 之 $1/4$ vs $1/2$ 常数缺口；固定 $d\ge 2$ 之 `R9_tree(d)` 与分支分层；部分域/二进制 $d$；树版 C11；无序 `FO(TC_k)` 元数下界；`R6_det` 张量-和乐坍缩；C9 `ρ`；C12 自举 | [05g](05g_p_vs_nl.md) §5/§7、[05i](05i_strahler.md) §6、[05j](05j_pair_witness.md) §3 |
+| **Lean 4.19.0 形式化验证**（仅 `Std`，零 `sorryAx`） | 第二阶段 27 条定理（`TreePair`/`TreeGen`/`TreeIndex`）；第三阶段及修复 50 条定理（`Strahler`/`PairWitness`/`CoprimePeriod`/`SacMagma`）；**第四阶段 25 条新定理**（`BoundedWitness` 13 条：`pascalTree`、保 `HS` 无序对剪枝、`CoprimePascal` 下界与精确达标；`LayeredMagma` 12 条：`AC^c` 左梳原群、分层守卫图原群、无栈有限 DFS 切片等价与唯一输出；总计 **102 条** R9 新增定理） | [TreePair](proofs/TreePair.lean)、[TreeGen](proofs/TreeGen.lean)、[TreeIndex](proofs/TreeIndex.lean)、[Strahler](proofs/Strahler.lean)、[PairWitness](proofs/PairWitness.lean)、[CoprimePeriod](proofs/CoprimePeriod.lean)、[SacMagma](proofs/SacMagma.lean)、[BoundedWitness](proofs/BoundedWitness.lean)、[LayeredMagma](proofs/LayeredMagma.lean) |
+| **人工纸笔证明**（未获外部同行审定） | `05g` 定理 1–5；`05h` 引理 C/E 与定理 F；`05i` H1–H4 与 $\kappa=\kappa_{\mathrm{template}}$；`05j` 引理 L6（$K(s)=\Theta(s^2)$、$W_{\mathrm{pair}}(s)=2^{\Theta(s^2)}$）；**`05k` $\mathrm{AC}^c$/$\mathrm{NC}^{c+1}$-hardness、$\mathsf{NL}\text{-}\mathsf{Depth}(O(\log n))$-completeness、$\mathrm{SAC}^2$/$\mathrm{DSPACE}[O(\log^3 n)]$ 上界、`LOGCFL` 条件反驳与 Bienvenu et al. (2017) 逐问审查；`05l` 固定 $k$ 之 $W(s,k)=\Theta_k(s^{2k})$、对数 $k$ 之 $\log_2 W=(2c\pm o(1))\log_2^2 s$ 及 DAG 压缩五口径分离** | [05g](05g_p_vs_nl.md)、[05h](05h_tree_pair.md)、[05i](05i_strahler.md)、[05j](05j_pair_witness.md)、[05k](05k_logcfl_boundary.md)、[05l](05l_bounded_witness.md) |
+| **离线 Python 复算** | `src/strahler.py`（修复增强版）及 **`src/bounded_witness.py`**：`CoprimePascal` 8 组精确 DP 与 DAG、`s=64..1024` 渐近比、`ac_magma`（7 边界 + 60 随机 DAG / 480 运行 / 5,984 检查）、`nc2_dfs_slice_magma`（`depth4_d0_2`/非平凡 `depth6_d0_3` 实测 `max_out_hs=3<6` + 40 随机电路 / 320 运行 / 1,208 检查）、`bienvenu_ndl_metrics`（$s=4\dots 64$）与 20 台随机 3/4 状态机共享 DAG | [strahler.py](src/strahler.py)、[strahler.json](data/strahler.json)、[bounded_witness.py](src/bounded_witness.py)、[bounded_witness.json](data/bounded_witness.json) |
+| **开放猜想与剩余缺口** | 一般 `P vs NL`；$\mathrm{NC}^2 \stackrel{?}{=} \mathsf{NL}\text{-}\mathsf{Depth}(O(\log n)) \stackrel{?}{=} \mathrm{SAC}^2$；中间区 $k=\Theta(\log\log n)$；$K(s)/s^2$ 之 $1/4$ vs $1/2$ 常数缺口；固定 $d\ge 2$ 之 `R9_tree(d)` 与分支分层；部分域/二进制 $d$；树版 C11；无序 `FO(TC_k)` 元数下界；`R6_det` 张量-和乐坍缩；C9 `ρ`；C12 自举 | [05g](05g_p_vs_nl.md) §5/§7、[05i](05i_strahler.md) §6、[05j](05j_pair_witness.md) §3、[05k](05k_logcfl_boundary.md) §5、[05l](05l_bounded_witness.md) §7 |
 
 ## 二　证据、预测及工程
 
@@ -64,6 +64,6 @@ C10 核对 4,816 个局部成本、308 个整体判定。C11 的 296 台机、32
 
 ## 四　封存范围
 
-68 个 Python 主实验模块（含第三阶段修复增强版 `strahler`）、17 份 Lean 4.19.0 源码（原 10 份 + 第二阶段 3 份 + 第三阶段及修复 4 份），另有基线 6 组验证与版本记录。本轮修复归档完整重跑基线验证、全部 68 个 Python 主实验模块与全部 17 份 Lean 形式化检查。数学证明、局部形式化、有限穷举、合成软件实验、待检验社会命题分别计证。程序和数据能重现数值，不能替代手写证明的外部同行审核。
+69 个 Python 主实验模块（含第三阶段修复增强版 `strahler` 与第四阶段 `bounded_witness`）、19 份 Lean 4.19.0 源码（原 10 份 + 第二阶段 3 份 + 第三阶段及修复 4 份 + 第四阶段 2 份），另有基线 6 组验证与版本记录。本轮第四阶段归档完整重跑基线验证、全部 69 个 Python 主实验模块与全部 19 份 Lean 形式化检查。数学证明、局部形式化、有限穷举、合成软件实验、待检验社会命题分别计证。程序和数据能重现数值，不能替代手写证明的外部同行审核。
 
-发布使用项目名 SCP Math。早期 Codex 研究、其他 OpenAI 会话与 2026-12-21 三阶段独立 AI 辅助研究参与了证明、对抗性复核、实现、Lean 形式化、查新和撰写；相关机构或模型提供方未作独立背书。用户提出研究目标并区分来源（见[来源记录](18_provenance.md)）。本阶段归档完成后暂停，未安排后台任务。
+发布使用项目名 SCP Math。早期 Codex 研究、其他 OpenAI 会话与 2026-12-21–2026-12-22 四阶段独立 AI 辅助研究参与了证明、对抗性复核、实现、Lean 形式化、查新和撰写；相关机构或模型提供方未作独立背书。用户提出研究目标并区分来源（见[来源记录](18_provenance.md)）。本阶段归档完成后暂停，未安排后台任务。
