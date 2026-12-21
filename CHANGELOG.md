@@ -2,6 +2,14 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-21　R9 第二阶段　同形兼容性、05g 四项修订、Lean 4.19.0 形式化与归档发布
+
+- 证明即使全状态均具有至多 5 节点的显式无标记生成树见证，`R9_tree(1)` 与 `R_pair` 成员判定在 `≤_fo` 与 `≤_m^L` 下仍保持 P 完全（引理 A–E，见 [05h_tree_pair.md](05h_tree_pair.md)）。
+- 建立反方向复杂度分解定理：承诺正确 `R_pair` 表下 `R9_tree(1)` 为 NL 完全（4 轨 `R_mark`、2 轨 `Q_sep` 与内联 8 轨脊柱搜索），而验证最小不动点 `R = R_pair(A)` 为 P 完全（即便承诺 `Φ_A(R)=R` 且全状态至多 5 节点可达）。
+- 复核并修订 [05g_p_vs_nl.md](05g_p_vs_nl.md)：修正定理 2 贪心簇划分计数错误（重置为 1 在 `k=3, N=7` 给出 3 标记 `> N/k`，改为重置为 0 得 `|B| ≤ 3N/k`、每簇 `≤ k-1`、簇总数 `≤ 6N/k`）；补全活跃簇路径引理 `a(u)+2 ≤ 4·2^{L(u)}`；将固定 `d ≥ 2` 的二分性与 P 上界明确降级为猜想；修正定理 5 及路线 D 中关于相对化、自然证明与代数化适用边界的表述；收紧定理 2(4) 有序/无序二元字母表与定理 4(1) 共同前后文表述。
+- 新增三份独立 Lean 4.19.0（仅 `Std`）形式化文件：[proofs/TreePair.lean](proofs/TreePair.lean)、[proofs/TreeGen.lean](proofs/TreeGen.lean)、[proofs/TreeIndex.lean](proofs/TreeIndex.lean)（共 27 条核心定理通过 `#print axioms` 检查，无 `sorryAx`）。
+- 新增两阶段统一查新台账 [09f_r9_complexity.md](09f_r9_complexity.md)，同步更新 [FINAL_REPORT.md](FINAL_REPORT.md)、[RESEARCH_HANDOFF.md](RESEARCH_HANDOFF.md)、[README.md](README.md)、[18_provenance.md](18_provenance.md)、[09_prior_art.md](09_prior_art.md) 与 [SHA256SUMS](SHA256SUMS)。重跑基线 6 组、全部 67 个 Python 主实验模块及全部 13 份 Lean 4.19.0 文件验证。本阶段成果包含 AI 辅助推导与形式化（尚无外部同行审定），归档后暂停，暂不开始第三阶段研究。
+
 ## 2026-12-21　R9 与 P vs NL　独立复核、树历史相变与精确零误差降阶
 
 - 逐项独立复核 C5、C10、C11 的 NL 完全性证明，并加强为固定二元字母表下与 STCON 的一阶等价（`R9 ≡_fo STCON`）。

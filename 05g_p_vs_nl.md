@@ -1,6 +1,6 @@
 # 独立数学研究报告：R9 与 $\mathrm{P}$ vs $\mathrm{NL}$
 
-**2026-12-21 独立后续研究。** 证据边界：**纯文字数学证明与独立复核，尚未补充对应的 Python 实验与 Lean 形式化代码。**
+**2026-12-21 两阶段归档版（未获外部同行审定）。** 证据边界：定理 1、3、4、5 及定理 2 的复杂度归约与 Ramsey 组装仍为纯文字数学证明；定理 2 中“重置为 0 的贪心簇计数上界”“重置为 1 反例（$k=3, N=7$）”与“活跃簇路径不等式”已在 Lean 4.19.0（[TreePair.lean](proofs/TreePair.lean)）中独立机械核验。关于固定 $d\ge 2$ 的二分性与 $\mathrm{P}$ 上界已在本轮修订中降级为猜想。第二阶段同形兼容性 $R_{\mathrm{pair}}$、常数规模可达性下的 $\mathrm{P}$ 完全性与复杂度分解见 [05h_tree_pair.md](05h_tree_pair.md)，统一查新与原创性评估见 [09f_r9_complexity.md](09f_r9_complexity.md)。
 
 **研究对象**：`Science-Frontier-Organization/scpmath`（本地快照 `d38fe60`，核心文件 [FINAL_REPORT.md](FINAL_REPORT.md)、[RESEARCH_HANDOFF.md](RESEARCH_HANDOFF.md)、[05_local_codes.md](05_local_codes.md) 至 [05f_unfinished.md](05f_unfinished.md)、[04_information.md](04_information.md)、[06_graphs.md](06_graphs.md)、[07_spectrum.md](07_spectrum.md)、[09_prior_art.md](09_prior_art.md)、[14_openai_math.md](14_openai_math.md) 及 Lean 源码 [Local.lean](proofs/Local.lean)、[Transport.lean](proofs/Transport.lean)、[Hybrid.lean](proofs/Hybrid.lean)）。
 
@@ -11,12 +11,12 @@
 1. **原有 $\mathrm{NL}$ 完全性证明核验通过且可加强**：经逐行对抗性复核，仓库中 R9 的三类核心显式判定问题——稀疏标记预算 $\mathrm{R9}_{\mathrm{sparse}}$（C5/C10）、多项式候选查询 $\mathrm{R9}_{\mathrm{poly}}$（C5/C10）、全定义稠密随机单向成本 $\mathrm{R9}_{\mathrm{dense}}$（C11）——的 $\mathrm{NL}$ 完全性均严格成立，未发现逻辑漏洞；进一步可加强为与有向可达性 $\mathrm{STCON}$ 在**一阶归约 $\le_{\mathrm{fo}}$（甚至固定二元字母表）下相互等价**（定理 1）。
 2. **关于 $\mathrm{R9}$ 是否 $\mathrm{P}$-complete 的精确逻辑状态**：在确定性对数空间多对一归约 $\le_m^L$ 下，因 $\mathrm{R9}$ 为 $\mathrm{NL}$-complete 且 $\mathrm{NL}$ 对 $\le_m^L$ 封闭，故
    $$\mathrm{R9}\text{ 是 }\mathrm{P}\text{-complete} \iff \mathrm{P} = \mathrm{NL}, \qquad \mathrm{R9}\text{ 不是 }\mathrm{P}\text{-complete} \iff \mathrm{P} \neq \mathrm{NL}.$$
-   本次研究**未解决一般 $\le_m^L$ 下的 $\mathrm{P}$ vs $\mathrm{NL}$**，且严格证明 $\mathrm{R9}_{\mathrm{word}}$ 本身作为单个问题相对 $\mathrm{STCON}$ 并不绕开相对化、代数化与自然证明障碍。
+   本次研究**未解决一般 $\le_m^L$ 下的 $\mathrm{P}$ vs $\mathrm{NL}$**。需严格区分等价重述与障碍继承：虽然 $\mathrm{R9}_{\mathrm{word}}\equiv_{\mathrm{fo}}\mathrm{STCON}$ 表明一般 $\le_m^L$ 下的非 $\mathrm{P}$-完全性证明即证明 $\mathrm{P}\neq\mathrm{NL}$，但仅凭一阶等价并**不**自动证明所有经典障碍（尤其非一致自然证明与特定预言机模型下的代数化）直接封锁一致 $\mathrm{P}\neq\mathrm{NL}$；具体适用边界见第 4 节路线 D。
 3. **实质性新结果**：我们刻画了 R9 演化中“从指数幺半群坍缩至 $\mathrm{NL}$”的精确代数机制，并证明了四组独立新定理：
    - **定理 2（精确 $\mathrm{NL}\to\mathrm{P}$ 相变：树历史 $\mathrm{R9}_{\mathrm{tree}}$ 的二分性与 $\mathrm{P}$-完全性）**：将 R9 从线性词历史推广为二叉树历史（显式全定义确定性自底向上二叉树自动机，固定预算 $d=1$），证明其线性摘要空间仍等价于单洞上下文脊柱模板，但判定复杂度精确跃升为 **$\mathrm{P}$-complete**（在 $\le_m^L$ 与 $\le_{\mathrm{fo}}$ 下）。这把 $\mathrm{P}$ vs $\mathrm{NL}$ 精确压缩为同一 8 轨脊柱搜索前置状态生成的一元结合幺半群与二元非结合原群（magma）之差：$\mathrm{R9}_{\mathrm{tree}}(1) \le_m^L \mathrm{R9}_{\mathrm{word}}(1) \iff \mathrm{P} = \mathrm{NL}$。
    - **定理 3（精确零误差 $\mathrm{R6}_{\mathrm{det,const}}$ 的指数级降阶与 $\mathrm{NL}$ 完全性）**：针对 [04_information.md](04_information.md) 中用 $2^{O(s^2)}$ 确定化判定的 R6 三分之 $O(1)$ vs $\Omega(\log N)$ 边界，证明其等价于一个 **9 轨锚点可达性条件**，从而是 **$\mathrm{NL}$-complete**。
    - **定理 4（精确零误差线性边界 $\mathrm{R6}_{\mathrm{det}}$ 的 $\mathrm{PSPACE}$ 上界与 Rees 和乐障碍）**：将 [04_information.md](04_information.md) 中双确定化（$2^{2^{O(s^2)}}$）的精确零误差线性判定降至 **$\mathrm{PSPACE}$**，等价刻画为 $Q^2$ 上 4 字母配对关系 NFA 对 $\{00,01,10,11\}^*\setminus\{00,11\}^*$ 的接受性，并识别出阻碍其直接坍缩为 12 轨 $\mathrm{NL}$ 的极小理想 $K(\mathcal{S})$ Rees 矩阵和乐（holonomy）障碍。
-   - **定理 5（两个受限模型下 $\mathrm{R9}_{\mathrm{word}}$ 非 $\mathrm{P}$-complete 的无条件证明）**：证明 $\mathrm{Template}_{\mathrm{R9}}$ 在单调 $\mathrm{NC}$ 归约下无条件非 $\mathrm{P}$-complete（$\mathrm{mNL}\subseteq \mathrm{mNC}^2$ vs Raz–McKenzie 的 $\mathrm{mP}$ 下界），且在无序有限结构的 $\mathrm{FO}(\mathrm{TC}+\mathrm{C})$ 归约下无条件不能接受来自 $\mathrm{R9}_{\mathrm{tree}}(1)$ 或 $\mathrm{GEN}$ 的归约（通过定长纤维子集匹配原群归约与 Etessami–Immerman 的有界度树同构下界）。
+   - **定理 5（两个受限模型下 $\mathrm{R9}_{\mathrm{word}}$ 非 $\mathrm{P}$-complete 的无条件证明）**：证明全定义语法 10 轨模板谓词 $\mathrm{Template}_{\mathrm{R9}}$ 在单调 $\mathrm{NC}$ 归约下无条件非 $\mathrm{P}$-complete（$\mathrm{mNL}\subseteq \mathrm{mNC}^2$ vs Raz–McKenzie 的 $\mathrm{mP}$ 下界），且在无序有限结构的 $\mathrm{FO}(\mathrm{TC}+\mathrm{C})$ 归约下无条件不能接受来自 $\mathrm{R9}_{\mathrm{tree}}(1)$ 或 $\mathrm{GEN}$ 的归约（通过定长纤维子集匹配原群归约与 Etessami–Immerman 的有界度树同构下界）。
 
 ---
 
@@ -70,20 +70,28 @@
 $$T(b) = C_{\mathrm{top}}\big[W_{b_m}[\cdots W_{b_2}[W_{b_1}[T_{\mathrm{bot}}]]\cdots]\big].$$
 全部 $2^m$ 棵树共有同一骨架，节点总数 $c_1+c_2+cm=O(m)$。查询 $q^{(j)}$ 仅在第 $j$ 层块放 $Z$、其余放 $\cdot$。由自环与读出条件，根输出精确依赖于 $b_j$ 且两值相异。由单向 INDEX 的标准二元熵界，$B_\varepsilon^\le(N)\ge m(1-h_2(\varepsilon))=\Omega(N)$；直接存储整棵历史树给出 $O(N)$ 上界。
 
-**(2) 必要性（(ii) $\implies$ (i)）**：设 $B_\le(N)=\Theta(N)$，故存在常数 $\epsilon>0$ 与无穷多棵二叉树骨架 $S_N$（$|S_N|=N\to\infty$），使得在 $S_N$ 上存在至少 $2^{\epsilon N}$ 张互不相同的单标记答案表 $f_x:V(S_N)\to\Gamma$。令 $|Q|=s$，取常数簇参数
-$$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\rceil + 2.$$
-- *第一步（二叉树顶树簇划分）*：对 $S_N$ 执行标准三步划分构造边界点集 $B\subseteq V(S_N)$：
-  1. 自底向上贪心累计未标记子树大小，遇 $\ge k$ 即标记该点并重置其大小为 $1$（标记数 $\le N/k$）；
-  2. 将该集合对最近公共祖先（LCA）取闭包并加入根节点（按 DFS 先序相邻 LCA 计数，点数至多翻倍加一，故 $\le 2N/k+1$）；
-  3. 沿每条连接相邻边界点 $b_2<b_1$ 的路径自底向上扫描（计入路径点及挂接其上的非边界子树），每累计 $\ge k$ 即补标一个边界点（补标在路径内部，不产生新 LCA，补标数 $\le N/k$）。
-  最终 $|B|\le 3N/k+1$。删去 $B$ 后，剩余连通块分成两类边不交簇：0-洞簇（挂接于单个边界点之下的子树）和 1-洞簇（位于两相邻边界点 $b_2<b_1$ 之间的单洞上下文）。每个簇的大小均 $\le 2k$，簇总数 $M\le 9N/k$。
-- *第二步（固定边界轮廓与活跃簇下界）*：对每个历史 $x\in\Sigma_X^{V(S_N)}$，定义其边界轮廓 $\pi(x)$ 包含：(a) 每个边界点 $b\in B$ 的历史字母 $x(b)\in\Sigma_X$；(b) 每个 0-洞簇的无标记根状态 $q_x(C)\in Q$；(c) 每个 1-洞簇的无标记 1-洞变换 $\mu_x(C)\in Q^Q$。不同轮廓总数至多
-  $$|\Sigma_X|^{3N/k+1}\cdot (s^s)^{9N/k} \le 2^{\frac{12N}{k}(s\log_2 s + \log_2|\Sigma_X|+1)} \le 2^{\epsilon N/2}.$$
-  由鸽笼原理，存在唯一固定轮廓 $\pi^*$ 与历史子族 $\mathcal{H}\subseteq\Sigma_X^{V(S_N)}$，满足 $|\mathcal{H}|\ge 2^{\epsilon N/2}$、全部 $x\in\mathcal{H}$ 具有互异答案表 $f_x$，且共有 $\pi^*$。
-  对任意 $x\in\mathcal{H}$，任意边界点 $b\in B$ 的历史字母、两子无标记状态及外部顶上下文完全固定，故查询 `?` 落在 $B$ 上时所有 $x\in\mathcal{H}$ 输出恒同；而对每个簇 $C$，其外部环境（洞入口无标记状态与顶上下文变换）对所有 $x\in\mathcal{H}$ 完全相同，故 $f_x|_C$ 仅依赖于 $x|_C$。记活跃簇集 $\mathcal{A}=\{C: |\{f_x|_C:x\in\mathcal{H}\}|\ge 2\}$。因每簇大小 $\le 2k$，有 $2^{\epsilon N/2}\le |\mathcal{H}|\le (|\Gamma|^{2k})^{|\mathcal{A}|}$，故
-  $$|\mathcal{A}| \ge \frac{\epsilon N}{4k\log_2|\Gamma|} = \Omega(N).$$
-  对每个活跃簇 $C\in\mathcal{A}$，取 $x^{(0)},x^{(1)}\in\mathcal{H}$ 使 $C_0=x^{(0)}|_C$ 与 $C_1=x^{(1)}|_C$ 在公共外部环境下在某节点 $w_C\in C$ 放 `?` 时根输出不同，且无标记行为（$q$ 或 $\mu$）完全相同。
-- *第三步（活跃簇树路径引理）*：将每个 1-洞簇缩为边界点间的一条边，每个 0-洞簇挂为对应边界点的叶，得到最大出度 $\le 2$ 的有根簇树 $\mathcal{T}$。从根向下构造路径 $P$，每步走向包含更多活跃簇的子枝。若当前边为活跃 1-洞簇，记该步为活跃步（剩余活跃簇减 $1$）；若当前边界点两侧子枝均含至少一个活跃簇，记该步为活跃步（较大子枝仍保留至少 $\lceil m/2\rceil$ 个活跃簇）。归纳得路径 $P$ 上至少包含 $L\ge \log_2|\mathcal{A}|$ 个不交的活跃 1-洞上下文段 $D_1[\square],\dots,D_L[\square]$（其中旁枝活跃簇并入对应边界点所定义的 1-洞段，非活跃间隙并入邻段）。每段 $D_r$ 均有两个同形版本 $D_r^{(0)},D_r^{(1)}$，无标记变换严格相同 $\mu(D_r^{(0)})=\mu(D_r^{(1)})=\mu_r\in Q^Q$，且将其中一个版本替换进固定底本 $x^*\in\mathcal{H}$ 时，在对应节点 $w_r\in D_r$ 放 `?` 产生不同根输出。
+**(2) 必要性（(ii) $\implies$ (i)）**：设 $B_\le(N)=\Theta(N)$，故存在常数 $\epsilon>0$ 与无穷多棵二叉树骨架 $S_N$（取充分大的 $|S_N|=N\ge k$，$N\to\infty$），使得在 $S_N$ 上存在至少 $2^{\epsilon N}$ 张互不相同的单标记答案表 $f_x:(V(S_N)\cup\{\bot\})\to\Gamma$（包含无标记查询 $\bot$，尤其输出字母表满足 $|\Gamma|\ge 2$）。令 $|Q|=s\ge 1$，取常数簇参数
+$$k = \left\lceil \frac{12s\log_2 s + 6\log_2 |\Sigma_X| + 2}{\epsilon} \right\rceil + 2.$$
+- *第一步（二叉树顶树簇划分——重置为 0 修正版）*：注：原初稿在步骤 1 中将标记后的剩余子树大小“重置为 1”，这会导致 $k=3, N=7$ 的完美二叉树产生 $3$ 个标记，超过声称的 $N/k=7/3$（该反例已在 [TreePair.lean](proofs/TreePair.lean) `reset1_counterexample` 中机械验证；重置为 1 时上界仅能写为 $(N-1)/(k-1)$）。现改为**重置为 0**，严格重算全部常数如下（取 $N\ge k$）：
+  1. 自底向上贪心累计未标记子树大小：叶节点返回 $(m,r)=(0,1)$；内点令 $w=1+r(l)+r(r)$，若 $w\ge k$ 则将当前点加入 $B_1$ 并返回 $(m(l)+m(r)+1,0)$，否则返回 $(m(l)+m(r),w)$。由结构归纳（对一切 $k\ge 2$，已在 [TreePair.lean](proofs/TreePair.lean) `greedyMark0_bound` 中验证）得 $k\cdot m(u)+r(u)\le |T_u|$ 且 $r(u)\le k-1$。故 $|B_1|\le \lfloor N/k\rfloor$，且因 $N\ge k$ 必有 $|B_1|\ge 1$。
+  2. 将 $B_1$ 对最近公共祖先（LCA）取闭包并加入根节点得 $B_2$。非空有限集合的 LCA 闭包规模至多 $2|B_1|-1$（每个新增点对应压缩树的一个分叉内点，至多 $|B_1|-1$ 个），加入根节点后至多再增 $1$，故 $|B_2|\le 2|B_1|\le 2N/k$。
+  3. 对 $B_2$ 中每对相邻边界点 $b_2<b_1$（路径内部不含 $B_2$ 中点），沿路径自底向上扫描其内部点 $v$，将 $v$ 及其挂接的非 $B_2$ 旁枝子树视作互不相交的顶点集合 $U_{b_2,b_1}\subseteq V(S_N)\setminus B_2$；每个挂接旁枝不含 $B_1$ 点，故大小 $\le k-1$。维护累计权重 `acc` 初值 `0`，每步置 $w=\mathrm{acc}+1+|\text{旁枝}|$，若 $w\ge k$ 则将 $v$ 加入 $B_3$ 并重置 `acc := 0`，否则置 `acc := w`。每次补标消耗 $U_{b_2,b_1}$ 中至少 $k$ 个互异顶点，且不同路径的 $U_{b_2,b_1}$ 两两不相交，补标亦不产生新 LCA，故 $|B_3|\le \lfloor (N-|B_2|)/k\rfloor \le N/k$。
+  最终令 $B=B_2\cup B_3$，有 $|B|\le 3N/k$。删去 $B$ 后剩余连通块分成两类边不交簇：0-洞簇（挂接于单个边界点之下的子树）和 1-洞簇（位于相邻边界点 $b_2<b_1$ 之间的单洞上下文）。每簇均不含 $B_1$ 点且终止时累计权重 $<k$，故**每簇大小均 $\le k-1$**。因每个簇的根均是某个边界点 $b\in B$ 的互异子节点（二叉树每点至多 2 子），**簇总数 $M\le 2|B|\le 6N/k$**。
+- *第二步（固定边界轮廓与活跃簇下界）*：对每个历史 $x\in\Sigma_X^{V(S_N)}$，定义其边界轮廓 $\pi(x)$ 包含：(a) 每个边界点 $b\in B$ 的历史字母 $x(b)\in\Sigma_X$；(b) 每个 0-洞簇的无标记根状态 $q_x(C)\in Q$；(c) 每个 1-洞簇的无标记 1-洞变换 $\mu_x(C)\in Q^Q$。因 $s\le s^s$（$s\ge 1$），不同轮廓总数至多
+  $$|\Sigma_X|^{3N/k}\cdot (s^s)^{6N/k} = 2^{\frac{N}{k}(6s\log_2 s + 3\log_2|\Sigma_X|)} \le 2^{\epsilon N/2}.$$
+  由鸽笼原理，存在固定轮廓 $\pi^*$ 与历史子族 $\mathcal{H}\subseteq\Sigma_X^{V(S_N)}$，满足 $|\mathcal{H}|\ge 2^{\epsilon N/2}$、全部 $x\in\mathcal{H}$ 具有互异答案表 $f_x$，且共有 $\pi^*$。
+  对任意 $x\in\mathcal{H}$，任意边界点 $b\in B$ 的历史字母、两子无标记状态及外部顶上下文完全由 $\pi^*$ 唯一确定，故无标记根输出以及 `?` 落在 $B$ 上时的输出对所有 $x\in\mathcal{H}$ 恒同；而对每个簇 $C$，其外部环境（洞入口无标记状态与顶上下文变换）对所有 $x\in\mathcal{H}$ 完全相同，故 $f_x|_C$ 仅依赖于 $x|_C$。记活跃簇集 $\mathcal{A}=\{C: |\{f_x|_C:x\in\mathcal{H}\}|\ge 2\}$。对非活跃簇 $f_x|_C$ 在 $\mathcal{H}$ 上恒定，而每簇大小 $\le k-1$，故 $2^{\epsilon N/2}\le |\mathcal{H}|\le (|\Gamma|^{k-1})^{|\mathcal{A}|}$，从而
+  $$|\mathcal{A}| \ge \frac{\epsilon N}{2(k-1)\log_2|\Gamma|} = \Omega(N).$$
+  对每个活跃簇 $C\in\mathcal{A}$，取 $x^{(0)},x^{(1)}\in\mathcal{H}$ 与节点 $w_C\in C$ 使 $f_{x^{(0)}}(w_C)\neq f_{x^{(1)}}(w_C)$，且二者共有 $\pi^*$（故在 $C$ 上的无标记根状态或 1-洞变换严格相同）。
+- *第三步（活跃簇树路径引理——补全证明与修正界）*：以 $B$ 为顶点构造压缩边界有根树 $\mathcal{T}$：每个 $u\in B$ 有左右两个子槽 $s\in\{L,R\}$（若 $u$ 是 $S_N$ 的叶，则两槽均空）。每个非空槽 $s$ 对应一个挂接于 $u$ 下方的 0-洞簇（此时 $a_s=0$）、或一个连向 $B$-子节点 $v_s$ 的 1-洞簇（此时 $a_s=a(v_s)$）、或直接连向 $B$-子节点 $v_s$ 的空边（记 $e_s=0, a_s=a(v_s)$）。记 $e_s\in\{0,1\}$ 为槽 $s$ 上对应簇是否属于 $\mathcal{A}$，则以 $u$ 为根的子树中活跃簇总数为 $a(u)=e_L+e_R+a_L+a_R$，且 $a(\mathrm{root})=|\mathcal{A}|$。
+  固定一个底本历史 $x^*\in\mathcal{H}$。对任意 $u\in B$ 及连向 $B$-子节点 $v_s$ 的槽 $s$，定义 1-洞上下文块 $D(u,s)$ 为 $u$ 本身、槽 $s$ 上的 1-洞簇以及另一槽 $1-s$ 的整棵子树（洞 $\square$ 恰好置于 $v_s$ 处，故祖孙路径上不同节点所对应的上下文块顶点集两两严格不交）。每当存在至少一个活跃簇 $C\subseteq D(u,s)$——等价地，满足 $e_L+e_R\ge 1$ **或** $a_{1-s}\ge 1$——即称 $(u,s)$ 为一个**活跃 1-洞上下文段**：取 $C\in\mathcal{A}$ 及其证人 $(x^{(0)},x^{(1)},w_C)$，仅将 $x^*|_C$ 替换为 $x^{(0)}|_C$ 或 $x^{(1)}|_C$ 得 $\tilde{x}^{(0)},\tilde{x}^{(1)}$，由于 $x^{(0)},x^{(1)},x^*$ 同属 $\pi^*$，替换后仍保持 $\pi^*$ 与全部外部环境不变，故截取 $D_r^{(b)}=\tilde{x}^{(b)}|_{D(u,s)}$（$b\in\{0,1\}$）必满足 $\mu(D_r^{(0)})=\mu(D_r^{(1)})=\mu(x^*|_{D(u,s)})$，且在 $x^*$ 中把 $D(u,s)$ 替换为 $D_r^{(0)}$ 与 $D_r^{(1)}$ 并在 $w_C$ 放 `?` 时给出不同根输出。
+  记 $L(u)$ 为从 $u$ 出发向后代走的一条路径上所含互不交活跃 1-洞上下文段的最大数目。注：原初稿声称 $L\ge \log_2|\mathcal{A}|$ 在 $|\mathcal{A}|=2$（根下方仅挂两个活跃 0-洞簇、无 $B$-子节点，故 $L=0$）时不成立。严格结构归纳证明：对一切满足 $a(u)\ge 1$ 的 $u\in B$，均有
+  $$a(u)+2 \le 4\cdot 2^{L(u)}.$$
+  （已在 [TreePair.lean](proofs/TreePair.lean) `active_path_bound` 中机械验证。）逐案验证：
+  - *情形 1（$a_L=a_R=0$）*：$a(u)=e_L+e_R\le 2$，故 $a(u)+2\le 4\le 4\cdot 2^{L(u)}$。
+  - *情形 2（恰好一侧含后代活跃簇，不妨 $a_L\ge 1, a_R=0$）*：若 $e_L+e_R=0$，则 $a(u)=a_L$ 且 $L(u)\ge L(v_L)$，由归纳假设即得；若 $e_L+e_R\ge 1$，则 $(u,L)$ 活跃故 $L(u)\ge L(v_L)+1$，从而 $a(u)+2\le (a_L+2)+2\le 4\cdot 2^{L(v_L)}+2\le 4\cdot 2^{L(v_L)+1}\le 4\cdot 2^{L(u)}$。
+  - *情形 3（$a_L\ge 1$ 且 $a_R\ge 1$）*：不妨 $a_L\ge a_R$；因 $a_R\ge 1$，$(u,L)$ 活跃故 $L(u)\ge L(v_L)+1$，从而 $a(u)+2\le 2a_L+4=2(a_L+2)\le 4\cdot 2^{L(v_L)+1}\le 4\cdot 2^{L(u)}$。
+  取 $u=\mathrm{root}$ 得 $L:=L(\mathrm{root})\ge \log_2(|\mathcal{A}|+2)-2\ge \log_2|\mathcal{A}|-2=\Omega(\log N)$。将路径上各段间的非活跃间隙并入相邻活跃段（底端与顶端余部并入 $T_{\mathrm{bot}}$ 与 $C_{\mathrm{top}}$），得到自底向上依次串联且无缝衔接的 $L$ 个 1-洞上下文段 $D_1[\square],\dots,D_L[\square]$。
 - *第四步（Ramsey 幂等抽取与锚点定位）*：取 $N$ 充分大使得 $L\ge R_{s^s}(4)$（$s^s$ 色 4 团 Ramsey 数，仅依赖 $|Q|$）。对所有 $0\le i<j\le L$ 用组合无标记变换 $\mu(D_{i..j})\in Q^Q$ 染色，得到 $0\le i<j<k<\ell\le L$ 满足
   $$\mu(D_{i..j}) = \mu(D_{j..k}) = \mu(D_{k..\ell}) = e\in Q^Q, \qquad e\circ e = e.$$
   令 $W_0[\square], W_1[\square]$ 分别取整段 $D_{i..\ell}[\square]$，仅在中段 $D_{j..k}$ 的一个活跃段 $D_r$ 分别放入 $D_r^{(0)}, D_r^{(1)}$（其余固定为 $x^*$），$Z$ 在 $w_r$ 放 `?`。设 $u_i$ 之下的固定底树 $T_{\mathrm{bot}}$ 求值为 $q_{\mathrm{bot}}\in Q_{\mathrm{reach}}$，$u_\ell$ 之上的固定顶上下文为 $C_{\mathrm{top}}$。令 $s = e(q_{\mathrm{bot}})$、$t_b = W_b^Z(s)$。因 $e\circ e=e$，有 $s = \mu(D_{i..j})(q_{\mathrm{bot}})\in Q_{\mathrm{reach}}$ 且 $e(s)=s$；又 $W_b^Z = e \circ \nu(D_{j..k}^{(b)},?) \circ e$，故
@@ -99,11 +107,13 @@ $$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\
 
 **(4) $\mathrm{P}$ 困难性（$\mathrm{GEN}\le_{\mathrm{fo}}\mathrm{R9}_{\mathrm{tree}}(1)$）**：给定有限原群生成问题 $\mathrm{GEN}$ 实例 $(S,\star,B,t)$（Jones–Laaser 1977，$\le_m^L$ 及 $\le_{\mathrm{fo}}$ 下 $\mathrm{P}$-complete）。设 $B\neq\emptyset$（否则输出恒零自动机）。构造显式全定义确定性二叉树自动机 $A$：
 - 状态集 $Q = S \sqcup \{\mathrm{WAIT},\mathrm{ANS}_0,\mathrm{ANS}_1,\mathrm{DEAD}\}$；
-- 历史字母表 $\Sigma_X = B\sqcup\{0,1,\mathrm{gen},\mathrm{enter}\}$（若要求固定二元字母表，可用高度 $\lceil\log_2|B|\rceil$ 的编码叶树以 $O(|B|)$ 额外状态消去 $B$）；
+- 历史字母表 $\Sigma_X = B\sqcup\{0,1,\mathrm{gen},\mathrm{enter}\}$。若在**有序** $\le_{\mathrm{fo}}$（含 $\mathrm{BIT}$）或 $\le_m^L$ 下要求固定二元字母表 $\{0,1\}$，可将内点标记合并为 $(u,v,0,\cdot)\mapsto u\star v$（原 `gen`）与 $(t,t,1,\cdot)\mapsto\mathrm{WAIT}$（原 `enter`），以单叶态 $L_0$ 服务 $(\mathrm{WAIT},L_0,x)$（$x\in\{0,1\}$），并用深度 $\lceil\log_2(|B|+1)\rceil$ 的左梳二进制字典树（增设 $O(|B|)$ 个中间态）生成各 $b\in B$；而在定理 5(2) 所用的**无序** $\le_{\mathrm{fo}}$ 中，则直接保留上述无序字母表 $\Sigma_X = B\sqcup\{0,1,\mathrm{gen},\mathrm{enter}\}$；
 - 转移：叶 $(b,\cdot)\mapsto b$（$b\in B$）；内点 $(u,v,\mathrm{gen},\cdot)\mapsto u\star v$（$u,v\in S$）；内点 $(t,t,\mathrm{enter},\cdot)\mapsto \mathrm{WAIT}$；对任意 $b\in B$ 与 $x\in\{0,1\}$，内点 $(\mathrm{WAIT},b,x,\cdot)\mapsto \mathrm{WAIT}$、$(\mathrm{WAIT},b,x,?)\mapsto \mathrm{ANS}_x$、$(\mathrm{ANS}_c,b,x,\cdot)\mapsto \mathrm{ANS}_c$；其余全转 `DEAD`。仅 $\mathrm{out}(\mathrm{ANS}_1)=1$，其余输出 $0$。
 若 $t\notin\langle B\rangle$，则 `WAIT` 不可达，从而 $\mathrm{ANS}_1$ 不可达，$B_\le(N)=0$。若 $t\in\langle B\rangle$，取生成 $t$ 的有限树 $T_t$，经 `enter` 得 `WAIT` 后在上方接任意长脊柱读位，得 $B_\le(N)=\Theta(N)$。构造显然是无序一阶可定义的（进而属确定性对数空间）。第 3 项由定理 1 与定理 2(2) 立得。$\square$
 
-*(注：对任意固定常数 $d\ge 1$，全定义树自动机上同样成立，只需对 $0\le c\le d$ 逐预算计算 $R_{\mathrm{mark}}^{(c)}$ 并维护脊柱预算计数器；证明第二步中固定预算的替换链仍把 $d$ 个并发活跃段归约为单段或 $d$ 标记单洞上下文。)*
+**注与猜想（固定 $d\ge 2$ 的推广状态，已降级）**：对于任意固定常数 $d\ge 2$，**$\mathrm{P}$ 困难性**仍然无条件成立（沿用定理 2(4) 的 `GEN` 归约：当 $t\notin\langle B\rangle$ 时，不论允许多少处标记，`WAIT` 与 `ANS_1` 均不可达）。但**原初稿注记中关于固定 $d\ge 2$ 二分性与 $\mathrm{P}$ 上界“直接成立”的断言存在两处实质性障碍，现明确降级为猜想（Conjecture）**：
+1. *模板形态必须放宽为分预算读出*：当 $d\ge 2$ 时，机器可消耗 $c_{\mathrm{bot}}$ 处标记在底树 $T_{\mathrm{bot}}$ 中解锁脊柱态、消耗 $c_{\mathrm{top}}$ 处标记在顶上下文 $C_{\mathrm{top}}$ 中开启区分、仅留 $c_{\mathrm{mid}}\ge 1$ 处标记在脊柱块 $W_b[\square]$ 中读位（满足 $c_{\mathrm{bot}}+c_{\mathrm{mid}}+c_{\mathrm{top}}\le d$）。例如在 $d=2$ 下，令仅在叶节点放 `?` 才能生成解锁态 $U$ 的树自动机，即可使 1 标记（$d=1$）恒输出 $0$ 而 2 标记（$d=2$）达线性空间；因此单一无标记 $T_{\mathrm{bot}}/C_{\mathrm{top}}$ 模板对 $d\ge 2$ 不充分。
+2. *跨簇耦合破坏 $d=1$ 逆向归约*：在必要性方向，单次 $d$-标记查询可同时在至多 $d$ 个互异簇内放置标记，不同簇的答案表因此发生跨簇耦合，无法再如 $d=1$ 那样逐簇独立定义活跃集 $\mathcal{A}$ 并抽取单簇见证（补全可能需要树版 Colcombet 分解森林与多标记联合 Ramsey 论证）。因此将“固定 $d\ge 2$ 下 $\mathrm{R9}_{\mathrm{tree}}(d)$ 的分预算脊柱模板二分性及 $\mathrm{P}$-完全性”明确列为未证猜想（见第 5 节）。
 
 ---
 
@@ -137,7 +147,7 @@ $$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\
 设 $\mathrm{R6}_{\mathrm{det}}$ 为判定显式全定义确定机 $M$ 是否满足精确零误差 $B_\le(N)=\Theta(N)$。
 
 **定理 4（$\mathrm{R6}_{\mathrm{det}}\in\mathrm{PSPACE}$ 与配对关系 NFA 刻画）**：
-1. $M\in\mathrm{R6}_{\mathrm{det}}$ **当且仅当**存在前缀可达态集 $S_{\mathrm{pre}}\subseteq Q$（写其对角 $\Delta(S_{\mathrm{pre}})\subseteq Q^2$）、后缀可分态对集 $T_{\mathrm{suf}}\subseteq Q^2$ 以及由某个等长非空块对 $(X_0,X_1,a_{\mathrm{blk}})$ 实现的四张配对转移关系矩阵 $A_0=R(X_0,X_0)$、$A_1=R(X_1,X_1)$、$B_+=R(X_0,X_1)$、$B_-=R(X_1,X_0)\in \mathcal{B}(Q^2)$，使得状态集为 $Q^2$、字母表为 $\{00,01,10,11\}$、初态 $\Delta(S_{\mathrm{pre}})$、终态 $T_{\mathrm{suf}}$ 的 NFA $\mathcal{N}(A_0,A_1,B_+,B_-)$ 满足
+1. $M\in\mathrm{R6}_{\mathrm{det}}$ **当且仅当**存在由某个共同前缀 $(x_{\mathrm{pre}},a_{\mathrm{pre}})$ 实现的前缀可达态集 $S_{\mathrm{pre}}\subseteq Q$（写其对角 $\Delta(S_{\mathrm{pre}})\subseteq Q^2$）、由某个共同后缀 $(x_{\mathrm{suf}},a_{\mathrm{suf}})$ 实现的后缀可分态对集 $T_{\mathrm{suf}}\subseteq Q^2$，以及由某个等长非空块对 $(X_0,X_1,a_{\mathrm{blk}})$ 实现的四张配对转移关系矩阵 $A_0=R(X_0,X_0)$、$A_1=R(X_1,X_1)$、$B_+=R(X_0,X_1)$、$B_-=R(X_1,X_0)\in \mathcal{B}(Q^2)$，使得状态集为 $Q^2$、字母表为 $\{00,01,10,11\}$、初态 $\Delta(S_{\mathrm{pre}})$、终态 $T_{\mathrm{suf}}$ 的 NFA $\mathcal{N}(A_0,A_1,B_+,B_-)$ 满足
    $$\{00,01,10,11\}^* \setminus \{00,11\}^* \subseteq L(\mathcal{N}(A_0,A_1,B_+,B_-)).$$
 2. $\mathrm{R6}_{\mathrm{det}} \in \mathrm{PSPACE}$（较 [04_information.md](04_information.md) 中双确定化 $2^{2^{O(s^2)}}$ 实现超指数级空间改进）。
 3. **12 轨带交换充分条件（$\mathrm{NL}$ 可判定）**：若存在前缀可达 $s$、后缀可分 $(t_0,t_1)$ 及等长同侧块 $(W_0,W_1)$ 满足 $s\xrightarrow{W_0,P_0}s$、$s\xrightarrow{W_1,P_1}s$、$(s,s)\xrightarrow{(W_0,W_1,Z)}(t_0,t_1)$、$(t_0,t_1)\xrightarrow{(W_k,W_k,R_{kk})}(t_0,t_1)$（$k\in\{0,1\}$）、$(t_0,t_1)\xrightarrow{(W_0,W_1,R_{01})}(t_0,t_1)$，以及 $(t_0,t_1)\xrightarrow{(W_1,W_0,R_{10})}(t_0,t_1)$ **或** $(t_1,t_0)$，则 $M\in\mathrm{R6}_{\mathrm{det}}$。
@@ -152,10 +162,10 @@ $$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\
 ### 1.5 单调归约与无序描述复杂性下的无条件非 $\mathrm{P}$-完全性（定理 5）
 
 **定理 5**：
-1. **单调复杂性分离**：在承诺单值的显式 NFA 上，10 轨（或 8 轨）模板存在谓词 $\mathrm{Template}_{\mathrm{R9}}(G)$ 对显式边指示比特 $\Delta$ 是单调的，且落于 $\mathrm{mNL}\subseteq \mathrm{mNC}^2$（多项式规模、深度 $O(\log^2 s)$ 的单调布尔电路，由对 $2s^{10}\times 2s^{10}$ 内层邻接矩阵与 $s^2\times s^2$ 外层邻接矩阵做单调重复平方即得）。结合 Raz–McKenzie (1999) 的单调电路深度下界（$\mathrm{GEN}$ 与 $\mathrm{MCVP}$ 需单调深度 $\Omega(n^\varepsilon)$），**$\mathrm{Template}_{\mathrm{R9}}$ 在单调 $\mathrm{NC}$ 归约（及单调投影）下无条件不是 $\mathrm{P}$-complete**。
+1. **单调复杂性分离**：在显式 NFA 上，10 轨（确定机 8 轨）模板存在谓词 $\mathrm{Template}_{\mathrm{R9}}(\Delta)$（定义在**全体**显式边指示比特串 $\Delta$ 上的全函数谓词，仅在单值承诺切片上与 R9 语义一致）对 $\Delta$ 是单调的，且落于 $\mathrm{mNL}\subseteq \mathrm{mNC}^2$（多项式规模、深度 $O(\log^2 s)$ 的单调布尔电路，由对 $2s^{10}\times 2s^{10}$ 内层邻接矩阵与 $s^2\times s^2$ 外层邻接矩阵做单调重复平方即得）。结合 Raz–McKenzie (1999) 的单调电路深度下界（$\mathrm{GEN}$ 与 $\mathrm{MCVP}$ 需单调深度 $\Omega(n^\varepsilon)$），**$\mathrm{Template}_{\mathrm{R9}}$ 在单调 $\mathrm{NC}$ 归约（及单调投影）下无条件不是 $\mathrm{P}$-complete**。（注：单值性承诺切片本身并非单调性质，本结论针对全定义语法模板谓词 $\mathrm{Template}_{\mathrm{R9}}$。）
 2. **无序描述复杂性分离**：将显式同步机编码为不含内置线性序 $\le$ 的有限关系结构。
-   - **成员性**：$\mathrm{R9}_{\mathrm{sparse}}(d)$（任意固定 $d\ge 1$）、$\mathrm{R9}_{\exists d}$、$\mathrm{R9}_{\mathrm{poly}}$、确定性 $\mathrm{R9}_{\mathrm{dense}}$ 及 $\mathrm{R6}_{\mathrm{det,const}}$ 均可在**无序 $\mathrm{FO}(\mathrm{TC})$** 中定义（$\mathrm{TC}$ 元数分别至多为 $10,10,10,8,9$；固定 $d$ 通过交替至多 $d$ 次单步收费与零费 $\mathrm{TC}$ 消去算术计数）。
-   - **不可定义性**：对任意固定最大出度 $D_0\ge 2$，无序有根 $D_0$-叉树同构问题（$D_0\text{-TreeIso}$）经**保常数纤维大小的无序一阶商解释**归约至 $\mathrm{GEN}$：构造原群元素 $\mathrm{iso}(u,v)$（两子树同构）与 $\mathrm{match}(u,v,A,B)$（$A\subseteq\mathrm{Ch}(u), B\subseteq\mathrm{Ch}(v), 1\le |A|=|B|<D_0$ 存在同构双射），以无序 $r$-元组等价类表示 $r$-子集（每类大小恒为固定常数 $(r!)^2$，且 $D_0=2$ 时无需商集，仅需 $V^2\cup\{\bot\}$）；定义单值二元运算：独子时 $\mathrm{iso}(u_1,v_1)\star\mathrm{iso}(u_1,v_1)=\mathrm{iso}(u,v)$，多子时 $\mathrm{iso}(u_1,v_1)\star\mathrm{iso}(u_1,v_1)=\mathrm{match}(u,v,\{u_1\},\{v_1\})$，增量配对 $\mathrm{match}(u,v,A,B)\star\mathrm{iso}(u',v')$ 扩充子集并在满配时提升为 $\mathrm{iso}(u,v)$。再复合定理 2(4) 的无序一阶归约 $\mathrm{GEN}\le_{\mathrm{fo}}\mathrm{R9}_{\mathrm{tree}}(1)$。因 $\mathrm{FO}(\mathrm{TC}+\mathrm{C})$ 对常数纤维大小的一阶商解释封闭（计数等价类等价于计数原元组数除以常数 $(r!)^2$），结合 Etessami–Immerman (1995/2000)（有界度无序树同构 $\notin \mathrm{FO}(\mathrm{TC}+\mathrm{C})$），得：
+   - **成员性**：$\mathrm{R9}_{\mathrm{sparse}}(d)$（任意固定 $d\ge 1$）、$\mathrm{R9}_{\exists d}$（全局单值承诺下判定是否存在某常数 $d$ 使 $B_\le(N)=\Theta(N)$，由 C5/C10 可去预算计数，与 10 轨模板等价）、$\mathrm{R9}_{\mathrm{poly}}$、确定性 $\mathrm{R9}_{\mathrm{dense}}$ 及 $\mathrm{R6}_{\mathrm{det,const}}$ 均可在**无序 $\mathrm{FO}(\mathrm{TC})$** 中定义（$\mathrm{TC}$ 元数分别至多为 $10,10,10,8,9$；固定 $d$ 通过交替至多 $d$ 次单步收费与零费 $\mathrm{TC}$ 消去算术计数）。
+   - **不可定义性**：对任意固定最大出度 $D_0\ge 2$，无序有根 $D_0$-叉树同构问题（$D_0\text{-TreeIso}$）经**保常数纤维大小的无序一阶商解释**归约至 $\mathrm{GEN}$：构造原群元素 $\mathrm{iso}(u,v)$（两子树同构）与 $\mathrm{match}(u,v,A,B)$（$A\subseteq\mathrm{Ch}(u), B\subseteq\mathrm{Ch}(v), 1\le |A|=|B|<D_0$ 存在同构双射）。特别地，**$D_0=2$ 时无需商集**（原群论域直接取 $V^2\cup\{\bot\}$）；一般固定 $D_0\ge 2$ 按子集基数 $r\in\{1,\dots,D_0-1\}$ 划分为 $O(1)$ 个互不相交的分选（sort），分别用有序 $r$-元组对的等价类表示 $(A,B)$，每类纤维大小恒为固定常数 $(r!)^2$（$\mathrm{iso}$ 类大小为 $1$）。定义单值二元运算：独子时 $\mathrm{iso}(u_1,v_1)\star\mathrm{iso}(u_1,v_1)=\mathrm{iso}(u,v)$，多子时 $\mathrm{iso}(u_1,v_1)\star\mathrm{iso}(u_1,v_1)=\mathrm{match}(u,v,\{u_1\},\{v_1\})$，增量配对 $\mathrm{match}(u,v,A,B)\star\mathrm{iso}(u',v')$ 扩充子集并在满配时提升为 $\mathrm{iso}(u,v)$。再复合定理 2(4) 的无序一阶归约 $\mathrm{GEN}\le_{\mathrm{fo}}\mathrm{R9}_{\mathrm{tree}}(1)$。因 $\mathrm{FO}(\mathrm{TC}+\mathrm{C})$ 对常数纤维大小的分选无序一阶商解释封闭（计数某分选上的等价类等价于将该分选上的原元组计数除以常数 $(r!)^2$），结合 Etessami–Immerman (1995/2000)（有界度无序树同构 $\notin \mathrm{FO}(\mathrm{TC}+\mathrm{C})$），得：
      $$\mathrm{R9}_{\mathrm{tree}}(1) \notin \mathrm{FO}(\mathrm{TC}+\mathrm{C}) \quad (\text{在无序有限结构上}).$$
    - **推论**：在无序 $\mathrm{FO}(\mathrm{TC}+\mathrm{C})$ 归约下，$\mathrm{R9}_{\mathrm{word}}$ 无条件**不能**接受来自 $\mathrm{R9}_{\mathrm{tree}}(1)$ 或 $\mathrm{GEN}$ 的归约（不是无序 $\mathrm{FO}(\mathrm{LFP})$-hard）。
 
@@ -179,7 +189,7 @@ $$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\
 
 - **候选路线（正反两翼）**：
   - *正翼（试图证明 $\mathrm{P}=\mathrm{NL}$）*：定理 2 将 $\mathrm{P}$ vs $\mathrm{NL}$ 转化为：给定有限原群 $(S,\star)$ 的乘法表，能否在对数空间内把二元闭包 $t\in\langle B\rangle$ 编码为某同步有限自动机的 10 轨/8 轨线性锚点可达性。结合 Cook–Mertz (STOC 2024) 的树求值 $O((h+\ell)\log\ell)$ 催化空间算法与 Ryan Williams (STOC 2025) 的 $\mathrm{TIME}[t]\subseteq\mathrm{SPACE}[\sqrt{t\log t}]$ 突破，唯一非平凡的新角度是检查**低宽度/有界树宽或催化存储下的原群生成**能否嵌入多项式规模的同步单向变换幺半群。目前该方向尚无突破 $O(\log n\cdot \log\log n)$ 乃至 $O(\sqrt{t\log t})$ 降至 $O(\log n)$ 的已知机制。
-  - *反翼（试图证明 $\mathrm{P}\neq\mathrm{NL}$）*：以 $\mathrm{R9}_{\mathrm{word}}$ 与 $\mathrm{R9}_{\mathrm{tree}}$ 作为有序结构上 $\mathrm{FO}(\mathrm{TC}_k,\le)$ 与 $\mathrm{FO}(\mathrm{LFP},\le)$ 的极简代数试验场，研究是否可对有序结构上的**有界元数 $\mathrm{TC}_k$** 或**一致分支程序**建立新的非相对化下界。目前仍受全部经典障碍阻挡（见第 4 节）。
+  - *反翼（试图证明 $\mathrm{P}\neq\mathrm{NL}$）*：以 $\mathrm{R9}_{\mathrm{word}}$ 与 $\mathrm{R9}_{\mathrm{tree}}$ 作为有序结构上 $\mathrm{FO}(\mathrm{TC}_k,\le)$ 与 $\mathrm{FO}(\mathrm{LFP},\le)$ 的极简代数试验场，研究是否可对有序结构上的**有界元数 $\mathrm{TC}_k$** 或**一致分支程序**建立新的非相对化下界。目前仍缺乏突破相对化障碍并在有序结构上分离一致有界元数 $\mathrm{TC}$ 与 $\mathrm{LFP}$ 的新技术（各经典障碍的精确适用边界见第 4 节路线 D）。
 
 ---
 
@@ -196,7 +206,8 @@ $$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\
 | $\mathrm{R9}_{\mathrm{poly}}$ | 词 | 部分单值，精确或 $\varepsilon<1/2$ | 每 $a$ 多项式候选 | 显式 NFA | **$\mathrm{NL}$-complete** | C5/C10 + 定理 1 |
 | $\mathrm{R9}_{\mathrm{dense}}$ | 词 | 全定义，公币 $\varepsilon<1/2$ | 任意稠密 | 显式 DFA（或承诺 NFA） | **$\mathrm{NL}$-complete**（8/10 轨） | C11 + 定理 1 |
 | **$\mathrm{R6}_{\mathrm{det,const}}$（$O(1)$ vs $\Omega(\log N)$）** | **词** | **全定义，精确零误差** | **任意稠密** | **显式 DFA** | **$\mathrm{NL}$-complete（9 轨）** | **本文定理 3** |
-| **$\mathrm{R9}_{\mathrm{tree}}(d)$（固定 $d\ge 1$）** | **二叉树** | **全定义，精确或 $\varepsilon<1/2$** | **至多 $d$ 标记** | **显式自底向上确定树机** | **$\mathrm{P}$-complete（$\equiv_{\mathrm{fo}}\mathrm{GEN}$）** | **本文定理 2** |
+| **$\mathrm{R9}_{\mathrm{tree}}(1)$** | **二叉树** | **全定义，精确或 $\varepsilon<1/2$** | **至多 $1$ 标记** | **显式自底向上确定树机** | **$\mathrm{P}$-complete（$\equiv_{\mathrm{fo}}\mathrm{GEN}$）** | **本文定理 2（及 [05h](05h_tree_pair.md) 常数可达强化）** |
+| **$\mathrm{R9}_{\mathrm{tree}}(d)$（固定 $d\ge 2$）** | **二叉树** | **全定义，精确或 $\varepsilon<1/2$** | **至多 $d$ 标记** | **显式自底向上确定树机** | **$\mathrm{P}$-hard（二分性与 $\mathrm{P}$ 上界降级为猜想）** | **本文修订注记** |
 | **$\mathrm{R6}_{\mathrm{det}}$（$\Theta(\log N)$ vs $\Theta(N)$）** | **词** | **全定义，精确零误差** | **任意稠密** | **显式 DFA** | **$\mathrm{NL}$-hard，属 $\mathrm{PSPACE}$** | **本文定理 4** |
 | 无承诺 NFA 全定义 R9 / 乘积多机 R9 | 词 | 含全域性或 $k$ 机交 | 任意 | 显式 NFA / $k$-DFA 列表 | **$\mathrm{PSPACE}$-complete** | C11 §6 / Kozen |
 | 单长度 $n$ 最优位数 $b=1$ / $b\ge 2$ | 词 | 部分域，精确 | 任意稠密 | 显式 DFA + 一元/二进制 $n$ | $\mathrm{PSPACE}$ / $\mathrm{EXPSPACE}$ / $\mathrm{NEXPTIME}$ / $\mathrm{N2EXPTIME}$ 完全 | G2（[06_graphs.md](06_graphs.md)） |
@@ -207,7 +218,7 @@ $$k = \left\lceil \frac{24(s\log_2 s + \log_2 |\Sigma_X| + 1)}{\epsilon} \right\
 R9 算法从指数闭包（C1）演进至 $\mathrm{NL}$ 完全（C5/C10/C11）的深层机制并非偶然，而是**三条代数支柱**的共同产物：
 1. **结合性触发逐点局部化（Pointwise Anchor Localization）**：在有限关系半群 $\mathcal{B}(Q)$ 中，全局幂等吸收方程 $E^2=E,\; EF=F=FE$（原本涉及 $2^{s^2}$ 状态空间）通过有限鸽笼原理（`anchors`）坍缩为单个状态上的局部自环 $E(s,s), E(t,t)$，从而只需追踪常数个状态坐标（8/9/10 轨）。
 2. **一维线状见证导致固定深度 $\mathrm{TC}$ 嵌套**：尽管逆向证明使用了高维树结构（Simon 分解森林或 C9 的 $\mathcal{J}$-类递归树），但见证本身仍是一维词；即便 C5 允许 $d$ 个并发区间，外层仍只是嵌套深度 2 的 $\mathrm{TC}_2\circ \mathrm{TC}_{10}$，可在对数空间内联展开。
-3. **$\mathrm{R9}_{\mathrm{tree}}(1)$ 的 $\mathrm{LFP}_{\mathrm{side}}\circ \mathrm{TC}_{\mathrm{spine}}$ 分解**：将历史从一维词升维至二叉树后，**线性空间的最终见证依然保持一维脊柱形态**（定理 2(1) 排除了纯分叉线性空间），但脊柱旁枝的无标记/单标记状态集合 $(Q_{\mathrm{reach}}, R_{\mathrm{pair}}, R_{\mathrm{mark}})$ 不再由一元结合复合生成，而由二元非结合原群运算生成，精确触发了从 $\mathrm{FO}(\mathrm{TC})$ 到 $\mathrm{FO}(\mathrm{LFP})$ 的复杂度相变。
+3. **$\mathrm{R9}_{\mathrm{tree}}(1)$ 的 $\mathrm{LFP}_{\mathrm{side}}\circ \mathrm{TC}_{\mathrm{spine}}$ 分解**：将历史从一维词升维至二叉树后，**线性空间的最终见证依然保持一维脊柱形态**（定理 2(1) 排除了纯分叉线性空间），但脊柱旁枝的无标记/单标记状态集合 $(Q_{\mathrm{reach}}, R_{\mathrm{pair}}, R_{\mathrm{mark}})$ 不再由一元结合复合生成，而由二元非结合原群运算生成，精确触发了从 $\mathrm{FO}(\mathrm{TC})$ 到 $\mathrm{FO}(\mathrm{LFP})$ 的复杂度相变。第二阶段（见 [05h_tree_pair.md](05h_tree_pair.md)）进一步将该非结合 $\mathrm{LFP}$ 困难性严格隔离于 $R_{\mathrm{pair}}$ 内部：一旦承诺提供正确的 $R_{\mathrm{pair}}$ 表，$Q_{\mathrm{reach}}$、$Q_{\mathrm{sep}}$ 与 $R_{\mathrm{mark}}$ 均坍缩至 $\mathrm{NL}$。
 
 ### 3.3 配对关系半群核 $K(\mathcal{S})$ 与交换对合和乐结构
 
@@ -222,7 +233,7 @@ R9 算法从指数闭包（C1）演进至 $\mathrm{NL}$ 完全（C5/C10/C11）�
 | **路线 A**：利用 C5/C10 的 10 轨同步或外层宏边模拟 `MCVP`/`GEN` | 证 $\mathrm{R9}$ 是 $\mathrm{P}$-complete | 单个宏边内轨道数被锁定为常数（$\le 10$），无法递归展开深度 $\omega(1)$ 的二元 AND-树；外层路径虽可串联任意多个宏边，但节点 $(s_0,s_1)\in Q^2$ 仅携带 $2\log s$ 位状态，无法记忆前置 $n$ 个门的真值，且嵌套深度锁定为 2。只能求值有界路径宽度的电路（本就属 $\mathrm{NL}$）。 |
 | **路线 B**：利用 C1 指数级变换幺半群 $M\subseteq Q^Q$ 或 C11 的 $2^{M\times M}$ 编码 `MCVP` 状态 | 证 $\mathrm{R9}$ 是 $\mathrm{P}$-complete | 虽然单个函数 $f\in Q^Q$ 可存储 $s\log s$ 位（足以记录电路全部门值），但有限自动机转移在 $Q^Q$ 中的复合 $(f\circ\tau)(q)=\tau(f(q))$ 是**逐坐标独立的一元操作**，无法在单步内组合两个不同坐标 $f(a)$ 与 $f(b)$ 计算 $f(a)\wedge f(b)$；左复合 $(\tau\circ f)(q)=f(\tau(q))$ 仅重排坐标。关系乘积 $\mathcal{B}(Q)$ 仅为布尔半环矩阵乘（属 $\mathrm{NL}\subseteq\mathrm{NC}^2$）。 |
 | **路线 C**：引入催化空间 / 树求值压缩（Cook–Mertz 2024; Williams 2025） | 证 $\mathrm{R9}$ 是 $\mathrm{P}$-complete | Williams (STOC 2025) 仅将 $\mathrm{TIME}[n^k]$ 压至 $\mathrm{SPACE}[n^{k/2}\sqrt{\log n}]$（仍为多项式空间），Cook–Mertz (STOC 2024) 的树求值界对一般参数仍为 $O(\log n\cdot \log\log n)$ 且 `TreeEval` 未知是否 $\mathrm{P}$-complete，与 $O(\log n)$ 非确定性空间仍存本质鸿沟。 |
-| **路线 D**：利用 R9 独有组合性质直接分离 $\mathrm{R9}$ 与 $\mathrm{P}$-complete 问题 | 证 $\mathrm{R9}$ 非 $\mathrm{P}$-complete | 由定理 1，$\mathrm{R9}\equiv_{\mathrm{fo}}\mathrm{STCON}$。任何在 $\le_m^L$ 下证明 $\mathrm{R9}$ 非 $\mathrm{P}$-complete 的论证立即证明 $\mathrm{P}\neq\mathrm{NL}$，因此**完全继承三大经典障碍**：(1) **相对化障碍**（Ruzzo–Simon–Tompa 1984; Wilson 1988：在忠实空间预言机模型下存在使 $\mathrm{NL}^A=\mathrm{P}^A$ 与 $\mathrm{NL}^B\neq\mathrm{P}^B$ 的预言机）；(2) **自然证明障碍**（Razborov–Rudich 1997：结合 Naor–Reingold 1997 在 $\mathrm{TC}^0\subseteq\mathrm{L}\subseteq\mathrm{NL}$ 中构造伪随机函数，任何非一致下界 $\mathrm{P}\not\subseteq\mathrm{NL/poly}$ 或 $\mathrm{P}\not\subseteq\mathrm{NC}^2$ 若具构造性与大性将攻破密码学假设）；(3) **代数化障碍**（Aaronson–Wigderson 2009：对常规低次多项式扩充下的算术化技术构成系统性约束）。 |
+| **路线 D**：利用 R9 独有组合性质直接分离 $\mathrm{R9}$ 与 $\mathrm{P}$-complete 问题 | 证 $\mathrm{R9}$ 非 $\mathrm{P}$-complete | 由定理 1，$\mathrm{R9}\equiv_{\mathrm{fo}}\mathrm{STCON}$；在 $\le_m^L$ 下证明 $\mathrm{R9}$ 非 $\mathrm{P}$-complete 等价于证明**一致** $\mathrm{P}\neq\mathrm{NL}$。**严格勘误**：仅凭 $\mathrm{FO}$ 等价并**不**自动证明所有经典障碍一并生效，须逐项区分模型与适用范围：(1) **相对化障碍**（Ruzzo–Simon–Tompa 1984 确定性预言机带模型；Wilson 1988 构造了使 $\mathrm{NL}^A=\mathrm{P}^A$ 与 $\mathrm{NL}^B\neq\mathrm{P}^B$ 的预言机，与允许非确定预言机查询的 Ladner–Lynch 模型不同）仅排除**相对化（预言机不变）的证明技术**，并不排除利用 R9 具体非相对化结构的论证；(2) **自然证明障碍**（Razborov–Rudich 1997; Naor–Reingold 1997 在 $\mathrm{TC}^0\subseteq\mathrm{L}\subseteq\mathrm{NL}$ 中构造 PRF）仅针对**非一致**电路/空间下界（如 $\mathrm{P}\not\subseteq\mathrm{NL}/\mathrm{poly}$ 或 $\mathrm{P}\not\subseteq\mathrm{TC}^0/\mathrm{poly}$）且需满足构造性与大性，并**不**直接封锁一致 $\mathrm{P}\neq\mathrm{NL}$；(3) **代数化障碍**（Aaronson–Wigderson 2009; Impagliazzo–Kabanets–Kolokolova 2009）约束黑盒低次多项式算术化技巧，仅由 $\mathrm{R9}\equiv_{\mathrm{fo}}\mathrm{STCON}$ 并不能建立 $\mathrm{P}$ vs $\mathrm{NL}$ 的代数化障碍，须另行给出具体的有界空间代数预言机模型。 |
 | **路线 E**：将单调分离或无序 $\mathrm{FO}(\mathrm{TC})$ 分离外推至一般 $\le_m^L$ | 证 $\mathrm{R9}$ 非 $\mathrm{P}$-complete | 定理 5 的两个无条件分离均无法外推：一般 $\le_m^L$ 可使用否定（突破单调深度下界，参见 Razborov/Tardos 在 $\mathrm{P}$ 内的单调与非单调指数分离），且字符串输入带有内置线性序 $\le$（突破无序对称性障碍，参见 Lindell 1992 证明有序树同构属 $\mathrm{L}$）。 |
 
 ---
@@ -231,7 +242,7 @@ R9 算法从指数闭包（C1）演进至 $\mathrm{NL}$ 完全（C5/C10/C11）�
 
 1. **核心缺口（$\mathrm{P}$ vs $\mathrm{NL}$ 本身）**：在有序有限结构上，$\mathrm{FO}(\mathrm{TC},\le)\stackrel{?}{=}\mathrm{FO}(\mathrm{LFP},\le)$，等价于 $\mathrm{R9}_{\mathrm{tree}}(1)\stackrel{?}{\le}_m^L \mathrm{R9}_{\mathrm{word}}(1)$。
 2. **$\mathrm{R6}_{\mathrm{det}}$ 的精确复杂度缺口**：目前夹在 $\mathrm{NL}\text{-hard}\subseteq \mathrm{R6}_{\mathrm{det}}\subseteq \mathrm{PSPACE}$ 之间；尚未判定笛卡尔平方张量约束是否总能消解 $K(\mathcal{S})$ 中的 Rees 和乐，或者能否用全定义 DFA 实现某种 $\mathrm{PSPACE}$-complete（或 $\mathrm{P}$-complete）的配对关系全域性实例。
-3. **$\mathrm{R9}_{\mathrm{tree}}$ 的完整推广缺口**：定理 2 证明了**全定义**确定性二叉树自动机在固定标记预算 $d$ 下的二分性与 $\mathrm{P}$-完全性；尚未闭合的扩展包括：(a) **部分合法域**树自动机（多区间同步约束类似 C2）；(b) **二进制输入预算 $d$**（当 $d$ 不再固定时，$R_{\mathrm{mark}}^{(c)}$ 的构造是否仍多项式时间？）；(c) **稠密查询随机单向树自动机**（树版 C11，能否用 Colcombet 树分解结合 C11 的混合擦除协议建立树版单侧增强索引二分？）。
+3. **$\mathrm{R9}_{\mathrm{tree}}$ 的完整推广缺口**：定理 2 证明了**全定义**确定性二叉树自动机在 $d=1$ 下的二分性与 $\mathrm{P}$-完全性；尚未闭合的扩展包括：(a) **固定 $d\ge 2$**（$\mathrm{P}$ 困难性已证，分预算脊柱模板二分性与 $\mathrm{P}$ 上界已降级为猜想，主要障碍为顶/底消耗标记与多标记跨簇耦合）；(b) **部分合法域**树自动机（多区间同步约束类似 C2）；(c) **二进制输入预算 $d$**（当 $d$ 不再固定时，$R_{\mathrm{mark}}^{(c)}$ 的构造是否仍多项式时间？）；(d) **稠密查询随机单向树自动机**（树版 C11，能否用 Colcombet 树分解结合 C11 的混合擦除协议建立树版单侧增强索引二分？）。
 4. **C9 理想链长 $\rho$ 与分次增长预算 $d(n)=\lfloor n^\alpha\rfloor$ 的判定缺口**：[05c_growth.md](05c_growth.md) 中 $\rho=0$ 属 $\mathrm{L}$（全双射检验），但对一般显式自动机计算 $\rho$（尤其输入参数 $r$ 判定 $\rho\ge r$）及判定固定有理数 $\alpha\in(0,1)$ 下的线性空间尚未给出多项式或 $\mathrm{PSPACE}$ 精确刻画。
 5. **C12 自举缺口**：[05f_unfinished.md](05f_unfinished.md) 中把 C11 次线性界自举压至 $\exp(C_H(\ln(N+2))^{H/(H+1)})$ 的统一常数与随机带复用核算尚未闭合（注：该缺口不影响 C11 的 $\mathrm{NL}$ 完全性）。
 
@@ -299,7 +310,7 @@ R9 算法从指数闭包（C1）演进至 $\mathrm{NL}$ 完全（C5/C10/C11）�
    - 障碍理论：Ruzzo, Simon & Tompa (1984)；Wilson (1988)；Razborov & Rudich (1997)；Naor & Reingold (1997)；Aaronson & Wigderson (2009)。
    - 时间-空间模拟进展：Cook & Mertz (STOC 2024), *Tree Evaluation is in Space $O(\log n \cdot \log\log n)$*；Ryan Williams (STOC 2025), *Simulating Time With Square-Root Space* ($\mathrm{TIME}[t]\subseteq\mathrm{SPACE}[\sqrt{t\log t}]$)。
 
-### 8.2 逐项原创性判断（沿用 [09_prior_art.md](09_prior_art.md) A–D 口径）
+### 8.2 逐项原创性判断（沿用 [09_prior_art.md](09_prior_art.md) A–D 口径；两阶段统一查新台账见 [09f_r9_complexity.md](09f_r9_complexity.md)）
 
 | 本文结果 | 档位 | 原创性与覆盖边界说明 |
 |---|---|---|

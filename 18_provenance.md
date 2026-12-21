@@ -11,7 +11,7 @@
 | 先前 Codex 工作 | [数学基线](baseline/04_revision.md) 给 R1–R6 与 P、Q 构造。基线是本地先有成果的公开版本。已剥离对非公开实现和原始档案的要求，保留数值例与早期局限 |
 | 另一 OpenAI 会话 | 延伸 P、Q 得 R7 与 R8，提供 R9 的固定点充分条件。已有期望结果为核查者知晓。下文“独立”指另作证明或编程 |
 | 此阶段 Codex 研究 | 从 2026-12-20 02:21:02 UTC 起。在 SCP Math 提出的任务下作新证明、程序、反例和评价。早期到当前的公开摘记见 [log.tsv](data/log.tsv)。该表按发布权限编辑，保留假设被拒和局部失败。封存之后的进展查 Git 和 [更新记录](CHANGELOG.md) |
-| 外部先例 | 分层核对[第一批](09_prior_art.md)、[后续核对](09b_further.md)、[递归观察](09c_observation.md)、[接口与时间](09d_extensions.md)、[数学库](14_openai_math.md)。尚未找到相同结果不意味着原创性得到认证 |
+| 外部先例 | 分层核对[第一批](09_prior_art.md)、[后续核对](09b_further.md)、[递归观察](09c_observation.md)、[接口与时间](09d_extensions.md)、[缺失访问](09e_access.md)、[R9 复杂性与同形兼容性](09f_r9_complexity.md)、[数学库](14_openai_math.md)。尚未找到相同结果不意味着原创性得到认证 |
 
 ## 2　按结果核对推导者与检验
 
@@ -62,6 +62,9 @@
 | [Local](proofs/Local.lean) | 有限半群稳定性、C9 返回词、C5 关系上的两个自环点和十轨中的一次重复读出 | 整树剪裁、信息下界、判定复杂性 |
 | [Hybrid](proofs/Hybrid.lean) | C11 混合前后文的降秩、擦除数和路径替换 | 自动机、条件验证、分解、协议与判定另证 |
 | [Transport](proofs/Transport.lean) | C10，同一分量中任意出入点能免费接合时，指定锚点和自由锚点达到的精确费用相同 | 具体十轨图、计算复杂度和线性位数的逆向证明 |
+| [TreePair](proofs/TreePair.lean) | R9 第二阶段，二叉树同形关系与 `R_pair` 最小不动点等价、`Q_reach` 对角化、承诺 `R_pair` 下 4 轨 `R_mark` 与 2 轨 `Q_sep` 路径坍缩、重置为 0 的贪心簇计数上界、重置为 1 反例（`k=3, N=7`）及活跃簇路径不等式（无公理或仅 `propext`, `Quot.sound`） | `NL` 空间实现、LCA 闭包与路径补标整体拼装、Ramsey 抽取 |
+| [TreeGen](proofs/TreeGen.lean) | R9 第二阶段，候选 `GEN` 树机全状态至多 5 节点可达、`(u,V) ∈ R_pair ↔ u ∈ ⟨B⟩`、否例单标记答案表三分与至多 3 表上界，以及验证变体 `A'` 上 `R_FULL` 不动点与 `R_pair(A')=R_FULL ↔ t ∈ ⟨B⟩`（仅 `propext`, `Quot.sound`, `Classical.choice`） | `≤_fo` / `≤_m^L` 归约形式化与 `P` 上界 |
+| [TreeIndex](proofs/TreeIndex.lean) | R9 第二阶段，抽象左脊柱 R9 读出及正例同形 `T_t/T_V` 线性编码族的规模、合法位置、精确读出与答案表单射性（仅 `propext`, `Quot.sound`, `Classical.choice`） | 公币逐问随机误差 `ε ∈ (0,1/2)` 的二元熵信息下界 |
 
 本文没有把通过若干例子、Lean 文件中较弱的抽象蕴含或精确有限枚举，说成整套报告已经过机器验证。传统数学引理的依赖和竞争解释仍须看对应正文。
 
@@ -106,10 +109,11 @@
 | 11:25–11:36 | 本轮 Codex，C10，按背景强分量共享区间费用，以单条代表边限制全局模板长度 | [降阶与反例](05d_background.md)，[程序](src/background.py)，[形式化](proofs/Transport.lean) |
 | 11:38–12:02 | 本轮 Codex，C11，从字典序的方向差异出发，用主理想下降界定可恢复的行，再用分解森林推广到整词 | [稠密随机判定](05e_dense.md)，[代数](src/dense.py)，[路径](src/densecheck.py)，[恢复](src/hybrid.py)，[形式化](proofs/Hybrid.lean) |
 | 12:05 UTC 暂停 | 本轮 Codex，结束推导，记录 C12 未证设想、失败路径与证据分级。交付后停留在暂停状态 | [未完成](05f_unfinished.md)，[交接](RESEARCH_HANDOFF.md)，[总报告](FINAL_REPORT.md) |
-| 2026-12-21 | 独立后续研究，R9 与 P vs NL：复核 C5/C10/C11 并加强至一阶等价；证树历史 R9_tree(1) 二分与 P 完全、精确零误差 R6_det,const 9 轨 NL 完全、R6_det 属 PSPACE 及单调/无序分离。未解决一般 P vs NL | [05g](05g_p_vs_nl.md)。仅手写数学证明与文献查新，无新增程序与 Lean 形式化 |
+| 2026-12-21 | 独立 AI 辅助后续研究（第一阶段），R9 与 P vs NL：复核 C5/C10/C11 并加强至一阶等价；证树历史 R9_tree(1) 二分与 P 完全、精确零误差 R6_det,const 9 轨 NL 完全、R6_det 属 PSPACE 及单调/无序分离。未解决一般 P vs NL | [05g](05g_p_vs_nl.md)（提交 `58dd1e3`）。初稿仅手写数学证明与文献查新，部分缺陷见下行第二阶段修订 |
+| 2026-12-21 | 独立 AI 辅助后续研究（第二阶段）与归档发布：同形兼容性 `R_pair`、常数规模可达性下的 P 完全性、承诺 `R_pair` 的 NL/P 复杂度分解，及 [05g](05g_p_vs_nl.md) 四项修订（重置为 0 簇计数、活跃簇路径界、`d≥2` 降级猜想、定理 5 与路线 D 障碍边界勘误） | [05h](05h_tree_pair.md)，[09f](09f_r9_complexity.md)，[总报告](FINAL_REPORT.md)，[交接单](RESEARCH_HANDOFF.md)，[TreePair](proofs/TreePair.lean)，[TreeGen](proofs/TreeGen.lean)，[TreeIndex](proofs/TreeIndex.lean)（Lean 4.19.0 Std 全 13 份通过，无 `sorryAx`）；归档重跑基线 6 组与全部 67 个 Python 模块；小规模树穷举为会话内临时内存脚本 |
 
 ## 5　复现与边界
 
-完整指令见 [README](README.md)。本阶段核心环境为 CPython 3.12.16 与 Lean 4.19.0 Std。公开版可核验数学、数值及论文定位表。参考数据来自人为构造，按方案和数值全部重建。部分分支取已知的固定分数，以布尔条件表示回读，不能用此检验真实存储。数值与本地离线集成试验吻合，外部读者不需访问非公开工程。
+完整指令见 [README](README.md)。主线基线环境为 CPython 3.12.16 与 Lean 4.19.0 Std；2026-12-21 第二阶段归档亦在 CPython 3.14.6 与 Lean 4.19.0 Std 下完整重跑基线 6 组、全部 67 个 Python 主实验模块与全部 13 份 Lean 源码。AI 贡献声明：2026-12-20 主线由 Codex 参与，2026-12-21 两阶段研究（推导、对抗复核、Lean 形式化、查新与归档撰写）由独立 AI 辅助流程在 SCP Math 设定的研究目标与授权下完成；尚无外部人类专家或机构对证明完成独立审定。公开版可核验数学、数值及论文定位表。参考数据来自人为构造，按方案和数值全部重建。部分分支取已知的固定分数，以布尔条件表示回读，不能用此检验真实存储。数值与本地离线集成试验吻合，外部读者不需访问非公开工程。
 
 [论文核查程序](src/catalogue.py) 默认只读本地缓存。若要重做公共来源核查，给它一个新建的专用缓存路径，例如 `python -I -B -X utf8 src/catalogue.py CACHE --fetch --scope focus`。只有显式传入 `--fetch` 才会从原发布者下载。请按其各自条款使用，缓存不属于本库。公开书目只给可复核定位和独立分析，没有上传论文。
