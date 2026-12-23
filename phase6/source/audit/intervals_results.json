@@ -1,0 +1,18 @@
+{
+  "seed": 202612221831,
+  "Sf3": {
+    "ordered_rows": 324,
+    "counts": [
+      2592,
+      839808
+    ],
+    "distinct_states": [
+      155,
+      444
+    ],
+    "memoized_transitions": 52488,
+    "crossing_counterexample": true
+  },
+  "Sf10": 256,
+  "long_strips": 4800
+}

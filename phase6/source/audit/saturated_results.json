@@ -1,0 +1,66 @@
+{
+  "layout": {
+    "codes": 1,
+    "deletions": 58368,
+    "hidden_bijections": 2,
+    "isolated": 0,
+    "layouts": 3072,
+    "post_tables": 1536,
+    "view_classes": 1536
+  },
+  "moments": [
+    {
+      "L": 2,
+      "k": 3,
+      "p": "1/2",
+      "r": 1,
+      "second": "4/3",
+      "tables": 8
+    },
+    {
+      "L": 2,
+      "k": 2,
+      "p": "1/4",
+      "r": 2,
+      "second": "7/4",
+      "tables": 256
+    },
+    {
+      "L": 3,
+      "k": 2,
+      "p": "1/9",
+      "r": 2,
+      "second": "13/4",
+      "tables": 1296
+    },
+    {
+      "L": 4,
+      "k": 2,
+      "p": "1/16",
+      "r": 2,
+      "second": "21/4",
+      "tables": 4096
+    },
+    {
+      "L": 3,
+      "k": 3,
+      "p": "1/9",
+      "r": 2,
+      "second": "19/9",
+      "tables": 46656
+    },
+    {
+      "L": 4,
+      "k": 1,
+      "p": "1/48",
+      "r": 3,
+      "second": "48",
+      "tables": 1728
+    }
+  ],
+  "posterior": {
+    "layouts_indices": 576,
+    "unobserved_each": 36,
+    "views": 16
+  }
+}

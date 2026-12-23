@@ -1,0 +1,1352 @@
+{
+  "axioms": {
+    "FiniteRuns.cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.copies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.first_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.flip_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.not_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.pack_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.periodic_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.pigeon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.pos_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.record_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.route_cat": [],
+    "FiniteRuns.route_of_interval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.sample_record": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.separate_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.separate_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.signed_to_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.splice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.stretch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.touched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.turning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.unpack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FiniteRuns.visit_record": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "FiniteRuns.periodic_bound": 22
+  },
+  "files": {
+    "FiniteRuns.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 499,
+      "named": 22,
+      "sha256": "86659b82c35029eb49df54183285950d850d3a0248b5431e30823d00082d1eac"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "FiniteRuns.Along": [
+      "FiniteRuns.Paths"
+    ],
+    "FiniteRuns.BackOK": [],
+    "FiniteRuns.DividesAt": [],
+    "FiniteRuns.Extra": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Route"
+    ],
+    "FiniteRuns.Joins": [
+      "FiniteRuns.Paths"
+    ],
+    "FiniteRuns.LeftHalf": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Route"
+    ],
+    "FiniteRuns.Model": [],
+    "FiniteRuns.Model._sizeOf_1": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.rec"
+    ],
+    "FiniteRuns.Model._sizeOf_inst": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model._sizeOf_1"
+    ],
+    "FiniteRuns.Model.a": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.b": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.c": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.casesOn": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.mk",
+      "FiniteRuns.Model.rec"
+    ],
+    "FiniteRuns.Model.edge": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.entry": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.exit": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.localize": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.edge"
+    ],
+    "FiniteRuns.Model.mk": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Model.mk._flat_ctor": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.mk"
+    ],
+    "FiniteRuns.Model.mk.inj": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.mk",
+      "FiniteRuns.Model.noConfusion"
+    ],
+    "FiniteRuns.Model.mk.injEq": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.mk",
+      "FiniteRuns.Model.noConfusion"
+    ],
+    "FiniteRuns.Model.mk.sizeOf_spec": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model._sizeOf_inst",
+      "FiniteRuns.Model.mk"
+    ],
+    "FiniteRuns.Model.noConfusion": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.casesOn",
+      "FiniteRuns.Model.noConfusionType"
+    ],
+    "FiniteRuns.Model.noConfusionType": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.casesOn"
+    ],
+    "FiniteRuns.Model.rec": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.mk"
+    ],
+    "FiniteRuns.Model.recOn": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.mk",
+      "FiniteRuns.Model.rec"
+    ],
+    "FiniteRuns.Paths": [],
+    "FiniteRuns.RightHalf": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Route"
+    ],
+    "FiniteRuns.Route": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Route.below": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Route"
+    ],
+    "FiniteRuns.Route.below.casesOn": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.below",
+      "FiniteRuns.Route.below.last",
+      "FiniteRuns.Route.below.rec",
+      "FiniteRuns.Route.below.refl",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.refl"
+    ],
+    "FiniteRuns.Route.below.last": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.below",
+      "FiniteRuns.Route.last"
+    ],
+    "FiniteRuns.Route.below.rec": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.below",
+      "FiniteRuns.Route.below.last",
+      "FiniteRuns.Route.below.refl",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.refl"
+    ],
+    "FiniteRuns.Route.below.refl": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.below",
+      "FiniteRuns.Route.refl"
+    ],
+    "FiniteRuns.Route.casesOn": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.rec",
+      "FiniteRuns.Route.refl"
+    ],
+    "FiniteRuns.Route.last": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route"
+    ],
+    "FiniteRuns.Route.rec": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.refl"
+    ],
+    "FiniteRuns.Route.recOn": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.rec",
+      "FiniteRuns.Route.refl"
+    ],
+    "FiniteRuns.Route.refl": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Route"
+    ],
+    "FiniteRuns.Sample": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths"
+    ],
+    "FiniteRuns.Sample._sizeOf_1": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.rec",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample._sizeOf_inst": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample._sizeOf_1"
+    ],
+    "FiniteRuns.Sample.casesOn": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Sample.rec",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.epoch": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample"
+    ],
+    "FiniteRuns.Sample.epoch_lt": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch"
+    ],
+    "FiniteRuns.Sample.l": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample"
+    ],
+    "FiniteRuns.Sample.mk": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.mk._flat_ctor": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.mk.inj": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Sample.noConfusion",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.mk.injEq": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Sample.noConfusion",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.mk.sizeOf_spec": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample._sizeOf_inst",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.noConfusion": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.casesOn",
+      "FiniteRuns.Sample.noConfusionType",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.noConfusionType": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.casesOn",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.ord": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.r"
+    ],
+    "FiniteRuns.Sample.q": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample"
+    ],
+    "FiniteRuns.Sample.r": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample"
+    ],
+    "FiniteRuns.Sample.rec": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.recOn": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.mk",
+      "FiniteRuns.Sample.rec",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.visit": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.x",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Sample.whole": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.x"
+    ],
+    "FiniteRuns.Sample.x": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample"
+    ],
+    "FiniteRuns.Seen": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Shows",
+      "FiniteRuns.record"
+    ],
+    "FiniteRuns.Shows": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.LeftHalf",
+      "FiniteRuns.Model",
+      "FiniteRuns.RightHalf"
+    ],
+    "FiniteRuns.Step": [],
+    "FiniteRuns.Visit": [
+      "FiniteRuns.Model"
+    ],
+    "FiniteRuns.Visit.cap": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.casesOn": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.mk",
+      "FiniteRuns.Visit.rec"
+    ],
+    "FiniteRuns.Visit.edges": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.extra": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.mk": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.mk._flat_ctor": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.mk"
+    ],
+    "FiniteRuns.Visit.noConfusion": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.casesOn",
+      "FiniteRuns.Visit.noConfusionType"
+    ],
+    "FiniteRuns.Visit.noConfusionType": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.casesOn"
+    ],
+    "FiniteRuns.Visit.ord": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.rec": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.mk"
+    ],
+    "FiniteRuns.Visit.recOn": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.mk",
+      "FiniteRuns.Visit.rec"
+    ],
+    "FiniteRuns.Visit.start": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.step": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.Visit.stop": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Visit"
+    ],
+    "FiniteRuns.cancel": [
+      "FiniteRuns.Joins",
+      "FiniteRuns.Paths",
+      "FiniteRuns.cancel._proof_1",
+      "FiniteRuns.cancel._proof_2",
+      "FiniteRuns.cancel._proof_3",
+      "FiniteRuns.cancel._proof_4",
+      "FiniteRuns.cancel._proof_5",
+      "FiniteRuns.copies"
+    ],
+    "FiniteRuns.cancel._proof_1": [],
+    "FiniteRuns.cancel._proof_2": [],
+    "FiniteRuns.cancel._proof_3": [],
+    "FiniteRuns.cancel._proof_4": [],
+    "FiniteRuns.cancel._proof_5": [],
+    "FiniteRuns.copies": [
+      "FiniteRuns.Joins",
+      "FiniteRuns.Paths",
+      "FiniteRuns.copies._proof_1",
+      "FiniteRuns.copies._proof_2"
+    ],
+    "FiniteRuns.copies._proof_1": [],
+    "FiniteRuns.copies._proof_2": [],
+    "FiniteRuns.first_up": [
+      "FiniteRuns.Step",
+      "FiniteRuns.first_up._proof_1",
+      "FiniteRuns.first_up._proof_2",
+      "FiniteRuns.first_up._proof_3",
+      "FiniteRuns.first_up._proof_4",
+      "FiniteRuns.first_up._proof_5",
+      "FiniteRuns.first_up._proof_6",
+      "FiniteRuns.first_up._proof_7",
+      "FiniteRuns.first_up._proof_8"
+    ],
+    "FiniteRuns.first_up._proof_1": [],
+    "FiniteRuns.first_up._proof_2": [],
+    "FiniteRuns.first_up._proof_3": [],
+    "FiniteRuns.first_up._proof_4": [],
+    "FiniteRuns.first_up._proof_5": [],
+    "FiniteRuns.first_up._proof_6": [],
+    "FiniteRuns.first_up._proof_7": [],
+    "FiniteRuns.first_up._proof_8": [],
+    "FiniteRuns.flip_step": [
+      "FiniteRuns.Step",
+      "FiniteRuns.flip_step._proof_1"
+    ],
+    "FiniteRuns.flip_step._proof_1": [],
+    "FiniteRuns.not_back": [
+      "FiniteRuns.BackOK",
+      "FiniteRuns.Step",
+      "FiniteRuns.flip_step",
+      "FiniteRuns.not_back._proof_1",
+      "FiniteRuns.not_back._proof_2",
+      "FiniteRuns.not_back._proof_3",
+      "FiniteRuns.not_back._proof_4",
+      "FiniteRuns.not_back._proof_5",
+      "FiniteRuns.not_back._proof_6",
+      "FiniteRuns.not_back._proof_7",
+      "FiniteRuns.pos_piece"
+    ],
+    "FiniteRuns.not_back._proof_1": [],
+    "FiniteRuns.not_back._proof_2": [],
+    "FiniteRuns.not_back._proof_3": [],
+    "FiniteRuns.not_back._proof_4": [],
+    "FiniteRuns.not_back._proof_5": [],
+    "FiniteRuns.not_back._proof_6": [],
+    "FiniteRuns.not_back._proof_7": [],
+    "FiniteRuns.pack_lt": [
+      "FiniteRuns.pack_lt._proof_1"
+    ],
+    "FiniteRuns.pack_lt._proof_1": [],
+    "FiniteRuns.periodic_bound": [
+      "FiniteRuns.Joins",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Seen",
+      "FiniteRuns.record_bound",
+      "FiniteRuns.sample_record"
+    ],
+    "FiniteRuns.pigeon": [
+      "FiniteRuns.pigeon._proof_1",
+      "FiniteRuns.pigeon._proof_10",
+      "FiniteRuns.pigeon._proof_11",
+      "FiniteRuns.pigeon._proof_12",
+      "FiniteRuns.pigeon._proof_13",
+      "FiniteRuns.pigeon._proof_2",
+      "FiniteRuns.pigeon._proof_3",
+      "FiniteRuns.pigeon._proof_4",
+      "FiniteRuns.pigeon._proof_5",
+      "FiniteRuns.pigeon._proof_6",
+      "FiniteRuns.pigeon._proof_7",
+      "FiniteRuns.pigeon._proof_8",
+      "FiniteRuns.pigeon._proof_9"
+    ],
+    "FiniteRuns.pigeon._proof_1": [],
+    "FiniteRuns.pigeon._proof_10": [],
+    "FiniteRuns.pigeon._proof_11": [],
+    "FiniteRuns.pigeon._proof_12": [],
+    "FiniteRuns.pigeon._proof_13": [],
+    "FiniteRuns.pigeon._proof_2": [],
+    "FiniteRuns.pigeon._proof_3": [],
+    "FiniteRuns.pigeon._proof_4": [],
+    "FiniteRuns.pigeon._proof_5": [],
+    "FiniteRuns.pigeon._proof_6": [],
+    "FiniteRuns.pigeon._proof_7": [],
+    "FiniteRuns.pigeon._proof_8": [],
+    "FiniteRuns.pigeon._proof_9": [],
+    "FiniteRuns.pos_piece": [
+      "FiniteRuns.Step",
+      "FiniteRuns.first_up",
+      "FiniteRuns.pigeon",
+      "FiniteRuns.pos_piece._proof_1",
+      "FiniteRuns.pos_piece._proof_10",
+      "FiniteRuns.pos_piece._proof_2",
+      "FiniteRuns.pos_piece._proof_3",
+      "FiniteRuns.pos_piece._proof_4",
+      "FiniteRuns.pos_piece._proof_5",
+      "FiniteRuns.pos_piece._proof_6",
+      "FiniteRuns.pos_piece._proof_7",
+      "FiniteRuns.pos_piece._proof_8",
+      "FiniteRuns.pos_piece._proof_9"
+    ],
+    "FiniteRuns.pos_piece._proof_1": [],
+    "FiniteRuns.pos_piece._proof_10": [],
+    "FiniteRuns.pos_piece._proof_2": [],
+    "FiniteRuns.pos_piece._proof_3": [],
+    "FiniteRuns.pos_piece._proof_4": [],
+    "FiniteRuns.pos_piece._proof_5": [],
+    "FiniteRuns.pos_piece._proof_6": [],
+    "FiniteRuns.pos_piece._proof_7": [],
+    "FiniteRuns.pos_piece._proof_8": [],
+    "FiniteRuns.pos_piece._proof_9": [],
+    "FiniteRuns.record": [],
+    "FiniteRuns.record._cstage1": [],
+    "FiniteRuns.record._cstage2": [],
+    "FiniteRuns.record_bound": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Seen",
+      "FiniteRuns.Shows",
+      "FiniteRuns.pack_lt",
+      "FiniteRuns.pigeon",
+      "FiniteRuns.record",
+      "FiniteRuns.record_bound._proof_1",
+      "FiniteRuns.record_bound._proof_2",
+      "FiniteRuns.record_bound._proof_3",
+      "FiniteRuns.splice",
+      "FiniteRuns.unpack"
+    ],
+    "FiniteRuns.record_bound._proof_1": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Seen"
+    ],
+    "FiniteRuns.record_bound._proof_2": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Seen",
+      "FiniteRuns.record"
+    ],
+    "FiniteRuns.record_bound._proof_3": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Seen",
+      "FiniteRuns.record"
+    ],
+    "FiniteRuns.route_cat": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.rec"
+    ],
+    "FiniteRuns.route_of_interval": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.refl",
+      "FiniteRuns.route_of_interval._proof_1",
+      "FiniteRuns.route_of_interval._proof_2",
+      "FiniteRuns.route_of_interval._proof_3",
+      "FiniteRuns.route_of_interval._proof_4"
+    ],
+    "FiniteRuns.route_of_interval._proof_1": [],
+    "FiniteRuns.route_of_interval._proof_2": [],
+    "FiniteRuns.route_of_interval._proof_3": [],
+    "FiniteRuns.route_of_interval._proof_4": [],
+    "FiniteRuns.sample_record": [
+      "FiniteRuns.DividesAt",
+      "FiniteRuns.Joins",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.epoch_lt",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.ord",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.visit",
+      "FiniteRuns.Sample.whole",
+      "FiniteRuns.Sample.x",
+      "FiniteRuns.Seen",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.cap",
+      "FiniteRuns.Visit.ord",
+      "FiniteRuns.Visit.step",
+      "FiniteRuns.pack_lt",
+      "FiniteRuns.pigeon",
+      "FiniteRuns.sample_record._proof_1",
+      "FiniteRuns.sample_record._proof_2",
+      "FiniteRuns.sample_record._proof_3",
+      "FiniteRuns.sample_record._proof_4",
+      "FiniteRuns.sample_record._proof_5",
+      "FiniteRuns.sample_record._proof_6",
+      "FiniteRuns.sample_record._proof_7",
+      "FiniteRuns.touched",
+      "FiniteRuns.turning",
+      "FiniteRuns.unpack",
+      "FiniteRuns.visit_record"
+    ],
+    "FiniteRuns.sample_record._proof_1": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.r"
+    ],
+    "FiniteRuns.sample_record._proof_2": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.r"
+    ],
+    "FiniteRuns.sample_record._proof_3": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q"
+    ],
+    "FiniteRuns.sample_record._proof_4": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.x"
+    ],
+    "FiniteRuns.sample_record._proof_5": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.x"
+    ],
+    "FiniteRuns.sample_record._proof_6": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.x"
+    ],
+    "FiniteRuns.sample_record._proof_7": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.x"
+    ],
+    "FiniteRuns.separate_down": [
+      "FiniteRuns.BackOK",
+      "FiniteRuns.DividesAt",
+      "FiniteRuns.Step",
+      "FiniteRuns.flip_step",
+      "FiniteRuns.separate_down._proof_1",
+      "FiniteRuns.separate_down._proof_2",
+      "FiniteRuns.separate_down._proof_3",
+      "FiniteRuns.separate_up"
+    ],
+    "FiniteRuns.separate_down._proof_1": [],
+    "FiniteRuns.separate_down._proof_2": [],
+    "FiniteRuns.separate_down._proof_3": [],
+    "FiniteRuns.separate_up": [
+      "FiniteRuns.BackOK",
+      "FiniteRuns.DividesAt",
+      "FiniteRuns.Step",
+      "FiniteRuns.first_up",
+      "FiniteRuns.separate_up._proof_1",
+      "FiniteRuns.separate_up._proof_10",
+      "FiniteRuns.separate_up._proof_11",
+      "FiniteRuns.separate_up._proof_12",
+      "FiniteRuns.separate_up._proof_2",
+      "FiniteRuns.separate_up._proof_3",
+      "FiniteRuns.separate_up._proof_4",
+      "FiniteRuns.separate_up._proof_5",
+      "FiniteRuns.separate_up._proof_6",
+      "FiniteRuns.separate_up._proof_7",
+      "FiniteRuns.separate_up._proof_8",
+      "FiniteRuns.separate_up._proof_9"
+    ],
+    "FiniteRuns.separate_up._proof_1": [],
+    "FiniteRuns.separate_up._proof_10": [],
+    "FiniteRuns.separate_up._proof_11": [],
+    "FiniteRuns.separate_up._proof_12": [],
+    "FiniteRuns.separate_up._proof_2": [],
+    "FiniteRuns.separate_up._proof_3": [],
+    "FiniteRuns.separate_up._proof_4": [],
+    "FiniteRuns.separate_up._proof_5": [],
+    "FiniteRuns.separate_up._proof_6": [],
+    "FiniteRuns.separate_up._proof_7": [],
+    "FiniteRuns.separate_up._proof_8": [],
+    "FiniteRuns.separate_up._proof_9": [],
+    "FiniteRuns.signed_to_zero": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Joins",
+      "FiniteRuns.Paths",
+      "FiniteRuns.cancel",
+      "FiniteRuns.signed_to_zero._proof_1",
+      "FiniteRuns.signed_to_zero._proof_10",
+      "FiniteRuns.signed_to_zero._proof_11",
+      "FiniteRuns.signed_to_zero._proof_2",
+      "FiniteRuns.signed_to_zero._proof_3",
+      "FiniteRuns.signed_to_zero._proof_4",
+      "FiniteRuns.signed_to_zero._proof_5",
+      "FiniteRuns.signed_to_zero._proof_6",
+      "FiniteRuns.signed_to_zero._proof_7",
+      "FiniteRuns.signed_to_zero._proof_8",
+      "FiniteRuns.signed_to_zero._proof_9",
+      "FiniteRuns.stretch"
+    ],
+    "FiniteRuns.signed_to_zero._proof_1": [],
+    "FiniteRuns.signed_to_zero._proof_10": [],
+    "FiniteRuns.signed_to_zero._proof_11": [],
+    "FiniteRuns.signed_to_zero._proof_2": [],
+    "FiniteRuns.signed_to_zero._proof_3": [],
+    "FiniteRuns.signed_to_zero._proof_4": [],
+    "FiniteRuns.signed_to_zero._proof_5": [],
+    "FiniteRuns.signed_to_zero._proof_6": [],
+    "FiniteRuns.signed_to_zero._proof_7": [],
+    "FiniteRuns.signed_to_zero._proof_8": [],
+    "FiniteRuns.signed_to_zero._proof_9": [],
+    "FiniteRuns.splice": [
+      "FiniteRuns.Extra",
+      "FiniteRuns.LeftHalf",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.RightHalf",
+      "FiniteRuns.Shows",
+      "FiniteRuns.route_cat",
+      "FiniteRuns.splice._proof_1",
+      "FiniteRuns.splice._proof_2"
+    ],
+    "FiniteRuns.splice._proof_1": [],
+    "FiniteRuns.splice._proof_2": [],
+    "FiniteRuns.stretch": [
+      "FiniteRuns.Along",
+      "FiniteRuns.Joins",
+      "FiniteRuns.Paths",
+      "FiniteRuns.copies",
+      "FiniteRuns.stretch._proof_1",
+      "FiniteRuns.stretch._proof_2",
+      "FiniteRuns.stretch._proof_3",
+      "FiniteRuns.stretch._proof_4",
+      "FiniteRuns.stretch._proof_5",
+      "FiniteRuns.stretch._proof_6",
+      "FiniteRuns.stretch._proof_7",
+      "FiniteRuns.stretch._proof_8",
+      "FiniteRuns.stretch._proof_9"
+    ],
+    "FiniteRuns.stretch._proof_1": [],
+    "FiniteRuns.stretch._proof_2": [],
+    "FiniteRuns.stretch._proof_3": [],
+    "FiniteRuns.stretch._proof_4": [],
+    "FiniteRuns.stretch._proof_5": [],
+    "FiniteRuns.stretch._proof_6": [],
+    "FiniteRuns.stretch._proof_7": [],
+    "FiniteRuns.stretch._proof_8": [],
+    "FiniteRuns.stretch._proof_9": [],
+    "FiniteRuns.touched": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Model.localize",
+      "FiniteRuns.Route",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.edges",
+      "FiniteRuns.Visit.extra",
+      "FiniteRuns.Visit.ord",
+      "FiniteRuns.Visit.start",
+      "FiniteRuns.Visit.stop",
+      "FiniteRuns.route_of_interval",
+      "FiniteRuns.touched._proof_1",
+      "FiniteRuns.touched._proof_2",
+      "FiniteRuns.touched._proof_3",
+      "FiniteRuns.touched._proof_4",
+      "FiniteRuns.touched._proof_5",
+      "FiniteRuns.touched._proof_6",
+      "FiniteRuns.touched._proof_7"
+    ],
+    "FiniteRuns.touched._proof_1": [],
+    "FiniteRuns.touched._proof_2": [],
+    "FiniteRuns.touched._proof_3": [],
+    "FiniteRuns.touched._proof_4": [],
+    "FiniteRuns.touched._proof_5": [],
+    "FiniteRuns.touched._proof_6": [],
+    "FiniteRuns.touched._proof_7": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a"
+    ],
+    "FiniteRuns.turning": [
+      "FiniteRuns.Along",
+      "FiniteRuns.BackOK",
+      "FiniteRuns.DividesAt",
+      "FiniteRuns.Joins",
+      "FiniteRuns.Paths",
+      "FiniteRuns.Step",
+      "FiniteRuns.flip_step",
+      "FiniteRuns.not_back",
+      "FiniteRuns.separate_down",
+      "FiniteRuns.separate_up",
+      "FiniteRuns.signed_to_zero",
+      "FiniteRuns.turning._proof_1",
+      "FiniteRuns.turning._proof_2",
+      "FiniteRuns.turning._proof_3",
+      "FiniteRuns.turning._proof_4",
+      "FiniteRuns.turning._proof_5"
+    ],
+    "FiniteRuns.turning._proof_1": [],
+    "FiniteRuns.turning._proof_2": [],
+    "FiniteRuns.turning._proof_3": [],
+    "FiniteRuns.turning._proof_4": [],
+    "FiniteRuns.turning._proof_5": [],
+    "FiniteRuns.unpack": [
+      "FiniteRuns.pack_lt",
+      "FiniteRuns.unpack._proof_1",
+      "FiniteRuns.unpack._proof_2",
+      "FiniteRuns.unpack._proof_3",
+      "FiniteRuns.unpack._proof_4"
+    ],
+    "FiniteRuns.unpack._proof_1": [],
+    "FiniteRuns.unpack._proof_2": [],
+    "FiniteRuns.unpack._proof_3": [],
+    "FiniteRuns.unpack._proof_4": [],
+    "FiniteRuns.visit_record": [
+      "FiniteRuns.DividesAt",
+      "FiniteRuns.Extra",
+      "FiniteRuns.LeftHalf",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Model.localize",
+      "FiniteRuns.RightHalf",
+      "FiniteRuns.Route",
+      "FiniteRuns.Seen",
+      "FiniteRuns.Shows",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.cap",
+      "FiniteRuns.Visit.edges",
+      "FiniteRuns.Visit.extra",
+      "FiniteRuns.Visit.ord",
+      "FiniteRuns.Visit.start",
+      "FiniteRuns.Visit.stop",
+      "FiniteRuns.record",
+      "FiniteRuns.route_of_interval",
+      "FiniteRuns.visit_record._proof_1",
+      "FiniteRuns.visit_record._proof_10",
+      "FiniteRuns.visit_record._proof_2",
+      "FiniteRuns.visit_record._proof_3",
+      "FiniteRuns.visit_record._proof_4",
+      "FiniteRuns.visit_record._proof_5",
+      "FiniteRuns.visit_record._proof_6",
+      "FiniteRuns.visit_record._proof_7",
+      "FiniteRuns.visit_record._proof_8",
+      "FiniteRuns.visit_record._proof_9"
+    ],
+    "FiniteRuns.visit_record._proof_1": [],
+    "FiniteRuns.visit_record._proof_10": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c"
+    ],
+    "FiniteRuns.visit_record._proof_2": [],
+    "FiniteRuns.visit_record._proof_3": [],
+    "FiniteRuns.visit_record._proof_4": [],
+    "FiniteRuns.visit_record._proof_5": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c"
+    ],
+    "FiniteRuns.visit_record._proof_6": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c"
+    ],
+    "FiniteRuns.visit_record._proof_7": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c"
+    ],
+    "FiniteRuns.visit_record._proof_8": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c"
+    ],
+    "FiniteRuns.visit_record._proof_9": [
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.c"
+    ]
+  },
+  "local_transitive": {
+    "FiniteRuns.periodic_bound": [
+      "FiniteRuns.Along",
+      "FiniteRuns.BackOK",
+      "FiniteRuns.DividesAt",
+      "FiniteRuns.Extra",
+      "FiniteRuns.Joins",
+      "FiniteRuns.LeftHalf",
+      "FiniteRuns.Model",
+      "FiniteRuns.Model.a",
+      "FiniteRuns.Model.b",
+      "FiniteRuns.Model.c",
+      "FiniteRuns.Model.edge",
+      "FiniteRuns.Model.entry",
+      "FiniteRuns.Model.exit",
+      "FiniteRuns.Model.localize",
+      "FiniteRuns.Paths",
+      "FiniteRuns.RightHalf",
+      "FiniteRuns.Route",
+      "FiniteRuns.Route.last",
+      "FiniteRuns.Route.rec",
+      "FiniteRuns.Route.refl",
+      "FiniteRuns.Sample",
+      "FiniteRuns.Sample.epoch",
+      "FiniteRuns.Sample.epoch_lt",
+      "FiniteRuns.Sample.l",
+      "FiniteRuns.Sample.ord",
+      "FiniteRuns.Sample.q",
+      "FiniteRuns.Sample.r",
+      "FiniteRuns.Sample.visit",
+      "FiniteRuns.Sample.whole",
+      "FiniteRuns.Sample.x",
+      "FiniteRuns.Seen",
+      "FiniteRuns.Shows",
+      "FiniteRuns.Step",
+      "FiniteRuns.Visit",
+      "FiniteRuns.Visit.cap",
+      "FiniteRuns.Visit.edges",
+      "FiniteRuns.Visit.extra",
+      "FiniteRuns.Visit.ord",
+      "FiniteRuns.Visit.start",
+      "FiniteRuns.Visit.step",
+      "FiniteRuns.Visit.stop",
+      "FiniteRuns.cancel",
+      "FiniteRuns.cancel._proof_1",
+      "FiniteRuns.cancel._proof_2",
+      "FiniteRuns.cancel._proof_3",
+      "FiniteRuns.cancel._proof_4",
+      "FiniteRuns.cancel._proof_5",
+      "FiniteRuns.copies",
+      "FiniteRuns.copies._proof_1",
+      "FiniteRuns.copies._proof_2",
+      "FiniteRuns.first_up",
+      "FiniteRuns.first_up._proof_1",
+      "FiniteRuns.first_up._proof_2",
+      "FiniteRuns.first_up._proof_3",
+      "FiniteRuns.first_up._proof_4",
+      "FiniteRuns.first_up._proof_5",
+      "FiniteRuns.first_up._proof_6",
+      "FiniteRuns.first_up._proof_7",
+      "FiniteRuns.first_up._proof_8",
+      "FiniteRuns.flip_step",
+      "FiniteRuns.flip_step._proof_1",
+      "FiniteRuns.not_back",
+      "FiniteRuns.not_back._proof_1",
+      "FiniteRuns.not_back._proof_2",
+      "FiniteRuns.not_back._proof_3",
+      "FiniteRuns.not_back._proof_4",
+      "FiniteRuns.not_back._proof_5",
+      "FiniteRuns.not_back._proof_6",
+      "FiniteRuns.not_back._proof_7",
+      "FiniteRuns.pack_lt",
+      "FiniteRuns.pack_lt._proof_1",
+      "FiniteRuns.periodic_bound",
+      "FiniteRuns.pigeon",
+      "FiniteRuns.pigeon._proof_1",
+      "FiniteRuns.pigeon._proof_10",
+      "FiniteRuns.pigeon._proof_11",
+      "FiniteRuns.pigeon._proof_12",
+      "FiniteRuns.pigeon._proof_13",
+      "FiniteRuns.pigeon._proof_2",
+      "FiniteRuns.pigeon._proof_3",
+      "FiniteRuns.pigeon._proof_4",
+      "FiniteRuns.pigeon._proof_5",
+      "FiniteRuns.pigeon._proof_6",
+      "FiniteRuns.pigeon._proof_7",
+      "FiniteRuns.pigeon._proof_8",
+      "FiniteRuns.pigeon._proof_9",
+      "FiniteRuns.pos_piece",
+      "FiniteRuns.pos_piece._proof_1",
+      "FiniteRuns.pos_piece._proof_10",
+      "FiniteRuns.pos_piece._proof_2",
+      "FiniteRuns.pos_piece._proof_3",
+      "FiniteRuns.pos_piece._proof_4",
+      "FiniteRuns.pos_piece._proof_5",
+      "FiniteRuns.pos_piece._proof_6",
+      "FiniteRuns.pos_piece._proof_7",
+      "FiniteRuns.pos_piece._proof_8",
+      "FiniteRuns.pos_piece._proof_9",
+      "FiniteRuns.record",
+      "FiniteRuns.record_bound",
+      "FiniteRuns.record_bound._proof_1",
+      "FiniteRuns.record_bound._proof_2",
+      "FiniteRuns.record_bound._proof_3",
+      "FiniteRuns.route_cat",
+      "FiniteRuns.route_of_interval",
+      "FiniteRuns.route_of_interval._proof_1",
+      "FiniteRuns.route_of_interval._proof_2",
+      "FiniteRuns.route_of_interval._proof_3",
+      "FiniteRuns.route_of_interval._proof_4",
+      "FiniteRuns.sample_record",
+      "FiniteRuns.sample_record._proof_1",
+      "FiniteRuns.sample_record._proof_2",
+      "FiniteRuns.sample_record._proof_3",
+      "FiniteRuns.sample_record._proof_4",
+      "FiniteRuns.sample_record._proof_5",
+      "FiniteRuns.sample_record._proof_6",
+      "FiniteRuns.sample_record._proof_7",
+      "FiniteRuns.separate_down",
+      "FiniteRuns.separate_down._proof_1",
+      "FiniteRuns.separate_down._proof_2",
+      "FiniteRuns.separate_down._proof_3",
+      "FiniteRuns.separate_up",
+      "FiniteRuns.separate_up._proof_1",
+      "FiniteRuns.separate_up._proof_10",
+      "FiniteRuns.separate_up._proof_11",
+      "FiniteRuns.separate_up._proof_12",
+      "FiniteRuns.separate_up._proof_2",
+      "FiniteRuns.separate_up._proof_3",
+      "FiniteRuns.separate_up._proof_4",
+      "FiniteRuns.separate_up._proof_5",
+      "FiniteRuns.separate_up._proof_6",
+      "FiniteRuns.separate_up._proof_7",
+      "FiniteRuns.separate_up._proof_8",
+      "FiniteRuns.separate_up._proof_9",
+      "FiniteRuns.signed_to_zero",
+      "FiniteRuns.signed_to_zero._proof_1",
+      "FiniteRuns.signed_to_zero._proof_10",
+      "FiniteRuns.signed_to_zero._proof_11",
+      "FiniteRuns.signed_to_zero._proof_2",
+      "FiniteRuns.signed_to_zero._proof_3",
+      "FiniteRuns.signed_to_zero._proof_4",
+      "FiniteRuns.signed_to_zero._proof_5",
+      "FiniteRuns.signed_to_zero._proof_6",
+      "FiniteRuns.signed_to_zero._proof_7",
+      "FiniteRuns.signed_to_zero._proof_8",
+      "FiniteRuns.signed_to_zero._proof_9",
+      "FiniteRuns.splice",
+      "FiniteRuns.splice._proof_1",
+      "FiniteRuns.splice._proof_2",
+      "FiniteRuns.stretch",
+      "FiniteRuns.stretch._proof_1",
+      "FiniteRuns.stretch._proof_2",
+      "FiniteRuns.stretch._proof_3",
+      "FiniteRuns.stretch._proof_4",
+      "FiniteRuns.stretch._proof_5",
+      "FiniteRuns.stretch._proof_6",
+      "FiniteRuns.stretch._proof_7",
+      "FiniteRuns.stretch._proof_8",
+      "FiniteRuns.stretch._proof_9",
+      "FiniteRuns.touched",
+      "FiniteRuns.touched._proof_1",
+      "FiniteRuns.touched._proof_2",
+      "FiniteRuns.touched._proof_3",
+      "FiniteRuns.touched._proof_4",
+      "FiniteRuns.touched._proof_5",
+      "FiniteRuns.touched._proof_6",
+      "FiniteRuns.touched._proof_7",
+      "FiniteRuns.turning",
+      "FiniteRuns.turning._proof_1",
+      "FiniteRuns.turning._proof_2",
+      "FiniteRuns.turning._proof_3",
+      "FiniteRuns.turning._proof_4",
+      "FiniteRuns.turning._proof_5",
+      "FiniteRuns.unpack",
+      "FiniteRuns.unpack._proof_1",
+      "FiniteRuns.unpack._proof_2",
+      "FiniteRuns.unpack._proof_3",
+      "FiniteRuns.unpack._proof_4",
+      "FiniteRuns.visit_record",
+      "FiniteRuns.visit_record._proof_1",
+      "FiniteRuns.visit_record._proof_10",
+      "FiniteRuns.visit_record._proof_2",
+      "FiniteRuns.visit_record._proof_3",
+      "FiniteRuns.visit_record._proof_4",
+      "FiniteRuns.visit_record._proof_5",
+      "FiniteRuns.visit_record._proof_6",
+      "FiniteRuns.visit_record._proof_7",
+      "FiniteRuns.visit_record._proof_8",
+      "FiniteRuns.visit_record._proof_9"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 22,
+  "named_theorem_coverage": {
+    "FiniteRuns.periodic_bound": [
+      "FiniteRuns.cancel",
+      "FiniteRuns.copies",
+      "FiniteRuns.first_up",
+      "FiniteRuns.flip_step",
+      "FiniteRuns.not_back",
+      "FiniteRuns.pack_lt",
+      "FiniteRuns.periodic_bound",
+      "FiniteRuns.pigeon",
+      "FiniteRuns.pos_piece",
+      "FiniteRuns.record_bound",
+      "FiniteRuns.route_cat",
+      "FiniteRuns.route_of_interval",
+      "FiniteRuns.sample_record",
+      "FiniteRuns.separate_down",
+      "FiniteRuns.separate_up",
+      "FiniteRuns.signed_to_zero",
+      "FiniteRuns.splice",
+      "FiniteRuns.stretch",
+      "FiniteRuns.touched",
+      "FiniteRuns.turning",
+      "FiniteRuns.unpack",
+      "FiniteRuns.visit_record"
+    ]
+  }
+}

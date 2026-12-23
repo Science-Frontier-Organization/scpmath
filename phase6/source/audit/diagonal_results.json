@@ -1,0 +1,87 @@
+{
+  "seed": 202612222029,
+  "late": [
+    {
+      "n": 3,
+      "b": 1,
+      "back": [
+        0,
+        0,
+        1
+      ],
+      "cells": 10,
+      "tests": 1024,
+      "positive": 128,
+      "essential": 10
+    },
+    {
+      "n": 2,
+      "b": 2,
+      "back": [
+        0,
+        0
+      ],
+      "cells": 19,
+      "tests": 524288,
+      "positive": 32768,
+      "essential": 19
+    },
+    {
+      "n": 4,
+      "b": 2,
+      "back": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "cells": 119,
+      "tests": 250,
+      "positive": 2,
+      "essential": null
+    }
+  ],
+  "projections": [
+    {
+      "physical_assignments": 4096,
+      "both": 12288,
+      "mixed": 0,
+      "mode": "diag",
+      "width": 1,
+      "logical_bits": 10
+    },
+    {
+      "physical_assignments": 512,
+      "both": 8192,
+      "mixed": 0,
+      "mode": "double",
+      "width": 2,
+      "logical_bits": 7
+    },
+    {
+      "physical_assignments": 512,
+      "both": 0,
+      "mixed": 12288,
+      "mode": "mixed",
+      "width": 2,
+      "logical_bits": 7
+    },
+    {
+      "physical_assignments": 1024,
+      "both": 82944,
+      "mixed": 0,
+      "mode": "double",
+      "width": 3,
+      "logical_bits": 10
+    },
+    {
+      "physical_assignments": 1024,
+      "both": 0,
+      "mixed": 82944,
+      "mode": "mixed",
+      "width": 3,
+      "logical_bits": 10
+    }
+  ],
+  "hidden": 84
+}

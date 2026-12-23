@@ -1,0 +1,9 @@
+{
+  "assertion": "graph consistency only, separate from the compiler rebuild",
+  "excluded": 189,
+  "files": 53,
+  "matched_closures": 652,
+  "missing": 212,
+  "report_sha256": "b76e3fc2d451da16f6a0f60e0d5c8ac430e922e9b1b8380148afa74c4bdfc984",
+  "suspect_or_missing_to_source_theorem": 0
+}

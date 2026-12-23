@@ -1,0 +1,309 @@
+{
+  "axioms": {
+    "Sandwich.comparable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Sandwich.div_refl": [],
+    "Sandwich.div_trans": [],
+    "Sandwich.equalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Sandwich.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Sandwich.sand_div": [],
+    "Sandwich.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Sandwich.stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "Sandwich.equalize": 8
+  },
+  "files": {
+    "Sandwich.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 112,
+      "named": 8,
+      "sha256": "34ab6882a2343c40f27c501ed8d87f70f0375fcf2234f3d0c5e53d1a86b4169e"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "Sandwich.Ordered": [],
+    "Sandwich.Ordered._sizeOf_1": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.rec"
+    ],
+    "Sandwich.Ordered._sizeOf_inst": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered._sizeOf_1"
+    ],
+    "Sandwich.Ordered.antisym": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.le"
+    ],
+    "Sandwich.Ordered.assoc": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op"
+    ],
+    "Sandwich.Ordered.casesOn": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.mk",
+      "Sandwich.Ordered.rec"
+    ],
+    "Sandwich.Ordered.complete": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.elements"
+    ],
+    "Sandwich.Ordered.elements": [
+      "Sandwich.Ordered"
+    ],
+    "Sandwich.Ordered.le": [
+      "Sandwich.Ordered"
+    ],
+    "Sandwich.Ordered.left": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op",
+      "Sandwich.Ordered.unit"
+    ],
+    "Sandwich.Ordered.mk": [
+      "Sandwich.Ordered"
+    ],
+    "Sandwich.Ordered.mk._flat_ctor": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.mk"
+    ],
+    "Sandwich.Ordered.mk.inj": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.mk",
+      "Sandwich.Ordered.noConfusion"
+    ],
+    "Sandwich.Ordered.mk.injEq": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.mk",
+      "Sandwich.Ordered.noConfusion"
+    ],
+    "Sandwich.Ordered.mk.sizeOf_spec": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered._sizeOf_inst",
+      "Sandwich.Ordered.mk"
+    ],
+    "Sandwich.Ordered.monoL": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.le",
+      "Sandwich.Ordered.op"
+    ],
+    "Sandwich.Ordered.monoR": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.le",
+      "Sandwich.Ordered.op"
+    ],
+    "Sandwich.Ordered.noConfusion": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.casesOn",
+      "Sandwich.Ordered.noConfusionType"
+    ],
+    "Sandwich.Ordered.noConfusionType": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.casesOn"
+    ],
+    "Sandwich.Ordered.op": [
+      "Sandwich.Ordered"
+    ],
+    "Sandwich.Ordered.rec": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.mk"
+    ],
+    "Sandwich.Ordered.recOn": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.mk",
+      "Sandwich.Ordered.rec"
+    ],
+    "Sandwich.Ordered.refl": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.le"
+    ],
+    "Sandwich.Ordered.right": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op",
+      "Sandwich.Ordered.unit"
+    ],
+    "Sandwich.Ordered.trans": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.le"
+    ],
+    "Sandwich.Ordered.unit": [
+      "Sandwich.Ordered"
+    ],
+    "Sandwich.comparable": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.assoc",
+      "Sandwich.Ordered.le",
+      "Sandwich.Ordered.op",
+      "Sandwich.divides",
+      "Sandwich.seqR",
+      "Sandwich.stable"
+    ],
+    "Sandwich.div_refl": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.left",
+      "Sandwich.Ordered.op",
+      "Sandwich.Ordered.right",
+      "Sandwich.Ordered.unit",
+      "Sandwich.divides"
+    ],
+    "Sandwich.div_trans": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.assoc",
+      "Sandwich.Ordered.op",
+      "Sandwich.divides"
+    ],
+    "Sandwich.divides": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op"
+    ],
+    "Sandwich.equalize": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.le",
+      "Sandwich.Ordered.monoL",
+      "Sandwich.Ordered.monoR",
+      "Sandwich.Ordered.op",
+      "Sandwich.comparable",
+      "Sandwich.divides",
+      "Sandwich.sand",
+      "Sandwich.small"
+    ],
+    "Sandwich.minimal": [],
+    "Sandwich.sand": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op"
+    ],
+    "Sandwich.sand._cstage1": [
+      "Sandwich.Ordered"
+    ],
+    "Sandwich.sand._cstage2": [
+      "Sandwich.sand._rarg"
+    ],
+    "Sandwich.sand._rarg._cstage2": [],
+    "Sandwich.sand_div": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.assoc",
+      "Sandwich.Ordered.op",
+      "Sandwich.divides",
+      "Sandwich.sand"
+    ],
+    "Sandwich.seqR": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op",
+      "Sandwich.seqR.match_1"
+    ],
+    "Sandwich.seqR._cstage1": [
+      "Sandwich.Ordered",
+      "Sandwich.seqR"
+    ],
+    "Sandwich.seqR._cstage2": [
+      "Sandwich.seqR._rarg"
+    ],
+    "Sandwich.seqR._rarg._cstage2": [
+      "Sandwich.seqR"
+    ],
+    "Sandwich.seqR._sunfold": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op",
+      "Sandwich.seqR",
+      "Sandwich.seqR.match_1"
+    ],
+    "Sandwich.seqR._unsafe_rec": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.op",
+      "Sandwich.seqR._unsafe_rec",
+      "Sandwich.seqR.match_1"
+    ],
+    "Sandwich.seqR.match_1": [],
+    "Sandwich.seqR.match_1._cstage1": [],
+    "Sandwich.small": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.complete",
+      "Sandwich.Ordered.elements",
+      "Sandwich.Ordered.unit",
+      "Sandwich.div_refl",
+      "Sandwich.div_trans",
+      "Sandwich.divides",
+      "Sandwich.minimal",
+      "Sandwich.sand",
+      "Sandwich.sand_div"
+    ],
+    "Sandwich.stable": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.antisym",
+      "Sandwich.Ordered.complete",
+      "Sandwich.Ordered.elements",
+      "Sandwich.Ordered.le",
+      "Sandwich.Ordered.monoR",
+      "Sandwich.Ordered.op",
+      "Sandwich.Ordered.refl",
+      "Sandwich.Ordered.trans",
+      "Sandwich.minimal",
+      "Sandwich.seqR"
+    ]
+  },
+  "local_transitive": {
+    "Sandwich.equalize": [
+      "Sandwich.Ordered",
+      "Sandwich.Ordered.antisym",
+      "Sandwich.Ordered.assoc",
+      "Sandwich.Ordered.complete",
+      "Sandwich.Ordered.elements",
+      "Sandwich.Ordered.le",
+      "Sandwich.Ordered.left",
+      "Sandwich.Ordered.monoL",
+      "Sandwich.Ordered.monoR",
+      "Sandwich.Ordered.op",
+      "Sandwich.Ordered.refl",
+      "Sandwich.Ordered.right",
+      "Sandwich.Ordered.trans",
+      "Sandwich.Ordered.unit",
+      "Sandwich.comparable",
+      "Sandwich.div_refl",
+      "Sandwich.div_trans",
+      "Sandwich.divides",
+      "Sandwich.equalize",
+      "Sandwich.minimal",
+      "Sandwich.sand",
+      "Sandwich.sand_div",
+      "Sandwich.seqR",
+      "Sandwich.seqR.match_1",
+      "Sandwich.small",
+      "Sandwich.stable"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 8,
+  "named_theorem_coverage": {
+    "Sandwich.equalize": [
+      "Sandwich.comparable",
+      "Sandwich.div_refl",
+      "Sandwich.div_trans",
+      "Sandwich.equalize",
+      "Sandwich.minimal",
+      "Sandwich.sand_div",
+      "Sandwich.small",
+      "Sandwich.stable"
+    ]
+  }
+}

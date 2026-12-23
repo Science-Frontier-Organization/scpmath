@@ -1,0 +1,73 @@
+{
+  "core": {
+    "odd_colourings": 176448,
+    "sunflowers": 15
+  },
+  "lists": [
+    {
+      "k": 1,
+      "largest_count": 1,
+      "observed_terms": 16,
+      "permutations": 4,
+      "q": 2,
+      "seeds": 4
+    },
+    {
+      "k": 2,
+      "largest_count": 2,
+      "observed_terms": 64,
+      "permutations": 16,
+      "q": 2,
+      "seeds": 16
+    },
+    {
+      "k": 3,
+      "largest_count": 4,
+      "observed_terms": 64,
+      "permutations": 16,
+      "q": 2,
+      "seeds": 64
+    },
+    {
+      "k": 4,
+      "largest_count": 16,
+      "observed_terms": 16,
+      "permutations": 16,
+      "q": 2,
+      "seeds": 256
+    },
+    {
+      "k": 2,
+      "largest_count": 3,
+      "observed_terms": 1944,
+      "permutations": 81,
+      "q": 3,
+      "seeds": 81
+    },
+    {
+      "k": 3,
+      "largest_count": 9,
+      "observed_terms": 16524,
+      "permutations": 729,
+      "q": 3,
+      "seeds": 729
+    },
+    {
+      "k": 2,
+      "largest_count": 4,
+      "observed_terms": 21504,
+      "permutations": 256,
+      "q": 4,
+      "seeds": 256
+    },
+    {
+      "k": 3,
+      "largest_count": 16,
+      "observed_terms": 733184,
+      "permutations": 4096,
+      "q": 4,
+      "seeds": 4096
+    }
+  ],
+  "products": 4672
+}

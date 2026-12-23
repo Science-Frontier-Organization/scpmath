@@ -1,0 +1,22 @@
+{
+  "binary_counterexample": 62212,
+  "dag": {
+    "coexisting_truths": 144,
+    "colorings": 64,
+    "queries": 1296
+  },
+  "pebble": {
+    "deleted": 2500,
+    "graphs": 100,
+    "permutations": 10292,
+    "placements": 138896,
+    "with_repeats": 2500
+  },
+  "seed": 202612221254,
+  "tables": {
+    "colorings": 180,
+    "different_pairs": 1440,
+    "mixed_tables": 540,
+    "survivors": 540
+  }
+}

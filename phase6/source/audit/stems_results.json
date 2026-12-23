@@ -1,0 +1,36 @@
+{
+  "common_state": [
+    {
+      "bits": 6,
+      "prefixes": 20,
+      "unique_acceptance": true
+    },
+    {
+      "bits": 8,
+      "prefixes": 70,
+      "unique_acceptance": true
+    },
+    {
+      "bits": 12,
+      "prefixes": 924,
+      "unique_acceptance": true
+    },
+    {
+      "bits": 20,
+      "prefixes": 184756,
+      "unique_acceptance": true
+    }
+  ],
+  "exception_cases": 318711,
+  "histograms": 4377,
+  "outer": {
+    "cylinders": 1010,
+    "spliced_positive": 521
+  },
+  "rank": {
+    "bias_tests": 400,
+    "nonempty_rectangles": 1597,
+    "positive_volume": 53
+  },
+  "seed": 202612221758
+}

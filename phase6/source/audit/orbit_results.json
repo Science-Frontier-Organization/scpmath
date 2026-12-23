@@ -1,0 +1,181 @@
+{
+  "escape": {
+    "all_masks": 256,
+    "examples": 144,
+    "orbits": 1
+  },
+  "extremes": {
+    "2": {
+      "minimal": 1,
+      "pairs": {}
+    },
+    "3": {
+      "minimal": 4,
+      "pairs": {
+        "different_ordered_pairs": 12,
+        "no_escaping": 9,
+        "no_exterior_parent": 9,
+        "no_interior_rule": 3
+      }
+    },
+    "4": {
+      "minimal": 39,
+      "pairs": {
+        "different_ordered_pairs": 1482,
+        "no_escaping": 1234,
+        "no_exterior_parent": 1234,
+        "no_interior_rule": 212
+      }
+    },
+    "5": {
+      "minimal": 868,
+      "pairs": {
+        "different_ordered_pairs": 752556,
+        "no_escaping": 664329,
+        "no_exterior_parent": 664329,
+        "no_interior_rule": 24987
+      }
+    }
+  },
+  "orbit": {
+    "codes": 1,
+    "examples": 8640,
+    "single_deletions": 207360
+  },
+  "second": [
+    {
+      "a": 1,
+      "k": 2,
+      "layouts": 64,
+      "matching_histogram": [
+        [
+          0,
+          36
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "n": 2,
+      "weighted_second": "5/2"
+    },
+    {
+      "a": 0,
+      "k": 2,
+      "layouts": 256,
+      "matching_histogram": [
+        [
+          0,
+          84
+        ],
+        [
+          1,
+          96
+        ],
+        [
+          2,
+          72
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "n": 2,
+      "weighted_second": "7/4"
+    },
+    {
+      "a": 2,
+      "k": 2,
+      "layouts": 6561,
+      "matching_histogram": [
+        [
+          0,
+          5949
+        ],
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          36
+        ]
+      ],
+      "n": 3,
+      "weighted_second": "45/4"
+    },
+    {
+      "a": 1,
+      "k": 2,
+      "layouts": 59049,
+      "matching_histogram": [
+        [
+          0,
+          48861
+        ],
+        [
+          1,
+          8784
+        ],
+        [
+          2,
+          1368
+        ],
+        [
+          4,
+          36
+        ]
+      ],
+      "n": 3,
+      "weighted_second": "103/16"
+    },
+    {
+      "a": 1,
+      "k": 3,
+      "layouts": 256,
+      "matching_histogram": [
+        [
+          0,
+          108
+        ],
+        [
+          1,
+          108
+        ],
+        [
+          2,
+          36
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "n": 2,
+      "weighted_second": "2"
+    },
+    {
+      "a": 3,
+      "k": 2,
+      "layouts": 729,
+      "matching_histogram": [
+        [
+          0,
+          693
+        ],
+        [
+          1,
+          36
+        ]
+      ],
+      "n": 3,
+      "weighted_second": "81/4"
+    }
+  ]
+}

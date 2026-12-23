@@ -1,0 +1,1137 @@
+{
+  "axioms": {
+    "DualDag.certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.concat": [
+      "propext"
+    ],
+    "DualDag.diff_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.diff_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.extract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.magnitude_two": [],
+    "DualDag.missVar_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.no_join": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.no_join_poly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.nonunit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.signed_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DualDag.values": []
+  },
+  "counts": {
+    "DualDag.certificates": 13,
+    "DualDag.no_join_poly": 6,
+    "DualDag.nonunit": 5
+  },
+  "files": {
+    "DualDag.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 253,
+      "named": 13,
+      "sha256": "662df7e6a996dbf3ef82b2a41d1f412a6b7510eaf5437db32d22a866867328f0"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "DualDag.InOrder": [
+      "DualDag.Word",
+      "DualDag.support",
+      "DualDag.value"
+    ],
+    "DualDag.Poly": [],
+    "DualDag.U": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.U._closed_1._cstage2": [
+      "DualDag.Y._closed_4"
+    ],
+    "DualDag.U._closed_2._cstage2": [
+      "DualDag.U._closed_1"
+    ],
+    "DualDag.U._closed_3._cstage2": [
+      "DualDag.U._closed_2"
+    ],
+    "DualDag.U._cstage1": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.U._cstage2": [],
+    "DualDag.U.eq_1": [
+      "DualDag.U",
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.V": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.V._closed_1._cstage2": [
+      "DualDag.Y._closed_4"
+    ],
+    "DualDag.V._closed_2._cstage2": [
+      "DualDag.V._closed_1"
+    ],
+    "DualDag.V._closed_3._cstage2": [
+      "DualDag.V._closed_2"
+    ],
+    "DualDag.V._cstage1": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.V._cstage2": [],
+    "DualDag.V.eq_1": [
+      "DualDag.V",
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.Word": [],
+    "DualDag.X": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.X._closed_1._cstage2": [],
+    "DualDag.X._closed_2._cstage2": [
+      "DualDag.X._closed_1"
+    ],
+    "DualDag.X._closed_3._cstage2": [
+      "DualDag.X._closed_2"
+    ],
+    "DualDag.X._closed_4._cstage2": [
+      "DualDag.X._closed_3"
+    ],
+    "DualDag.X._cstage1": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.X._cstage2": [],
+    "DualDag.X.eq_1": [
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.ofList"
+    ],
+    "DualDag.Y": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.Y._closed_1._cstage2": [],
+    "DualDag.Y._closed_2._cstage2": [
+      "DualDag.Y._closed_1"
+    ],
+    "DualDag.Y._closed_3._cstage2": [
+      "DualDag.Y._closed_2"
+    ],
+    "DualDag.Y._closed_4._cstage2": [
+      "DualDag.Y._closed_3"
+    ],
+    "DualDag.Y._cstage1": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.Y._cstage2": [],
+    "DualDag.Y.eq_1": [
+      "DualDag.Word",
+      "DualDag.Y",
+      "DualDag.ofList"
+    ],
+    "DualDag.Z": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.Z._closed_1._cstage2": [
+      "DualDag.Y._closed_4"
+    ],
+    "DualDag.Z._closed_2._cstage2": [
+      "DualDag.Z._closed_1"
+    ],
+    "DualDag.Z._cstage1": [
+      "DualDag.Word",
+      "DualDag.ofList"
+    ],
+    "DualDag.Z._cstage2": [],
+    "DualDag.Z.eq_1": [
+      "DualDag.Word",
+      "DualDag.Z",
+      "DualDag.ofList"
+    ],
+    "DualDag.certificates": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.collect",
+      "DualDag.cycle",
+      "DualDag.expand",
+      "DualDag.no_join_poly",
+      "DualDag.nonunit",
+      "DualDag.onPoly",
+      "DualDag.polynomial",
+      "DualDag.realizes",
+      "DualDag.sub",
+      "DualDag.tree"
+    ],
+    "DualDag.changeAt": [
+      "DualDag.Word"
+    ],
+    "DualDag.changeAt._cstage1": [
+      "DualDag.Word"
+    ],
+    "DualDag.changeAt._cstage2": [],
+    "DualDag.changeAt.eq_1": [
+      "DualDag.Word",
+      "DualDag.changeAt"
+    ],
+    "DualDag.coeff": [
+      "DualDag.Word",
+      "DualDag.diff"
+    ],
+    "DualDag.coeff._closed_1._cstage2": [
+      "DualDag.coeff._lambda_1"
+    ],
+    "DualDag.coeff._cstage1": [
+      "DualDag.Word",
+      "DualDag.diff"
+    ],
+    "DualDag.coeff._cstage2": [
+      "DualDag.coeff._lambda_1",
+      "DualDag.diff"
+    ],
+    "DualDag.coeff._lambda_1._cstage2": [],
+    "DualDag.coeff.eq_1": [
+      "DualDag.Word",
+      "DualDag.coeff",
+      "DualDag.diff"
+    ],
+    "DualDag.collect": [
+      "DualDag.Poly",
+      "DualDag.collect.match_1"
+    ],
+    "DualDag.collect._sunfold": [
+      "DualDag.Poly",
+      "DualDag.collect",
+      "DualDag.collect.match_1"
+    ],
+    "DualDag.collect._unsafe_rec": [
+      "DualDag.Poly",
+      "DualDag.collect._unsafe_rec",
+      "DualDag.collect.match_1"
+    ],
+    "DualDag.collect.eq_1": [
+      "DualDag.collect"
+    ],
+    "DualDag.collect.eq_2": [
+      "DualDag.collect"
+    ],
+    "DualDag.collect.match_1": [
+      "DualDag.Poly"
+    ],
+    "DualDag.collect.match_1._cstage1": [
+      "DualDag.Poly"
+    ],
+    "DualDag.concat": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.mono",
+      "DualDag.polynomial"
+    ],
+    "DualDag.cycle": [
+      "DualDag.Word",
+      "DualDag.dual"
+    ],
+    "DualDag.cycle._closed_1._cstage2": [],
+    "DualDag.cycle._closed_10._cstage2": [
+      "DualDag.cycle._closed_9"
+    ],
+    "DualDag.cycle._closed_11._cstage2": [],
+    "DualDag.cycle._closed_12._cstage2": [
+      "DualDag.cycle._closed_11"
+    ],
+    "DualDag.cycle._closed_13._cstage2": [
+      "DualDag.cycle._closed_12"
+    ],
+    "DualDag.cycle._closed_14._cstage2": [
+      "DualDag.cycle._closed_10",
+      "DualDag.cycle._closed_13"
+    ],
+    "DualDag.cycle._closed_15._cstage2": [
+      "DualDag.cycle._closed_14",
+      "DualDag.cycle._closed_8"
+    ],
+    "DualDag.cycle._closed_16._cstage2": [
+      "DualDag.cycle._closed_15",
+      "DualDag.cycle._closed_6"
+    ],
+    "DualDag.cycle._closed_17._cstage2": [
+      "DualDag.cycle._closed_16",
+      "DualDag.cycle._closed_4"
+    ],
+    "DualDag.cycle._closed_18._cstage2": [
+      "DualDag.cycle._closed_17",
+      "DualDag.cycle._closed_2"
+    ],
+    "DualDag.cycle._closed_2._cstage2": [
+      "DualDag.cycle._closed_1"
+    ],
+    "DualDag.cycle._closed_3._cstage2": [],
+    "DualDag.cycle._closed_4._cstage2": [
+      "DualDag.cycle._closed_3"
+    ],
+    "DualDag.cycle._closed_5._cstage2": [],
+    "DualDag.cycle._closed_6._cstage2": [
+      "DualDag.cycle._closed_5"
+    ],
+    "DualDag.cycle._closed_7._cstage2": [],
+    "DualDag.cycle._closed_8._cstage2": [
+      "DualDag.cycle._closed_7"
+    ],
+    "DualDag.cycle._closed_9._cstage2": [],
+    "DualDag.cycle._cstage1": [
+      "DualDag.Word",
+      "DualDag.dual"
+    ],
+    "DualDag.cycle._cstage2": [
+      "DualDag.dual"
+    ],
+    "DualDag.diff": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff.match_1"
+    ],
+    "DualDag.diff._cstage1": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff"
+    ],
+    "DualDag.diff._cstage2": [
+      "DualDag.changeAt",
+      "DualDag.diff"
+    ],
+    "DualDag.diff._sunfold": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff",
+      "DualDag.diff.match_1"
+    ],
+    "DualDag.diff._unsafe_rec": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff._unsafe_rec",
+      "DualDag.diff.match_1"
+    ],
+    "DualDag.diff.eq_1": [
+      "DualDag.Word",
+      "DualDag.diff"
+    ],
+    "DualDag.diff.eq_2": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff"
+    ],
+    "DualDag.diff.match_1": [
+      "DualDag.Word"
+    ],
+    "DualDag.diff.match_1._cstage1": [
+      "DualDag.Word"
+    ],
+    "DualDag.diff_add": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff",
+      "DualDag.diff_add._proof_1"
+    ],
+    "DualDag.diff_add._proof_1": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff"
+    ],
+    "DualDag.diff_mono": [
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.diff",
+      "DualDag.diff.eq_2",
+      "DualDag.hits",
+      "DualDag.mono"
+    ],
+    "DualDag.diff_mono._proof_1": [],
+    "DualDag.dual": [
+      "DualDag.Word",
+      "DualDag.dual.match_1"
+    ],
+    "DualDag.dual._cstage1": [
+      "DualDag.Word"
+    ],
+    "DualDag.dual._cstage2": [
+      "DualDag.dual._lambda_1"
+    ],
+    "DualDag.dual._lambda_1._cstage2": [],
+    "DualDag.dual.eq_1": [
+      "DualDag.Word",
+      "DualDag.dual",
+      "DualDag.dual.match_1"
+    ],
+    "DualDag.dual.match_1": [],
+    "DualDag.dual.match_1._cstage1": [],
+    "DualDag.expand": [
+      "DualDag.Poly",
+      "DualDag.expand.match_1",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.expand._closed_1._cstage2": [
+      "DualDag.mono._closed_2"
+    ],
+    "DualDag.expand._closed_2._cstage2": [
+      "DualDag.expand._closed_1"
+    ],
+    "DualDag.expand._cstage1": [
+      "DualDag.Poly",
+      "DualDag.expand",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.expand._cstage2": [
+      "DualDag.expand",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.expand._sunfold": [
+      "DualDag.Poly",
+      "DualDag.expand",
+      "DualDag.expand.match_1",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.expand._unsafe_rec": [
+      "DualDag.Poly",
+      "DualDag.expand._unsafe_rec",
+      "DualDag.expand.match_1",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.expand.eq_1": [
+      "DualDag.Poly",
+      "DualDag.expand"
+    ],
+    "DualDag.expand.eq_2": [
+      "DualDag.Poly",
+      "DualDag.expand",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.expand.match_1": [],
+    "DualDag.expand.match_1._cstage1": [],
+    "DualDag.extract": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.coeff",
+      "DualDag.coeff.eq_1",
+      "DualDag.collect",
+      "DualDag.collect.eq_2",
+      "DualDag.diff",
+      "DualDag.diff_add",
+      "DualDag.diff_mono",
+      "DualDag.hits",
+      "DualDag.mono",
+      "DualDag.polynomial"
+    ],
+    "DualDag.hits": [
+      "DualDag.Word"
+    ],
+    "DualDag.hits.eq_1": [
+      "DualDag.Word",
+      "DualDag.hits"
+    ],
+    "DualDag.magnitude_two": [
+      "DualDag.coeff",
+      "DualDag.cycle",
+      "DualDag.magnitude_two._proof_1"
+    ],
+    "DualDag.magnitude_two._proof_1": [
+      "DualDag.coeff",
+      "DualDag.cycle"
+    ],
+    "DualDag.missVar": [
+      "DualDag.Poly",
+      "DualDag.signed"
+    ],
+    "DualDag.missVar._cstage1": [
+      "DualDag.Poly",
+      "DualDag.signed"
+    ],
+    "DualDag.missVar._cstage2": [
+      "DualDag.signed"
+    ],
+    "DualDag.missVar.eq_1": [
+      "DualDag.Poly",
+      "DualDag.missVar",
+      "DualDag.signed"
+    ],
+    "DualDag.missVar_eq": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.concat",
+      "DualDag.missVar",
+      "DualDag.missVar.eq_1",
+      "DualDag.missVar_eq._proof_1",
+      "DualDag.polynomial",
+      "DualDag.signed",
+      "DualDag.signed_eq"
+    ],
+    "DualDag.missVar_eq._proof_1": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.polynomial"
+    ],
+    "DualDag.mono": [
+      "DualDag.Word"
+    ],
+    "DualDag.mono._closed_1._cstage2": [],
+    "DualDag.mono._closed_2._cstage2": [],
+    "DualDag.mono._cstage1": [
+      "DualDag.Word"
+    ],
+    "DualDag.mono._cstage2": [],
+    "DualDag.mono.eq_1": [
+      "DualDag.Word",
+      "DualDag.mono"
+    ],
+    "DualDag.no_join": [
+      "DualDag.InOrder",
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.no_join._proof_1",
+      "DualDag.no_join._proof_10",
+      "DualDag.no_join._proof_11",
+      "DualDag.no_join._proof_12",
+      "DualDag.no_join._proof_13",
+      "DualDag.no_join._proof_14",
+      "DualDag.no_join._proof_2",
+      "DualDag.no_join._proof_3",
+      "DualDag.no_join._proof_4",
+      "DualDag.no_join._proof_5",
+      "DualDag.no_join._proof_6",
+      "DualDag.no_join._proof_7",
+      "DualDag.no_join._proof_8",
+      "DualDag.no_join._proof_9",
+      "DualDag.sub",
+      "DualDag.support",
+      "DualDag.upper",
+      "DualDag.value",
+      "DualDag.values"
+    ],
+    "DualDag.no_join._proof_1": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_10": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_11": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_12": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_13": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_14": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_2": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_3": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_4": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_5": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_6": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_7": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_8": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join._proof_9": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ],
+    "DualDag.no_join_poly": [
+      "DualDag.InOrder",
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.coeff",
+      "DualDag.collect",
+      "DualDag.extract",
+      "DualDag.no_join",
+      "DualDag.onPoly",
+      "DualDag.polynomial",
+      "DualDag.sub",
+      "DualDag.support",
+      "DualDag.tree",
+      "DualDag.value"
+    ],
+    "DualDag.nonunit": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.coeff",
+      "DualDag.collect",
+      "DualDag.cycle",
+      "DualDag.extract",
+      "DualDag.magnitude_two",
+      "DualDag.polynomial"
+    ],
+    "DualDag.ofList": [
+      "DualDag.Word"
+    ],
+    "DualDag.ofList._cstage1": [
+      "DualDag.Word"
+    ],
+    "DualDag.ofList._cstage2": [],
+    "DualDag.ofList.eq_1": [
+      "DualDag.ofList"
+    ],
+    "DualDag.onPoly": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.collect",
+      "DualDag.support"
+    ],
+    "DualDag.polynomial": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.mono",
+      "DualDag.polynomial.match_1"
+    ],
+    "DualDag.polynomial._cstage1": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.mono",
+      "DualDag.polynomial"
+    ],
+    "DualDag.polynomial._cstage2": [
+      "DualDag.mono",
+      "DualDag.polynomial"
+    ],
+    "DualDag.polynomial._sunfold": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.mono",
+      "DualDag.polynomial",
+      "DualDag.polynomial.match_1"
+    ],
+    "DualDag.polynomial._unsafe_rec": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.mono",
+      "DualDag.polynomial._unsafe_rec",
+      "DualDag.polynomial.match_1"
+    ],
+    "DualDag.polynomial.eq_1": [
+      "DualDag.Word",
+      "DualDag.polynomial"
+    ],
+    "DualDag.polynomial.eq_2": [
+      "DualDag.Word",
+      "DualDag.mono",
+      "DualDag.polynomial"
+    ],
+    "DualDag.polynomial.match_1": [
+      "DualDag.Poly",
+      "DualDag.Word"
+    ],
+    "DualDag.polynomial.match_1._cstage1": [
+      "DualDag.Poly",
+      "DualDag.Word"
+    ],
+    "DualDag.realizes": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.concat",
+      "DualDag.dual",
+      "DualDag.dual.match_1",
+      "DualDag.expand",
+      "DualDag.expand.eq_2",
+      "DualDag.missVar",
+      "DualDag.missVar_eq",
+      "DualDag.polynomial",
+      "DualDag.realizes._proof_1",
+      "DualDag.signed",
+      "DualDag.signed_eq"
+    ],
+    "DualDag.realizes._proof_1": [
+      "DualDag.Word",
+      "DualDag.dual",
+      "DualDag.expand",
+      "DualDag.polynomial"
+    ],
+    "DualDag.signed": [
+      "DualDag.Poly",
+      "DualDag.collect.match_1"
+    ],
+    "DualDag.signed._cstage1": [
+      "DualDag.Poly",
+      "DualDag.signed"
+    ],
+    "DualDag.signed._cstage2": [
+      "DualDag.signed"
+    ],
+    "DualDag.signed._sunfold": [
+      "DualDag.Poly",
+      "DualDag.collect.match_1",
+      "DualDag.signed"
+    ],
+    "DualDag.signed._unsafe_rec": [
+      "DualDag.Poly",
+      "DualDag.collect.match_1",
+      "DualDag.signed._unsafe_rec"
+    ],
+    "DualDag.signed.eq_1": [
+      "DualDag.Poly",
+      "DualDag.signed"
+    ],
+    "DualDag.signed.eq_2": [
+      "DualDag.Poly",
+      "DualDag.signed"
+    ],
+    "DualDag.signed_eq": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.polynomial",
+      "DualDag.signed",
+      "DualDag.signed_eq._proof_1"
+    ],
+    "DualDag.signed_eq._proof_1": [
+      "DualDag.Word",
+      "DualDag.polynomial",
+      "DualDag.signed"
+    ],
+    "DualDag.sub": [
+      "DualDag.Word"
+    ],
+    "DualDag.support": [
+      "DualDag.Word"
+    ],
+    "DualDag.support._closed_1._cstage2": [],
+    "DualDag.support._cstage1": [
+      "DualDag.Word"
+    ],
+    "DualDag.support._cstage2": [],
+    "DualDag.tree": [
+      "DualDag.Word",
+      "DualDag.dual"
+    ],
+    "DualDag.tree._closed_1._cstage2": [],
+    "DualDag.tree._closed_10._cstage2": [
+      "DualDag.tree._closed_9"
+    ],
+    "DualDag.tree._closed_11._cstage2": [],
+    "DualDag.tree._closed_12._cstage2": [
+      "DualDag.tree._closed_11"
+    ],
+    "DualDag.tree._closed_13._cstage2": [
+      "DualDag.tree._closed_12"
+    ],
+    "DualDag.tree._closed_14._cstage2": [
+      "DualDag.tree._closed_10",
+      "DualDag.tree._closed_13"
+    ],
+    "DualDag.tree._closed_15._cstage2": [
+      "DualDag.tree._closed_14",
+      "DualDag.tree._closed_8"
+    ],
+    "DualDag.tree._closed_16._cstage2": [
+      "DualDag.tree._closed_15",
+      "DualDag.tree._closed_6"
+    ],
+    "DualDag.tree._closed_17._cstage2": [
+      "DualDag.tree._closed_16",
+      "DualDag.tree._closed_5"
+    ],
+    "DualDag.tree._closed_18._cstage2": [
+      "DualDag.tree._closed_17",
+      "DualDag.tree._closed_3"
+    ],
+    "DualDag.tree._closed_19._cstage2": [
+      "DualDag.tree._closed_18",
+      "DualDag.tree._closed_2"
+    ],
+    "DualDag.tree._closed_2._cstage2": [
+      "DualDag.tree._closed_1"
+    ],
+    "DualDag.tree._closed_3._cstage2": [
+      "DualDag.cycle._closed_7"
+    ],
+    "DualDag.tree._closed_4._cstage2": [],
+    "DualDag.tree._closed_5._cstage2": [
+      "DualDag.tree._closed_4"
+    ],
+    "DualDag.tree._closed_6._cstage2": [
+      "DualDag.cycle._closed_11"
+    ],
+    "DualDag.tree._closed_7._cstage2": [],
+    "DualDag.tree._closed_8._cstage2": [
+      "DualDag.tree._closed_7"
+    ],
+    "DualDag.tree._closed_9._cstage2": [],
+    "DualDag.tree._cstage1": [
+      "DualDag.Word",
+      "DualDag.dual"
+    ],
+    "DualDag.tree._cstage2": [
+      "DualDag.dual"
+    ],
+    "DualDag.upper": [
+      "DualDag.InOrder",
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.sub"
+    ],
+    "DualDag.value": [
+      "DualDag.Word",
+      "DualDag.coeff",
+      "DualDag.support",
+      "DualDag.tree"
+    ],
+    "DualDag.value._closed_1._cstage2": [
+      "DualDag.tree"
+    ],
+    "DualDag.value._cstage1": [
+      "DualDag.Word",
+      "DualDag.coeff",
+      "DualDag.support",
+      "DualDag.tree"
+    ],
+    "DualDag.value._cstage2": [
+      "DualDag.coeff._lambda_1",
+      "DualDag.diff",
+      "DualDag.support",
+      "DualDag.tree"
+    ],
+    "DualDag.values": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value",
+      "DualDag.values._proof_1"
+    ],
+    "DualDag.values._proof_1": [
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.value"
+    ]
+  },
+  "local_transitive": {
+    "DualDag.certificates": [
+      "DualDag.InOrder",
+      "DualDag.Poly",
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.certificates",
+      "DualDag.changeAt",
+      "DualDag.coeff",
+      "DualDag.coeff.eq_1",
+      "DualDag.collect",
+      "DualDag.collect.eq_2",
+      "DualDag.collect.match_1",
+      "DualDag.concat",
+      "DualDag.cycle",
+      "DualDag.diff",
+      "DualDag.diff.eq_2",
+      "DualDag.diff.match_1",
+      "DualDag.diff_add",
+      "DualDag.diff_add._proof_1",
+      "DualDag.diff_mono",
+      "DualDag.dual",
+      "DualDag.dual.match_1",
+      "DualDag.expand",
+      "DualDag.expand.eq_2",
+      "DualDag.expand.match_1",
+      "DualDag.extract",
+      "DualDag.hits",
+      "DualDag.magnitude_two",
+      "DualDag.magnitude_two._proof_1",
+      "DualDag.missVar",
+      "DualDag.missVar.eq_1",
+      "DualDag.missVar_eq",
+      "DualDag.missVar_eq._proof_1",
+      "DualDag.mono",
+      "DualDag.no_join",
+      "DualDag.no_join._proof_1",
+      "DualDag.no_join._proof_10",
+      "DualDag.no_join._proof_11",
+      "DualDag.no_join._proof_12",
+      "DualDag.no_join._proof_13",
+      "DualDag.no_join._proof_14",
+      "DualDag.no_join._proof_2",
+      "DualDag.no_join._proof_3",
+      "DualDag.no_join._proof_4",
+      "DualDag.no_join._proof_5",
+      "DualDag.no_join._proof_6",
+      "DualDag.no_join._proof_7",
+      "DualDag.no_join._proof_8",
+      "DualDag.no_join._proof_9",
+      "DualDag.no_join_poly",
+      "DualDag.nonunit",
+      "DualDag.ofList",
+      "DualDag.onPoly",
+      "DualDag.polynomial",
+      "DualDag.polynomial.match_1",
+      "DualDag.realizes",
+      "DualDag.realizes._proof_1",
+      "DualDag.signed",
+      "DualDag.signed_eq",
+      "DualDag.signed_eq._proof_1",
+      "DualDag.sub",
+      "DualDag.support",
+      "DualDag.tree",
+      "DualDag.upper",
+      "DualDag.value",
+      "DualDag.values",
+      "DualDag.values._proof_1"
+    ],
+    "DualDag.no_join_poly": [
+      "DualDag.InOrder",
+      "DualDag.Poly",
+      "DualDag.U",
+      "DualDag.V",
+      "DualDag.Word",
+      "DualDag.X",
+      "DualDag.Y",
+      "DualDag.Z",
+      "DualDag.changeAt",
+      "DualDag.coeff",
+      "DualDag.coeff.eq_1",
+      "DualDag.collect",
+      "DualDag.collect.eq_2",
+      "DualDag.collect.match_1",
+      "DualDag.diff",
+      "DualDag.diff.eq_2",
+      "DualDag.diff.match_1",
+      "DualDag.diff_add",
+      "DualDag.diff_add._proof_1",
+      "DualDag.diff_mono",
+      "DualDag.dual",
+      "DualDag.dual.match_1",
+      "DualDag.extract",
+      "DualDag.hits",
+      "DualDag.mono",
+      "DualDag.no_join",
+      "DualDag.no_join._proof_1",
+      "DualDag.no_join._proof_10",
+      "DualDag.no_join._proof_11",
+      "DualDag.no_join._proof_12",
+      "DualDag.no_join._proof_13",
+      "DualDag.no_join._proof_14",
+      "DualDag.no_join._proof_2",
+      "DualDag.no_join._proof_3",
+      "DualDag.no_join._proof_4",
+      "DualDag.no_join._proof_5",
+      "DualDag.no_join._proof_6",
+      "DualDag.no_join._proof_7",
+      "DualDag.no_join._proof_8",
+      "DualDag.no_join._proof_9",
+      "DualDag.no_join_poly",
+      "DualDag.ofList",
+      "DualDag.onPoly",
+      "DualDag.polynomial",
+      "DualDag.polynomial.match_1",
+      "DualDag.sub",
+      "DualDag.support",
+      "DualDag.tree",
+      "DualDag.upper",
+      "DualDag.value",
+      "DualDag.values",
+      "DualDag.values._proof_1"
+    ],
+    "DualDag.nonunit": [
+      "DualDag.Poly",
+      "DualDag.Word",
+      "DualDag.changeAt",
+      "DualDag.coeff",
+      "DualDag.coeff.eq_1",
+      "DualDag.collect",
+      "DualDag.collect.eq_2",
+      "DualDag.collect.match_1",
+      "DualDag.cycle",
+      "DualDag.diff",
+      "DualDag.diff.eq_2",
+      "DualDag.diff.match_1",
+      "DualDag.diff_add",
+      "DualDag.diff_add._proof_1",
+      "DualDag.diff_mono",
+      "DualDag.dual",
+      "DualDag.dual.match_1",
+      "DualDag.extract",
+      "DualDag.hits",
+      "DualDag.magnitude_two",
+      "DualDag.magnitude_two._proof_1",
+      "DualDag.mono",
+      "DualDag.nonunit",
+      "DualDag.polynomial",
+      "DualDag.polynomial.match_1"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 13,
+  "named_theorem_coverage": {
+    "DualDag.certificates": [
+      "DualDag.certificates",
+      "DualDag.concat",
+      "DualDag.diff_add",
+      "DualDag.diff_mono",
+      "DualDag.extract",
+      "DualDag.magnitude_two",
+      "DualDag.missVar_eq",
+      "DualDag.no_join",
+      "DualDag.no_join_poly",
+      "DualDag.nonunit",
+      "DualDag.realizes",
+      "DualDag.signed_eq",
+      "DualDag.values"
+    ],
+    "DualDag.no_join_poly": [
+      "DualDag.diff_add",
+      "DualDag.diff_mono",
+      "DualDag.extract",
+      "DualDag.no_join",
+      "DualDag.no_join_poly",
+      "DualDag.values"
+    ],
+    "DualDag.nonunit": [
+      "DualDag.diff_add",
+      "DualDag.diff_mono",
+      "DualDag.extract",
+      "DualDag.magnitude_two",
+      "DualDag.nonunit"
+    ]
+  }
+}

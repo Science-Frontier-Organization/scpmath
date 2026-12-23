@@ -1,0 +1,65 @@
+{
+  "cut": {
+    "deletions": 3560,
+    "distinct_minimum_cuts": 74,
+    "packed": 205,
+    "samples": {
+      "128": {
+        "b": 3,
+        "m": 1,
+        "ones": 100,
+        "s": 7
+      },
+      "1024": {
+        "b": 3,
+        "m": 1,
+        "ones": 716,
+        "s": 7
+      },
+      "10000": {
+        "b": 15,
+        "m": 4,
+        "ones": 6316,
+        "s": 196
+      },
+      "50000": {
+        "b": 153,
+        "m": 16,
+        "ones": 40097,
+        "s": 9232
+      },
+      "200000": {
+        "b": 153,
+        "m": 16,
+        "ones": 118621,
+        "s": 9232
+      }
+    }
+  },
+  "hidden": [
+    {
+      "bipartite": false,
+      "conditioned_matchings": 105,
+      "samples": 120960
+    },
+    {
+      "bipartite": true,
+      "conditioned_matchings": 24,
+      "samples": 1728
+    }
+  ],
+  "seed": 1222202609,
+  "subdivision": {
+    "matched": 135,
+    "subdivision_inputs": 7950,
+    "successful_port_lifts": 135
+  },
+  "translation": {
+    "degree_ratio_floor": 3333333333,
+    "triples": 49534
+  },
+  "weighted_shatter": {
+    "equalities": 5605,
+    "families": 131616
+  }
+}

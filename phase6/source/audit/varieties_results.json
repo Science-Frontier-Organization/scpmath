@@ -1,0 +1,36 @@
+{
+  "histograms": [
+    {
+      "blocks": 5,
+      "length": 1,
+      "scan_cases": 513,
+      "table_checks": 192
+    },
+    {
+      "blocks": 4,
+      "length": 2,
+      "scan_cases": 9929,
+      "table_checks": 8960
+    },
+    {
+      "blocks": 3,
+      "length": 3,
+      "scan_cases": 33177,
+      "table_checks": 61440
+    }
+  ],
+  "matrices": {
+    "anf_monomials": 17,
+    "correlation_denominator": 512,
+    "fibers": 16,
+    "peak_numerator": 128,
+    "points": 512
+  },
+  "projections": {
+    "coefficient_choices_nonempty": 3466318,
+    "empty": 28665,
+    "sensitive_nonempty": 42294,
+    "systems": 99498,
+    "unambiguous_nonempty": 28473
+  }
+}

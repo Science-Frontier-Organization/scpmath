@@ -1,0 +1,353 @@
+{
+  "cases": {
+    "adaptive": {
+      "reference": "source/audit/adaptive_results.json",
+      "script": "source/scripts/audit_adaptive.py"
+    },
+    "affine": {
+      "reference": "source/audit/affine_results.json",
+      "script": "source/scripts/audit_affine.py"
+    },
+    "assembly": {
+      "reference": "source/audit/assembly_results.json",
+      "script": "source/scripts/audit_assembly.py"
+    },
+    "average": {
+      "reference": "source/audit/average_results.json",
+      "script": "source/scripts/audit_average.py"
+    },
+    "base": {
+      "reference": "source/audit/results.json",
+      "script": "source/scripts/audit.py"
+    },
+    "catalogues": {
+      "reference": "source/audit/catalogues_results.json",
+      "script": "source/scripts/audit_catalogues.py"
+    },
+    "chains": {
+      "reference": "source/audit/chains_results.json",
+      "script": "source/scripts/audit_chains.py"
+    },
+    "circulations": {
+      "reference": "source/audit/circulations_results.json",
+      "script": "source/scripts/audit_circulations.py"
+    },
+    "conflict": {
+      "reference": "source/audit/conflict_results.json",
+      "script": "source/scripts/audit_conflict.py"
+    },
+    "coupling": {
+      "reference": "source/audit/coupling_results.json",
+      "script": "source/scripts/audit_coupling.py"
+    },
+    "cut_capacity": {
+      "reference": "source/audit/cut_capacity_results.json",
+      "script": "source/scripts/audit_cut_capacity.py"
+    },
+    "cycles": {
+      "reference": "source/audit/cycles_results.json",
+      "script": "source/scripts/audit_cycles.py"
+    },
+    "decompression": {
+      "reference": "source/audit/decompression_results.json",
+      "script": "source/scripts/audit_decompression.py"
+    },
+    "diagonal": {
+      "reference": "source/audit/diagonal_results.json",
+      "script": "source/scripts/audit_diagonal.py"
+    },
+    "dual_dag": {
+      "reference": "source/audit/dual_dag_results.json",
+      "script": "source/scripts/audit_dual_dag.py"
+    },
+    "exchange": {
+      "reference": "history/1256/audit/intervals_results.json",
+      "script": "history/1256/scripts/audit_intervals.py"
+    },
+    "finite_runs": {
+      "reference": "source/audit/finite_runs_results.json",
+      "script": "source/scripts/audit_finite_runs.py"
+    },
+    "forcing": {
+      "reference": "source/audit/forcing_results.json",
+      "script": "source/scripts/audit_forcing.py"
+    },
+    "interpolation": {
+      "reference": "source/audit/interpolation_results.json",
+      "script": "source/scripts/audit_interpolation.py"
+    },
+    "intervals": {
+      "reference": "source/audit/intervals_results.json",
+      "script": "source/scripts/audit_intervals.py"
+    },
+    "linear": {
+      "reference": "source/audit/linear_results.json",
+      "script": "source/scripts/audit_linear.py"
+    },
+    "masks": {
+      "reference": "source/audit/masks_results.json",
+      "script": "source/scripts/audit_masks.py"
+    },
+    "moments": {
+      "reference": "source/audit/moments_results.json",
+      "script": "source/scripts/audit_moments.py"
+    },
+    "monotone_once": {
+      "reference": "source/audit/monotone_once_results.json",
+      "script": "source/scripts/audit_monotone_once.py"
+    },
+    "once": {
+      "reference": "source/audit/once_results.json",
+      "script": "source/scripts/audit_once.py"
+    },
+    "oneside": {
+      "reference": "source/audit/oneside_results.json",
+      "script": "source/scripts/audit_oneside.py"
+    },
+    "orbit": {
+      "reference": "source/audit/orbit_results.json",
+      "script": "source/scripts/audit_orbit.py"
+    },
+    "private": {
+      "reference": "source/audit/private_results.json",
+      "script": "source/scripts/audit_private.py"
+    },
+    "profiles": {
+      "reference": "source/audit/profiles_results.json",
+      "script": "source/scripts/audit_profiles.py"
+    },
+    "reuse": {
+      "reference": "source/audit/reuse_results.json",
+      "script": "source/scripts/audit_reuse.py"
+    },
+    "sampler": {
+      "reference": "source/audit/sampler_results.json",
+      "script": "source/scripts/audit_sampler.py"
+    },
+    "saturated": {
+      "reference": "source/audit/saturated_results.json",
+      "script": "source/scripts/audit_saturated.py"
+    },
+    "semantic": {
+      "reference": "source/audit/semantic_results.json",
+      "script": "source/scripts/audit_semantic.py"
+    },
+    "shift": {
+      "reference": "source/audit/shift_results.json",
+      "script": "source/scripts/audit_shift.py"
+    },
+    "stack": {
+      "reference": "source/audit/stack_results.json",
+      "script": "source/scripts/audit_stack.py"
+    },
+    "stems": {
+      "reference": "source/audit/stems_results.json",
+      "script": "source/scripts/audit_stems.py"
+    },
+    "surface": {
+      "reference": "source/audit/surface_results.json",
+      "script": "source/scripts/audit_surface.py"
+    },
+    "topology": {
+      "reference": "source/audit/topology_results.json",
+      "script": "source/scripts/audit_topology.py"
+    },
+    "uniform": {
+      "reference": "source/audit/uniform_results.json",
+      "script": "source/scripts/audit_uniform.py"
+    },
+    "varieties": {
+      "reference": "source/audit/varieties_results.json",
+      "script": "source/scripts/audit_varieties.py"
+    },
+    "window": {
+      "reference": "evidence/tw.json",
+      "script": "tools/check_tw.py"
+    },
+    "wires": {
+      "reference": "source/audit/wires_results.json",
+      "script": "source/scripts/audit_wires.py"
+    },
+    "xor": {
+      "reference": "source/audit/xor_results.json",
+      "script": "source/scripts/audit_xor.py"
+    }
+  },
+  "examples": {
+    "bkr_search.py 3 3": {
+      "characters": 99,
+      "text_sha256": "67b35f67d1c24962a77b174118082eb694a233a384ab9a3643d02801c1dea1d0"
+    },
+    "chain_terms.py": {
+      "characters": 200,
+      "text_sha256": "ffa52848f8274238546ca7d5f966215a435bdb6dbc44cda06d49da67ee4920c8"
+    },
+    "moment_tree.py 16 --compact --moment 2": {
+      "characters": 205,
+      "text_sha256": "3e006a7a09ffdf81e81f49828ffb74e014be5e264342752e10b59fbf1a9ac036"
+    },
+    "orbit_sampler.py [[],[0],[0],[1,2]] --seed 202612221307": {
+      "characters": 8858,
+      "text_sha256": "78c6af1f0465d154e8b287614e5d2349622ba2aa5e082e108cdcf13ebea606ee"
+    },
+    "orbit_sampler.py [[],[0],[0],[1,2]] --unsaturated --sizes": {
+      "characters": 225,
+      "text_sha256": "0a5fc615b5440f11008b2e87c6813f86ce523033cece99b8e69cf2b8ad6522ea"
+    },
+    "uniform.py bip 6 --count 2 --seed 202612221203": {
+      "characters": 1148,
+      "text_sha256": "364cd96572986aa89cd36f8a6219153daa5ce086c066c626d6d9c4330ae3ae0e"
+    },
+    "uniform.py gen 12 --count 2 --seed 202612221203": {
+      "characters": 1565,
+      "text_sha256": "12119be2545eadb40f48e8da3ae3a3da3a1f0a9948118984efad0b920a0e8d0f"
+    },
+    "uniform.py odd 6 --count 2 --seed 202612221203": {
+      "characters": 1249,
+      "text_sha256": "7076f357402339771f1cc99e9f963977688df3598eabb6f11db17758a54dc7b4"
+    }
+  },
+  "units": {
+    "A": [
+      "assembly",
+      "semantic",
+      "private",
+      "exchange"
+    ],
+    "AD": [
+      "adaptive"
+    ],
+    "B": [
+      "stack",
+      "reuse",
+      "exchange"
+    ],
+    "C": [
+      "once",
+      "shift"
+    ],
+    "CR": [
+      "once"
+    ],
+    "CY": [
+      "cycles"
+    ],
+    "D": [
+      "chains",
+      "coupling"
+    ],
+    "DG": [
+      "dual_dag"
+    ],
+    "E": [
+      "decompression",
+      "moments",
+      "topology",
+      "uniform"
+    ],
+    "F": [
+      "wires"
+    ],
+    "FL": [
+      "circulations"
+    ],
+    "FR": [
+      "finite_runs"
+    ],
+    "G": [
+      "semantic",
+      "assembly",
+      "diagonal"
+    ],
+    "H": [
+      "stack",
+      "exchange",
+      "reuse"
+    ],
+    "HI": [
+      "base"
+    ],
+    "I": [
+      "stack",
+      "reuse"
+    ],
+    "J": [
+      "oneside",
+      "xor"
+    ],
+    "K": [
+      "diagonal"
+    ],
+    "L": [
+      "base",
+      "linear"
+    ],
+    "M": [
+      "orbit",
+      "saturated",
+      "sampler"
+    ],
+    "MO": [
+      "monotone_once"
+    ],
+    "N": [
+      "base",
+      "linear"
+    ],
+    "O": [
+      "average",
+      "uniform"
+    ],
+    "P": [
+      "linear",
+      "sampler"
+    ],
+    "PJ": [
+      "cycles"
+    ],
+    "Q": [
+      "affine",
+      "xor"
+    ],
+    "R": [
+      "conflict",
+      "semantic"
+    ],
+    "RU": [
+      "reuse"
+    ],
+    "S": [
+      "interpolation"
+    ],
+    "T": [
+      "surface",
+      "intervals"
+    ],
+    "TW": [
+      "window"
+    ],
+    "U": [
+      "forcing",
+      "cut_capacity"
+    ],
+    "UF": [
+      "finite_runs"
+    ],
+    "V": [
+      "stems"
+    ],
+    "W": [
+      "profiles"
+    ],
+    "X": [
+      "xor"
+    ],
+    "Y": [
+      "masks",
+      "catalogues"
+    ],
+    "Z": [
+      "varieties"
+    ]
+  }
+}

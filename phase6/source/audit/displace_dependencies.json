@@ -1,0 +1,1366 @@
+{
+  "axioms": {
+    "Displace.Short": [],
+    "Displace.afterAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.beforeAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.displacement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.forkDone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.lastAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.leafDone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.reduce": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.reserveDone": [],
+    "Displace.rootCharge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Displace.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "Displace.rootCharge": 13
+  },
+  "files": {
+    "Displace.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 303,
+      "named": 13,
+      "sha256": "bed7c36ff0899cbbe6813b71ff4de880ee697014696850b8f6f6b9b466074292"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "Displace.Certified": [
+      "Displace.Node"
+    ],
+    "Displace.Certified.below": [
+      "Displace.Certified",
+      "Displace.Node"
+    ],
+    "Displace.Certified.below.branch": [
+      "Displace.Certified",
+      "Displace.Certified.below",
+      "Displace.Certified.branch",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node"
+    ],
+    "Displace.Certified.below.casesOn": [
+      "Displace.Certified",
+      "Displace.Certified.below",
+      "Displace.Certified.below.branch",
+      "Displace.Certified.below.leaf",
+      "Displace.Certified.below.rec",
+      "Displace.Certified.below.reserve",
+      "Displace.Certified.branch",
+      "Displace.Certified.leaf",
+      "Displace.Certified.reserve",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w",
+      "Displace.Reserve"
+    ],
+    "Displace.Certified.below.leaf": [
+      "Displace.Certified",
+      "Displace.Certified.below",
+      "Displace.Certified.leaf",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w"
+    ],
+    "Displace.Certified.below.rec": [
+      "Displace.Certified",
+      "Displace.Certified.below",
+      "Displace.Certified.below.branch",
+      "Displace.Certified.below.leaf",
+      "Displace.Certified.below.reserve",
+      "Displace.Certified.branch",
+      "Displace.Certified.leaf",
+      "Displace.Certified.reserve",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w",
+      "Displace.Reserve"
+    ],
+    "Displace.Certified.below.reserve": [
+      "Displace.Certified",
+      "Displace.Certified.below",
+      "Displace.Certified.reserve",
+      "Displace.Node",
+      "Displace.Reserve"
+    ],
+    "Displace.Certified.branch": [
+      "Displace.Certified",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node"
+    ],
+    "Displace.Certified.casesOn": [
+      "Displace.Certified",
+      "Displace.Certified.branch",
+      "Displace.Certified.leaf",
+      "Displace.Certified.rec",
+      "Displace.Certified.reserve",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w",
+      "Displace.Reserve"
+    ],
+    "Displace.Certified.leaf": [
+      "Displace.Certified",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w"
+    ],
+    "Displace.Certified.rec": [
+      "Displace.Certified",
+      "Displace.Certified.branch",
+      "Displace.Certified.leaf",
+      "Displace.Certified.reserve",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w",
+      "Displace.Reserve"
+    ],
+    "Displace.Certified.recOn": [
+      "Displace.Certified",
+      "Displace.Certified.branch",
+      "Displace.Certified.leaf",
+      "Displace.Certified.rec",
+      "Displace.Certified.reserve",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w",
+      "Displace.Reserve"
+    ],
+    "Displace.Certified.reserve": [
+      "Displace.Certified",
+      "Displace.Node",
+      "Displace.Reserve"
+    ],
+    "Displace.Fork": [
+      "Displace.Node"
+    ],
+    "Displace.Fork.bill": [
+      "Displace.Fork",
+      "Displace.Node",
+      "Displace.Node.p"
+    ],
+    "Displace.Fork.casesOn": [
+      "Displace.Fork",
+      "Displace.Fork.mk",
+      "Displace.Fork.rec",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.eq": [
+      "Displace.Fork",
+      "Displace.Node",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.half": [
+      "Displace.Fork",
+      "Displace.Node",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.left": [
+      "Displace.Fork",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K"
+    ],
+    "Displace.Fork.mid": [
+      "Displace.Fork",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.mk": [
+      "Displace.Fork",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.mk._flat_ctor": [
+      "Displace.Fork",
+      "Displace.Fork.mk",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.noConfusion": [
+      "Displace.Fork",
+      "Displace.Fork.casesOn",
+      "Displace.Fork.noConfusionType",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.noConfusionType": [
+      "Displace.Fork",
+      "Displace.Fork.casesOn",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.out": [
+      "Displace.Fork",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.rec": [
+      "Displace.Fork",
+      "Displace.Fork.mk",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.recOn": [
+      "Displace.Fork",
+      "Displace.Fork.mk",
+      "Displace.Fork.rec",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Fork.right": [
+      "Displace.Fork",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K"
+    ],
+    "Displace.Fork.score": [
+      "Displace.Fork",
+      "Displace.Node",
+      "Displace.Node.t"
+    ],
+    "Displace.Gauge": [],
+    "Displace.Gauge._sizeOf_1": [
+      "Displace.Gauge",
+      "Displace.Gauge.rec"
+    ],
+    "Displace.Gauge._sizeOf_inst": [
+      "Displace.Gauge",
+      "Displace.Gauge._sizeOf_1"
+    ],
+    "Displace.Gauge.casesOn": [
+      "Displace.Gauge",
+      "Displace.Gauge.mk",
+      "Displace.Gauge.rec"
+    ],
+    "Displace.Gauge.d": [
+      "Displace.Gauge"
+    ],
+    "Displace.Gauge.diag": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.Gauge.mk": [
+      "Displace.Gauge"
+    ],
+    "Displace.Gauge.mk._flat_ctor": [
+      "Displace.Gauge",
+      "Displace.Gauge.mk"
+    ],
+    "Displace.Gauge.mk.inj": [
+      "Displace.Gauge",
+      "Displace.Gauge.mk",
+      "Displace.Gauge.noConfusion"
+    ],
+    "Displace.Gauge.mk.injEq": [
+      "Displace.Gauge",
+      "Displace.Gauge.mk",
+      "Displace.Gauge.noConfusion"
+    ],
+    "Displace.Gauge.mk.sizeOf_spec": [
+      "Displace.Gauge",
+      "Displace.Gauge._sizeOf_inst",
+      "Displace.Gauge.mk"
+    ],
+    "Displace.Gauge.noConfusion": [
+      "Displace.Gauge",
+      "Displace.Gauge.casesOn",
+      "Displace.Gauge.noConfusionType"
+    ],
+    "Displace.Gauge.noConfusionType": [
+      "Displace.Gauge",
+      "Displace.Gauge.casesOn"
+    ],
+    "Displace.Gauge.rec": [
+      "Displace.Gauge",
+      "Displace.Gauge.mk"
+    ],
+    "Displace.Gauge.recOn": [
+      "Displace.Gauge",
+      "Displace.Gauge.mk",
+      "Displace.Gauge.rec"
+    ],
+    "Displace.Gauge.tri": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.Large": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.Low": [
+      "Displace.Node",
+      "Displace.Node.p",
+      "Displace.Node.t"
+    ],
+    "Displace.Next": [],
+    "Displace.Node": [],
+    "Displace.Node.I": [
+      "Displace.Gauge",
+      "Displace.Node"
+    ],
+    "Displace.Node.K": [
+      "Displace.Gauge",
+      "Displace.Node"
+    ],
+    "Displace.Node.O": [
+      "Displace.Gauge",
+      "Displace.Node"
+    ],
+    "Displace.Node._sizeOf_1": [
+      "Displace.Gauge",
+      "Displace.Gauge._sizeOf_inst",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.rec"
+    ],
+    "Displace.Node._sizeOf_inst": [
+      "Displace.Node",
+      "Displace.Node._sizeOf_1"
+    ],
+    "Displace.Node.casesOn": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.mk",
+      "Displace.Node.rec"
+    ],
+    "Displace.Node.mk": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node"
+    ],
+    "Displace.Node.mk._flat_ctor": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.mk"
+    ],
+    "Displace.Node.mk.inj": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.mk",
+      "Displace.Node.noConfusion"
+    ],
+    "Displace.Node.mk.injEq": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.mk",
+      "Displace.Node.noConfusion"
+    ],
+    "Displace.Node.mk.sizeOf_spec": [
+      "Displace.Gauge",
+      "Displace.Gauge._sizeOf_inst",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node._sizeOf_inst",
+      "Displace.Node.mk"
+    ],
+    "Displace.Node.noConfusion": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.casesOn",
+      "Displace.Node.noConfusionType"
+    ],
+    "Displace.Node.noConfusionType": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.casesOn"
+    ],
+    "Displace.Node.p": [
+      "Displace.Node"
+    ],
+    "Displace.Node.rec": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.mk"
+    ],
+    "Displace.Node.recOn": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.mk",
+      "Displace.Node.rec"
+    ],
+    "Displace.Node.sub": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.K",
+      "Displace.Node.O"
+    ],
+    "Displace.Node.t": [
+      "Displace.Node"
+    ],
+    "Displace.Node.tw": [
+      "Displace.Node",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Node.w": [
+      "Displace.Node"
+    ],
+    "Displace.Node.wt": [
+      "Displace.Node",
+      "Displace.Node.w"
+    ],
+    "Displace.Reserve": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.Short": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Next"
+    ],
+    "Displace.Short.sub": [
+      "Displace.Gauge",
+      "Displace.Next",
+      "Displace.Short"
+    ],
+    "Displace.Success": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w",
+      "Displace.Short"
+    ],
+    "Displace.afterAt": [
+      "Displace.Next",
+      "Displace.first"
+    ],
+    "Displace.beforeAt": [
+      "Displace.Next",
+      "Displace.beforeAt._proof_1",
+      "Displace.beforeAt._proof_2",
+      "Displace.beforeAt._proof_3",
+      "Displace.lastAt"
+    ],
+    "Displace.beforeAt._proof_1": [],
+    "Displace.beforeAt._proof_2": [],
+    "Displace.beforeAt._proof_3": [],
+    "Displace.displacement": [
+      "Displace.Certified",
+      "Displace.Certified.rec",
+      "Displace.Fork",
+      "Displace.Large",
+      "Displace.Node",
+      "Displace.Node.w",
+      "Displace.Reserve",
+      "Displace.Success",
+      "Displace.forkDone",
+      "Displace.leafDone",
+      "Displace.reserveDone"
+    ],
+    "Displace.first": [
+      "Displace.first._proof_1"
+    ],
+    "Displace.first._proof_1": [],
+    "Displace.forkDone": [
+      "Displace.Fork",
+      "Displace.Fork.bill",
+      "Displace.Fork.eq",
+      "Displace.Fork.half",
+      "Displace.Fork.left",
+      "Displace.Fork.mid",
+      "Displace.Fork.out",
+      "Displace.Fork.right",
+      "Displace.Fork.score",
+      "Displace.Gauge.d",
+      "Displace.Large",
+      "Displace.Low",
+      "Displace.Next",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.sub",
+      "Displace.Node.t",
+      "Displace.Node.tw",
+      "Displace.Node.w",
+      "Displace.Node.wt",
+      "Displace.Short",
+      "Displace.Short.sub",
+      "Displace.Success",
+      "Displace.forkDone._proof_1",
+      "Displace.forkDone._proof_10",
+      "Displace.forkDone._proof_11",
+      "Displace.forkDone._proof_12",
+      "Displace.forkDone._proof_13",
+      "Displace.forkDone._proof_14",
+      "Displace.forkDone._proof_15",
+      "Displace.forkDone._proof_16",
+      "Displace.forkDone._proof_17",
+      "Displace.forkDone._proof_18",
+      "Displace.forkDone._proof_2",
+      "Displace.forkDone._proof_3",
+      "Displace.forkDone._proof_4",
+      "Displace.forkDone._proof_5",
+      "Displace.forkDone._proof_6",
+      "Displace.forkDone._proof_7",
+      "Displace.forkDone._proof_8",
+      "Displace.forkDone._proof_9",
+      "Displace.reduce",
+      "Displace.threshold"
+    ],
+    "Displace.forkDone._proof_1": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_10": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_11": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_12": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_13": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_14": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_15": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_16": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_17": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_18": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_2": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_3": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_4": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_5": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_6": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_7": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_8": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.forkDone._proof_9": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.lastAt": [
+      "Displace.lastAt._proof_1",
+      "Displace.lastAt._proof_2",
+      "Displace.lastAt._proof_3",
+      "Displace.lastAt._proof_4",
+      "Displace.lastAt._proof_5",
+      "Displace.lastAt._proof_6",
+      "Displace.lastAt._proof_7"
+    ],
+    "Displace.lastAt._proof_1": [],
+    "Displace.lastAt._proof_2": [],
+    "Displace.lastAt._proof_3": [],
+    "Displace.lastAt._proof_4": [],
+    "Displace.lastAt._proof_5": [],
+    "Displace.lastAt._proof_6": [],
+    "Displace.lastAt._proof_7": [],
+    "Displace.leafDone": [
+      "Displace.Gauge.d",
+      "Displace.Large",
+      "Displace.Low",
+      "Displace.Next",
+      "Displace.Node",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.sub",
+      "Displace.Node.w",
+      "Displace.Short",
+      "Displace.Success",
+      "Displace.leafDone._proof_1",
+      "Displace.leafDone._proof_2",
+      "Displace.leafDone._proof_3",
+      "Displace.leafDone._proof_4",
+      "Displace.reduce",
+      "Displace.threshold"
+    ],
+    "Displace.leafDone._proof_1": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.w"
+    ],
+    "Displace.leafDone._proof_2": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.w"
+    ],
+    "Displace.leafDone._proof_3": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.w"
+    ],
+    "Displace.leafDone._proof_4": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce": [
+      "Displace.Gauge.d",
+      "Displace.Large",
+      "Displace.Low",
+      "Displace.Next",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.sub",
+      "Displace.Node.t",
+      "Displace.Node.tw",
+      "Displace.Node.w",
+      "Displace.Node.wt",
+      "Displace.Short",
+      "Displace.Short.sub",
+      "Displace.Success",
+      "Displace.reduce._proof_1",
+      "Displace.reduce._proof_10",
+      "Displace.reduce._proof_11",
+      "Displace.reduce._proof_12",
+      "Displace.reduce._proof_13",
+      "Displace.reduce._proof_14",
+      "Displace.reduce._proof_15",
+      "Displace.reduce._proof_16",
+      "Displace.reduce._proof_17",
+      "Displace.reduce._proof_18",
+      "Displace.reduce._proof_19",
+      "Displace.reduce._proof_2",
+      "Displace.reduce._proof_20",
+      "Displace.reduce._proof_3",
+      "Displace.reduce._proof_4",
+      "Displace.reduce._proof_5",
+      "Displace.reduce._proof_6",
+      "Displace.reduce._proof_7",
+      "Displace.reduce._proof_8",
+      "Displace.reduce._proof_9",
+      "Displace.trim"
+    ],
+    "Displace.reduce._proof_1": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_10": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_11": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_12": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_13": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_14": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_15": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_16": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_17": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_18": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_19": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_2": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_20": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_3": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_4": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_5": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_6": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_7": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_8": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w"
+    ],
+    "Displace.reduce._proof_9": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.reserveDone": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w",
+      "Displace.Reserve",
+      "Displace.Short",
+      "Displace.Success"
+    ],
+    "Displace.rootCharge": [
+      "Displace.Certified",
+      "Displace.Gauge.d",
+      "Displace.Next",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.t",
+      "Displace.Node.w",
+      "Displace.Short",
+      "Displace.displacement",
+      "Displace.rootCharge._proof_1",
+      "Displace.rootCharge._proof_2",
+      "Displace.rootCharge._proof_3",
+      "Displace.rootCharge._proof_4",
+      "Displace.rootCharge._proof_5",
+      "Displace.rootCharge._proof_6"
+    ],
+    "Displace.rootCharge._proof_1": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.rootCharge._proof_2": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.rootCharge._proof_3": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.rootCharge._proof_4": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.rootCharge._proof_5": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.rootCharge._proof_6": [
+      "Displace.Gauge.d",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.w"
+    ],
+    "Displace.threshold": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Gauge.diag",
+      "Displace.Gauge.tri",
+      "Displace.Next",
+      "Displace.Short",
+      "Displace.beforeAt",
+      "Displace.first",
+      "Displace.threshold._proof_1",
+      "Displace.threshold._proof_2",
+      "Displace.threshold._proof_3",
+      "Displace.threshold._proof_4",
+      "Displace.threshold._proof_5"
+    ],
+    "Displace.threshold._proof_1": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.threshold._proof_2": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.threshold._proof_3": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.threshold._proof_4": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.threshold._proof_5": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim": [
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Gauge.diag",
+      "Displace.Gauge.tri",
+      "Displace.Next",
+      "Displace.Short",
+      "Displace.afterAt",
+      "Displace.beforeAt",
+      "Displace.trim._proof_1",
+      "Displace.trim._proof_10",
+      "Displace.trim._proof_11",
+      "Displace.trim._proof_12",
+      "Displace.trim._proof_13",
+      "Displace.trim._proof_2",
+      "Displace.trim._proof_3",
+      "Displace.trim._proof_4",
+      "Displace.trim._proof_5",
+      "Displace.trim._proof_6",
+      "Displace.trim._proof_7",
+      "Displace.trim._proof_8",
+      "Displace.trim._proof_9"
+    ],
+    "Displace.trim._proof_1": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_10": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_11": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_12": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_13": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_2": [],
+    "Displace.trim._proof_3": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_4": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_5": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_6": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_7": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_8": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ],
+    "Displace.trim._proof_9": [
+      "Displace.Gauge",
+      "Displace.Gauge.d"
+    ]
+  },
+  "local_transitive": {
+    "Displace.rootCharge": [
+      "Displace.Certified",
+      "Displace.Certified.branch",
+      "Displace.Certified.leaf",
+      "Displace.Certified.rec",
+      "Displace.Certified.reserve",
+      "Displace.Fork",
+      "Displace.Fork.bill",
+      "Displace.Fork.eq",
+      "Displace.Fork.half",
+      "Displace.Fork.left",
+      "Displace.Fork.mid",
+      "Displace.Fork.out",
+      "Displace.Fork.right",
+      "Displace.Fork.score",
+      "Displace.Gauge",
+      "Displace.Gauge.d",
+      "Displace.Gauge.diag",
+      "Displace.Gauge.tri",
+      "Displace.Large",
+      "Displace.Low",
+      "Displace.Next",
+      "Displace.Node",
+      "Displace.Node.I",
+      "Displace.Node.K",
+      "Displace.Node.O",
+      "Displace.Node.p",
+      "Displace.Node.sub",
+      "Displace.Node.t",
+      "Displace.Node.tw",
+      "Displace.Node.w",
+      "Displace.Node.wt",
+      "Displace.Reserve",
+      "Displace.Short",
+      "Displace.Short.sub",
+      "Displace.Success",
+      "Displace.afterAt",
+      "Displace.beforeAt",
+      "Displace.beforeAt._proof_1",
+      "Displace.beforeAt._proof_2",
+      "Displace.beforeAt._proof_3",
+      "Displace.displacement",
+      "Displace.first",
+      "Displace.first._proof_1",
+      "Displace.forkDone",
+      "Displace.forkDone._proof_1",
+      "Displace.forkDone._proof_10",
+      "Displace.forkDone._proof_11",
+      "Displace.forkDone._proof_12",
+      "Displace.forkDone._proof_13",
+      "Displace.forkDone._proof_14",
+      "Displace.forkDone._proof_15",
+      "Displace.forkDone._proof_16",
+      "Displace.forkDone._proof_17",
+      "Displace.forkDone._proof_18",
+      "Displace.forkDone._proof_2",
+      "Displace.forkDone._proof_3",
+      "Displace.forkDone._proof_4",
+      "Displace.forkDone._proof_5",
+      "Displace.forkDone._proof_6",
+      "Displace.forkDone._proof_7",
+      "Displace.forkDone._proof_8",
+      "Displace.forkDone._proof_9",
+      "Displace.lastAt",
+      "Displace.lastAt._proof_1",
+      "Displace.lastAt._proof_2",
+      "Displace.lastAt._proof_3",
+      "Displace.lastAt._proof_4",
+      "Displace.lastAt._proof_5",
+      "Displace.lastAt._proof_6",
+      "Displace.lastAt._proof_7",
+      "Displace.leafDone",
+      "Displace.leafDone._proof_1",
+      "Displace.leafDone._proof_2",
+      "Displace.leafDone._proof_3",
+      "Displace.leafDone._proof_4",
+      "Displace.reduce",
+      "Displace.reduce._proof_1",
+      "Displace.reduce._proof_10",
+      "Displace.reduce._proof_11",
+      "Displace.reduce._proof_12",
+      "Displace.reduce._proof_13",
+      "Displace.reduce._proof_14",
+      "Displace.reduce._proof_15",
+      "Displace.reduce._proof_16",
+      "Displace.reduce._proof_17",
+      "Displace.reduce._proof_18",
+      "Displace.reduce._proof_19",
+      "Displace.reduce._proof_2",
+      "Displace.reduce._proof_20",
+      "Displace.reduce._proof_3",
+      "Displace.reduce._proof_4",
+      "Displace.reduce._proof_5",
+      "Displace.reduce._proof_6",
+      "Displace.reduce._proof_7",
+      "Displace.reduce._proof_8",
+      "Displace.reduce._proof_9",
+      "Displace.reserveDone",
+      "Displace.rootCharge",
+      "Displace.rootCharge._proof_1",
+      "Displace.rootCharge._proof_2",
+      "Displace.rootCharge._proof_3",
+      "Displace.rootCharge._proof_4",
+      "Displace.rootCharge._proof_5",
+      "Displace.rootCharge._proof_6",
+      "Displace.threshold",
+      "Displace.threshold._proof_1",
+      "Displace.threshold._proof_2",
+      "Displace.threshold._proof_3",
+      "Displace.threshold._proof_4",
+      "Displace.threshold._proof_5",
+      "Displace.trim",
+      "Displace.trim._proof_1",
+      "Displace.trim._proof_10",
+      "Displace.trim._proof_11",
+      "Displace.trim._proof_12",
+      "Displace.trim._proof_13",
+      "Displace.trim._proof_2",
+      "Displace.trim._proof_3",
+      "Displace.trim._proof_4",
+      "Displace.trim._proof_5",
+      "Displace.trim._proof_6",
+      "Displace.trim._proof_7",
+      "Displace.trim._proof_8",
+      "Displace.trim._proof_9"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 13,
+  "named_theorem_coverage": {
+    "Displace.rootCharge": [
+      "Displace.Short",
+      "Displace.afterAt",
+      "Displace.beforeAt",
+      "Displace.displacement",
+      "Displace.first",
+      "Displace.forkDone",
+      "Displace.lastAt",
+      "Displace.leafDone",
+      "Displace.reduce",
+      "Displace.reserveDone",
+      "Displace.rootCharge",
+      "Displace.threshold",
+      "Displace.trim"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 """Reproduce the public mathematical results offline. Use Python 3.12.
 All inputs are synthetic. Only --export writes to a new directory.
-Use baseline/verify.py for the original six groups.
+Use --all-phases for the six baseline groups, the main experiments and Phase 6.
+Without it, existing invocations keep their scope through Phase 5.
 """
 from pathlib import Path
 import argparse, hashlib, importlib, json, subprocess, sys, time
@@ -66,18 +67,30 @@ def lean(binary):
         z=run([binary,f]).decode('utf8','replace')
         assert 'sorryAx' not in z and 'declaration uses' not in z,z
         print('Verified',f.name,z.strip(),flush=True)
+def run_complete_stage(script, *options):
+    subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', str(ROOT/script), *options],
+                   cwd=ROOT, check=True)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--lean',help='path to the Lean binary, tested on 4.19.0')
     p.add_argument('--quick',action='store_true',help='check files only, skip recomputing pure Python results')
     p.add_argument('--only',nargs='+',choices=MODULES,help='subset of the offline Python checks')
     p.add_argument('--export',type=Path,help='write a new copy in a NEW directory')
+    p.add_argument('--all-phases',action='store_true',
+                   help='include baseline checks and Phase 6, requiring a clean phase6/ directory')
     a=p.parse_args()
+    if a.all_phases and (a.only or a.export):
+        p.error('--only and --export select earlier experiments. Omit --all-phases to use them.')
+    if a.all_phases and a.quick and a.lean:
+        p.error('For all phases, use --quick for inventories or --lean for a full run.')
     if a.export and a.quick:p.error('--quick prevents export')
     if a.export:a.export.mkdir(parents=True,exist_ok=False)
     print(sys.version,flush=True)
     manifest(ROOT)
     meta()
+    if a.all_phases and not a.quick:
+        run_complete_stage('baseline/verify.py')
     if not a.quick:
         for name in a.only or MODULES:
             start=time.monotonic()
@@ -87,5 +100,12 @@ def main():
             assert result==(DATA/file).read_bytes(),name+' recomputation mismatch'
             print('Verified',name,len(result),'bytes',round(time.monotonic()-start,2),'s',flush=True)
     if a.lean:lean(a.lean)
+    if a.all_phases:
+        options = ['--strict']
+        if a.quick:
+            options.append('--quick')
+        if a.lean:
+            options.extend(['--lean', a.lean])
+        run_complete_stage('phase6/check.py', *options)
     print('All selected checks passed.',flush=True)
 if __name__=='__main__':main()

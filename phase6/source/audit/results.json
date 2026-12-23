@@ -1,0 +1,59 @@
+{
+  "avoid": {
+    "graphs": 32768,
+    "min_independent_triples_by_size": [
+      20,
+      16,
+      12,
+      8,
+      6,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "clone": {
+    "cases": 2356,
+    "yes": 1087
+  },
+  "cuts": {
+    "padded_inputs": 64
+  },
+  "gp": {
+    "diamond_bits": 104,
+    "diamond_gates": 251,
+    "kw_pairs": 65536,
+    "torus_r3": {
+      "N": 706719624,
+      "gates": 77297023,
+      "nodes": 701,
+      "selected_digest": "1002cefab285f196c5ae15ee37b383ce13722cec9396f127cf65abd120660b9d",
+      "selected_rules": 702,
+      "table_bits": 11042928
+    }
+  },
+  "odd": {
+    "full_matchings": 105,
+    "lifts": 1056,
+    "restrictions_per_matching": 24
+  },
+  "pack": {
+    "cases": 1200,
+    "yes": 585
+  },
+  "projection": {
+    "branch_tests": 153600,
+    "graphs": 300,
+    "hidden_tests": 46656,
+    "supports": 8000
+  },
+  "seed": 612222026
+}

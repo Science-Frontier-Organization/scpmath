@@ -1,0 +1,49 @@
+{
+  "bracket_tests": 1024,
+  "codes": [
+    {
+      "all_relations": 16,
+      "parameter": 2,
+      "two_factors": 256
+    },
+    {
+      "all_relations": 512,
+      "parameter": 3,
+      "two_factors": 961
+    }
+  ],
+  "compiler": [
+    {
+      "abstract_entries": 22,
+      "parameter": 2,
+      "physical_states_upper": 2730,
+      "token_decodings": 2080,
+      "token_states": 130
+    },
+    {
+      "abstract_entries": 30,
+      "parameter": 3,
+      "physical_states_upper": 3822,
+      "token_decodings": 2912,
+      "token_states": 182
+    },
+    {
+      "abstract_entries": 46,
+      "parameter": 5,
+      "physical_states_upper": 6006,
+      "token_decodings": 4576,
+      "token_states": 286
+    },
+    {
+      "abstract_entries": 94,
+      "parameter": 11,
+      "physical_states_upper": 12558,
+      "token_decodings": 9568,
+      "token_states": 598
+    }
+  ],
+  "tapes": {
+    "binary": 12,
+    "tokens": 318
+  }
+}

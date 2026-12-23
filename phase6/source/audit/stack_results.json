@@ -1,0 +1,15 @@
+{
+  "binary_evaluations": 1050696,
+  "binary_transitions": 4202784,
+  "coexisting_answers": 1396,
+  "deep_words": 21,
+  "noncomplete_sets": 37376,
+  "numerical_margins": 6,
+  "recursive_steps": 35,
+  "seed": 202612221331,
+  "segment_sets": 181760,
+  "swaps": 612,
+  "ternary_evaluations": 800,
+  "ternary_parallel": 96000,
+  "words": 4000
+}

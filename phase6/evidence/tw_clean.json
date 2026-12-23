@@ -1,0 +1,99 @@
+{
+  "files": {
+    "Semantic.lean": {
+      "output": [
+        "'Phase6B.Semantic.need_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.cut_high' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.common_name' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.finite_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.states_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.prefix_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.strip_mark' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Phase6B.Semantic.gkm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "0590355363222b1fe306f8c5a566cc8cd18245c5520937dea0753e25d921f483"
+    },
+    "TWWindow.lean": {
+      "output": [
+        "'Phase6C.Window.no_two' depends on axioms: [propext, Quot.sound]",
+        "'Phase6C.Window.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "1c830c3d55b10e13f4a2845aab959f1f25ba827db0e07d0bf4b0d20bfb40dfe1"
+    }
+  },
+  "finite": {
+    "binary": [
+      {
+        "all_partial_injections": 209,
+        "m": 4,
+        "table_ranks": {
+          "101": 132,
+          "2": 96,
+          "3": 132
+        },
+        "table_side": 136
+      }
+    ],
+    "full": [
+      {
+        "n": 1,
+        "table_ranks": {
+          "101": 1,
+          "2": 1,
+          "3": 1
+        },
+        "table_side": 1
+      },
+      {
+        "n": 2,
+        "table_ranks": {
+          "101": 6,
+          "2": 6,
+          "3": 6
+        },
+        "table_side": 6
+      },
+      {
+        "n": 3,
+        "table_ranks": {
+          "101": 39,
+          "2": 33,
+          "3": 39
+        },
+        "table_side": 39
+      },
+      {
+        "n": 4,
+        "table_ranks": {
+          "101": 276,
+          "2": 180,
+          "3": 276
+        },
+        "table_side": 292
+      }
+    ],
+    "marks": {
+      "crossing_pairs": 18432,
+      "restricted_transcripts": 148080,
+      "seed": 202612222341,
+      "shared_marks": 13312,
+      "windows": 70600
+    },
+    "transcripts": [
+      {
+        "graph_threshold": 32,
+        "matched_terminal_sets": 100,
+        "side": 2,
+        "transcripts": 56
+      },
+      {
+        "graph_threshold": 1536,
+        "matched_terminal_sets": 10194,
+        "side": 3,
+        "transcripts": 4818
+      }
+    ]
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)"
+}

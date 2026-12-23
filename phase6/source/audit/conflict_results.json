@@ -1,0 +1,57 @@
+{
+  "dual": {
+    "hitters": 53,
+    "upper_checks": 13568
+  },
+  "global_and_local": {
+    "accepted_word_checks": 532,
+    "conflicts": 120,
+    "dictionary_steps": 8602,
+    "global_release_tests": 1920,
+    "graphs": 120,
+    "indispensable": 1425,
+    "paths": 600,
+    "private_guards": 95,
+    "rectangular_colors": 188
+  },
+  "marked": {
+    "comparisons": 74268,
+    "graphs": 280,
+    "requires_walk": 4645
+  },
+  "seed": 202612221152,
+  "splices": {
+    "0": {
+      "danger": 1,
+      "necessary_edges": 9,
+      "paths": 6,
+      "private": 1,
+      "splice_checks": 4
+    },
+    "1": {
+      "danger": 3,
+      "necessary_edges": 18,
+      "paths": 36,
+      "private": 2,
+      "splice_checks": 24
+    },
+    "2": {
+      "danger": 7,
+      "necessary_edges": 27,
+      "paths": 216,
+      "private": 3,
+      "splice_checks": 124
+    },
+    "3": {
+      "danger": 15,
+      "necessary_edges": 36,
+      "paths": 1296,
+      "private": 4,
+      "splice_checks": 624
+    }
+  },
+  "tables": {
+    "families": 60,
+    "release_checks": 960
+  }
+}

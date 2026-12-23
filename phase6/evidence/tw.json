@@ -1,0 +1,73 @@
+{
+  "binary": [
+    {
+      "all_partial_injections": 209,
+      "m": 4,
+      "table_ranks": {
+        "101": 132,
+        "2": 96,
+        "3": 132
+      },
+      "table_side": 136
+    }
+  ],
+  "full": [
+    {
+      "n": 1,
+      "table_ranks": {
+        "101": 1,
+        "2": 1,
+        "3": 1
+      },
+      "table_side": 1
+    },
+    {
+      "n": 2,
+      "table_ranks": {
+        "101": 6,
+        "2": 6,
+        "3": 6
+      },
+      "table_side": 6
+    },
+    {
+      "n": 3,
+      "table_ranks": {
+        "101": 39,
+        "2": 33,
+        "3": 39
+      },
+      "table_side": 39
+    },
+    {
+      "n": 4,
+      "table_ranks": {
+        "101": 276,
+        "2": 180,
+        "3": 276
+      },
+      "table_side": 292
+    }
+  ],
+  "marks": {
+    "crossing_pairs": 18432,
+    "restricted_transcripts": 148080,
+    "seed": 202612222341,
+    "shared_marks": 13312,
+    "windows": 70600
+  },
+  "transcripts": [
+    {
+      "graph_threshold": 32,
+      "matched_terminal_sets": 100,
+      "side": 2,
+      "transcripts": 56
+    },
+    {
+      "graph_threshold": 1536,
+      "matched_terminal_sets": 10194,
+      "side": 3,
+      "transcripts": 4818
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "orbits": {
+    "0": {
+      "orbits": 1,
+      "subcatalogues": 1,
+      "shifts": 2,
+      "affine_extensions": {
+        "(1, True)": 1
+      }
+    },
+    "1": {
+      "orbits": 2,
+      "subcatalogues": 2,
+      "shifts": 8,
+      "affine_extensions": {
+        "(1, True)": 2
+      }
+    },
+    "2": {
+      "orbits": 5,
+      "subcatalogues": 19,
+      "shifts": 144,
+      "affine_extensions": {
+        "(1, True)": 8,
+        "(2, True)": 6,
+        "(3, True)": 4,
+        "(4, False)": 1
+      }
+    },
+    "3": {
+      "orbits": 30,
+      "subcatalogues": 1514,
+      "shifts": 23104,
+      "affine_extensions": {
+        "(1, True)": 128,
+        "(2, True)": 308,
+        "(3, True)": 504,
+        "(4, False)": 70,
+        "(4, True)": 504
+      }
+    }
+  },
+  "circuits": {
+    "single_reference": 16384,
+    "three_types": 16384
+  },
+  "elementary_hyperedges": 511
+}

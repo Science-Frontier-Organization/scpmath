@@ -1,0 +1,15 @@
+{
+  "common_actual": {
+    "compatible": 1532,
+    "opposite_output": 766,
+    "pairs_examined": 23444,
+    "row_basis_checks": 652
+  },
+  "one_side": {
+    "DAGs": 75,
+    "cases_with_budget": 21420,
+    "chain_all_eight": 1,
+    "normalized_tables": 6244,
+    "rank_tests": 5254
+  }
+}

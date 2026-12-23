@@ -1,0 +1,22 @@
+{
+  "examples": {
+    "cycle_coefficient": 2,
+    "cycle_interval": 13,
+    "cycle_mobius": -2,
+    "cycle_truth_table": 4096,
+    "nonzero_counts": [
+      532,
+      2977
+    ],
+    "tree_truth_table": 32768,
+    "tree_values": [
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "seed": 202612222219,
+  "signed_cnf": 208
+}

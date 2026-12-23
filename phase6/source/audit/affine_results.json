@@ -1,0 +1,27 @@
+{
+  "seed": 202612221926,
+  "trit_pairs": 2359296,
+  "rank": {
+    "full_rank": {
+      "1": 255,
+      "2": 40,
+      "3": 6
+    },
+    "W_squared_not_identity_mask": 7,
+    "moment_polynomials": 60
+  },
+  "all_input_checks": {
+    "total": 1280,
+    "classes": {
+      "(1, False)": 150,
+      "(1, True)": 170,
+      "(2, False)": 189,
+      "(2, True)": 131,
+      "(3, False)": 177,
+      "(3, True)": 143,
+      "(4, False)": 206,
+      "(4, True)": 114
+    },
+    "repeated_nonzero": 459
+  }
+}

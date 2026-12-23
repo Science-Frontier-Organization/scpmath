@@ -1,0 +1,7237 @@
+{
+  "axioms": {
+    "Eight.all_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.all_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.link": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.logs_len": [
+      "propext"
+    ],
+    "Eight.logs_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.one_record": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.record_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.scheduled_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Eight.zones_apart": [],
+    "Frequency.arith_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.bucket_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.count_by_tags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.cube_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.images_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.images_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.large_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.large_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.lower_flat": [
+      "propext"
+    ],
+    "Frequency.occurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.prod_len": [
+      "propext"
+    ],
+    "Frequency.prod_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Frequency.small_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.apart_sub": [],
+    "Margin.cap_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.cnt_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.cnt_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.cnt_or": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.cover3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.double_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.few_bad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.many_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.near_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.partition_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.rich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.tagged_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.tot_cons": [
+      "propext"
+    ],
+    "Margin.tot_ind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.tot_le": [
+      "propext"
+    ],
+    "Margin.tot_linear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Margin.union_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.bits_recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.budget_short": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.complement_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.half_images": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.halves_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.miss_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.private_tag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.projection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.shrink_tag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.small_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.tag_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mix.values_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.all_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_inj_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.at_most_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.ban_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.ban_not_needed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.ban_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.block_len": [
+      "propext"
+    ],
+    "Semantic.block_nd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.choose_mul_fac": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.common_name": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.count_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.cover_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.cut_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.cut_high_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.distinct_mem": [
+      "propext"
+    ],
+    "Semantic.distinct_nd": [
+      "propext"
+    ],
+    "Semantic.enough_headroom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.factorial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.fall_add": [
+      "propext"
+    ],
+    "Semantic.fall_last": [
+      "propext"
+    ],
+    "Semantic.fall_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.fall_twice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.finite_occupancy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.gkm_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.image_closed": [],
+    "Semantic.list_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.need_nd": [
+      "propext"
+    ],
+    "Semantic.need_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.off_assign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.picks_find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.picks_good": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.picks_len": [
+      "propext"
+    ],
+    "Semantic.prefix_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.pull": [],
+    "Semantic.put_mem": [
+      "propext"
+    ],
+    "Semantic.put_nd": [
+      "propext"
+    ],
+    "Semantic.reach_next": [],
+    "Semantic.record": [],
+    "Semantic.replay": [],
+    "Semantic.rest_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.sel_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.sel_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.sel_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.snoc": [],
+    "Semantic.some_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.split_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.state_arithmetic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.states_exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.strip_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Signature.all_pass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Signature.eight_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Signature.left_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Signature.left_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Signature.retain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.blocks_tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.branch_arithmetic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.budget_len": [
+      "propext"
+    ],
+    "Triangle.cost_filter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.join_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.make_tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.masks_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.moment_distinguishes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.moment_zero": [
+      "propext"
+    ],
+    "Triangle.private_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.profile_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.signed_congr": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.stamp_lit": [
+      "propext"
+    ],
+    "Triangle.tree_cost_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.tree_join": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.triangular_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.vectors_len": [
+      "propext"
+    ],
+    "Triangle.vectors_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.vectors_nd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.weight_plus": [
+      "propext"
+    ],
+    "Triangle.weight_stamp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Triangle.xor_mix": [
+      "propext"
+    ],
+    "Wring.both_miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.climb": [
+      "propext"
+    ],
+    "Wring.density_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.no_good_cell": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.product_miss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.shrink_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.thin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.three_cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Wring.under_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "Eight.scheduled_bound": 108,
+    "Frequency.small_count": 42,
+    "Margin.partition_count": 46,
+    "Mix.halves_cap": 35,
+    "Signature.eight_bound": 96,
+    "Triangle.private_tail": 36
+  },
+  "files": {
+    "Eight.lean": {
+      "imports": [
+        "Signature"
+      ],
+      "lines": 256,
+      "named": 12,
+      "sha256": "798207d2ca81b09c46905ad1783e937e0aa2fafea655c31afc7686826b042037"
+    },
+    "Frequency.lean": {
+      "imports": [
+        "Margin"
+      ],
+      "lines": 167,
+      "named": 13,
+      "sha256": "2f1881a228e146b573dbff81a505eb2022c8f3c2b7a228f732057ddb8f663612"
+    },
+    "Margin.lean": {
+      "imports": [
+        "Triangle",
+        "Wring"
+      ],
+      "lines": 332,
+      "named": 19,
+      "sha256": "5603af596a30733da927d1cd462457319d5109404d541de23b21e5f186ab940a"
+    },
+    "Mix.lean": {
+      "imports": [
+        "Frequency"
+      ],
+      "lines": 293,
+      "named": 12,
+      "sha256": "cf3184af345f2cf60855eb8b6b53c5a7e5e19db90d39bfce76763d248f8ca09f"
+    },
+    "Semantic.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 994,
+      "named": 52,
+      "sha256": "0590355363222b1fe306f8c5a566cc8cd18245c5520937dea0753e25d921f483"
+    },
+    "Signature.lean": {
+      "imports": [
+        "Mix"
+      ],
+      "lines": 171,
+      "named": 5,
+      "sha256": "b487b00b35b7a5c9faa8572e4ab947946a84e224d78979200d1e214ff1f2ab15"
+    },
+    "Triangle.lean": {
+      "imports": [
+        "Semantic"
+      ],
+      "lines": 477,
+      "named": 22,
+      "sha256": "25f78bb5cc481fc9b48e9d239f704d9675b49acf05cb12e1de1d4622fa31397e"
+    },
+    "Wring.lean": {
+      "imports": [
+        "Semantic"
+      ],
+      "lines": 195,
+      "named": 9,
+      "sha256": "4d72bbbec8956d5aecdeefa96a2e78cd90b975eb3dc71b86d8c4e760524affde"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "Eight.Cut": [
+      "Eight.Part"
+    ],
+    "Eight.Graph": [],
+    "Eight.Graph._sizeOf_1": [
+      "Eight.Graph",
+      "Eight.Graph.rec"
+    ],
+    "Eight.Graph._sizeOf_inst": [
+      "Eight.Graph",
+      "Eight.Graph._sizeOf_1"
+    ],
+    "Eight.Graph.casesOn": [
+      "Eight.Graph",
+      "Eight.Graph.mk",
+      "Eight.Graph.rec"
+    ],
+    "Eight.Graph.edge": [
+      "Eight.Graph"
+    ],
+    "Eight.Graph.finish": [
+      "Eight.Graph"
+    ],
+    "Eight.Graph.free": [
+      "Eight.Graph"
+    ],
+    "Eight.Graph.mk": [
+      "Eight.Graph"
+    ],
+    "Eight.Graph.mk._flat_ctor": [
+      "Eight.Graph",
+      "Eight.Graph.mk"
+    ],
+    "Eight.Graph.mk.inj": [
+      "Eight.Graph",
+      "Eight.Graph.mk",
+      "Eight.Graph.noConfusion"
+    ],
+    "Eight.Graph.mk.injEq": [
+      "Eight.Graph",
+      "Eight.Graph.mk",
+      "Eight.Graph.noConfusion"
+    ],
+    "Eight.Graph.mk.sizeOf_spec": [
+      "Eight.Graph",
+      "Eight.Graph._sizeOf_inst",
+      "Eight.Graph.mk"
+    ],
+    "Eight.Graph.noConfusion": [
+      "Eight.Graph",
+      "Eight.Graph.casesOn",
+      "Eight.Graph.noConfusionType"
+    ],
+    "Eight.Graph.noConfusionType": [
+      "Eight.Graph",
+      "Eight.Graph.casesOn"
+    ],
+    "Eight.Graph.rec": [
+      "Eight.Graph",
+      "Eight.Graph.mk"
+    ],
+    "Eight.Graph.recOn": [
+      "Eight.Graph",
+      "Eight.Graph.mk",
+      "Eight.Graph.rec"
+    ],
+    "Eight.Graph.start": [
+      "Eight.Graph"
+    ],
+    "Eight.Paint": [
+      "Eight.Part"
+    ],
+    "Eight.Part": [],
+    "Eight.Reliable": [
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Walk",
+      "Frequency.Word"
+    ],
+    "Eight.Scheduled": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Frequency.Word",
+      "Signature.Rates"
+    ],
+    "Eight.Setup": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Stops",
+      "Frequency.Word",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.casesOn": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Setup.mk",
+      "Eight.Setup.rec",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.count": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.fin": [
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Paint",
+      "Eight.Setup",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Frequency.Word",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.ini": [
+      "Eight.Graph",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Setup",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Frequency.Word",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.mk": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.mk._flat_ctor": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Setup.mk",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.noConfusion": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Setup.casesOn",
+      "Eight.Setup.noConfusionType",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.noConfusionType": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Setup.casesOn",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.part": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Frequency.Word",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.rec": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Setup.mk",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Setup.recOn": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Setup",
+      "Eight.Setup.mk",
+      "Eight.Setup.rec",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.cost",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Rates"
+    ],
+    "Eight.Slot": [],
+    "Eight.Stops": [
+      "Eight.Slot"
+    ],
+    "Eight.Walk": [
+      "Eight.Graph",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.below": [
+      "Eight.Graph",
+      "Eight.Walk",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.below.casesOn": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.below",
+      "Eight.Walk.below.free",
+      "Eight.Walk.below.rec",
+      "Eight.Walk.below.stop",
+      "Eight.Walk.below.test",
+      "Eight.Walk.free",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.below.free": [
+      "Eight.Graph",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.below",
+      "Eight.Walk.free",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.below.rec": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.below",
+      "Eight.Walk.below.free",
+      "Eight.Walk.below.stop",
+      "Eight.Walk.below.test",
+      "Eight.Walk.free",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.below.stop": [
+      "Eight.Graph",
+      "Eight.Walk",
+      "Eight.Walk.below",
+      "Eight.Walk.stop",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.below.test": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Walk",
+      "Eight.Walk.below",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.casesOn": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.free",
+      "Eight.Walk.rec",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.free": [
+      "Eight.Graph",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.rec": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.free",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.recOn": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.free",
+      "Eight.Walk.rec",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.stop": [
+      "Eight.Graph",
+      "Eight.Walk",
+      "Frequency.Word"
+    ],
+    "Eight.Walk.test": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Walk",
+      "Frequency.Word"
+    ],
+    "Eight.all_mix": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Setup.fin",
+      "Eight.Setup.ini",
+      "Eight.Setup.part",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.all_steps",
+      "Eight.exchange",
+      "Eight.zone",
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Signature.Rates"
+    ],
+    "Eight.all_steps": [
+      "Eight.Graph",
+      "Eight.Part",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.Walk.stop",
+      "Eight.all_steps._proof_2",
+      "Eight.all_steps._proof_3",
+      "Eight.link",
+      "Frequency.Word"
+    ],
+    "Eight.all_steps._proof_2": [],
+    "Eight.all_steps._proof_3": [],
+    "Eight.apartCut": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.cost": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.cost._cstage1": [
+      "Eight.Cut",
+      "Signature.Rates"
+    ],
+    "Eight.cost._cstage2": [],
+    "Eight.cost._proof_1": [],
+    "Eight.cost.eq_1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.exchange": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.free",
+      "Eight.Walk.rec",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.gap": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.gap._cstage1": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.gap._cstage2": [],
+    "Eight.gap.eq_1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.gap"
+    ],
+    "Eight.introSplit": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.gap",
+      "Eight.introSplit._proof_2",
+      "Eight.introSplit._proof_3",
+      "Eight.lessCut",
+      "Eight.opposite",
+      "Eight.trim",
+      "Eight.zone",
+      "Frequency.Word",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk"
+    ],
+    "Eight.introSplit._cstage1": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.gap",
+      "Eight.introSplit._elambda_1",
+      "Eight.introSplit._elambda_2",
+      "Eight.introSplit._elambda_3",
+      "Eight.lessCut",
+      "Eight.opposite",
+      "Eight.zone",
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.diffMask",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk"
+    ],
+    "Eight.introSplit._cstage2": [
+      "Eight.introSplit._rarg"
+    ],
+    "Eight.introSplit._elambda_1": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.introSplit._elambda_1._cstage1": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.zone",
+      "Frequency.Word"
+    ],
+    "Eight.introSplit._elambda_1._cstage2": [
+      "Eight.introSplit._elambda_1._rarg"
+    ],
+    "Eight.introSplit._elambda_1._rarg._cstage2": [
+      "Eight.zone._rarg"
+    ],
+    "Eight.introSplit._elambda_2": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.introSplit._elambda_2._cstage1": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.zone",
+      "Frequency.Word"
+    ],
+    "Eight.introSplit._elambda_2._cstage2": [
+      "Eight.introSplit._elambda_2._rarg"
+    ],
+    "Eight.introSplit._elambda_2._rarg._cstage2": [
+      "Eight.zone._rarg"
+    ],
+    "Eight.introSplit._elambda_3": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.introSplit._elambda_3._cstage1": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.zone",
+      "Frequency.Word"
+    ],
+    "Eight.introSplit._elambda_3._cstage2": [
+      "Eight.introSplit._elambda_3._rarg"
+    ],
+    "Eight.introSplit._elambda_3._rarg._cstage2": [
+      "Eight.zone._rarg"
+    ],
+    "Eight.introSplit._proof_2": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.piece",
+      "Eight.zone",
+      "Frequency.Word",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.h"
+    ],
+    "Eight.introSplit._proof_3": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.gap",
+      "Eight.lessCut",
+      "Eight.opposite",
+      "Eight.trim",
+      "Eight.zone",
+      "Frequency.Word",
+      "Mix.Trim",
+      "Signature.Rates",
+      "Signature.Rates.g"
+    ],
+    "Eight.introSplit._rarg._cstage2": [
+      "Eight.introSplit._elambda_1",
+      "Eight.introSplit._elambda_2",
+      "Eight.introSplit._elambda_3",
+      "Signature.Split.mk"
+    ],
+    "Eight.join": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.join._cstage1": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.join._cstage2": [],
+    "Eight.join.eq_1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.join"
+    ],
+    "Eight.lessCut": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.link": [
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.free",
+      "Eight.Walk",
+      "Eight.Walk.free",
+      "Eight.Walk.rec",
+      "Eight.Walk.test",
+      "Frequency.Word"
+    ],
+    "Eight.logs": [
+      "Eight.logs.match_1"
+    ],
+    "Eight.logs._cstage1": [
+      "Eight.logs"
+    ],
+    "Eight.logs._cstage2": [
+      "Eight.logs._rarg"
+    ],
+    "Eight.logs._rarg._closed_1._cstage2": [],
+    "Eight.logs._rarg._closed_2._cstage2": [],
+    "Eight.logs._rarg._cstage2": [],
+    "Eight.logs._sunfold": [
+      "Eight.logs",
+      "Eight.logs.match_1"
+    ],
+    "Eight.logs._unsafe_rec": [
+      "Eight.logs._unsafe_rec",
+      "Eight.logs.match_1"
+    ],
+    "Eight.logs.eq_1": [
+      "Eight.logs"
+    ],
+    "Eight.logs.eq_2": [
+      "Eight.logs"
+    ],
+    "Eight.logs.match_1": [],
+    "Eight.logs.match_1._cstage1": [],
+    "Eight.logs_len": [
+      "Eight.logs",
+      "Eight.logs.eq_2",
+      "Semantic.block_len"
+    ],
+    "Eight.logs_mem": [
+      "Eight.logs",
+      "Eight.logs.eq_2"
+    ],
+    "Eight.make_data": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.introSplit",
+      "Eight.join",
+      "Eight.make_data._proof_10",
+      "Eight.make_data._proof_11",
+      "Eight.make_data._proof_12",
+      "Eight.make_data._proof_13",
+      "Eight.make_data._proof_14",
+      "Eight.make_data._proof_15",
+      "Eight.make_data._proof_16",
+      "Eight.make_data._proof_17",
+      "Eight.make_data._proof_18",
+      "Eight.make_data._proof_19",
+      "Eight.make_data._proof_20",
+      "Eight.make_data._proof_21",
+      "Eight.make_data._proof_22",
+      "Eight.make_data._proof_23",
+      "Eight.make_data._proof_24",
+      "Eight.make_data._proof_25",
+      "Eight.make_data._proof_26",
+      "Eight.make_data._proof_27",
+      "Eight.make_data._proof_28",
+      "Eight.make_data._proof_6",
+      "Eight.make_data._proof_7",
+      "Eight.make_data._proof_8",
+      "Eight.make_data._proof_9",
+      "Eight.mark",
+      "Eight.qa",
+      "Eight.qb",
+      "Eight.qc",
+      "Eight.zone",
+      "Frequency.Word",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._cstage1": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.introSplit",
+      "Eight.join",
+      "Eight.make_data._elambda_1",
+      "Eight.make_data._elambda_2",
+      "Eight.make_data._elambda_3",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qa",
+      "Eight.qb",
+      "Eight.qc",
+      "Eight.zone",
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Eight.make_data._cstage2": [
+      "Eight.make_data._rarg"
+    ],
+    "Eight.make_data._elambda_1": [
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.make_data._elambda_1._cstage1": [
+      "Eight.Paint",
+      "Eight.qc",
+      "Eight.zone",
+      "Frequency.Word"
+    ],
+    "Eight.make_data._elambda_1._cstage2": [
+      "Eight.make_data._elambda_1._rarg"
+    ],
+    "Eight.make_data._elambda_1._rarg._closed_1._cstage2": [
+      "Eight.qc"
+    ],
+    "Eight.make_data._elambda_1._rarg._cstage2": [
+      "Eight.qc",
+      "Eight.zone._rarg"
+    ],
+    "Eight.make_data._elambda_2": [
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.make_data._elambda_2._cstage1": [
+      "Eight.Paint",
+      "Eight.qb",
+      "Eight.zone",
+      "Frequency.Word"
+    ],
+    "Eight.make_data._elambda_2._cstage2": [
+      "Eight.make_data._elambda_2._rarg"
+    ],
+    "Eight.make_data._elambda_2._rarg._closed_1._cstage2": [
+      "Eight.qb"
+    ],
+    "Eight.make_data._elambda_2._rarg._cstage2": [
+      "Eight.qb",
+      "Eight.zone._rarg"
+    ],
+    "Eight.make_data._elambda_3": [
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.make_data._elambda_3._cstage1": [
+      "Eight.Paint",
+      "Eight.qa",
+      "Eight.zone",
+      "Frequency.Word"
+    ],
+    "Eight.make_data._elambda_3._cstage2": [
+      "Eight.make_data._elambda_3._rarg"
+    ],
+    "Eight.make_data._elambda_3._rarg._closed_1._cstage2": [
+      "Eight.qa"
+    ],
+    "Eight.make_data._elambda_3._rarg._cstage2": [
+      "Eight.qa",
+      "Eight.zone._rarg"
+    ],
+    "Eight.make_data._proof_10": [
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.apartCut",
+      "Eight.qb",
+      "Eight.qc",
+      "Eight.zone",
+      "Eight.zones_apart",
+      "Frequency.Word",
+      "Margin.apart"
+    ],
+    "Eight.make_data._proof_11": [
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_5",
+      "Eight.mark",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_12": [
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_5",
+      "Eight.mark",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_13": [
+      "Eight.Part",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.mark",
+      "Eight.qa",
+      "Eight.qb"
+    ],
+    "Eight.make_data._proof_14": [
+      "Eight.Part",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qa",
+      "Eight.qb"
+    ],
+    "Eight.make_data._proof_15": [
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.join",
+      "Eight.mark",
+      "Eight.qa",
+      "Eight.qb",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_16": [
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.join",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qa",
+      "Eight.qb",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_17": [
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_5",
+      "Eight.mark",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_18": [
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_5",
+      "Eight.mark",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_19": [
+      "Eight.Part",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.mark",
+      "Eight.qa",
+      "Eight.qc"
+    ],
+    "Eight.make_data._proof_20": [
+      "Eight.Part",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qa",
+      "Eight.qc"
+    ],
+    "Eight.make_data._proof_21": [
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.join",
+      "Eight.mark",
+      "Eight.qa",
+      "Eight.qc",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_22": [
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.join",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qa",
+      "Eight.qc",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_23": [
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_5",
+      "Eight.mark",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_24": [
+      "Eight.Part",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_5",
+      "Eight.mark",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_25": [
+      "Eight.Part",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.mark",
+      "Eight.qb",
+      "Eight.qc"
+    ],
+    "Eight.make_data._proof_26": [
+      "Eight.Part",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qb",
+      "Eight.qc"
+    ],
+    "Eight.make_data._proof_27": [
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.join",
+      "Eight.mark",
+      "Eight.qb",
+      "Eight.qc",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_28": [
+      "Eight.Part",
+      "Eight.cost._proof_1",
+      "Eight.gap",
+      "Eight.join",
+      "Eight.mark",
+      "Eight.opposite",
+      "Eight.qb",
+      "Eight.qc",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_4": [
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_5": [
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_6": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_4",
+      "Eight.piece",
+      "Eight.qa",
+      "Eight.zone",
+      "Frequency.Word",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_7": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.make_data._proof_4",
+      "Eight.piece",
+      "Eight.qb",
+      "Eight.zone",
+      "Frequency.Word",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.q"
+    ],
+    "Eight.make_data._proof_8": [
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.apartCut",
+      "Eight.qa",
+      "Eight.qb",
+      "Eight.zone",
+      "Eight.zones_apart",
+      "Frequency.Word",
+      "Margin.apart"
+    ],
+    "Eight.make_data._proof_9": [
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.apartCut",
+      "Eight.qa",
+      "Eight.qc",
+      "Eight.zone",
+      "Eight.zones_apart",
+      "Frequency.Word",
+      "Margin.apart"
+    ],
+    "Eight.make_data._rarg._closed_1._cstage2": [
+      "Eight.join",
+      "Eight.make_data._elambda_2._rarg._closed_1",
+      "Eight.make_data._elambda_3._rarg._closed_1"
+    ],
+    "Eight.make_data._rarg._closed_10._cstage2": [
+      "Eight.make_data._rarg._closed_9",
+      "Eight.mark"
+    ],
+    "Eight.make_data._rarg._closed_11._cstage2": [
+      "Eight.make_data._rarg._closed_5"
+    ],
+    "Eight.make_data._rarg._closed_12._cstage2": [
+      "Eight.make_data._rarg._closed_11",
+      "Eight.mark"
+    ],
+    "Eight.make_data._rarg._closed_13._cstage2": [
+      "Eight.join",
+      "Eight.make_data._elambda_1._rarg._closed_1",
+      "Eight.make_data._elambda_2._rarg._closed_1"
+    ],
+    "Eight.make_data._rarg._closed_14._cstage2": [
+      "Eight.qc._closed_2"
+    ],
+    "Eight.make_data._rarg._closed_15._cstage2": [
+      "Eight.make_data._rarg._closed_14",
+      "Eight.mark"
+    ],
+    "Eight.make_data._rarg._closed_16._cstage2": [
+      "Eight.make_data._rarg._closed_5"
+    ],
+    "Eight.make_data._rarg._closed_17._cstage2": [
+      "Eight.make_data._rarg._closed_16",
+      "Eight.mark"
+    ],
+    "Eight.make_data._rarg._closed_2._cstage2": [
+      "Eight.qb._closed_2"
+    ],
+    "Eight.make_data._rarg._closed_3._cstage2": [
+      "Eight.make_data._rarg._closed_2",
+      "Eight.mark"
+    ],
+    "Eight.make_data._rarg._closed_4._cstage2": [],
+    "Eight.make_data._rarg._closed_5._cstage2": [
+      "Eight.make_data._rarg._closed_4"
+    ],
+    "Eight.make_data._rarg._closed_6._cstage2": [
+      "Eight.make_data._rarg._closed_5"
+    ],
+    "Eight.make_data._rarg._closed_7._cstage2": [
+      "Eight.make_data._rarg._closed_6",
+      "Eight.mark"
+    ],
+    "Eight.make_data._rarg._closed_8._cstage2": [
+      "Eight.join",
+      "Eight.make_data._elambda_1._rarg._closed_1",
+      "Eight.make_data._elambda_3._rarg._closed_1"
+    ],
+    "Eight.make_data._rarg._closed_9._cstage2": [
+      "Eight.qc._closed_2"
+    ],
+    "Eight.make_data._rarg._cstage2": [
+      "Eight.introSplit._rarg",
+      "Eight.join",
+      "Eight.make_data._elambda_1",
+      "Eight.make_data._elambda_2",
+      "Eight.make_data._elambda_3",
+      "Eight.mark",
+      "Eight.qa",
+      "Eight.qb",
+      "Eight.qc",
+      "Signature.Data.mk"
+    ],
+    "Eight.mark": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.mark._closed_1._cstage2": [],
+    "Eight.mark._closed_2._cstage2": [
+      "Eight.mark._closed_1"
+    ],
+    "Eight.mark._cstage1": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.mark._cstage2": [],
+    "Eight.mark.eq_1": [
+      "Eight.Part",
+      "Eight.mark"
+    ],
+    "Eight.one_record": [
+      "Eight.Graph",
+      "Eight.Graph.finish",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Setup.fin",
+      "Eight.Setup.ini",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.make_data",
+      "Eight.record",
+      "Eight.record_eq",
+      "Frequency.Word",
+      "Mix.RectFree",
+      "Mix.Sensitive",
+      "Signature.Arithmetic",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.eight_bound"
+    ],
+    "Eight.opposite": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.opposite._cstage1": [
+      "Eight.Cut",
+      "Eight.Part"
+    ],
+    "Eight.opposite._cstage2": [],
+    "Eight.opposite.eq_1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.opposite"
+    ],
+    "Eight.owns": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Frequency.Word"
+    ],
+    "Eight.owns._cstage1": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.Part",
+      "Frequency.Word"
+    ],
+    "Eight.owns._cstage2": [
+      "Eight.owns._rarg"
+    ],
+    "Eight.owns._rarg._cstage2": [],
+    "Eight.piece": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Setup",
+      "Eight.Setup.count",
+      "Eight.Stops",
+      "Eight.all_mix",
+      "Eight.cost",
+      "Eight.zone",
+      "Frequency.Word",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.mk",
+      "Signature.Rates"
+    ],
+    "Eight.qa": [
+      "Eight.Cut",
+      "Eight.mark"
+    ],
+    "Eight.qa._closed_1._cstage2": [],
+    "Eight.qa._closed_2._cstage2": [
+      "Eight.qa._closed_1"
+    ],
+    "Eight.qa._cstage1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.mark"
+    ],
+    "Eight.qa._cstage2": [
+      "Eight.mark"
+    ],
+    "Eight.qa.eq_1": [
+      "Eight.Cut",
+      "Eight.mark",
+      "Eight.qa"
+    ],
+    "Eight.qb": [
+      "Eight.Cut",
+      "Eight.mark"
+    ],
+    "Eight.qb._closed_1._cstage2": [],
+    "Eight.qb._closed_2._cstage2": [
+      "Eight.qb._closed_1"
+    ],
+    "Eight.qb._cstage1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.mark"
+    ],
+    "Eight.qb._cstage2": [
+      "Eight.mark"
+    ],
+    "Eight.qb.eq_1": [
+      "Eight.Cut",
+      "Eight.mark",
+      "Eight.qb"
+    ],
+    "Eight.qc": [
+      "Eight.Cut",
+      "Eight.mark"
+    ],
+    "Eight.qc._closed_1._cstage2": [],
+    "Eight.qc._closed_2._cstage2": [
+      "Eight.qc._closed_1"
+    ],
+    "Eight.qc._cstage1": [
+      "Eight.Cut",
+      "Eight.Part",
+      "Eight.mark"
+    ],
+    "Eight.qc._cstage2": [
+      "Eight.mark"
+    ],
+    "Eight.qc.eq_1": [
+      "Eight.Cut",
+      "Eight.mark",
+      "Eight.qc"
+    ],
+    "Eight.record": [
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.record._proof_29"
+    ],
+    "Eight.record._cstage1": [
+      "Eight.Stops"
+    ],
+    "Eight.record._cstage2": [
+      "Eight.record._rarg"
+    ],
+    "Eight.record._proof_29": [],
+    "Eight.record._rarg._cstage2": [],
+    "Eight.record.eq_1": [
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.record",
+      "Eight.record._proof_29"
+    ],
+    "Eight.record_eq": [
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.record",
+      "Eight.record._proof_29"
+    ],
+    "Eight.scheduled_bound": [
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Reliable",
+      "Eight.Scheduled",
+      "Eight.Setup",
+      "Eight.Stops",
+      "Eight.logs",
+      "Eight.logs_len",
+      "Eight.logs_mem",
+      "Eight.one_record",
+      "Eight.record",
+      "Frequency.Word",
+      "Mix.RectFree",
+      "Mix.Sensitive",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Signature.Arithmetic",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t"
+    ],
+    "Eight.trim": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Paint",
+      "Eight.Setup",
+      "Eight.Setup.count",
+      "Eight.Stops",
+      "Eight.cost",
+      "Eight.gap",
+      "Eight.lessCut",
+      "Eight.zone",
+      "Frequency.Word",
+      "Mix.Trim",
+      "Mix.diffMask",
+      "Mix.supp",
+      "Signature.Rates",
+      "Signature.Rates.g"
+    ],
+    "Eight.zone": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.Support"
+    ],
+    "Eight.zone._cstage1": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.owns",
+      "Frequency.Word",
+      "Mix.Support"
+    ],
+    "Eight.zone._cstage2": [
+      "Eight.zone._rarg"
+    ],
+    "Eight.zone._rarg._cstage2": [
+      "Eight.owns._rarg"
+    ],
+    "Eight.zones_apart": [
+      "Eight.Cut",
+      "Eight.Paint",
+      "Eight.apartCut",
+      "Eight.zone",
+      "Frequency.Word",
+      "Margin.apart"
+    ],
+    "Frequency.Big": [
+      "Frequency.bucket"
+    ],
+    "Frequency.Private": [
+      "Frequency.Word",
+      "Frequency.images",
+      "Triangle.lit"
+    ],
+    "Frequency.TailOK": [
+      "Triangle.volume"
+    ],
+    "Frequency.Word": [],
+    "Frequency.arith_tail": [
+      "Frequency.TailOK",
+      "Frequency.arith_tail._proof_1",
+      "Frequency.arith_tail._proof_2",
+      "Triangle.volume"
+    ],
+    "Frequency.arith_tail._proof_1": [
+      "Triangle.volume"
+    ],
+    "Frequency.arith_tail._proof_2": [
+      "Triangle.volume"
+    ],
+    "Frequency.bucket": [
+      "Semantic.select"
+    ],
+    "Frequency.bucket_mem": [
+      "Frequency.bucket",
+      "Semantic.sel_mem"
+    ],
+    "Frequency.count_by_tags": [
+      "Semantic.at_most_one",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Frequency.cube_size": [
+      "Frequency.Word",
+      "Frequency.count_by_tags",
+      "Triangle.vectors",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem"
+    ],
+    "Frequency.images": [
+      "Semantic.distinct"
+    ],
+    "Frequency.images_mem": [
+      "Frequency.images",
+      "Semantic.distinct",
+      "Semantic.distinct_mem"
+    ],
+    "Frequency.images_nd": [
+      "Frequency.images",
+      "Semantic.distinct_nd"
+    ],
+    "Frequency.largeIDs": [
+      "Frequency.bucket",
+      "Frequency.images",
+      "Semantic.select"
+    ],
+    "Frequency.large_count": [
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.images",
+      "Frequency.images_nd",
+      "Frequency.largeIDs",
+      "Frequency.lower_flat",
+      "Semantic.block_nd",
+      "Semantic.list_bound",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Frequency.large_covers": [
+      "Frequency.Big",
+      "Frequency.bucket",
+      "Frequency.images",
+      "Frequency.largeIDs",
+      "Frequency.occurrence",
+      "Semantic.sel_mem",
+      "Semantic.select"
+    ],
+    "Frequency.lower_flat": [],
+    "Frequency.occurrence": [
+      "Frequency.images",
+      "Frequency.images_mem"
+    ],
+    "Frequency.prod": [],
+    "Frequency.prod._cstage1": [],
+    "Frequency.prod._cstage2": [
+      "Frequency.prod._rarg"
+    ],
+    "Frequency.prod._rarg._closed_1._cstage2": [],
+    "Frequency.prod._rarg._cstage2": [],
+    "Frequency.prod_len": [
+      "Frequency.prod",
+      "Semantic.block_len"
+    ],
+    "Frequency.prod_mem": [
+      "Frequency.prod"
+    ],
+    "Frequency.small_count": [
+      "Frequency.Big",
+      "Frequency.Private",
+      "Frequency.TailOK",
+      "Frequency.Word",
+      "Frequency.arith_tail",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.images",
+      "Frequency.images_nd",
+      "Frequency.occurrence",
+      "Margin.cnt",
+      "Semantic.list_bound",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.ClassRow",
+      "Triangle.blocksApart",
+      "Triangle.lit",
+      "Triangle.members",
+      "Triangle.private_tail"
+    ],
+    "Margin.Bad": [
+      "Margin.cnt"
+    ],
+    "Margin.Cap": [
+      "Margin.cnt"
+    ],
+    "Margin.apart": [],
+    "Margin.apart_sub": [
+      "Margin.apart"
+    ],
+    "Margin.cap_sub": [
+      "Margin.Cap",
+      "Margin.cnt",
+      "Semantic.select"
+    ],
+    "Margin.cnt": [
+      "Semantic.select"
+    ],
+    "Margin.cnt.eq_1": [
+      "Margin.cnt",
+      "Semantic.select"
+    ],
+    "Margin.cnt_cons": [
+      "Margin.cnt",
+      "Semantic.sel_cons",
+      "Semantic.select"
+    ],
+    "Margin.cnt_mono": [
+      "Margin.cnt",
+      "Margin.cnt_cons"
+    ],
+    "Margin.cnt_or": [
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.cnt_or._proof_1",
+      "Margin.cnt_or._proof_2"
+    ],
+    "Margin.cnt_or._proof_1": [
+      "Margin.cnt"
+    ],
+    "Margin.cnt_or._proof_2": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3": [
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.cover3._proof_1",
+      "Margin.cover3._proof_2",
+      "Margin.cover3._proof_3",
+      "Margin.cover3._proof_4",
+      "Margin.cover3._proof_5",
+      "Margin.cover3._proof_6",
+      "Margin.cover3._proof_7"
+    ],
+    "Margin.cover3._proof_1": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3._proof_2": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3._proof_3": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3._proof_4": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3._proof_5": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3._proof_6": [
+      "Margin.cnt"
+    ],
+    "Margin.cover3._proof_7": [
+      "Margin.cnt"
+    ],
+    "Margin.double_count": [
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_linear",
+      "Margin.total"
+    ],
+    "Margin.few_bad": [
+      "Margin.Bad",
+      "Margin.Cap",
+      "Margin.cnt",
+      "Margin.few_bad._proof_1",
+      "Margin.few_bad._proof_2",
+      "Margin.few_bad._proof_3",
+      "Margin.many_near",
+      "Margin.near_cap",
+      "Margin.threshold",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Triangle.volume"
+    ],
+    "Margin.few_bad._proof_1": [
+      "Margin.Bad",
+      "Margin.cnt",
+      "Semantic.select"
+    ],
+    "Margin.few_bad._proof_2": [
+      "Margin.Bad",
+      "Margin.cnt",
+      "Semantic.select"
+    ],
+    "Margin.few_bad._proof_3": [
+      "Margin.Bad",
+      "Margin.cnt",
+      "Semantic.select"
+    ],
+    "Margin.many_near": [
+      "Margin.cnt",
+      "Margin.double_count",
+      "Margin.many_near._proof_1",
+      "Margin.many_near._proof_2",
+      "Margin.many_near._proof_3",
+      "Margin.mark",
+      "Margin.tot_le",
+      "Margin.total"
+    ],
+    "Margin.many_near._proof_1": [
+      "Margin.cnt",
+      "Margin.total"
+    ],
+    "Margin.many_near._proof_2": [
+      "Margin.cnt",
+      "Margin.total"
+    ],
+    "Margin.many_near._proof_3": [
+      "Margin.cnt",
+      "Margin.total"
+    ],
+    "Margin.mark": [
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.mark._proof_1",
+      "Margin.mark._proof_2",
+      "Margin.mark._proof_3",
+      "Margin.tot_cons",
+      "Margin.total"
+    ],
+    "Margin.mark._proof_1": [
+      "Margin.cnt",
+      "Margin.total"
+    ],
+    "Margin.mark._proof_2": [
+      "Margin.cnt",
+      "Margin.total"
+    ],
+    "Margin.mark._proof_3": [
+      "Margin.cnt",
+      "Margin.total"
+    ],
+    "Margin.near_cap": [
+      "Margin.Cap",
+      "Margin.cnt",
+      "Margin.near_cap._proof_1",
+      "Margin.near_cap._proof_2",
+      "Margin.tagged_bound",
+      "Semantic.block_len",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.masks_complete",
+      "Triangle.vectors",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.volume"
+    ],
+    "Margin.near_cap._proof_1": [
+      "Semantic.select",
+      "Triangle.budgetMasks",
+      "Triangle.vectors",
+      "Triangle.volume"
+    ],
+    "Margin.near_cap._proof_2": [
+      "Semantic.sel_mem",
+      "Semantic.select"
+    ],
+    "Margin.partition_count": [
+      "Margin.Cap",
+      "Margin.apart",
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt",
+      "Margin.cnt_mono",
+      "Margin.rich",
+      "Margin.threshold",
+      "Margin.union",
+      "Semantic.select",
+      "Triangle.volume",
+      "Wring.Covers",
+      "Wring.Fibers",
+      "Wring.density_bound"
+    ],
+    "Margin.rich": [
+      "Margin.Bad",
+      "Margin.Cap",
+      "Margin.apart",
+      "Margin.cnt",
+      "Margin.cover3",
+      "Margin.few_bad",
+      "Margin.rich._proof_1",
+      "Margin.rich._proof_2",
+      "Margin.threshold",
+      "Margin.union",
+      "Margin.union_count",
+      "Semantic.select",
+      "Wring.Witness"
+    ],
+    "Margin.rich._proof_1": [
+      "Margin.Bad",
+      "Margin.cnt",
+      "Margin.union"
+    ],
+    "Margin.rich._proof_2": [
+      "Margin.Bad",
+      "Margin.cnt",
+      "Margin.union"
+    ],
+    "Margin.tagged_bound": [
+      "Margin.Cap",
+      "Margin.cnt",
+      "Margin.cnt_mono",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.select"
+    ],
+    "Margin.threshold": [
+      "Triangle.volume"
+    ],
+    "Margin.tot_cons": [
+      "Margin.total"
+    ],
+    "Margin.tot_ind": [
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.tot_cons",
+      "Margin.total"
+    ],
+    "Margin.tot_le": [
+      "Margin.tot_cons",
+      "Margin.total"
+    ],
+    "Margin.tot_linear": [
+      "Margin.tot_cons",
+      "Margin.tot_linear._proof_1",
+      "Margin.total"
+    ],
+    "Margin.tot_linear._proof_1": [
+      "Margin.total"
+    ],
+    "Margin.total": [],
+    "Margin.total._cstage1": [],
+    "Margin.total._cstage2": [
+      "Margin.total._rarg"
+    ],
+    "Margin.total._rarg._cstage2": [],
+    "Margin.total.eq_1": [
+      "Margin.total"
+    ],
+    "Margin.union": [],
+    "Margin.union._cstage1": [],
+    "Margin.union._cstage2": [
+      "Margin.union._rarg"
+    ],
+    "Margin.union._rarg._cstage2": [],
+    "Margin.union.eq_1": [
+      "Margin.union"
+    ],
+    "Margin.union_count": [
+      "Margin.apart",
+      "Margin.cnt",
+      "Margin.cnt_or",
+      "Margin.union"
+    ],
+    "Mix.Mixes": [
+      "Frequency.Word",
+      "Mix.Support"
+    ],
+    "Mix.Projected": [
+      "Frequency.Word",
+      "Mix.bits"
+    ],
+    "Mix.RectFree": [
+      "Frequency.Word",
+      "Mix.Projected",
+      "Mix.inv",
+      "Mix.patch"
+    ],
+    "Mix.Sensitive": [
+      "Frequency.Word"
+    ],
+    "Mix.Support": [
+      "Frequency.Word"
+    ],
+    "Mix.Trim": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.diffMask",
+      "Mix.supp"
+    ],
+    "Mix.bits": [
+      "Frequency.Word"
+    ],
+    "Mix.bits._cstage1": [
+      "Frequency.Word"
+    ],
+    "Mix.bits._cstage2": [
+      "Mix.bits._rarg"
+    ],
+    "Mix.bits._rarg._cstage2": [],
+    "Mix.bits.eq_1": [
+      "Frequency.Word",
+      "Mix.bits"
+    ],
+    "Mix.bits_recover": [
+      "Frequency.Word",
+      "Mix.bits",
+      "Mix.shortened",
+      "Mix.shortened._proof_1"
+    ],
+    "Mix.budget_short": [
+      "Semantic.picks",
+      "Semantic.picks_good",
+      "Triangle.budgetMasks"
+    ],
+    "Mix.complement_inj": [
+      "Frequency.Word",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.images",
+      "Frequency.occurrence",
+      "Mix.Support",
+      "Mix.bits",
+      "Mix.inv",
+      "Mix.tag",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Mix.diffMask": [
+      "Frequency.Word"
+    ],
+    "Mix.diffMask._cstage1": [
+      "Frequency.Word"
+    ],
+    "Mix.diffMask._cstage2": [
+      "Mix.diffMask._rarg"
+    ],
+    "Mix.diffMask._rarg._cstage2": [],
+    "Mix.diffMask.eq_1": [
+      "Frequency.Word",
+      "Mix.diffMask"
+    ],
+    "Mix.dual": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.inv"
+    ],
+    "Mix.dual._cstage1": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.inv"
+    ],
+    "Mix.dual._cstage2": [
+      "Mix.dual._rarg"
+    ],
+    "Mix.dual._rarg._cstage2": [
+      "Mix.inv._rarg"
+    ],
+    "Mix.half_images": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Frequency.count_by_tags",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.prod",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Mix.Mixes",
+      "Mix.RectFree",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.bits",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.shortened",
+      "Mix.shrink_tag",
+      "Mix.small_values",
+      "Mix.tag",
+      "Mix.values",
+      "Mix.values_mem",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.vectors",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.volume"
+    ],
+    "Mix.halves_cap": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.images",
+      "Frequency.occurrence",
+      "Frequency.prod",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Margin.Cap",
+      "Margin.cnt",
+      "Mix.Mixes",
+      "Mix.RectFree",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.bits",
+      "Mix.dual",
+      "Mix.half_images",
+      "Mix.inv",
+      "Mix.tag",
+      "Triangle.volume"
+    ],
+    "Mix.inv": [
+      "Frequency.Word"
+    ],
+    "Mix.inv._cstage1": [
+      "Frequency.Word"
+    ],
+    "Mix.inv._cstage2": [
+      "Mix.inv._rarg"
+    ],
+    "Mix.inv._rarg._cstage2": [],
+    "Mix.inv.eq_1": [
+      "Frequency.Word",
+      "Mix.inv"
+    ],
+    "Mix.miss_impossible": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Sensitive",
+      "Mix.Support"
+    ],
+    "Mix.patch": [
+      "Frequency.Word"
+    ],
+    "Mix.patch._cstage1": [
+      "Frequency.Word"
+    ],
+    "Mix.patch._cstage2": [
+      "Mix.patch._rarg"
+    ],
+    "Mix.patch._rarg._cstage2": [],
+    "Mix.patch.eq_1": [
+      "Frequency.Word",
+      "Mix.patch"
+    ],
+    "Mix.private_tag": [
+      "Frequency.Private",
+      "Frequency.Word",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Mix.Mixes",
+      "Mix.Sensitive",
+      "Mix.Support",
+      "Mix.bits",
+      "Mix.supp",
+      "Mix.tag",
+      "Mix.tag_unique",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Triangle.lit"
+    ],
+    "Mix.projection": [
+      "Frequency.Word",
+      "Mix.bits"
+    ],
+    "Mix.shortened": [
+      "Frequency.Word",
+      "Mix.shortened._proof_1"
+    ],
+    "Mix.shortened._proof_1": [],
+    "Mix.shortened.eq_1": [
+      "Frequency.Word",
+      "Mix.shortened",
+      "Mix.shortened._proof_1"
+    ],
+    "Mix.shrink_tag": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.diffMask",
+      "Mix.shortened",
+      "Mix.shortened._proof_1",
+      "Mix.shrink_tag._proof_2",
+      "Mix.supp",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Triangle.budgetMasks",
+      "Triangle.masks_complete"
+    ],
+    "Mix.shrink_tag._proof_2": [
+      "Semantic.sel_mem",
+      "Semantic.select"
+    ],
+    "Mix.small_values": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Mix.Mixes",
+      "Mix.RectFree",
+      "Mix.Support",
+      "Mix.bits",
+      "Mix.complement_inj",
+      "Mix.inv",
+      "Mix.patch",
+      "Mix.projection",
+      "Mix.tag",
+      "Mix.values"
+    ],
+    "Mix.supp": [
+      "Frequency.Word",
+      "Semantic.select"
+    ],
+    "Mix.supp.eq_1": [
+      "Frequency.Word",
+      "Mix.supp",
+      "Semantic.select"
+    ],
+    "Mix.tag": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.bits"
+    ],
+    "Mix.tag._cstage1": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.tag._elambda_1",
+      "Mix.tag._elambda_2"
+    ],
+    "Mix.tag._cstage2": [
+      "Mix.tag._rarg"
+    ],
+    "Mix.tag._elambda_1": [
+      "Frequency.Word"
+    ],
+    "Mix.tag._elambda_1._cstage1": [
+      "Frequency.Word",
+      "Mix.bits"
+    ],
+    "Mix.tag._elambda_1._cstage2": [
+      "Mix.tag._elambda_1._rarg"
+    ],
+    "Mix.tag._elambda_1._rarg._cstage2": [
+      "Mix.bits._rarg"
+    ],
+    "Mix.tag._elambda_2": [
+      "Frequency.Word",
+      "Mix.Support"
+    ],
+    "Mix.tag._elambda_2._cstage1": [
+      "Frequency.Word",
+      "Mix.Support"
+    ],
+    "Mix.tag._elambda_2._cstage2": [
+      "Mix.tag._elambda_2._rarg"
+    ],
+    "Mix.tag._elambda_2._rarg._cstage2": [],
+    "Mix.tag._rarg._cstage2": [
+      "Mix.tag._elambda_1",
+      "Mix.tag._elambda_2"
+    ],
+    "Mix.tag.eq_1": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.bits",
+      "Mix.tag"
+    ],
+    "Mix.tag_unique": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Sensitive",
+      "Mix.Support",
+      "Mix.bits",
+      "Mix.miss_impossible",
+      "Mix.tag"
+    ],
+    "Mix.values": [
+      "Frequency.Word",
+      "Frequency.bucket",
+      "Frequency.images",
+      "Mix.Support",
+      "Mix.bits"
+    ],
+    "Mix.values_mem": [
+      "Frequency.Word",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.occurrence",
+      "Mix.Support",
+      "Mix.bits",
+      "Mix.values"
+    ],
+    "Semantic.Arrive": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Reach"
+    ],
+    "Semantic.AtCut": [
+      "Semantic.Cut",
+      "Semantic.Program",
+      "Semantic.inj"
+    ],
+    "Semantic.Closed": [],
+    "Semantic.Complete": [
+      "Semantic.Generates",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach"
+    ],
+    "Semantic.Cut": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.Trace",
+      "Semantic.need"
+    ],
+    "Semantic.Expensive": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Fixed": [],
+    "Semantic.Generates": [
+      "Semantic.Closed"
+    ],
+    "Semantic.Large": [
+      "Semantic.Cut",
+      "Semantic.Program"
+    ],
+    "Semantic.Lift": [],
+    "Semantic.Mark": [],
+    "Semantic.Mark.below": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.below.casesOn": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.below.empty",
+      "Semantic.Mark.below.fire",
+      "Semantic.Mark.below.rec",
+      "Semantic.Mark.below.root",
+      "Semantic.Mark.below.trim",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.below.empty": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.empty"
+    ],
+    "Semantic.Mark.below.fire": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.fire"
+    ],
+    "Semantic.Mark.below.rec": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.below.empty",
+      "Semantic.Mark.below.fire",
+      "Semantic.Mark.below.root",
+      "Semantic.Mark.below.trim",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.below.root": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.root"
+    ],
+    "Semantic.Mark.below.trim": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.casesOn": [
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.rec",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.empty": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.fire": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.rec": [
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.recOn": [
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.rec",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.root": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.trim": [
+      "Semantic.Mark"
+    ],
+    "Semantic.PrefixSI": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Trace"
+    ],
+    "Semantic.Program": [],
+    "Semantic.Program._sizeOf_1": [
+      "Semantic.Program",
+      "Semantic.Program.rec"
+    ],
+    "Semantic.Program._sizeOf_inst": [
+      "Semantic.Program",
+      "Semantic.Program._sizeOf_1"
+    ],
+    "Semantic.Program.accept": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.rec"
+    ],
+    "Semantic.Program.edge": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.init": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.mk": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.mk._flat_ctor": [
+      "Semantic.Program",
+      "Semantic.Program.mk"
+    ],
+    "Semantic.Program.mk.inj": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.noConfusion"
+    ],
+    "Semantic.Program.mk.injEq": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.noConfusion"
+    ],
+    "Semantic.Program.mk.sizeOf_spec": [
+      "Semantic.Program",
+      "Semantic.Program._sizeOf_inst",
+      "Semantic.Program.mk"
+    ],
+    "Semantic.Program.noConfusion": [
+      "Semantic.Program",
+      "Semantic.Program.casesOn",
+      "Semantic.Program.noConfusionType"
+    ],
+    "Semantic.Program.noConfusionType": [
+      "Semantic.Program",
+      "Semantic.Program.casesOn"
+    ],
+    "Semantic.Program.rec": [
+      "Semantic.Program",
+      "Semantic.Program.mk"
+    ],
+    "Semantic.Program.recOn": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.rec"
+    ],
+    "Semantic.Reach": [
+      "Semantic.Program"
+    ],
+    "Semantic.Reach.below": [
+      "Semantic.Program",
+      "Semantic.Reach"
+    ],
+    "Semantic.Reach.below.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.below.rec",
+      "Semantic.Reach.below.root",
+      "Semantic.Reach.below.step",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.below.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.below.root",
+      "Semantic.Reach.below.step",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.below.root": [
+      "Semantic.Program",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.root"
+    ],
+    "Semantic.Reach.below.step": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.recOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.root": [
+      "Semantic.Program",
+      "Semantic.Program.init",
+      "Semantic.Reach"
+    ],
+    "Semantic.Reach.step": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach"
+    ],
+    "Semantic.SI": [
+      "Semantic.Closed",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach"
+    ],
+    "Semantic.SetMark": [],
+    "Semantic.SetMark.below": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.below.casesOn": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.below.empty",
+      "Semantic.SetMark.below.fire",
+      "Semantic.SetMark.below.rec",
+      "Semantic.SetMark.below.root",
+      "Semantic.SetMark.below.trim",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.below.empty": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.empty"
+    ],
+    "Semantic.SetMark.below.fire": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.fire"
+    ],
+    "Semantic.SetMark.below.rec": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.below.empty",
+      "Semantic.SetMark.below.fire",
+      "Semantic.SetMark.below.root",
+      "Semantic.SetMark.below.trim",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.below.root": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.root"
+    ],
+    "Semantic.SetMark.below.trim": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.casesOn": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.rec",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.empty": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.fire": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.rec": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.recOn": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.rec",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.root": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.trim": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.Sound": [
+      "Semantic.Closed",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach"
+    ],
+    "Semantic.Trace": [
+      "Semantic.Program"
+    ],
+    "Semantic.Trace.below": [
+      "Semantic.Program",
+      "Semantic.Trace"
+    ],
+    "Semantic.Trace.below.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.below.more",
+      "Semantic.Trace.below.rec",
+      "Semantic.Trace.below.stop",
+      "Semantic.Trace.more",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.below.more": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.more"
+    ],
+    "Semantic.Trace.below.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.below.more",
+      "Semantic.Trace.below.stop",
+      "Semantic.Trace.more",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.below.stop": [
+      "Semantic.Program",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.more": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace"
+    ],
+    "Semantic.Trace.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.recOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.stop": [
+      "Semantic.Program",
+      "Semantic.Trace"
+    ],
+    "Semantic.all_inj": [
+      "Semantic.assign",
+      "Semantic.assign_inj_on",
+      "Semantic.assign_range",
+      "Semantic.inj",
+      "Semantic.off_assign"
+    ],
+    "Semantic.assign": [
+      "Semantic.assign.match_1"
+    ],
+    "Semantic.assign._sunfold": [
+      "Semantic.assign",
+      "Semantic.assign.match_1"
+    ],
+    "Semantic.assign._unsafe_rec": [
+      "Semantic.assign._unsafe_rec",
+      "Semantic.assign.match_1"
+    ],
+    "Semantic.assign.eq_1": [
+      "Semantic.assign"
+    ],
+    "Semantic.assign.eq_2": [
+      "Semantic.assign"
+    ],
+    "Semantic.assign.match_1": [],
+    "Semantic.assign.match_1._cstage1": [],
+    "Semantic.assign_inj_on": [
+      "Semantic.assign",
+      "Semantic.assign_range",
+      "Semantic.off_assign"
+    ],
+    "Semantic.assign_len": [
+      "Semantic.assign",
+      "Semantic.assign.eq_2",
+      "Semantic.block_len",
+      "Semantic.fall",
+      "Semantic.fall.eq_2"
+    ],
+    "Semantic.assign_nd": [
+      "Semantic.assign",
+      "Semantic.assign.eq_2",
+      "Semantic.block_nd",
+      "Semantic.off_assign"
+    ],
+    "Semantic.assign_range": [
+      "Semantic.assign",
+      "Semantic.off_assign"
+    ],
+    "Semantic.at_most_one": [],
+    "Semantic.ban": [],
+    "Semantic.ban.eq_1": [
+      "Semantic.ban"
+    ],
+    "Semantic.ban_closed": [
+      "Semantic.Closed",
+      "Semantic.ban"
+    ],
+    "Semantic.ban_not_needed": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.Trace.rec",
+      "Semantic.ban",
+      "Semantic.ban_closed",
+      "Semantic.ban_step",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.need_step"
+    ],
+    "Semantic.ban_step": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.step",
+      "Semantic.ban"
+    ],
+    "Semantic.block_len": [],
+    "Semantic.block_nd": [],
+    "Semantic.choose": [
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose._cstage1": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose._cstage2": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose._sunfold": [
+      "Semantic.choose",
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose._unsafe_rec": [
+      "Semantic.choose._unsafe_rec",
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose.eq_1": [
+      "Semantic.choose",
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose.eq_2": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose.eq_3": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose.match_1": [],
+    "Semantic.choose.match_1._cstage1": [],
+    "Semantic.choose_mul_fac": [
+      "Semantic.choose",
+      "Semantic.choose.eq_3",
+      "Semantic.choose_mul_fac._proof_1",
+      "Semantic.choose_mul_fac._proof_2",
+      "Semantic.choose_mul_fac._proof_3",
+      "Semantic.choose_mul_fac._proof_4",
+      "Semantic.choose_mul_fac._proof_5",
+      "Semantic.choose_mul_fac._proof_6",
+      "Semantic.choose_mul_fac._proof_7",
+      "Semantic.choose_mul_fac._proof_8",
+      "Semantic.choose_mul_fac._proof_9",
+      "Semantic.fac",
+      "Semantic.fac.eq_2",
+      "Semantic.fall",
+      "Semantic.fall.eq_2",
+      "Semantic.fall_last"
+    ],
+    "Semantic.choose_mul_fac._proof_1": [],
+    "Semantic.choose_mul_fac._proof_2": [],
+    "Semantic.choose_mul_fac._proof_3": [],
+    "Semantic.choose_mul_fac._proof_4": [],
+    "Semantic.choose_mul_fac._proof_5": [],
+    "Semantic.choose_mul_fac._proof_6": [],
+    "Semantic.choose_mul_fac._proof_7": [],
+    "Semantic.choose_mul_fac._proof_8": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.choose_mul_fac._proof_9": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.common_name": [
+      "Semantic.Arrive",
+      "Semantic.Fixed",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.Trace.rec",
+      "Semantic.image_closed",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.need_step",
+      "Semantic.reach_next"
+    ],
+    "Semantic.count_outside": [
+      "Semantic.AtCut",
+      "Semantic.Cut",
+      "Semantic.Program",
+      "Semantic.SI",
+      "Semantic.cover_len",
+      "Semantic.fac",
+      "Semantic.factorial_bound",
+      "Semantic.fall",
+      "Semantic.fall.eq_1",
+      "Semantic.fall.eq_2",
+      "Semantic.inj",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Semantic.cover_len": [
+      "Semantic.cover_len._proof_1",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Semantic.split_len"
+    ],
+    "Semantic.cover_len._proof_1": [
+      "Semantic.select"
+    ],
+    "Semantic.cut_high": [
+      "Semantic.Expensive",
+      "Semantic.Large",
+      "Semantic.Lift",
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.root",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.Trace",
+      "Semantic.ban",
+      "Semantic.ban_not_needed",
+      "Semantic.cut_high_aux",
+      "Semantic.inj",
+      "Semantic.list_bound",
+      "Semantic.need",
+      "Semantic.need_nd",
+      "Semantic.pull"
+    ],
+    "Semantic.cut_high_aux": [
+      "Semantic.Cut",
+      "Semantic.Expensive",
+      "Semantic.Large",
+      "Semantic.Lift",
+      "Semantic.Mark",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.trim",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.ban",
+      "Semantic.ban_closed",
+      "Semantic.ban_not_needed",
+      "Semantic.ban_step",
+      "Semantic.cut_high_aux._proof_1",
+      "Semantic.enough_headroom",
+      "Semantic.inj",
+      "Semantic.list_bound",
+      "Semantic.need",
+      "Semantic.need_nd",
+      "Semantic.need_step",
+      "Semantic.reach_next"
+    ],
+    "Semantic.cut_high_aux._proof_1": [
+      "Semantic.need"
+    ],
+    "Semantic.distinct": [
+      "Semantic.distinct.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.distinct._cstage1": [
+      "Semantic.distinct",
+      "Semantic.put"
+    ],
+    "Semantic.distinct._cstage2": [
+      "Semantic.distinct._rarg"
+    ],
+    "Semantic.distinct._rarg._cstage2": [
+      "Semantic.distinct",
+      "Semantic.put._rarg"
+    ],
+    "Semantic.distinct._sunfold": [
+      "Semantic.distinct",
+      "Semantic.distinct.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.distinct._unsafe_rec": [
+      "Semantic.distinct._unsafe_rec",
+      "Semantic.distinct.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.distinct.eq_1": [
+      "Semantic.distinct"
+    ],
+    "Semantic.distinct.eq_2": [
+      "Semantic.distinct",
+      "Semantic.put"
+    ],
+    "Semantic.distinct.match_1": [],
+    "Semantic.distinct.match_1._cstage1": [],
+    "Semantic.distinct_mem": [
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.put",
+      "Semantic.put_mem"
+    ],
+    "Semantic.distinct_nd": [
+      "Semantic.distinct",
+      "Semantic.put_nd"
+    ],
+    "Semantic.enough_headroom": [
+      "Semantic.enough_headroom._proof_1",
+      "Semantic.enough_headroom._proof_2"
+    ],
+    "Semantic.enough_headroom._proof_1": [],
+    "Semantic.enough_headroom._proof_2": [],
+    "Semantic.fac": [
+      "Semantic.fac.match_1"
+    ],
+    "Semantic.fac._cstage1": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac._cstage2": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac._sunfold": [
+      "Semantic.fac",
+      "Semantic.fac.match_1"
+    ],
+    "Semantic.fac._unsafe_rec": [
+      "Semantic.fac._unsafe_rec",
+      "Semantic.fac.match_1"
+    ],
+    "Semantic.fac.eq_1": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac.eq_2": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac.match_1": [],
+    "Semantic.fac.match_1._cstage1": [],
+    "Semantic.factorial_bound": [
+      "Semantic.Arrive",
+      "Semantic.AtCut",
+      "Semantic.Cut",
+      "Semantic.Fixed",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.at_most_one",
+      "Semantic.common_name",
+      "Semantic.cover_len",
+      "Semantic.fac",
+      "Semantic.fac.eq_2",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Semantic.fall": [
+      "Semantic.fall.match_1"
+    ],
+    "Semantic.fall._cstage1": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall._cstage2": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall._sunfold": [
+      "Semantic.fall",
+      "Semantic.fall.match_1"
+    ],
+    "Semantic.fall._unsafe_rec": [
+      "Semantic.fall._unsafe_rec",
+      "Semantic.fall.match_1"
+    ],
+    "Semantic.fall.eq_1": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall.eq_2": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall.match_1": [],
+    "Semantic.fall.match_1._cstage1": [],
+    "Semantic.fall_add": [
+      "Semantic.fall",
+      "Semantic.fall.eq_2"
+    ],
+    "Semantic.fall_last": [
+      "Semantic.fall",
+      "Semantic.fall.eq_1",
+      "Semantic.fall.eq_2",
+      "Semantic.fall_add"
+    ],
+    "Semantic.fall_pos": [
+      "Semantic.fall",
+      "Semantic.fall_last",
+      "Semantic.fall_pos._proof_1",
+      "Semantic.fall_pos._proof_2"
+    ],
+    "Semantic.fall_pos._proof_1": [],
+    "Semantic.fall_pos._proof_2": [],
+    "Semantic.fall_twice": [
+      "Semantic.fall",
+      "Semantic.fall.eq_2",
+      "Semantic.fall_twice._proof_1"
+    ],
+    "Semantic.fall_twice._proof_1": [
+      "Semantic.fall"
+    ],
+    "Semantic.finite_occupancy": [
+      "Semantic.Cut",
+      "Semantic.Expensive",
+      "Semantic.Large",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.Trace",
+      "Semantic.choose",
+      "Semantic.count_outside",
+      "Semantic.cover_len",
+      "Semantic.cut_high",
+      "Semantic.fac",
+      "Semantic.fall",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.picks",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.rest_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Semantic.gkm_bound": [
+      "Semantic.Complete",
+      "Semantic.Expensive",
+      "Semantic.Generates",
+      "Semantic.Mark",
+      "Semantic.PrefixSI",
+      "Semantic.Program",
+      "Semantic.SI",
+      "Semantic.SetMark",
+      "Semantic.Sound",
+      "Semantic.distinct",
+      "Semantic.distinct_mem",
+      "Semantic.prefix_equivalence",
+      "Semantic.states_exponential",
+      "Semantic.strip_mark"
+    ],
+    "Semantic.image_closed": [
+      "Semantic.Closed",
+      "Semantic.Lift"
+    ],
+    "Semantic.inj": [],
+    "Semantic.list_bound": [
+      "Semantic.list_bound._proof_1"
+    ],
+    "Semantic.list_bound._proof_1": [],
+    "Semantic.need": [
+      "Semantic.need.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.need._cstage1": [
+      "Semantic.need",
+      "Semantic.put"
+    ],
+    "Semantic.need._cstage2": [
+      "Semantic.need._rarg"
+    ],
+    "Semantic.need._rarg._closed_1._cstage2": [],
+    "Semantic.need._rarg._cstage2": [
+      "Semantic.need",
+      "Semantic.put._rarg"
+    ],
+    "Semantic.need._sunfold": [
+      "Semantic.need",
+      "Semantic.need.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.need._unsafe_rec": [
+      "Semantic.need._unsafe_rec",
+      "Semantic.need.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.need.eq_1": [
+      "Semantic.need"
+    ],
+    "Semantic.need.eq_2": [
+      "Semantic.need",
+      "Semantic.put"
+    ],
+    "Semantic.need.match_1": [],
+    "Semantic.need.match_1._cstage1": [],
+    "Semantic.need_nd": [
+      "Semantic.need",
+      "Semantic.put",
+      "Semantic.put_nd"
+    ],
+    "Semantic.need_step": [
+      "Semantic.need",
+      "Semantic.need_nd",
+      "Semantic.need_step._proof_1",
+      "Semantic.put"
+    ],
+    "Semantic.need_step._proof_1": [
+      "Semantic.put",
+      "Semantic.put_mem"
+    ],
+    "Semantic.off_assign": [
+      "Semantic.assign",
+      "Semantic.off_assign._proof_1"
+    ],
+    "Semantic.off_assign._proof_1": [],
+    "Semantic.picks": [
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks._cstage1": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks._cstage2": [
+      "Semantic.picks._rarg"
+    ],
+    "Semantic.picks._rarg._closed_1._cstage2": [],
+    "Semantic.picks._rarg._cstage2": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks._sunfold": [
+      "Semantic.picks",
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks._unsafe_rec": [
+      "Semantic.picks._unsafe_rec",
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks.eq_1": [
+      "Semantic.picks",
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks.eq_2": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks.eq_3": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks.match_1": [],
+    "Semantic.picks.match_1._cstage1": [],
+    "Semantic.picks_find": [
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks_find._proof_1"
+    ],
+    "Semantic.picks_find._proof_1": [],
+    "Semantic.picks_good": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks_len": [
+      "Semantic.choose",
+      "Semantic.picks"
+    ],
+    "Semantic.prefix_equivalence": [
+      "Semantic.Closed",
+      "Semantic.PrefixSI",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.root",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.record",
+      "Semantic.replay"
+    ],
+    "Semantic.pull": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.Trace.stop",
+      "Semantic.image_closed",
+      "Semantic.snoc"
+    ],
+    "Semantic.put": [],
+    "Semantic.put._cstage1": [],
+    "Semantic.put._cstage2": [
+      "Semantic.put._rarg"
+    ],
+    "Semantic.put._rarg._cstage2": [],
+    "Semantic.put.eq_1": [
+      "Semantic.put"
+    ],
+    "Semantic.put_mem": [
+      "Semantic.put"
+    ],
+    "Semantic.put_nd": [
+      "Semantic.put"
+    ],
+    "Semantic.reach_next": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.record": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.Trace",
+      "Semantic.Trace.stop",
+      "Semantic.snoc"
+    ],
+    "Semantic.replay": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.step",
+      "Semantic.Trace",
+      "Semantic.Trace.rec"
+    ],
+    "Semantic.rest_len": [
+      "Semantic.list_bound",
+      "Semantic.rest_len._proof_1",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len"
+    ],
+    "Semantic.rest_len._proof_1": [
+      "Semantic.select"
+    ],
+    "Semantic.sel_cons": [
+      "Semantic.select"
+    ],
+    "Semantic.sel_mem": [
+      "Semantic.select"
+    ],
+    "Semantic.sel_nd": [
+      "Semantic.select"
+    ],
+    "Semantic.select": [],
+    "Semantic.select.eq_1": [
+      "Semantic.select"
+    ],
+    "Semantic.snoc": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.some_lift": [
+      "Semantic.Closed",
+      "Semantic.Generates",
+      "Semantic.Lift",
+      "Semantic.inj"
+    ],
+    "Semantic.split_len": [
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2"
+    ],
+    "Semantic.split_len._proof_1": [
+      "Semantic.select"
+    ],
+    "Semantic.split_len._proof_2": [
+      "Semantic.select"
+    ],
+    "Semantic.state_arithmetic": [
+      "Semantic.choose",
+      "Semantic.choose_mul_fac",
+      "Semantic.fac",
+      "Semantic.fall",
+      "Semantic.fall_add",
+      "Semantic.fall_pos",
+      "Semantic.fall_twice",
+      "Semantic.state_arithmetic._proof_1",
+      "Semantic.state_arithmetic._proof_2"
+    ],
+    "Semantic.state_arithmetic._proof_1": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.state_arithmetic._proof_2": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.states_exponential": [
+      "Semantic.Complete",
+      "Semantic.Expensive",
+      "Semantic.Generates",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.all_inj",
+      "Semantic.assign",
+      "Semantic.assign_len",
+      "Semantic.assign_nd",
+      "Semantic.assign_range",
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall",
+      "Semantic.finite_occupancy",
+      "Semantic.inj",
+      "Semantic.off_assign",
+      "Semantic.some_lift",
+      "Semantic.state_arithmetic"
+    ],
+    "Semantic.strip_mark": [
+      "Semantic.Mark",
+      "Semantic.Mark.rec",
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.put",
+      "Semantic.put.eq_1",
+      "Semantic.strip_mark._proof_1"
+    ],
+    "Semantic.strip_mark._proof_1": [
+      "Semantic.distinct"
+    ],
+    "Signature.Arithmetic": [
+      "Signature.Rates"
+    ],
+    "Signature.Arithmetic.ball": [
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.m"
+    ],
+    "Signature.Arithmetic.casesOn": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.mk",
+      "Signature.Arithmetic.rec",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.half": [
+      "Frequency.TailOK",
+      "Signature.Arithmetic",
+      "Signature.Rates",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.s"
+    ],
+    "Signature.Arithmetic.impossible": [
+      "Signature.Arithmetic",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.m",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.mk": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.mk._flat_ctor": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.mk",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.mp": [
+      "Signature.Arithmetic",
+      "Signature.Rates",
+      "Signature.Rates.m"
+    ],
+    "Signature.Arithmetic.noConfusion": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.casesOn",
+      "Signature.Arithmetic.noConfusionType",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.noConfusionType": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.casesOn",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.pos": [
+      "Signature.Arithmetic",
+      "Signature.Rates"
+    ],
+    "Signature.Arithmetic.quarter": [
+      "Frequency.TailOK",
+      "Signature.Arithmetic",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.k",
+      "Signature.Rates.q",
+      "Signature.Rates.s"
+    ],
+    "Signature.Arithmetic.rec": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.mk",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.recOn": [
+      "Frequency.TailOK",
+      "Margin.threshold",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.mk",
+      "Signature.Arithmetic.rec",
+      "Signature.B",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.U"
+    ],
+    "Signature.Arithmetic.size": [
+      "Signature.Arithmetic",
+      "Signature.Rates",
+      "Signature.Rates.f",
+      "Signature.Rates.r"
+    ],
+    "Signature.B": [
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.r",
+      "Triangle.volume"
+    ],
+    "Signature.B._cstage1": [
+      "Signature.Rates",
+      "Triangle.volume"
+    ],
+    "Signature.B._cstage2": [
+      "Triangle.volume"
+    ],
+    "Signature.Common": [],
+    "Signature.Data": [
+      "Frequency.Word",
+      "Signature.Rates"
+    ],
+    "Signature.Data._sizeOf_1": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.rec",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split",
+      "Signature.Split._sizeOf_inst"
+    ],
+    "Signature.Data._sizeOf_inst": [
+      "Frequency.Word",
+      "Signature.Data",
+      "Signature.Data._sizeOf_1",
+      "Signature.Rates"
+    ],
+    "Signature.Data.a": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Rates"
+    ],
+    "Signature.Data.ab": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.b",
+      "Signature.Rates"
+    ],
+    "Signature.Data.ac": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.c",
+      "Signature.Rates"
+    ],
+    "Signature.Data.b": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Rates"
+    ],
+    "Signature.Data.bc": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Signature.Data",
+      "Signature.Data.b",
+      "Signature.Data.c",
+      "Signature.Rates"
+    ],
+    "Signature.Data.c": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Rates"
+    ],
+    "Signature.Data.casesOn": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Data.rec",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.hab": [
+      "Frequency.Word",
+      "Margin.union",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.b",
+      "Signature.Rates",
+      "Signature.Split"
+    ],
+    "Signature.Data.hac": [
+      "Frequency.Word",
+      "Margin.union",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.c",
+      "Signature.Rates",
+      "Signature.Split"
+    ],
+    "Signature.Data.hbc": [
+      "Frequency.Word",
+      "Margin.union",
+      "Signature.Data",
+      "Signature.Data.b",
+      "Signature.Data.c",
+      "Signature.Rates",
+      "Signature.Split"
+    ],
+    "Signature.Data.mk": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.mk._flat_ctor": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.mk.inj": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Data.noConfusion",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.mk.injEq": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Data.noConfusion",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.mk.sizeOf_spec": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data._sizeOf_inst",
+      "Signature.Data.mk",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split",
+      "Signature.Split._sizeOf_inst"
+    ],
+    "Signature.Data.noConfusion": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.casesOn",
+      "Signature.Data.noConfusionType",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.noConfusionType": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.casesOn",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.pa": [
+      "Frequency.Word",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q"
+    ],
+    "Signature.Data.pb": [
+      "Frequency.Word",
+      "Signature.Data",
+      "Signature.Data.b",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q"
+    ],
+    "Signature.Data.rec": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Data.recOn": [
+      "Frequency.Word",
+      "Margin.apart",
+      "Margin.union",
+      "Mix.Support",
+      "Signature.Data",
+      "Signature.Data.mk",
+      "Signature.Data.rec",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.q",
+      "Signature.Split"
+    ],
+    "Signature.Piece": [
+      "Frequency.Word",
+      "Mix.Support"
+    ],
+    "Signature.Piece.casesOn": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.mk",
+      "Signature.Piece.rec"
+    ],
+    "Signature.Piece.mix": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Signature.Piece"
+    ],
+    "Signature.Piece.mk": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece"
+    ],
+    "Signature.Piece.mk._flat_ctor": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.mk"
+    ],
+    "Signature.Piece.noConfusion": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.casesOn",
+      "Signature.Piece.noConfusionType"
+    ],
+    "Signature.Piece.noConfusionType": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.casesOn"
+    ],
+    "Signature.Piece.rec": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.mk"
+    ],
+    "Signature.Piece.recOn": [
+      "Frequency.Word",
+      "Mix.Mixes",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece",
+      "Signature.Piece.mk",
+      "Signature.Piece.rec"
+    ],
+    "Signature.Piece.width": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.supp",
+      "Signature.Piece"
+    ],
+    "Signature.Rates": [],
+    "Signature.Rates._sizeOf_1": [
+      "Signature.Rates",
+      "Signature.Rates.rec"
+    ],
+    "Signature.Rates._sizeOf_inst": [
+      "Signature.Rates",
+      "Signature.Rates._sizeOf_1"
+    ],
+    "Signature.Rates.casesOn": [
+      "Signature.Rates",
+      "Signature.Rates.mk",
+      "Signature.Rates.rec"
+    ],
+    "Signature.Rates.e": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.f": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.g": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.h": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.j": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.k": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.m": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.mk": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.mk._flat_ctor": [
+      "Signature.Rates",
+      "Signature.Rates.mk"
+    ],
+    "Signature.Rates.mk.inj": [
+      "Signature.Rates",
+      "Signature.Rates.mk",
+      "Signature.Rates.noConfusion"
+    ],
+    "Signature.Rates.mk.injEq": [
+      "Signature.Rates",
+      "Signature.Rates.mk",
+      "Signature.Rates.noConfusion"
+    ],
+    "Signature.Rates.mk.sizeOf_spec": [
+      "Signature.Rates",
+      "Signature.Rates._sizeOf_inst",
+      "Signature.Rates.mk"
+    ],
+    "Signature.Rates.noConfusion": [
+      "Signature.Rates",
+      "Signature.Rates.casesOn",
+      "Signature.Rates.noConfusionType"
+    ],
+    "Signature.Rates.noConfusionType": [
+      "Signature.Rates",
+      "Signature.Rates.casesOn"
+    ],
+    "Signature.Rates.q": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.r": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.rec": [
+      "Signature.Rates",
+      "Signature.Rates.mk"
+    ],
+    "Signature.Rates.recOn": [
+      "Signature.Rates",
+      "Signature.Rates.mk",
+      "Signature.Rates.rec"
+    ],
+    "Signature.Rates.s": [
+      "Signature.Rates"
+    ],
+    "Signature.Rates.t": [
+      "Signature.Rates"
+    ],
+    "Signature.Split": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Rates"
+    ],
+    "Signature.Split._sizeOf_1": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.rec"
+    ],
+    "Signature.Split._sizeOf_inst": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Rates",
+      "Signature.Split",
+      "Signature.Split._sizeOf_1"
+    ],
+    "Signature.Split.casesOn": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk",
+      "Signature.Split.rec"
+    ],
+    "Signature.Split.left": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Rates",
+      "Signature.Split"
+    ],
+    "Signature.Split.mk": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split"
+    ],
+    "Signature.Split.mk._flat_ctor": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk"
+    ],
+    "Signature.Split.mk.inj": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk",
+      "Signature.Split.noConfusion"
+    ],
+    "Signature.Split.mk.injEq": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk",
+      "Signature.Split.noConfusion"
+    ],
+    "Signature.Split.mk.sizeOf_spec": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split._sizeOf_inst",
+      "Signature.Split.mk"
+    ],
+    "Signature.Split.noConfusion": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.casesOn",
+      "Signature.Split.noConfusionType"
+    ],
+    "Signature.Split.noConfusionType": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.casesOn"
+    ],
+    "Signature.Split.pl": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.left"
+    ],
+    "Signature.Split.pr": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.right"
+    ],
+    "Signature.Split.rec": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk"
+    ],
+    "Signature.Split.recOn": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Piece",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Split",
+      "Signature.Split.mk",
+      "Signature.Split.rec"
+    ],
+    "Signature.Split.right": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Signature.Rates",
+      "Signature.Split"
+    ],
+    "Signature.Split.tl": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Split",
+      "Signature.Split.left"
+    ],
+    "Signature.Split.tr": [
+      "Frequency.Word",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.dual",
+      "Signature.Rates",
+      "Signature.Rates.g",
+      "Signature.Split",
+      "Signature.Split.right"
+    ],
+    "Signature.U": [
+      "Signature.Rates",
+      "Signature.Rates.e"
+    ],
+    "Signature.U._cstage1": [
+      "Signature.Rates"
+    ],
+    "Signature.U._cstage2": [],
+    "Signature.all_pass": [
+      "Margin.cnt",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Signature.Common"
+    ],
+    "Signature.conditions": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Margin.union",
+      "Mix.tag",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.b",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Split.left",
+      "Signature.Split.right"
+    ],
+    "Signature.conditions._closed_1._cstage2": [],
+    "Signature.conditions._closed_2._cstage2": [
+      "Signature.conditions._closed_1"
+    ],
+    "Signature.conditions._closed_3._cstage2": [
+      "Signature.conditions._closed_2"
+    ],
+    "Signature.conditions._closed_4._cstage2": [
+      "Signature.conditions._closed_3"
+    ],
+    "Signature.conditions._closed_5._cstage2": [
+      "Signature.conditions._closed_4"
+    ],
+    "Signature.conditions._closed_6._cstage2": [
+      "Signature.conditions._closed_5"
+    ],
+    "Signature.conditions._closed_7._cstage2": [
+      "Signature.conditions._closed_6"
+    ],
+    "Signature.conditions._closed_8._cstage2": [
+      "Signature.conditions._closed_7"
+    ],
+    "Signature.conditions._cstage1": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Margin.union",
+      "Mix.tag",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.b",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Split.left",
+      "Signature.Split.right"
+    ],
+    "Signature.conditions._cstage2": [],
+    "Signature.conditions.eq_1": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Margin.union",
+      "Mix.tag",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.b",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Split.left",
+      "Signature.Split.right",
+      "Signature.conditions"
+    ],
+    "Signature.eight_bound": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Margin.Cap",
+      "Margin.apart_sub",
+      "Margin.partition_count",
+      "Margin.union",
+      "Mix.RectFree",
+      "Mix.Sensitive",
+      "Mix.halves_cap",
+      "Mix.tag",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.ball",
+      "Signature.Arithmetic.impossible",
+      "Signature.Arithmetic.mp",
+      "Signature.Arithmetic.pos",
+      "Signature.Arithmetic.size",
+      "Signature.B",
+      "Signature.Common",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.ab",
+      "Signature.Data.ac",
+      "Signature.Data.b",
+      "Signature.Data.bc",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Piece.mix",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.m",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.Split.left",
+      "Signature.Split.pl",
+      "Signature.Split.pr",
+      "Signature.Split.right",
+      "Signature.Split.tl",
+      "Signature.Split.tr",
+      "Signature.U",
+      "Signature.conditions",
+      "Signature.eight_bound._proof_1",
+      "Signature.leftIDs",
+      "Signature.left_len",
+      "Signature.left_mem",
+      "Signature.retain",
+      "Wring.Covers",
+      "Wring.Covers.mk"
+    ],
+    "Signature.eight_bound._proof_1": [
+      "Frequency.Word",
+      "Semantic.select",
+      "Signature.Common",
+      "Signature.Data",
+      "Signature.Rates",
+      "Signature.Rates.m",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.conditions"
+    ],
+    "Signature.leftIDs": [
+      "Frequency.Word",
+      "Frequency.largeIDs",
+      "Mix.Support",
+      "Mix.tag"
+    ],
+    "Signature.leftIDs.eq_1": [
+      "Frequency.Word",
+      "Frequency.largeIDs",
+      "Mix.Support",
+      "Mix.tag",
+      "Signature.leftIDs"
+    ],
+    "Signature.left_len": [
+      "Frequency.Word",
+      "Frequency.cube_size",
+      "Frequency.largeIDs",
+      "Frequency.large_count",
+      "Mix.Support",
+      "Mix.tag",
+      "Signature.leftIDs",
+      "Signature.leftIDs.eq_1"
+    ],
+    "Signature.left_mem": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Frequency.largeIDs",
+      "Frequency.large_covers",
+      "Mix.Support",
+      "Mix.tag",
+      "Signature.leftIDs"
+    ],
+    "Signature.retain": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Frequency.small_count",
+      "Margin.cnt",
+      "Margin.union",
+      "Mix.Sensitive",
+      "Mix.Support",
+      "Mix.private_tag",
+      "Mix.tag",
+      "Semantic.select",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.half",
+      "Signature.Arithmetic.quarter",
+      "Signature.Common",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.b",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Data.pa",
+      "Signature.Data.pb",
+      "Signature.Piece",
+      "Signature.Piece.mix",
+      "Signature.Piece.width",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.q",
+      "Signature.Rates.s",
+      "Signature.Split.left",
+      "Signature.Split.pl",
+      "Signature.Split.pr",
+      "Signature.Split.right",
+      "Signature.all_pass",
+      "Signature.conditions",
+      "Signature.retain._proof_1",
+      "Signature.retain._proof_2"
+    ],
+    "Signature.retain._proof_1": [],
+    "Signature.retain._proof_2": [],
+    "Triangle.BlockOK": [
+      "Triangle.ClassRow"
+    ],
+    "Triangle.BlockOK.casesOn": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.BlockOK.rec",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.mk": [
+      "Triangle.BlockOK",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.mk._flat_ctor": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.nd": [
+      "Triangle.BlockOK",
+      "Triangle.ClassRow"
+    ],
+    "Triangle.BlockOK.noConfusion": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.casesOn",
+      "Triangle.BlockOK.noConfusionType",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.noConfusionType": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.casesOn",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.own": [
+      "Triangle.BlockOK",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.rec": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.recOn": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.BlockOK.rec",
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.BlockOK.sep": [
+      "Triangle.BlockOK",
+      "Triangle.ClassRow"
+    ],
+    "Triangle.BlockOK.size": [
+      "Triangle.BlockOK",
+      "Triangle.ClassRow"
+    ],
+    "Triangle.BlockOK.width": [
+      "Triangle.BlockOK",
+      "Triangle.ClassRow"
+    ],
+    "Triangle.ClassRow": [],
+    "Triangle.Row": [],
+    "Triangle.Separates": [
+      "Triangle.lit"
+    ],
+    "Triangle.TreeOK": [
+      "Triangle.Row"
+    ],
+    "Triangle.TreeOK.casesOn": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.rec",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.cost": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.good": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.rowsOK"
+    ],
+    "Triangle.TreeOK.len": [
+      "Triangle.Row",
+      "Triangle.TreeOK"
+    ],
+    "Triangle.TreeOK.mk": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.mk._flat_ctor": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.mk",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.noConfusion": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.casesOn",
+      "Triangle.TreeOK.noConfusionType",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.noConfusionType": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.casesOn",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.rec": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.mk",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.recOn": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.rec",
+      "Triangle.rowsOK",
+      "Triangle.weight"
+    ],
+    "Triangle.TreeOK.src": [
+      "Triangle.Row",
+      "Triangle.TreeOK"
+    ],
+    "Triangle.blocksApart": [
+      "Triangle.ClassRow",
+      "Triangle.lit"
+    ],
+    "Triangle.blocks_tree": [
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.nd",
+      "Triangle.BlockOK.own",
+      "Triangle.BlockOK.sep",
+      "Triangle.BlockOK.size",
+      "Triangle.BlockOK.width",
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.cost",
+      "Triangle.TreeOK.good",
+      "Triangle.TreeOK.len",
+      "Triangle.TreeOK.src",
+      "Triangle.blocksApart",
+      "Triangle.blocks_tree._proof_1",
+      "Triangle.earlier",
+      "Triangle.join_rows",
+      "Triangle.lit",
+      "Triangle.make_tree",
+      "Triangle.members",
+      "Triangle.rowsOK",
+      "Triangle.stamped",
+      "Triangle.tree_cost_small",
+      "Triangle.weight",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp"
+    ],
+    "Triangle.blocks_tree._proof_1": [
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.members",
+      "Triangle.weight"
+    ],
+    "Triangle.branch_arithmetic": [
+      "Triangle.branch_arithmetic._proof_1",
+      "Triangle.branch_arithmetic._proof_2"
+    ],
+    "Triangle.branch_arithmetic._proof_1": [],
+    "Triangle.branch_arithmetic._proof_2": [],
+    "Triangle.budgetMasks": [
+      "Semantic.picks"
+    ],
+    "Triangle.budgetMasks._cstage1": [
+      "Semantic.picks"
+    ],
+    "Triangle.budgetMasks._cstage2": [
+      "Triangle.budgetMasks._rarg"
+    ],
+    "Triangle.budgetMasks._rarg._closed_1._cstage2": [],
+    "Triangle.budgetMasks._rarg._cstage2": [],
+    "Triangle.budget_len": [
+      "Semantic.choose",
+      "Semantic.picks",
+      "Semantic.picks_len",
+      "Triangle.budgetMasks",
+      "Triangle.volume"
+    ],
+    "Triangle.cost_filter": [
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Triangle.Row",
+      "Triangle.cost_filter._proof_1",
+      "Triangle.cost_filter._proof_2",
+      "Triangle.cost_filter._proof_3",
+      "Triangle.weight",
+      "Triangle.weight.eq_2"
+    ],
+    "Triangle.cost_filter._proof_1": [
+      "Semantic.select",
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.cost_filter._proof_2": [
+      "Semantic.select",
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.cost_filter._proof_3": [
+      "Semantic.select",
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.earlier": [
+      "Triangle.Row",
+      "Triangle.lit"
+    ],
+    "Triangle.join_rows": [
+      "Triangle.Row",
+      "Triangle.earlier",
+      "Triangle.lit",
+      "Triangle.rowsOK",
+      "Triangle.stamp_lit",
+      "Triangle.stamped"
+    ],
+    "Triangle.lit": [],
+    "Triangle.lit._cstage1": [],
+    "Triangle.lit._cstage2": [
+      "Triangle.lit._rarg"
+    ],
+    "Triangle.lit._rarg._cstage2": [
+      "Triangle.lit._rarg._lambda_1"
+    ],
+    "Triangle.lit._rarg._lambda_1._cstage2": [],
+    "Triangle.lit.eq_1": [
+      "Triangle.lit"
+    ],
+    "Triangle.make_tree": [
+      "Semantic.at_most_one",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.mk",
+      "Triangle.earlier",
+      "Triangle.lit",
+      "Triangle.make_tree._proof_1",
+      "Triangle.tree_join"
+    ],
+    "Triangle.make_tree._proof_1": [],
+    "Triangle.masks_complete": [
+      "Semantic.distinct",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Triangle.budgetMasks",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1"
+    ],
+    "Triangle.masks_complete._proof_1": [
+      "Semantic.distinct"
+    ],
+    "Triangle.masks_complete._proof_2": [
+      "Semantic.distinct"
+    ],
+    "Triangle.masks_complete.match_1": [
+      "Semantic.distinct"
+    ],
+    "Triangle.members": [
+      "Triangle.ClassRow"
+    ],
+    "Triangle.members._cstage1": [
+      "Triangle.ClassRow"
+    ],
+    "Triangle.members._cstage2": [
+      "Triangle.members._rarg"
+    ],
+    "Triangle.members._rarg._cstage2": [],
+    "Triangle.members.eq_1": [
+      "Triangle.ClassRow",
+      "Triangle.members"
+    ],
+    "Triangle.moment": [
+      "Triangle.moment.match_1"
+    ],
+    "Triangle.moment._cstage1": [
+      "Triangle.moment"
+    ],
+    "Triangle.moment._cstage2": [
+      "Triangle.moment._rarg"
+    ],
+    "Triangle.moment._rarg._cstage2": [
+      "Triangle.moment"
+    ],
+    "Triangle.moment._sunfold": [
+      "Triangle.moment",
+      "Triangle.moment.match_1"
+    ],
+    "Triangle.moment._unsafe_rec": [
+      "Triangle.moment._unsafe_rec",
+      "Triangle.moment.match_1"
+    ],
+    "Triangle.moment.eq_1": [
+      "Triangle.moment"
+    ],
+    "Triangle.moment.eq_2": [
+      "Triangle.moment",
+      "Triangle.moment.match_1"
+    ],
+    "Triangle.moment.match_1": [],
+    "Triangle.moment.match_1._cstage1": [],
+    "Triangle.moment_distinguishes": [
+      "Triangle.Separates",
+      "Triangle.lit",
+      "Triangle.moment",
+      "Triangle.moment_zero",
+      "Triangle.mono",
+      "Triangle.signed_congr"
+    ],
+    "Triangle.moment_zero": [
+      "Triangle.moment"
+    ],
+    "Triangle.mono": [],
+    "Triangle.mono._cstage1": [],
+    "Triangle.mono._cstage2": [
+      "Triangle.mono._rarg"
+    ],
+    "Triangle.mono._rarg._cstage2": [
+      "Triangle.mono._rarg._lambda_1"
+    ],
+    "Triangle.mono._rarg._lambda_1._cstage2": [],
+    "Triangle.mono.eq_1": [
+      "Triangle.mono"
+    ],
+    "Triangle.private_tail": [
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Triangle.BlockOK",
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.Separates",
+      "Triangle.blocksApart",
+      "Triangle.blocks_tree",
+      "Triangle.cost_filter",
+      "Triangle.earlier",
+      "Triangle.lit",
+      "Triangle.members",
+      "Triangle.rowsOK",
+      "Triangle.triangular_bound",
+      "Triangle.volume",
+      "Triangle.weight"
+    ],
+    "Triangle.profile": [
+      "Triangle.budgetMasks",
+      "Triangle.moment",
+      "Triangle.mono"
+    ],
+    "Triangle.profile._cstage1": [
+      "Triangle.budgetMasks",
+      "Triangle.moment",
+      "Triangle.mono"
+    ],
+    "Triangle.profile._cstage2": [
+      "Triangle.profile._rarg"
+    ],
+    "Triangle.profile._rarg._cstage2": [
+      "Triangle.budgetMasks._rarg"
+    ],
+    "Triangle.profile.eq_1": [
+      "Triangle.budgetMasks",
+      "Triangle.moment",
+      "Triangle.mono",
+      "Triangle.profile"
+    ],
+    "Triangle.profile_congr": [
+      "Triangle.budgetMasks",
+      "Triangle.masks_complete",
+      "Triangle.moment",
+      "Triangle.mono",
+      "Triangle.profile",
+      "Triangle.profile_congr._proof_1"
+    ],
+    "Triangle.profile_congr._proof_1": [],
+    "Triangle.rowsOK": [
+      "Triangle.Row",
+      "Triangle.earlier",
+      "Triangle.lit"
+    ],
+    "Triangle.rowsOK.eq_1": [
+      "Triangle.Row",
+      "Triangle.earlier",
+      "Triangle.lit",
+      "Triangle.rowsOK"
+    ],
+    "Triangle.signed_congr": [
+      "Triangle.lit",
+      "Triangle.moment",
+      "Triangle.mono",
+      "Triangle.signed_congr._proof_1",
+      "Triangle.signed_congr._proof_2",
+      "Triangle.signed_congr._proof_3",
+      "Triangle.xor_mix"
+    ],
+    "Triangle.signed_congr._proof_1": [],
+    "Triangle.signed_congr._proof_2": [],
+    "Triangle.signed_congr._proof_3": [],
+    "Triangle.stamp_lit": [
+      "Triangle.Row",
+      "Triangle.lit",
+      "Triangle.stamped"
+    ],
+    "Triangle.stamped": [
+      "Triangle.Row"
+    ],
+    "Triangle.stamped._cstage1": [
+      "Triangle.Row"
+    ],
+    "Triangle.stamped._cstage2": [
+      "Triangle.stamped._rarg"
+    ],
+    "Triangle.stamped._rarg._cstage2": [],
+    "Triangle.stamped.eq_1": [
+      "Triangle.Row",
+      "Triangle.stamped"
+    ],
+    "Triangle.tree_cost_small": [],
+    "Triangle.tree_join": [
+      "Triangle.Row",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.cost",
+      "Triangle.TreeOK.good",
+      "Triangle.TreeOK.len",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.src",
+      "Triangle.branch_arithmetic",
+      "Triangle.join_rows",
+      "Triangle.lit",
+      "Triangle.stamped",
+      "Triangle.weight",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp"
+    ],
+    "Triangle.triangular_bound": [
+      "Semantic.at_most_one",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Triangle.Separates",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.moment",
+      "Triangle.moment_distinguishes",
+      "Triangle.mono",
+      "Triangle.profile",
+      "Triangle.profile_congr",
+      "Triangle.vectors",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.volume"
+    ],
+    "Triangle.vectors": [
+      "Triangle.vectors.match_1"
+    ],
+    "Triangle.vectors._closed_1._cstage2": [],
+    "Triangle.vectors._cstage1": [
+      "Triangle.vectors"
+    ],
+    "Triangle.vectors._cstage2": [
+      "Triangle.vectors"
+    ],
+    "Triangle.vectors._sunfold": [
+      "Triangle.vectors",
+      "Triangle.vectors.match_1"
+    ],
+    "Triangle.vectors._unsafe_rec": [
+      "Triangle.vectors._unsafe_rec",
+      "Triangle.vectors.match_1"
+    ],
+    "Triangle.vectors.eq_1": [
+      "Triangle.vectors"
+    ],
+    "Triangle.vectors.eq_2": [
+      "Triangle.vectors"
+    ],
+    "Triangle.vectors.match_1": [],
+    "Triangle.vectors.match_1._cstage1": [],
+    "Triangle.vectors_len": [
+      "Triangle.vectors"
+    ],
+    "Triangle.vectors_mem": [
+      "Triangle.vectors"
+    ],
+    "Triangle.vectors_nd": [
+      "Triangle.vectors",
+      "Triangle.vectors.eq_2"
+    ],
+    "Triangle.volume": [
+      "Semantic.choose"
+    ],
+    "Triangle.volume._cstage1": [
+      "Semantic.choose"
+    ],
+    "Triangle.volume._cstage2": [],
+    "Triangle.weight": [
+      "Triangle.Row",
+      "Triangle.weight.match_1"
+    ],
+    "Triangle.weight._cstage1": [
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.weight._cstage2": [
+      "Triangle.weight._rarg"
+    ],
+    "Triangle.weight._rarg._cstage2": [
+      "Triangle.weight"
+    ],
+    "Triangle.weight._sunfold": [
+      "Triangle.Row",
+      "Triangle.weight",
+      "Triangle.weight.match_1"
+    ],
+    "Triangle.weight._unsafe_rec": [
+      "Triangle.Row",
+      "Triangle.weight._unsafe_rec",
+      "Triangle.weight.match_1"
+    ],
+    "Triangle.weight.eq_1": [
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.weight.eq_2": [
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.weight.match_1": [
+      "Triangle.Row"
+    ],
+    "Triangle.weight.match_1._cstage1": [
+      "Triangle.Row"
+    ],
+    "Triangle.weight_plus": [
+      "Triangle.Row",
+      "Triangle.weight"
+    ],
+    "Triangle.weight_stamp": [
+      "Triangle.Row",
+      "Triangle.stamped",
+      "Triangle.weight",
+      "Triangle.weight.eq_2",
+      "Triangle.weight_stamp._proof_1"
+    ],
+    "Triangle.weight_stamp._proof_1": [
+      "Triangle.Row",
+      "Triangle.stamped",
+      "Triangle.weight"
+    ],
+    "Triangle.xor_mix": [
+      "Triangle.moment"
+    ],
+    "Wring.Covers": [],
+    "Wring.Covers.casesOn": [
+      "Wring.Covers",
+      "Wring.Covers.mk",
+      "Wring.Covers.rec"
+    ],
+    "Wring.Covers.left": [
+      "Wring.Covers"
+    ],
+    "Wring.Covers.mk": [
+      "Wring.Covers"
+    ],
+    "Wring.Covers.mk._flat_ctor": [
+      "Wring.Covers",
+      "Wring.Covers.mk"
+    ],
+    "Wring.Covers.noConfusion": [
+      "Wring.Covers",
+      "Wring.Covers.casesOn",
+      "Wring.Covers.noConfusionType"
+    ],
+    "Wring.Covers.noConfusionType": [
+      "Wring.Covers",
+      "Wring.Covers.casesOn"
+    ],
+    "Wring.Covers.rec": [
+      "Wring.Covers",
+      "Wring.Covers.mk"
+    ],
+    "Wring.Covers.recOn": [
+      "Wring.Covers",
+      "Wring.Covers.mk",
+      "Wring.Covers.rec"
+    ],
+    "Wring.Covers.right": [
+      "Wring.Covers"
+    ],
+    "Wring.Fibers": [
+      "Semantic.select"
+    ],
+    "Wring.Improves": [],
+    "Wring.Witness": [
+      "Semantic.select"
+    ],
+    "Wring.both_miss": [
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Wring.both_miss._proof_1",
+      "Wring.both_miss._proof_2",
+      "Wring.both_miss._proof_3"
+    ],
+    "Wring.both_miss._proof_1": [
+      "Semantic.select"
+    ],
+    "Wring.both_miss._proof_2": [
+      "Semantic.select"
+    ],
+    "Wring.both_miss._proof_3": [
+      "Semantic.select"
+    ],
+    "Wring.climb": [
+      "Wring.Improves"
+    ],
+    "Wring.density_bound": [
+      "Semantic.select",
+      "Wring.Covers",
+      "Wring.Covers.left",
+      "Wring.Covers.right",
+      "Wring.Fibers",
+      "Wring.Improves",
+      "Wring.Witness",
+      "Wring.climb",
+      "Wring.shrink_one",
+      "Wring.under_cap"
+    ],
+    "Wring.no_good_cell": [
+      "Wring.Improves",
+      "Wring.no_good_cell._proof_1",
+      "Wring.no_good_cell._proof_2"
+    ],
+    "Wring.no_good_cell._proof_1": [],
+    "Wring.no_good_cell._proof_2": [],
+    "Wring.product_miss": [
+      "Wring.product_miss._proof_1"
+    ],
+    "Wring.product_miss._proof_1": [],
+    "Wring.shrink_one": [
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Wring.Covers",
+      "Wring.Covers.left",
+      "Wring.Covers.mk",
+      "Wring.Covers.right",
+      "Wring.Improves",
+      "Wring.Witness",
+      "Wring.both_miss",
+      "Wring.product_miss",
+      "Wring.thin",
+      "Wring.three_cells"
+    ],
+    "Wring.thin": [
+      "Wring.Improves",
+      "Wring.thin._proof_1",
+      "Wring.thin._proof_2"
+    ],
+    "Wring.thin._proof_1": [],
+    "Wring.thin._proof_2": [],
+    "Wring.three_cells": [
+      "Wring.Improves",
+      "Wring.no_good_cell",
+      "Wring.three_cells._proof_1"
+    ],
+    "Wring.three_cells._proof_1": [],
+    "Wring.under_cap": [
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Wring.Covers",
+      "Wring.Covers.left",
+      "Wring.Covers.right",
+      "Wring.Fibers"
+    ]
+  },
+  "local_transitive": {
+    "Eight.scheduled_bound": [
+      "Eight.Cut",
+      "Eight.Graph",
+      "Eight.Graph.edge",
+      "Eight.Graph.finish",
+      "Eight.Graph.free",
+      "Eight.Graph.start",
+      "Eight.Paint",
+      "Eight.Part",
+      "Eight.Reliable",
+      "Eight.Scheduled",
+      "Eight.Setup",
+      "Eight.Setup.count",
+      "Eight.Setup.fin",
+      "Eight.Setup.ini",
+      "Eight.Setup.part",
+      "Eight.Slot",
+      "Eight.Stops",
+      "Eight.Walk",
+      "Eight.Walk.free",
+      "Eight.Walk.rec",
+      "Eight.Walk.stop",
+      "Eight.Walk.test",
+      "Eight.all_mix",
+      "Eight.all_steps",
+      "Eight.all_steps._proof_2",
+      "Eight.all_steps._proof_3",
+      "Eight.apartCut",
+      "Eight.cost",
+      "Eight.cost._proof_1",
+      "Eight.exchange",
+      "Eight.gap",
+      "Eight.introSplit",
+      "Eight.introSplit._proof_2",
+      "Eight.introSplit._proof_3",
+      "Eight.join",
+      "Eight.lessCut",
+      "Eight.link",
+      "Eight.logs",
+      "Eight.logs.eq_2",
+      "Eight.logs.match_1",
+      "Eight.logs_len",
+      "Eight.logs_mem",
+      "Eight.make_data",
+      "Eight.make_data._proof_10",
+      "Eight.make_data._proof_11",
+      "Eight.make_data._proof_12",
+      "Eight.make_data._proof_13",
+      "Eight.make_data._proof_14",
+      "Eight.make_data._proof_15",
+      "Eight.make_data._proof_16",
+      "Eight.make_data._proof_17",
+      "Eight.make_data._proof_18",
+      "Eight.make_data._proof_19",
+      "Eight.make_data._proof_20",
+      "Eight.make_data._proof_21",
+      "Eight.make_data._proof_22",
+      "Eight.make_data._proof_23",
+      "Eight.make_data._proof_24",
+      "Eight.make_data._proof_25",
+      "Eight.make_data._proof_26",
+      "Eight.make_data._proof_27",
+      "Eight.make_data._proof_28",
+      "Eight.make_data._proof_4",
+      "Eight.make_data._proof_5",
+      "Eight.make_data._proof_6",
+      "Eight.make_data._proof_7",
+      "Eight.make_data._proof_8",
+      "Eight.make_data._proof_9",
+      "Eight.mark",
+      "Eight.one_record",
+      "Eight.opposite",
+      "Eight.owns",
+      "Eight.piece",
+      "Eight.qa",
+      "Eight.qb",
+      "Eight.qc",
+      "Eight.record",
+      "Eight.record._proof_29",
+      "Eight.record_eq",
+      "Eight.scheduled_bound",
+      "Eight.trim",
+      "Eight.zone",
+      "Eight.zones_apart",
+      "Frequency.Big",
+      "Frequency.Private",
+      "Frequency.TailOK",
+      "Frequency.Word",
+      "Frequency.arith_tail",
+      "Frequency.arith_tail._proof_1",
+      "Frequency.arith_tail._proof_2",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.cube_size",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.largeIDs",
+      "Frequency.large_count",
+      "Frequency.large_covers",
+      "Frequency.lower_flat",
+      "Frequency.occurrence",
+      "Frequency.prod",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Frequency.small_count",
+      "Margin.Bad",
+      "Margin.Cap",
+      "Margin.apart",
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.cnt_mono",
+      "Margin.cnt_or",
+      "Margin.cnt_or._proof_1",
+      "Margin.cnt_or._proof_2",
+      "Margin.cover3",
+      "Margin.cover3._proof_1",
+      "Margin.cover3._proof_2",
+      "Margin.cover3._proof_3",
+      "Margin.cover3._proof_4",
+      "Margin.cover3._proof_5",
+      "Margin.cover3._proof_6",
+      "Margin.cover3._proof_7",
+      "Margin.double_count",
+      "Margin.few_bad",
+      "Margin.few_bad._proof_1",
+      "Margin.few_bad._proof_2",
+      "Margin.few_bad._proof_3",
+      "Margin.many_near",
+      "Margin.many_near._proof_1",
+      "Margin.many_near._proof_2",
+      "Margin.many_near._proof_3",
+      "Margin.mark",
+      "Margin.mark._proof_1",
+      "Margin.mark._proof_2",
+      "Margin.mark._proof_3",
+      "Margin.near_cap",
+      "Margin.near_cap._proof_1",
+      "Margin.near_cap._proof_2",
+      "Margin.partition_count",
+      "Margin.rich",
+      "Margin.rich._proof_1",
+      "Margin.rich._proof_2",
+      "Margin.tagged_bound",
+      "Margin.threshold",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_le",
+      "Margin.tot_linear",
+      "Margin.tot_linear._proof_1",
+      "Margin.total",
+      "Margin.union",
+      "Margin.union_count",
+      "Mix.Mixes",
+      "Mix.Projected",
+      "Mix.RectFree",
+      "Mix.Sensitive",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.bits",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.complement_inj",
+      "Mix.diffMask",
+      "Mix.dual",
+      "Mix.half_images",
+      "Mix.halves_cap",
+      "Mix.inv",
+      "Mix.miss_impossible",
+      "Mix.patch",
+      "Mix.private_tag",
+      "Mix.projection",
+      "Mix.shortened",
+      "Mix.shortened._proof_1",
+      "Mix.shrink_tag",
+      "Mix.shrink_tag._proof_2",
+      "Mix.small_values",
+      "Mix.supp",
+      "Mix.tag",
+      "Mix.tag_unique",
+      "Mix.values",
+      "Mix.values_mem",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.block_nd",
+      "Semantic.choose",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.ball",
+      "Signature.Arithmetic.half",
+      "Signature.Arithmetic.impossible",
+      "Signature.Arithmetic.mp",
+      "Signature.Arithmetic.pos",
+      "Signature.Arithmetic.quarter",
+      "Signature.Arithmetic.size",
+      "Signature.B",
+      "Signature.Common",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.ab",
+      "Signature.Data.ac",
+      "Signature.Data.b",
+      "Signature.Data.bc",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Data.mk",
+      "Signature.Data.pa",
+      "Signature.Data.pb",
+      "Signature.Piece",
+      "Signature.Piece.mix",
+      "Signature.Piece.mk",
+      "Signature.Piece.width",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.Split",
+      "Signature.Split.left",
+      "Signature.Split.mk",
+      "Signature.Split.pl",
+      "Signature.Split.pr",
+      "Signature.Split.right",
+      "Signature.Split.tl",
+      "Signature.Split.tr",
+      "Signature.U",
+      "Signature.all_pass",
+      "Signature.conditions",
+      "Signature.eight_bound",
+      "Signature.eight_bound._proof_1",
+      "Signature.leftIDs",
+      "Signature.leftIDs.eq_1",
+      "Signature.left_len",
+      "Signature.left_mem",
+      "Signature.retain",
+      "Signature.retain._proof_1",
+      "Signature.retain._proof_2",
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.BlockOK.nd",
+      "Triangle.BlockOK.own",
+      "Triangle.BlockOK.sep",
+      "Triangle.BlockOK.size",
+      "Triangle.BlockOK.width",
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.Separates",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.cost",
+      "Triangle.TreeOK.good",
+      "Triangle.TreeOK.len",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.src",
+      "Triangle.blocksApart",
+      "Triangle.blocks_tree",
+      "Triangle.blocks_tree._proof_1",
+      "Triangle.branch_arithmetic",
+      "Triangle.branch_arithmetic._proof_1",
+      "Triangle.branch_arithmetic._proof_2",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.cost_filter._proof_1",
+      "Triangle.cost_filter._proof_2",
+      "Triangle.cost_filter._proof_3",
+      "Triangle.earlier",
+      "Triangle.join_rows",
+      "Triangle.lit",
+      "Triangle.make_tree",
+      "Triangle.make_tree._proof_1",
+      "Triangle.masks_complete",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1",
+      "Triangle.members",
+      "Triangle.moment",
+      "Triangle.moment.match_1",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.mono",
+      "Triangle.private_tail",
+      "Triangle.profile",
+      "Triangle.profile_congr",
+      "Triangle.profile_congr._proof_1",
+      "Triangle.rowsOK",
+      "Triangle.signed_congr",
+      "Triangle.signed_congr._proof_1",
+      "Triangle.signed_congr._proof_2",
+      "Triangle.signed_congr._proof_3",
+      "Triangle.stamp_lit",
+      "Triangle.stamped",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors",
+      "Triangle.vectors.eq_2",
+      "Triangle.vectors.match_1",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.volume",
+      "Triangle.weight",
+      "Triangle.weight.eq_2",
+      "Triangle.weight.match_1",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.weight_stamp._proof_1",
+      "Triangle.xor_mix",
+      "Wring.Covers",
+      "Wring.Covers.left",
+      "Wring.Covers.mk",
+      "Wring.Covers.right",
+      "Wring.Fibers",
+      "Wring.Improves",
+      "Wring.Witness",
+      "Wring.both_miss",
+      "Wring.both_miss._proof_1",
+      "Wring.both_miss._proof_2",
+      "Wring.both_miss._proof_3",
+      "Wring.climb",
+      "Wring.density_bound",
+      "Wring.no_good_cell",
+      "Wring.no_good_cell._proof_1",
+      "Wring.no_good_cell._proof_2",
+      "Wring.product_miss",
+      "Wring.product_miss._proof_1",
+      "Wring.shrink_one",
+      "Wring.thin",
+      "Wring.thin._proof_1",
+      "Wring.thin._proof_2",
+      "Wring.three_cells",
+      "Wring.three_cells._proof_1",
+      "Wring.under_cap"
+    ],
+    "Frequency.small_count": [
+      "Frequency.Big",
+      "Frequency.Private",
+      "Frequency.TailOK",
+      "Frequency.Word",
+      "Frequency.arith_tail",
+      "Frequency.arith_tail._proof_1",
+      "Frequency.arith_tail._proof_2",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.occurrence",
+      "Frequency.small_count",
+      "Margin.cnt",
+      "Semantic.at_most_one",
+      "Semantic.choose",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.BlockOK.nd",
+      "Triangle.BlockOK.own",
+      "Triangle.BlockOK.sep",
+      "Triangle.BlockOK.size",
+      "Triangle.BlockOK.width",
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.Separates",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.cost",
+      "Triangle.TreeOK.good",
+      "Triangle.TreeOK.len",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.src",
+      "Triangle.blocksApart",
+      "Triangle.blocks_tree",
+      "Triangle.blocks_tree._proof_1",
+      "Triangle.branch_arithmetic",
+      "Triangle.branch_arithmetic._proof_1",
+      "Triangle.branch_arithmetic._proof_2",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.cost_filter._proof_1",
+      "Triangle.cost_filter._proof_2",
+      "Triangle.cost_filter._proof_3",
+      "Triangle.earlier",
+      "Triangle.join_rows",
+      "Triangle.lit",
+      "Triangle.make_tree",
+      "Triangle.make_tree._proof_1",
+      "Triangle.masks_complete",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1",
+      "Triangle.members",
+      "Triangle.moment",
+      "Triangle.moment.match_1",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.mono",
+      "Triangle.private_tail",
+      "Triangle.profile",
+      "Triangle.profile_congr",
+      "Triangle.profile_congr._proof_1",
+      "Triangle.rowsOK",
+      "Triangle.signed_congr",
+      "Triangle.signed_congr._proof_1",
+      "Triangle.signed_congr._proof_2",
+      "Triangle.signed_congr._proof_3",
+      "Triangle.stamp_lit",
+      "Triangle.stamped",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors",
+      "Triangle.vectors.eq_2",
+      "Triangle.vectors.match_1",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.volume",
+      "Triangle.weight",
+      "Triangle.weight.eq_2",
+      "Triangle.weight.match_1",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.weight_stamp._proof_1",
+      "Triangle.xor_mix"
+    ],
+    "Margin.partition_count": [
+      "Margin.Bad",
+      "Margin.Cap",
+      "Margin.apart",
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.cnt_mono",
+      "Margin.cnt_or",
+      "Margin.cnt_or._proof_1",
+      "Margin.cnt_or._proof_2",
+      "Margin.cover3",
+      "Margin.cover3._proof_1",
+      "Margin.cover3._proof_2",
+      "Margin.cover3._proof_3",
+      "Margin.cover3._proof_4",
+      "Margin.cover3._proof_5",
+      "Margin.cover3._proof_6",
+      "Margin.cover3._proof_7",
+      "Margin.double_count",
+      "Margin.few_bad",
+      "Margin.few_bad._proof_1",
+      "Margin.few_bad._proof_2",
+      "Margin.few_bad._proof_3",
+      "Margin.many_near",
+      "Margin.many_near._proof_1",
+      "Margin.many_near._proof_2",
+      "Margin.many_near._proof_3",
+      "Margin.mark",
+      "Margin.mark._proof_1",
+      "Margin.mark._proof_2",
+      "Margin.mark._proof_3",
+      "Margin.near_cap",
+      "Margin.near_cap._proof_1",
+      "Margin.near_cap._proof_2",
+      "Margin.partition_count",
+      "Margin.rich",
+      "Margin.rich._proof_1",
+      "Margin.rich._proof_2",
+      "Margin.tagged_bound",
+      "Margin.threshold",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_le",
+      "Margin.tot_linear",
+      "Margin.tot_linear._proof_1",
+      "Margin.total",
+      "Margin.union",
+      "Margin.union_count",
+      "Semantic.block_len",
+      "Semantic.choose",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.masks_complete",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1",
+      "Triangle.vectors",
+      "Triangle.vectors.match_1",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.volume",
+      "Wring.Covers",
+      "Wring.Covers.left",
+      "Wring.Covers.mk",
+      "Wring.Covers.right",
+      "Wring.Fibers",
+      "Wring.Improves",
+      "Wring.Witness",
+      "Wring.both_miss",
+      "Wring.both_miss._proof_1",
+      "Wring.both_miss._proof_2",
+      "Wring.both_miss._proof_3",
+      "Wring.climb",
+      "Wring.density_bound",
+      "Wring.no_good_cell",
+      "Wring.no_good_cell._proof_1",
+      "Wring.no_good_cell._proof_2",
+      "Wring.product_miss",
+      "Wring.product_miss._proof_1",
+      "Wring.shrink_one",
+      "Wring.thin",
+      "Wring.thin._proof_1",
+      "Wring.thin._proof_2",
+      "Wring.three_cells",
+      "Wring.three_cells._proof_1",
+      "Wring.under_cap"
+    ],
+    "Mix.halves_cap": [
+      "Frequency.Big",
+      "Frequency.Word",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.occurrence",
+      "Frequency.prod",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Margin.Cap",
+      "Margin.cnt",
+      "Mix.Mixes",
+      "Mix.Projected",
+      "Mix.RectFree",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.bits",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.complement_inj",
+      "Mix.diffMask",
+      "Mix.dual",
+      "Mix.half_images",
+      "Mix.halves_cap",
+      "Mix.inv",
+      "Mix.patch",
+      "Mix.projection",
+      "Mix.shortened",
+      "Mix.shortened._proof_1",
+      "Mix.shrink_tag",
+      "Mix.shrink_tag._proof_2",
+      "Mix.small_values",
+      "Mix.supp",
+      "Mix.tag",
+      "Mix.values",
+      "Mix.values_mem",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.choose",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.masks_complete",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1",
+      "Triangle.vectors",
+      "Triangle.vectors.match_1",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.volume"
+    ],
+    "Signature.eight_bound": [
+      "Frequency.Big",
+      "Frequency.Private",
+      "Frequency.TailOK",
+      "Frequency.Word",
+      "Frequency.arith_tail",
+      "Frequency.arith_tail._proof_1",
+      "Frequency.arith_tail._proof_2",
+      "Frequency.bucket",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.cube_size",
+      "Frequency.images",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.largeIDs",
+      "Frequency.large_count",
+      "Frequency.large_covers",
+      "Frequency.lower_flat",
+      "Frequency.occurrence",
+      "Frequency.prod",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Frequency.small_count",
+      "Margin.Bad",
+      "Margin.Cap",
+      "Margin.apart",
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt",
+      "Margin.cnt_cons",
+      "Margin.cnt_mono",
+      "Margin.cnt_or",
+      "Margin.cnt_or._proof_1",
+      "Margin.cnt_or._proof_2",
+      "Margin.cover3",
+      "Margin.cover3._proof_1",
+      "Margin.cover3._proof_2",
+      "Margin.cover3._proof_3",
+      "Margin.cover3._proof_4",
+      "Margin.cover3._proof_5",
+      "Margin.cover3._proof_6",
+      "Margin.cover3._proof_7",
+      "Margin.double_count",
+      "Margin.few_bad",
+      "Margin.few_bad._proof_1",
+      "Margin.few_bad._proof_2",
+      "Margin.few_bad._proof_3",
+      "Margin.many_near",
+      "Margin.many_near._proof_1",
+      "Margin.many_near._proof_2",
+      "Margin.many_near._proof_3",
+      "Margin.mark",
+      "Margin.mark._proof_1",
+      "Margin.mark._proof_2",
+      "Margin.mark._proof_3",
+      "Margin.near_cap",
+      "Margin.near_cap._proof_1",
+      "Margin.near_cap._proof_2",
+      "Margin.partition_count",
+      "Margin.rich",
+      "Margin.rich._proof_1",
+      "Margin.rich._proof_2",
+      "Margin.tagged_bound",
+      "Margin.threshold",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_le",
+      "Margin.tot_linear",
+      "Margin.tot_linear._proof_1",
+      "Margin.total",
+      "Margin.union",
+      "Margin.union_count",
+      "Mix.Mixes",
+      "Mix.Projected",
+      "Mix.RectFree",
+      "Mix.Sensitive",
+      "Mix.Support",
+      "Mix.Trim",
+      "Mix.bits",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.complement_inj",
+      "Mix.diffMask",
+      "Mix.dual",
+      "Mix.half_images",
+      "Mix.halves_cap",
+      "Mix.inv",
+      "Mix.miss_impossible",
+      "Mix.patch",
+      "Mix.private_tag",
+      "Mix.projection",
+      "Mix.shortened",
+      "Mix.shortened._proof_1",
+      "Mix.shrink_tag",
+      "Mix.shrink_tag._proof_2",
+      "Mix.small_values",
+      "Mix.supp",
+      "Mix.tag",
+      "Mix.tag_unique",
+      "Mix.values",
+      "Mix.values_mem",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.block_nd",
+      "Semantic.choose",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Signature.Arithmetic",
+      "Signature.Arithmetic.ball",
+      "Signature.Arithmetic.half",
+      "Signature.Arithmetic.impossible",
+      "Signature.Arithmetic.mp",
+      "Signature.Arithmetic.pos",
+      "Signature.Arithmetic.quarter",
+      "Signature.Arithmetic.size",
+      "Signature.B",
+      "Signature.Common",
+      "Signature.Data",
+      "Signature.Data.a",
+      "Signature.Data.ab",
+      "Signature.Data.ac",
+      "Signature.Data.b",
+      "Signature.Data.bc",
+      "Signature.Data.c",
+      "Signature.Data.hab",
+      "Signature.Data.hac",
+      "Signature.Data.hbc",
+      "Signature.Data.pa",
+      "Signature.Data.pb",
+      "Signature.Piece",
+      "Signature.Piece.mix",
+      "Signature.Piece.width",
+      "Signature.Rates",
+      "Signature.Rates.e",
+      "Signature.Rates.f",
+      "Signature.Rates.g",
+      "Signature.Rates.h",
+      "Signature.Rates.j",
+      "Signature.Rates.k",
+      "Signature.Rates.m",
+      "Signature.Rates.q",
+      "Signature.Rates.r",
+      "Signature.Rates.s",
+      "Signature.Rates.t",
+      "Signature.Split",
+      "Signature.Split.left",
+      "Signature.Split.pl",
+      "Signature.Split.pr",
+      "Signature.Split.right",
+      "Signature.Split.tl",
+      "Signature.Split.tr",
+      "Signature.U",
+      "Signature.all_pass",
+      "Signature.conditions",
+      "Signature.eight_bound",
+      "Signature.eight_bound._proof_1",
+      "Signature.leftIDs",
+      "Signature.leftIDs.eq_1",
+      "Signature.left_len",
+      "Signature.left_mem",
+      "Signature.retain",
+      "Signature.retain._proof_1",
+      "Signature.retain._proof_2",
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.mk",
+      "Triangle.BlockOK.nd",
+      "Triangle.BlockOK.own",
+      "Triangle.BlockOK.sep",
+      "Triangle.BlockOK.size",
+      "Triangle.BlockOK.width",
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.Separates",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.cost",
+      "Triangle.TreeOK.good",
+      "Triangle.TreeOK.len",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.src",
+      "Triangle.blocksApart",
+      "Triangle.blocks_tree",
+      "Triangle.blocks_tree._proof_1",
+      "Triangle.branch_arithmetic",
+      "Triangle.branch_arithmetic._proof_1",
+      "Triangle.branch_arithmetic._proof_2",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.cost_filter._proof_1",
+      "Triangle.cost_filter._proof_2",
+      "Triangle.cost_filter._proof_3",
+      "Triangle.earlier",
+      "Triangle.join_rows",
+      "Triangle.lit",
+      "Triangle.make_tree",
+      "Triangle.make_tree._proof_1",
+      "Triangle.masks_complete",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1",
+      "Triangle.members",
+      "Triangle.moment",
+      "Triangle.moment.match_1",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.mono",
+      "Triangle.private_tail",
+      "Triangle.profile",
+      "Triangle.profile_congr",
+      "Triangle.profile_congr._proof_1",
+      "Triangle.rowsOK",
+      "Triangle.signed_congr",
+      "Triangle.signed_congr._proof_1",
+      "Triangle.signed_congr._proof_2",
+      "Triangle.signed_congr._proof_3",
+      "Triangle.stamp_lit",
+      "Triangle.stamped",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors",
+      "Triangle.vectors.eq_2",
+      "Triangle.vectors.match_1",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.volume",
+      "Triangle.weight",
+      "Triangle.weight.eq_2",
+      "Triangle.weight.match_1",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.weight_stamp._proof_1",
+      "Triangle.xor_mix",
+      "Wring.Covers",
+      "Wring.Covers.left",
+      "Wring.Covers.mk",
+      "Wring.Covers.right",
+      "Wring.Fibers",
+      "Wring.Improves",
+      "Wring.Witness",
+      "Wring.both_miss",
+      "Wring.both_miss._proof_1",
+      "Wring.both_miss._proof_2",
+      "Wring.both_miss._proof_3",
+      "Wring.climb",
+      "Wring.density_bound",
+      "Wring.no_good_cell",
+      "Wring.no_good_cell._proof_1",
+      "Wring.no_good_cell._proof_2",
+      "Wring.product_miss",
+      "Wring.product_miss._proof_1",
+      "Wring.shrink_one",
+      "Wring.thin",
+      "Wring.thin._proof_1",
+      "Wring.thin._proof_2",
+      "Wring.three_cells",
+      "Wring.three_cells._proof_1",
+      "Wring.under_cap"
+    ],
+    "Triangle.private_tail": [
+      "Semantic.at_most_one",
+      "Semantic.choose",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Triangle.BlockOK",
+      "Triangle.BlockOK.nd",
+      "Triangle.BlockOK.own",
+      "Triangle.BlockOK.sep",
+      "Triangle.BlockOK.size",
+      "Triangle.BlockOK.width",
+      "Triangle.ClassRow",
+      "Triangle.Row",
+      "Triangle.Separates",
+      "Triangle.TreeOK",
+      "Triangle.TreeOK.cost",
+      "Triangle.TreeOK.good",
+      "Triangle.TreeOK.len",
+      "Triangle.TreeOK.mk",
+      "Triangle.TreeOK.src",
+      "Triangle.blocksApart",
+      "Triangle.blocks_tree",
+      "Triangle.blocks_tree._proof_1",
+      "Triangle.branch_arithmetic",
+      "Triangle.branch_arithmetic._proof_1",
+      "Triangle.branch_arithmetic._proof_2",
+      "Triangle.budgetMasks",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.cost_filter._proof_1",
+      "Triangle.cost_filter._proof_2",
+      "Triangle.cost_filter._proof_3",
+      "Triangle.earlier",
+      "Triangle.join_rows",
+      "Triangle.lit",
+      "Triangle.make_tree",
+      "Triangle.make_tree._proof_1",
+      "Triangle.masks_complete",
+      "Triangle.masks_complete._proof_1",
+      "Triangle.masks_complete._proof_2",
+      "Triangle.masks_complete.match_1",
+      "Triangle.members",
+      "Triangle.moment",
+      "Triangle.moment.match_1",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.mono",
+      "Triangle.private_tail",
+      "Triangle.profile",
+      "Triangle.profile_congr",
+      "Triangle.profile_congr._proof_1",
+      "Triangle.rowsOK",
+      "Triangle.signed_congr",
+      "Triangle.signed_congr._proof_1",
+      "Triangle.signed_congr._proof_2",
+      "Triangle.signed_congr._proof_3",
+      "Triangle.stamp_lit",
+      "Triangle.stamped",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors",
+      "Triangle.vectors.eq_2",
+      "Triangle.vectors.match_1",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.volume",
+      "Triangle.weight",
+      "Triangle.weight.eq_2",
+      "Triangle.weight.match_1",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.weight_stamp._proof_1",
+      "Triangle.xor_mix"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 144,
+  "named_theorem_coverage": {
+    "Eight.scheduled_bound": [
+      "Eight.all_mix",
+      "Eight.all_steps",
+      "Eight.exchange",
+      "Eight.link",
+      "Eight.logs_len",
+      "Eight.logs_mem",
+      "Eight.one_record",
+      "Eight.piece",
+      "Eight.record_eq",
+      "Eight.scheduled_bound",
+      "Eight.trim",
+      "Eight.zones_apart",
+      "Frequency.arith_tail",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.cube_size",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.large_count",
+      "Frequency.large_covers",
+      "Frequency.lower_flat",
+      "Frequency.occurrence",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Frequency.small_count",
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt_cons",
+      "Margin.cnt_mono",
+      "Margin.cnt_or",
+      "Margin.cover3",
+      "Margin.double_count",
+      "Margin.few_bad",
+      "Margin.many_near",
+      "Margin.mark",
+      "Margin.near_cap",
+      "Margin.partition_count",
+      "Margin.rich",
+      "Margin.tagged_bound",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_le",
+      "Margin.tot_linear",
+      "Margin.union_count",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.complement_inj",
+      "Mix.half_images",
+      "Mix.halves_cap",
+      "Mix.miss_impossible",
+      "Mix.private_tag",
+      "Mix.projection",
+      "Mix.shrink_tag",
+      "Mix.small_values",
+      "Mix.tag_unique",
+      "Mix.values_mem",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.block_nd",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Signature.all_pass",
+      "Signature.eight_bound",
+      "Signature.left_len",
+      "Signature.left_mem",
+      "Signature.retain",
+      "Triangle.blocks_tree",
+      "Triangle.branch_arithmetic",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.join_rows",
+      "Triangle.make_tree",
+      "Triangle.masks_complete",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.private_tail",
+      "Triangle.profile_congr",
+      "Triangle.signed_congr",
+      "Triangle.stamp_lit",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.xor_mix",
+      "Wring.both_miss",
+      "Wring.climb",
+      "Wring.density_bound",
+      "Wring.no_good_cell",
+      "Wring.product_miss",
+      "Wring.shrink_one",
+      "Wring.thin",
+      "Wring.three_cells",
+      "Wring.under_cap"
+    ],
+    "Frequency.small_count": [
+      "Frequency.arith_tail",
+      "Frequency.bucket_mem",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.occurrence",
+      "Frequency.small_count",
+      "Semantic.at_most_one",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Triangle.blocks_tree",
+      "Triangle.branch_arithmetic",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.join_rows",
+      "Triangle.make_tree",
+      "Triangle.masks_complete",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.private_tail",
+      "Triangle.profile_congr",
+      "Triangle.signed_congr",
+      "Triangle.stamp_lit",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.xor_mix"
+    ],
+    "Margin.partition_count": [
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt_cons",
+      "Margin.cnt_mono",
+      "Margin.cnt_or",
+      "Margin.cover3",
+      "Margin.double_count",
+      "Margin.few_bad",
+      "Margin.many_near",
+      "Margin.mark",
+      "Margin.near_cap",
+      "Margin.partition_count",
+      "Margin.rich",
+      "Margin.tagged_bound",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_le",
+      "Margin.tot_linear",
+      "Margin.union_count",
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Triangle.budget_len",
+      "Triangle.masks_complete",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Wring.both_miss",
+      "Wring.climb",
+      "Wring.density_bound",
+      "Wring.no_good_cell",
+      "Wring.product_miss",
+      "Wring.shrink_one",
+      "Wring.thin",
+      "Wring.three_cells",
+      "Wring.under_cap"
+    ],
+    "Mix.halves_cap": [
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.occurrence",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.complement_inj",
+      "Mix.half_images",
+      "Mix.halves_cap",
+      "Mix.projection",
+      "Mix.shrink_tag",
+      "Mix.small_values",
+      "Mix.values_mem",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Triangle.budget_len",
+      "Triangle.masks_complete",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem"
+    ],
+    "Signature.eight_bound": [
+      "Frequency.arith_tail",
+      "Frequency.bucket_mem",
+      "Frequency.count_by_tags",
+      "Frequency.cube_size",
+      "Frequency.images_mem",
+      "Frequency.images_nd",
+      "Frequency.large_count",
+      "Frequency.large_covers",
+      "Frequency.lower_flat",
+      "Frequency.occurrence",
+      "Frequency.prod_len",
+      "Frequency.prod_mem",
+      "Frequency.small_count",
+      "Margin.apart_sub",
+      "Margin.cap_sub",
+      "Margin.cnt_cons",
+      "Margin.cnt_mono",
+      "Margin.cnt_or",
+      "Margin.cover3",
+      "Margin.double_count",
+      "Margin.few_bad",
+      "Margin.many_near",
+      "Margin.mark",
+      "Margin.near_cap",
+      "Margin.partition_count",
+      "Margin.rich",
+      "Margin.tagged_bound",
+      "Margin.tot_cons",
+      "Margin.tot_ind",
+      "Margin.tot_le",
+      "Margin.tot_linear",
+      "Margin.union_count",
+      "Mix.bits_recover",
+      "Mix.budget_short",
+      "Mix.complement_inj",
+      "Mix.half_images",
+      "Mix.halves_cap",
+      "Mix.miss_impossible",
+      "Mix.private_tag",
+      "Mix.projection",
+      "Mix.shrink_tag",
+      "Mix.small_values",
+      "Mix.tag_unique",
+      "Mix.values_mem",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.block_nd",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Signature.all_pass",
+      "Signature.eight_bound",
+      "Signature.left_len",
+      "Signature.left_mem",
+      "Signature.retain",
+      "Triangle.blocks_tree",
+      "Triangle.branch_arithmetic",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.join_rows",
+      "Triangle.make_tree",
+      "Triangle.masks_complete",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.private_tail",
+      "Triangle.profile_congr",
+      "Triangle.signed_congr",
+      "Triangle.stamp_lit",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.xor_mix",
+      "Wring.both_miss",
+      "Wring.climb",
+      "Wring.density_bound",
+      "Wring.no_good_cell",
+      "Wring.product_miss",
+      "Wring.shrink_one",
+      "Wring.thin",
+      "Wring.three_cells",
+      "Wring.under_cap"
+    ],
+    "Triangle.private_tail": [
+      "Semantic.at_most_one",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Triangle.blocks_tree",
+      "Triangle.branch_arithmetic",
+      "Triangle.budget_len",
+      "Triangle.cost_filter",
+      "Triangle.join_rows",
+      "Triangle.make_tree",
+      "Triangle.masks_complete",
+      "Triangle.moment_distinguishes",
+      "Triangle.moment_zero",
+      "Triangle.private_tail",
+      "Triangle.profile_congr",
+      "Triangle.signed_congr",
+      "Triangle.stamp_lit",
+      "Triangle.tree_cost_small",
+      "Triangle.tree_join",
+      "Triangle.triangular_bound",
+      "Triangle.vectors_len",
+      "Triangle.vectors_mem",
+      "Triangle.vectors_nd",
+      "Triangle.weight_plus",
+      "Triangle.weight_stamp",
+      "Triangle.xor_mix"
+    ]
+  }
+}

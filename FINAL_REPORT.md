@@ -1,5 +1,8 @@
 # 阶段总报告　过去的作用与修订成本
 
+> 本报告记录截至第五阶段的结果。后续工作见[第六阶段目录](phase6/INDEX.md)和[勘误](phase6/EDITION.md)。<br>
+> This report covers the project through Phase 5. See the [Phase 6 index](phase6/INDEX.md) and [corrections](phase6/EDITION.md) for subsequent work.
+
 **2026-12-22 第五阶段（Phase 5A/5B）本地归档版**　[交接单](RESEARCH_HANDOFF.md) · [逐项复核](01_review.md) · [R9 与 P vs NL](05g_p_vs_nl.md) · [同形兼容性与 Lean](05h_tree_pair.md) · [Strahler 分层](05i_strahler.md) · [最小见证与互素周期](05j_pair_witness.md) · [LOGCFL 边界与 NC²](05k_logcfl_boundary.md) · [W(s,k) 与压缩](05l_bounded_witness.md) · [第四阶段修复](05m_phase4_repair.md) · [精确三分与三次阈值](05n_trichotomy_r6_const.md) · [多标记固定/二进制 d](05o_multimark_fixed_d.md) · [R9 查新](09f_r9_complexity.md) · [九问重审](11b_reappraisal.md) · [来源与证据边界](18_provenance.md)
 
 **结论。** 一段历史在一个完整实验族中都无法被辨认，换到只动两个位置的新实验，仍可能必须保留线性位才能逐问回答。反过来，保留所有已经生产的证据，也可能无法回答当时未曾开放的机会会产生什么。前一个问题计量编码，后一个问题还要计量谁能观察、能否重开、重开后是否仍是同一目标。

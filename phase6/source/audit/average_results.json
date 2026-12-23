@@ -1,0 +1,124 @@
+{
+  "forests": [
+    {
+      "bipartite": true,
+      "by_components": {
+        "1": 1
+      },
+      "forests": 1,
+      "m": 2,
+      "max_incoming": "0",
+      "mean_r1r2": "0",
+      "rotation_orbits": 1,
+      "weighted_mergers": 0
+    },
+    {
+      "bipartite": true,
+      "by_components": {
+        "2": 2
+      },
+      "forests": 2,
+      "m": 4,
+      "max_incoming": "0",
+      "mean_r1r2": "0",
+      "rotation_orbits": 4,
+      "weighted_mergers": 0
+    },
+    {
+      "bipartite": true,
+      "by_components": {
+        "1": 9,
+        "3": 6
+      },
+      "forests": 15,
+      "m": 6,
+      "max_incoming": "4/9",
+      "mean_r1r2": "16/5",
+      "rotation_orbits": 27,
+      "weighted_mergers": 36
+    },
+    {
+      "bipartite": true,
+      "by_components": {
+        "2": 160,
+        "4": 24
+      },
+      "forests": 184,
+      "m": 8,
+      "max_incoming": "4/9",
+      "mean_r1r2": "72/23",
+      "rotation_orbits": 176,
+      "weighted_mergers": 576
+    },
+    {
+      "bipartite": true,
+      "by_components": {
+        "1": 4225,
+        "3": 2200,
+        "5": 120
+      },
+      "forests": 6545,
+      "m": 10,
+      "max_incoming": "4/3",
+      "mean_r1r2": "4992/1309",
+      "rotation_orbits": 6825,
+      "weighted_mergers": 60400
+    },
+    {
+      "bipartite": false,
+      "by_components": {
+        "1": 1
+      },
+      "forests": 1,
+      "m": 2,
+      "max_incoming": "0",
+      "mean_r1r2": "0",
+      "rotation_orbits": 1,
+      "weighted_mergers": 0
+    },
+    {
+      "bipartite": false,
+      "by_components": {
+        "1": 4,
+        "2": 3
+      },
+      "forests": 7,
+      "m": 4,
+      "max_incoming": "1",
+      "mean_r1r2": "0",
+      "rotation_orbits": 10,
+      "weighted_mergers": 12
+    },
+    {
+      "bipartite": false,
+      "by_components": {
+        "1": 96,
+        "2": 60,
+        "3": 15
+      },
+      "forests": 171,
+      "m": 6,
+      "max_incoming": "2",
+      "mean_r1r2": "40/57",
+      "rotation_orbits": 261,
+      "weighted_mergers": 780
+    },
+    {
+      "bipartite": false,
+      "by_components": {
+        "1": 5888,
+        "2": 3248,
+        "3": 840,
+        "4": 105
+      },
+      "forests": 10081,
+      "m": 8,
+      "max_incoming": "3",
+      "mean_r1r2": "9240/10081",
+      "rotation_orbits": 10536,
+      "weighted_mergers": 79128
+    }
+  ],
+  "sample": "exhaustive, deterministic",
+  "toeplitz_differences": 480
+}

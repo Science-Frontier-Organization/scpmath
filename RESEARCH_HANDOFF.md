@@ -1,5 +1,8 @@
 # 研究续接单　SCP Math
 
+> 第五阶段历史记录。下文的本地状态和文件数量截至该阶段。现行入口见[第六阶段](phase6/README.md)、[全库目录](CATALOG.md)和[复核指南](REVIEW.md)。<br>
+> This historical handoff describes Phase 5. For the current edition see [Phase 6](phase6/README.md), the [catalogue](CATALOG.md) and the [review guide](REVIEW.md).
+
 **状态为第五阶段（Phase 5A 开放探索 + Phase 5B 独立复核、理论扩展与 Lean 4.19.0 形式化）本地检查点归档完成（待审阅后再推送公开仓库）。** 早期主线在 2026-12-20 12:05 UTC 冻结；2026-12-21–2026-12-22 完成 R9 与 P vs NL 第一至五阶段研究（共 16 份新增 Lean 4.19.0 Std 源码 / **170 条**审计核心定理，全库 26 份 `.lean` 与 70 个 Python 模块）。保留本快照与独立本地版本标签，续作另建版本。先读[阶段总报告](FINAL_REPORT.md)与本单，再查[逐项复核记录](18_provenance.md)。公开材料均为研究记录，包含 AI 辅助推导与形式化，未获外部同行审定。
 
 ## 研究对象与判定口径

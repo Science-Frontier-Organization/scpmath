@@ -1,0 +1,18 @@
+{
+  "coefficients": {
+    "coefficients": 16660,
+    "forest_false_positives_without_cycle_test": 3396,
+    "nonzero": 1842
+  },
+  "flow": {
+    "capacities": 192,
+    "first_alone_wrong": 12,
+    "half_open": 10795,
+    "truncated_second_wrong": 96,
+    "two_levels": 256
+  },
+  "structure": {
+    "graphs": 8192,
+    "one_edge_deletion": 245760
+  }
+}

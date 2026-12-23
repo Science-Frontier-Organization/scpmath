@@ -1,0 +1,131 @@
+{
+  "coloring": {
+    "J": 25,
+    "colorings": 512,
+    "sum_cross": 6400
+  },
+  "cuts": {
+    "cuts": 5120,
+    "graphs": 1024,
+    "omissions": 5120
+  },
+  "discrete": [
+    {
+      "b": 1,
+      "distinct": 30,
+      "n": 6,
+      "raw": [
+        13327,
+        282597,
+        6953959
+      ],
+      "trials": 720
+    },
+    {
+      "b": 1,
+      "distinct": 55,
+      "n": 7,
+      "raw": [
+        130922,
+        4010638,
+        147675632
+      ],
+      "trials": 5040
+    },
+    {
+      "b": 2,
+      "distinct": 9,
+      "n": 3,
+      "raw": [
+        516,
+        8076,
+        137436
+      ],
+      "trials": 36
+    },
+    {
+      "b": 2,
+      "distinct": 26,
+      "n": 4,
+      "raw": [
+        15552,
+        481536,
+        17094912
+      ],
+      "trials": 576
+    },
+    {
+      "b": 3,
+      "distinct": 15,
+      "n": 3,
+      "raw": [
+        6048,
+        188784,
+        6514560
+      ],
+      "trials": 216
+    }
+  ],
+  "samples": [
+    {
+      "b": 1,
+      "estimates": [
+        {
+          "lambda_est": 0.826661,
+          "n": 128,
+          "replications": 256,
+          "v_est": 0.067217
+        },
+        {
+          "lambda_est": 0.898221,
+          "n": 1024,
+          "replications": 256,
+          "v_est": 0.096316
+        },
+        {
+          "lambda_est": 0.921931,
+          "n": 4096,
+          "replications": 256,
+          "v_est": 0.092426
+        },
+        {
+          "lambda_est": 0.933614,
+          "n": 16384,
+          "replications": 256,
+          "v_est": 0.092217
+        }
+      ],
+      "seed": 202612221234
+    },
+    {
+      "b": 2,
+      "estimates": [
+        {
+          "lambda_est": 0.844174,
+          "n": 128,
+          "replications": 256,
+          "v_est": 0.078983
+        },
+        {
+          "lambda_est": 0.904455,
+          "n": 1024,
+          "replications": 256,
+          "v_est": 0.093233
+        },
+        {
+          "lambda_est": 0.922126,
+          "n": 4096,
+          "replications": 256,
+          "v_est": 0.088471
+        },
+        {
+          "lambda_est": 0.932846,
+          "n": 16384,
+          "replications": 256,
+          "v_est": 0.091525
+        }
+      ],
+      "seed": 202612221235
+    }
+  ]
+}

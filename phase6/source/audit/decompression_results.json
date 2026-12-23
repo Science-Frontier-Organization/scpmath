@@ -1,0 +1,265 @@
+{
+  "cases": [
+    {
+      "k": 2,
+      "moments": [
+        2,
+        4,
+        8
+      ],
+      "n": 1,
+      "statistics": {
+        "HS": 1,
+        "compacted": 1,
+        "compacted_expanded_leaves": 2,
+        "expanded_leaves": 2,
+        "height": 1,
+        "incompatible": 0,
+        "minimal_DFAs": 1,
+        "relaxed": 1,
+        "shared_leaf": 10,
+        "skeletons": 1,
+        "tuples": 14
+      }
+    },
+    {
+      "k": 2,
+      "moments": [
+        10,
+        34,
+        118
+      ],
+      "n": 2,
+      "statistics": {
+        "HS": 4,
+        "compacted": 3,
+        "compacted_expanded_leaves": 10,
+        "expanded_leaves": 10,
+        "height": 6,
+        "incompatible": 46,
+        "minimal_DFAs": 6,
+        "relaxed": 3,
+        "shared_leaf": 112,
+        "skeletons": 2,
+        "tuples": 194
+      }
+    },
+    {
+      "k": 2,
+      "moments": [
+        82,
+        438,
+        2446
+      ],
+      "n": 3,
+      "statistics": {
+        "HS": 29,
+        "compacted": 15,
+        "compacted_expanded_leaves": 78,
+        "expanded_leaves": 82,
+        "height": 47,
+        "incompatible": 1932,
+        "minimal_DFAs": 60,
+        "relaxed": 16,
+        "shared_leaf": 1776,
+        "skeletons": 5,
+        "tuples": 4124
+      }
+    },
+    {
+      "k": 2,
+      "moments": [
+        948,
+        7536,
+        64224
+      ],
+      "n": 4,
+      "statistics": {
+        "HS": 274,
+        "compacted": 111,
+        "compacted_expanded_leaves": 854,
+        "expanded_leaves": 948,
+        "height": 486,
+        "incompatible": 68814,
+        "minimal_DFAs": 900,
+        "relaxed": 127,
+        "shared_leaf": 33404,
+        "skeletons": 14,
+        "tuples": 108024
+      }
+    },
+    {
+      "k": 2,
+      "moments": [
+        14242,
+        161882
+      ],
+      "n": 5,
+      "statistics": {
+        "HS": 3332,
+        "compacted": 1119,
+        "compacted_expanded_leaves": 12214,
+        "expanded_leaves": 14242,
+        "height": 6372,
+        "incompatible": 24440,
+        "minimal_DFAs": 18480,
+        "relaxed": 1363,
+        "shared_leaf": 18508,
+        "skeletons": 42,
+        "tuples": 60958
+      }
+    },
+    {
+      "k": 2,
+      "moments": [
+        264262,
+        4163794
+      ],
+      "n": 6,
+      "statistics": {
+        "HS": 50650,
+        "compacted": 14487,
+        "compacted_expanded_leaves": 217062,
+        "expanded_leaves": 264262,
+        "height": 102240,
+        "incompatible": 404500,
+        "relaxed": 18628,
+        "shared_leaf": 241488,
+        "skeletons": 132,
+        "tuples": 848294
+      }
+    },
+    {
+      "k": 3,
+      "moments": [
+        45,
+        303,
+        2133
+      ],
+      "n": 2,
+      "statistics": {
+        "HS": 11,
+        "compacted": 7,
+        "compacted_expanded_leaves": 45,
+        "expanded_leaves": 45,
+        "height": 14,
+        "incompatible": 450,
+        "minimal_DFAs": 14,
+        "relaxed": 7,
+        "shared_leaf": 1224,
+        "skeletons": 3,
+        "tuples": 2202
+      }
+    },
+    {
+      "k": 3,
+      "moments": [
+        1683,
+        22227,
+        321291
+      ],
+      "n": 3,
+      "statistics": {
+        "HS": 297,
+        "compacted": 133,
+        "compacted_expanded_leaves": 1635,
+        "expanded_leaves": 1683,
+        "height": 411,
+        "incompatible": 77382,
+        "minimal_DFAs": 532,
+        "relaxed": 139,
+        "shared_leaf": 93054,
+        "skeletons": 12,
+        "tuples": 197241
+      }
+    },
+    {
+      "k": 3,
+      "moments": [
+        119559,
+        2836503
+      ],
+      "n": 4,
+      "statistics": {
+        "HS": 14643,
+        "compacted": 5299,
+        "compacted_expanded_leaves": 113781,
+        "expanded_leaves": 119559,
+        "height": 22053,
+        "incompatible": 57510,
+        "minimal_DFAs": 42644,
+        "relaxed": 5711,
+        "shared_leaf": 78786,
+        "skeletons": 55,
+        "tuples": 239994
+      }
+    },
+    {
+      "k": 4,
+      "moments": [
+        156,
+        1728,
+        20256
+      ],
+      "n": 2,
+      "statistics": {
+        "HS": 26,
+        "compacted": 15,
+        "compacted_expanded_leaves": 156,
+        "expanded_leaves": 156,
+        "height": 30,
+        "incompatible": 2040,
+        "minimal_DFAs": 30,
+        "relaxed": 15,
+        "shared_leaf": 6832,
+        "skeletons": 4,
+        "tuples": 12716
+      }
+    },
+    {
+      "k": 4,
+      "moments": [
+        22876,
+        588028
+      ],
+      "n": 3,
+      "statistics": {
+        "HS": 2347,
+        "compacted": 975,
+        "compacted_expanded_leaves": 22548,
+        "expanded_leaves": 22876,
+        "height": 2975,
+        "incompatible": 6256,
+        "minimal_DFAs": 3900,
+        "relaxed": 1000,
+        "shared_leaf": 15076,
+        "skeletons": 22,
+        "tuples": 50292
+      }
+    }
+  ],
+  "cyclic": [
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "records": [
+    {
+      "all_record_inclusions": 114505,
+      "k": 2,
+      "n": 8
+    },
+    {
+      "all_record_inclusions": 21081,
+      "k": 3,
+      "n": 5
+    },
+    {
+      "all_record_inclusions": 13562,
+      "k": 4,
+      "n": 4
+    }
+  ]
+}

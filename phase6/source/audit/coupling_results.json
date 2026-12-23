@@ -1,0 +1,16 @@
+{
+  "seed": 202612221734,
+  "statistics": {
+    "added_long": 31753,
+    "added_short": 6799,
+    "bernoulli_only": 3302,
+    "diagonal": 2646,
+    "discrete_long": 14486,
+    "poisson_excess": 3281,
+    "prefixes": 11124,
+    "preserved": 249,
+    "samples": 324,
+    "thinned": 0,
+    "tied_pairs_deleted": 7163
+  }
+}

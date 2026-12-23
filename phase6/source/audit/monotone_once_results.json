@@ -1,0 +1,26 @@
+{
+  "cyclic": {
+    "affine_checks": 5120,
+    "field": 4,
+    "function_inputs": 4096,
+    "layer": 472,
+    "sample_support": 252
+  },
+  "omissions": {
+    "exact": 558,
+    "matched": 3349,
+    "near": 2951,
+    "needs_repair": 2791
+  },
+  "product": {
+    "max_executable": 2,
+    "multiple_words": 6432,
+    "sound": 24888,
+    "total_executable": 47814,
+    "y_checks": 398208
+  },
+  "rates": {
+    "inequalities": 3
+  },
+  "seed": 6221536
+}

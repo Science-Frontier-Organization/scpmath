@@ -1,0 +1,32 @@
+{
+  "counting": {
+    "large_parameter_inequalities": 6,
+    "min_r": "6189700196426901374495621120",
+    "quadrants": 20475
+  },
+  "extension": {
+    "nonzero_field_elements_checked": 66,
+    "vandermonde_images": 256
+  },
+  "polynomial": {
+    "cube_subsets": 65814,
+    "triangular_tests": 600
+  },
+  "seed": 6221500,
+  "splice": {
+    "path_systems": 28800,
+    "positive_reference": [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      15
+    ],
+    "privacy": 18016,
+    "sound_systems": 744,
+    "subsets": 5248
+  }
+}

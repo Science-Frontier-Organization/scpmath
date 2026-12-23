@@ -1,0 +1,22 @@
+{
+  "dags": 77,
+  "deletions": 38415,
+  "insufficient_rejected": 154,
+  "invalid_order_rejected": 4,
+  "large_alphabet_dimensions_only": {
+    "active_slots": 22,
+    "all_slots": 1074036736,
+    "copy_arcs": 2,
+    "data": 12,
+    "edges": 4,
+    "front_pool": 48,
+    "minimum_saturated": 6444220642,
+    "minimum_unsaturated": 2148073832,
+    "old_active": 202,
+    "post_pool": 1074036740,
+    "vertices": 4
+  },
+  "layouts": 154,
+  "relabelings": 462,
+  "seed": 202612221307
+}

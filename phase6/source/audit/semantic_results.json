@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "families_under_test": 2015,
+    "injections": 3360,
+    "ordered_pairs": 1177100,
+    "tight_combinatorial_records": 1604
+  },
+  "marking": {
+    "arbitrary_orders": 840,
+    "forward_orders": 7,
+    "injection_records": 8640,
+    "max_black": 4,
+    "max_bw": 4,
+    "nonidentical_splices": 1062,
+    "orders_with_repetition": 5000,
+    "same_record_max": 2
+  },
+  "restrictions": {
+    "X_boolean_cases": 24262,
+    "X_table_cases": 3641,
+    "Z3_instances": 21718,
+    "Z4_instances": 82592,
+    "Z4_prime_bit_deletions": 9474
+  },
+  "seed": 202612221108
+}

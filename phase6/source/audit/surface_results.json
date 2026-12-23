@@ -1,0 +1,16 @@
+{
+  "seed": 202612221832,
+  "Sf4_Sf5_Sf7_Sf8": {
+    "apex_counterexample": 1,
+    "maps": 720,
+    "planar": 384,
+    "nonorientable": 182,
+    "triangular_checks": 14006,
+    "multiple_faces_needed_after_apex": 40,
+    "outside_vertices": 643,
+    "total_starts": 2422,
+    "single_terminal_pairs": 360,
+    "regular_internal_real": 1450,
+    "exceptional_levels": 457
+  }
+}

@@ -1,0 +1,1951 @@
+{
+  "axioms": {
+    "all_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assign_inj_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assign_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assign_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assign_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "at_most_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ban_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ban_not_needed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ban_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "block_len": [
+      "propext"
+    ],
+    "block_nd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "choose_mul_fac": [
+      "Quot.sound",
+      "propext"
+    ],
+    "common_name": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "count_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cover_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cut_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cut_high_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "distinct_mem": [
+      "propext"
+    ],
+    "distinct_nd": [
+      "propext"
+    ],
+    "enough_headroom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fall_add": [
+      "propext"
+    ],
+    "fall_last": [
+      "propext"
+    ],
+    "fall_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "fall_twice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "finite_occupancy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gkm_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "image_closed": [],
+    "list_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "need_nd": [
+      "propext"
+    ],
+    "need_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "off_assign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "picks_find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "picks_good": [
+      "Quot.sound",
+      "propext"
+    ],
+    "picks_len": [
+      "propext"
+    ],
+    "prefix_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pull": [],
+    "put_mem": [
+      "propext"
+    ],
+    "put_nd": [
+      "propext"
+    ],
+    "reach_next": [],
+    "record": [],
+    "replay": [],
+    "rest_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sel_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sel_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sel_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "snoc": [],
+    "some_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "split_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "state_arithmetic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "states_exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "strip_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "file_sha256": "0590355363222b1fe306f8c5a566cc8cd18245c5520937dea0753e25d921f483",
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "Arrive": [
+      "Lift",
+      "Program",
+      "Reach"
+    ],
+    "AtCut": [
+      "Cut",
+      "Program",
+      "inj"
+    ],
+    "Closed": [],
+    "Complete": [
+      "Generates",
+      "Program",
+      "Program.accept",
+      "Reach"
+    ],
+    "Cut": [
+      "Lift",
+      "Program",
+      "Program.accept",
+      "Reach",
+      "Trace",
+      "need"
+    ],
+    "Expensive": [
+      "Mark"
+    ],
+    "Fixed": [],
+    "Generates": [
+      "Closed"
+    ],
+    "Large": [
+      "Cut",
+      "Program"
+    ],
+    "Lift": [],
+    "Mark": [],
+    "Mark.below": [
+      "Mark"
+    ],
+    "Mark.below.casesOn": [
+      "Mark",
+      "Mark.below",
+      "Mark.below.empty",
+      "Mark.below.fire",
+      "Mark.below.rec",
+      "Mark.below.root",
+      "Mark.below.trim",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.root",
+      "Mark.trim"
+    ],
+    "Mark.below.empty": [
+      "Mark",
+      "Mark.below",
+      "Mark.empty"
+    ],
+    "Mark.below.fire": [
+      "Mark",
+      "Mark.below",
+      "Mark.fire"
+    ],
+    "Mark.below.rec": [
+      "Mark",
+      "Mark.below",
+      "Mark.below.empty",
+      "Mark.below.fire",
+      "Mark.below.root",
+      "Mark.below.trim",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.root",
+      "Mark.trim"
+    ],
+    "Mark.below.root": [
+      "Mark",
+      "Mark.below",
+      "Mark.root"
+    ],
+    "Mark.below.trim": [
+      "Mark",
+      "Mark.below",
+      "Mark.trim"
+    ],
+    "Mark.casesOn": [
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.rec",
+      "Mark.root",
+      "Mark.trim"
+    ],
+    "Mark.empty": [
+      "Mark"
+    ],
+    "Mark.fire": [
+      "Mark"
+    ],
+    "Mark.rec": [
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.root",
+      "Mark.trim"
+    ],
+    "Mark.recOn": [
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.rec",
+      "Mark.root",
+      "Mark.trim"
+    ],
+    "Mark.root": [
+      "Mark"
+    ],
+    "Mark.trim": [
+      "Mark"
+    ],
+    "PrefixSI": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Trace"
+    ],
+    "Program": [],
+    "Program._sizeOf_1": [
+      "Program",
+      "Program.rec"
+    ],
+    "Program._sizeOf_inst": [
+      "Program",
+      "Program._sizeOf_1"
+    ],
+    "Program.accept": [
+      "Program"
+    ],
+    "Program.casesOn": [
+      "Program",
+      "Program.mk",
+      "Program.rec"
+    ],
+    "Program.edge": [
+      "Program"
+    ],
+    "Program.init": [
+      "Program"
+    ],
+    "Program.mk": [
+      "Program"
+    ],
+    "Program.mk._flat_ctor": [
+      "Program",
+      "Program.mk"
+    ],
+    "Program.mk.inj": [
+      "Program",
+      "Program.mk",
+      "Program.noConfusion"
+    ],
+    "Program.mk.injEq": [
+      "Program",
+      "Program.mk",
+      "Program.noConfusion"
+    ],
+    "Program.mk.sizeOf_spec": [
+      "Program",
+      "Program._sizeOf_inst",
+      "Program.mk"
+    ],
+    "Program.noConfusion": [
+      "Program",
+      "Program.casesOn",
+      "Program.noConfusionType"
+    ],
+    "Program.noConfusionType": [
+      "Program",
+      "Program.casesOn"
+    ],
+    "Program.rec": [
+      "Program",
+      "Program.mk"
+    ],
+    "Program.recOn": [
+      "Program",
+      "Program.mk",
+      "Program.rec"
+    ],
+    "Reach": [
+      "Program"
+    ],
+    "Reach.below": [
+      "Program",
+      "Reach"
+    ],
+    "Reach.below.casesOn": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.below",
+      "Reach.below.rec",
+      "Reach.below.root",
+      "Reach.below.step",
+      "Reach.root",
+      "Reach.step"
+    ],
+    "Reach.below.rec": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.below",
+      "Reach.below.root",
+      "Reach.below.step",
+      "Reach.root",
+      "Reach.step"
+    ],
+    "Reach.below.root": [
+      "Program",
+      "Program.init",
+      "Reach",
+      "Reach.below",
+      "Reach.root"
+    ],
+    "Reach.below.step": [
+      "Program",
+      "Program.edge",
+      "Reach",
+      "Reach.below",
+      "Reach.step"
+    ],
+    "Reach.casesOn": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Reach.root",
+      "Reach.step"
+    ],
+    "Reach.rec": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.root",
+      "Reach.step"
+    ],
+    "Reach.recOn": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Reach.root",
+      "Reach.step"
+    ],
+    "Reach.root": [
+      "Program",
+      "Program.init",
+      "Reach"
+    ],
+    "Reach.step": [
+      "Program",
+      "Program.edge",
+      "Reach"
+    ],
+    "SI": [
+      "Closed",
+      "Program",
+      "Program.edge",
+      "Reach"
+    ],
+    "SetMark": [],
+    "SetMark.below": [
+      "SetMark"
+    ],
+    "SetMark.below.casesOn": [
+      "SetMark",
+      "SetMark.below",
+      "SetMark.below.empty",
+      "SetMark.below.fire",
+      "SetMark.below.rec",
+      "SetMark.below.root",
+      "SetMark.below.trim",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.root",
+      "SetMark.trim"
+    ],
+    "SetMark.below.empty": [
+      "SetMark",
+      "SetMark.below",
+      "SetMark.empty"
+    ],
+    "SetMark.below.fire": [
+      "SetMark",
+      "SetMark.below",
+      "SetMark.fire"
+    ],
+    "SetMark.below.rec": [
+      "SetMark",
+      "SetMark.below",
+      "SetMark.below.empty",
+      "SetMark.below.fire",
+      "SetMark.below.root",
+      "SetMark.below.trim",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.root",
+      "SetMark.trim"
+    ],
+    "SetMark.below.root": [
+      "SetMark",
+      "SetMark.below",
+      "SetMark.root"
+    ],
+    "SetMark.below.trim": [
+      "SetMark",
+      "SetMark.below",
+      "SetMark.trim"
+    ],
+    "SetMark.casesOn": [
+      "SetMark",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.rec",
+      "SetMark.root",
+      "SetMark.trim"
+    ],
+    "SetMark.empty": [
+      "SetMark"
+    ],
+    "SetMark.fire": [
+      "SetMark"
+    ],
+    "SetMark.rec": [
+      "SetMark",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.root",
+      "SetMark.trim"
+    ],
+    "SetMark.recOn": [
+      "SetMark",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.rec",
+      "SetMark.root",
+      "SetMark.trim"
+    ],
+    "SetMark.root": [
+      "SetMark"
+    ],
+    "SetMark.trim": [
+      "SetMark"
+    ],
+    "Sound": [
+      "Closed",
+      "Program",
+      "Program.accept",
+      "Reach"
+    ],
+    "Trace": [
+      "Program"
+    ],
+    "Trace.below": [
+      "Program",
+      "Trace"
+    ],
+    "Trace.below.casesOn": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.below",
+      "Trace.below.more",
+      "Trace.below.rec",
+      "Trace.below.stop",
+      "Trace.more",
+      "Trace.stop"
+    ],
+    "Trace.below.more": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.below",
+      "Trace.more"
+    ],
+    "Trace.below.rec": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.below",
+      "Trace.below.more",
+      "Trace.below.stop",
+      "Trace.more",
+      "Trace.stop"
+    ],
+    "Trace.below.stop": [
+      "Program",
+      "Trace",
+      "Trace.below",
+      "Trace.stop"
+    ],
+    "Trace.casesOn": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop"
+    ],
+    "Trace.more": [
+      "Program",
+      "Program.edge",
+      "Trace"
+    ],
+    "Trace.rec": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.more",
+      "Trace.stop"
+    ],
+    "Trace.recOn": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop"
+    ],
+    "Trace.stop": [
+      "Program",
+      "Trace"
+    ],
+    "all_inj": [
+      "assign",
+      "assign_inj_on",
+      "assign_range",
+      "inj",
+      "off_assign"
+    ],
+    "assign": [
+      "assign.match_1"
+    ],
+    "assign._sunfold": [
+      "assign",
+      "assign.match_1"
+    ],
+    "assign._unsafe_rec": [
+      "assign._unsafe_rec",
+      "assign.match_1"
+    ],
+    "assign.eq_1": [
+      "assign"
+    ],
+    "assign.eq_2": [
+      "assign"
+    ],
+    "assign.match_1": [],
+    "assign.match_1._cstage1": [],
+    "assign_inj_on": [
+      "assign",
+      "assign_range",
+      "off_assign"
+    ],
+    "assign_len": [
+      "assign",
+      "assign.eq_2",
+      "block_len",
+      "fall",
+      "fall.eq_2"
+    ],
+    "assign_nd": [
+      "assign",
+      "assign.eq_2",
+      "block_nd",
+      "off_assign"
+    ],
+    "assign_range": [
+      "assign",
+      "off_assign"
+    ],
+    "at_most_one": [],
+    "ban": [],
+    "ban.eq_1": [
+      "ban"
+    ],
+    "ban_closed": [
+      "Closed",
+      "ban"
+    ],
+    "ban_not_needed": [
+      "Lift",
+      "Program",
+      "Program.edge",
+      "Reach",
+      "SI",
+      "Trace",
+      "Trace.rec",
+      "ban",
+      "ban_closed",
+      "ban_step",
+      "inj",
+      "need",
+      "need_step"
+    ],
+    "ban_step": [
+      "Lift",
+      "Program",
+      "Program.edge",
+      "Reach",
+      "Reach.step",
+      "ban"
+    ],
+    "block_len": [],
+    "block_nd": [],
+    "choose": [
+      "choose.match_1"
+    ],
+    "choose._cstage1": [
+      "choose"
+    ],
+    "choose._cstage2": [
+      "choose"
+    ],
+    "choose._sunfold": [
+      "choose",
+      "choose.match_1"
+    ],
+    "choose._unsafe_rec": [
+      "choose._unsafe_rec",
+      "choose.match_1"
+    ],
+    "choose.eq_1": [
+      "choose",
+      "choose.match_1"
+    ],
+    "choose.eq_2": [
+      "choose"
+    ],
+    "choose.eq_3": [
+      "choose"
+    ],
+    "choose.match_1": [],
+    "choose.match_1._cstage1": [],
+    "choose_mul_fac": [
+      "choose",
+      "choose.eq_3",
+      "choose_mul_fac._proof_1",
+      "choose_mul_fac._proof_2",
+      "choose_mul_fac._proof_3",
+      "choose_mul_fac._proof_4",
+      "choose_mul_fac._proof_5",
+      "choose_mul_fac._proof_6",
+      "choose_mul_fac._proof_7",
+      "choose_mul_fac._proof_8",
+      "choose_mul_fac._proof_9",
+      "fac",
+      "fac.eq_2",
+      "fall",
+      "fall.eq_2",
+      "fall_last"
+    ],
+    "choose_mul_fac._proof_1": [],
+    "choose_mul_fac._proof_2": [],
+    "choose_mul_fac._proof_3": [],
+    "choose_mul_fac._proof_4": [],
+    "choose_mul_fac._proof_5": [],
+    "choose_mul_fac._proof_6": [],
+    "choose_mul_fac._proof_7": [],
+    "choose_mul_fac._proof_8": [
+      "choose",
+      "fac",
+      "fall"
+    ],
+    "choose_mul_fac._proof_9": [
+      "choose",
+      "fac",
+      "fall"
+    ],
+    "common_name": [
+      "Arrive",
+      "Fixed",
+      "Lift",
+      "Program",
+      "Program.edge",
+      "Reach",
+      "SI",
+      "Trace",
+      "Trace.rec",
+      "image_closed",
+      "inj",
+      "need",
+      "need_step",
+      "reach_next"
+    ],
+    "count_outside": [
+      "AtCut",
+      "Cut",
+      "Program",
+      "SI",
+      "cover_len",
+      "fac",
+      "factorial_bound",
+      "fall",
+      "fall.eq_1",
+      "fall.eq_2",
+      "inj",
+      "sel_mem",
+      "sel_nd",
+      "select"
+    ],
+    "cover_len": [
+      "cover_len._proof_1",
+      "sel_mem",
+      "select",
+      "split_len"
+    ],
+    "cover_len._proof_1": [
+      "select"
+    ],
+    "cut_high": [
+      "Expensive",
+      "Large",
+      "Lift",
+      "Mark",
+      "Mark.empty",
+      "Mark.root",
+      "Mark.trim",
+      "Program",
+      "Program.accept",
+      "Program.init",
+      "Reach",
+      "Reach.root",
+      "SI",
+      "Sound",
+      "Trace",
+      "ban",
+      "ban_not_needed",
+      "cut_high_aux",
+      "inj",
+      "list_bound",
+      "need",
+      "need_nd",
+      "pull"
+    ],
+    "cut_high_aux": [
+      "Cut",
+      "Expensive",
+      "Large",
+      "Lift",
+      "Mark",
+      "Mark.fire",
+      "Mark.trim",
+      "Program",
+      "Program.accept",
+      "Program.edge",
+      "Reach",
+      "SI",
+      "Sound",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "ban",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "cut_high_aux._proof_1",
+      "enough_headroom",
+      "inj",
+      "list_bound",
+      "need",
+      "need_nd",
+      "need_step",
+      "reach_next"
+    ],
+    "cut_high_aux._proof_1": [
+      "need"
+    ],
+    "distinct": [
+      "distinct.match_1",
+      "put"
+    ],
+    "distinct._cstage1": [
+      "distinct",
+      "put"
+    ],
+    "distinct._cstage2": [
+      "distinct._rarg"
+    ],
+    "distinct._rarg._cstage2": [
+      "distinct",
+      "put._rarg"
+    ],
+    "distinct._sunfold": [
+      "distinct",
+      "distinct.match_1",
+      "put"
+    ],
+    "distinct._unsafe_rec": [
+      "distinct._unsafe_rec",
+      "distinct.match_1",
+      "put"
+    ],
+    "distinct.eq_1": [
+      "distinct"
+    ],
+    "distinct.eq_2": [
+      "distinct",
+      "put"
+    ],
+    "distinct.match_1": [],
+    "distinct.match_1._cstage1": [],
+    "distinct_mem": [
+      "distinct",
+      "distinct.eq_2",
+      "put",
+      "put_mem"
+    ],
+    "distinct_nd": [
+      "distinct",
+      "put_nd"
+    ],
+    "enough_headroom": [
+      "enough_headroom._proof_1",
+      "enough_headroom._proof_2"
+    ],
+    "enough_headroom._proof_1": [],
+    "enough_headroom._proof_2": [],
+    "fac": [
+      "fac.match_1"
+    ],
+    "fac._cstage1": [
+      "fac"
+    ],
+    "fac._cstage2": [
+      "fac"
+    ],
+    "fac._sunfold": [
+      "fac",
+      "fac.match_1"
+    ],
+    "fac._unsafe_rec": [
+      "fac._unsafe_rec",
+      "fac.match_1"
+    ],
+    "fac.eq_1": [
+      "fac"
+    ],
+    "fac.eq_2": [
+      "fac"
+    ],
+    "fac.match_1": [],
+    "fac.match_1._cstage1": [],
+    "factorial_bound": [
+      "Arrive",
+      "AtCut",
+      "Cut",
+      "Fixed",
+      "Lift",
+      "Program",
+      "Program.accept",
+      "Reach",
+      "SI",
+      "Trace",
+      "at_most_one",
+      "common_name",
+      "cover_len",
+      "fac",
+      "fac.eq_2",
+      "inj",
+      "need",
+      "sel_mem",
+      "sel_nd",
+      "select"
+    ],
+    "fall": [
+      "fall.match_1"
+    ],
+    "fall._cstage1": [
+      "fall"
+    ],
+    "fall._cstage2": [
+      "fall"
+    ],
+    "fall._sunfold": [
+      "fall",
+      "fall.match_1"
+    ],
+    "fall._unsafe_rec": [
+      "fall._unsafe_rec",
+      "fall.match_1"
+    ],
+    "fall.eq_1": [
+      "fall"
+    ],
+    "fall.eq_2": [
+      "fall"
+    ],
+    "fall.match_1": [],
+    "fall.match_1._cstage1": [],
+    "fall_add": [
+      "fall",
+      "fall.eq_2"
+    ],
+    "fall_last": [
+      "fall",
+      "fall.eq_1",
+      "fall.eq_2",
+      "fall_add"
+    ],
+    "fall_pos": [
+      "fall",
+      "fall_last",
+      "fall_pos._proof_1",
+      "fall_pos._proof_2"
+    ],
+    "fall_pos._proof_1": [],
+    "fall_pos._proof_2": [],
+    "fall_twice": [
+      "fall",
+      "fall.eq_2",
+      "fall_twice._proof_1"
+    ],
+    "fall_twice._proof_1": [
+      "fall"
+    ],
+    "finite_occupancy": [
+      "Cut",
+      "Expensive",
+      "Large",
+      "Lift",
+      "Program",
+      "Program.accept",
+      "Reach",
+      "SI",
+      "Sound",
+      "Trace",
+      "choose",
+      "count_outside",
+      "cover_len",
+      "cut_high",
+      "fac",
+      "fall",
+      "inj",
+      "need",
+      "picks",
+      "picks_find",
+      "picks_good",
+      "picks_len",
+      "rest_len",
+      "sel_mem",
+      "sel_nd",
+      "select"
+    ],
+    "gkm_bound": [
+      "Complete",
+      "Expensive",
+      "Generates",
+      "Mark",
+      "PrefixSI",
+      "Program",
+      "SI",
+      "SetMark",
+      "Sound",
+      "distinct",
+      "distinct_mem",
+      "prefix_equivalence",
+      "states_exponential",
+      "strip_mark"
+    ],
+    "image_closed": [
+      "Closed",
+      "Lift"
+    ],
+    "inj": [],
+    "list_bound": [
+      "list_bound._proof_1"
+    ],
+    "list_bound._proof_1": [],
+    "need": [
+      "need.match_1",
+      "put"
+    ],
+    "need._cstage1": [
+      "need",
+      "put"
+    ],
+    "need._cstage2": [
+      "need._rarg"
+    ],
+    "need._rarg._closed_1._cstage2": [],
+    "need._rarg._cstage2": [
+      "need",
+      "put._rarg"
+    ],
+    "need._sunfold": [
+      "need",
+      "need.match_1",
+      "put"
+    ],
+    "need._unsafe_rec": [
+      "need._unsafe_rec",
+      "need.match_1",
+      "put"
+    ],
+    "need.eq_1": [
+      "need"
+    ],
+    "need.eq_2": [
+      "need",
+      "put"
+    ],
+    "need.match_1": [],
+    "need.match_1._cstage1": [],
+    "need_nd": [
+      "need",
+      "put",
+      "put_nd"
+    ],
+    "need_step": [
+      "need",
+      "need_nd",
+      "need_step._proof_1",
+      "put"
+    ],
+    "need_step._proof_1": [
+      "put",
+      "put_mem"
+    ],
+    "off_assign": [
+      "assign",
+      "off_assign._proof_1"
+    ],
+    "off_assign._proof_1": [],
+    "picks": [
+      "picks.match_1"
+    ],
+    "picks._cstage1": [
+      "picks"
+    ],
+    "picks._cstage2": [
+      "picks._rarg"
+    ],
+    "picks._rarg._closed_1._cstage2": [],
+    "picks._rarg._cstage2": [
+      "picks"
+    ],
+    "picks._sunfold": [
+      "picks",
+      "picks.match_1"
+    ],
+    "picks._unsafe_rec": [
+      "picks._unsafe_rec",
+      "picks.match_1"
+    ],
+    "picks.eq_1": [
+      "picks",
+      "picks.match_1"
+    ],
+    "picks.eq_2": [
+      "picks"
+    ],
+    "picks.eq_3": [
+      "picks"
+    ],
+    "picks.match_1": [],
+    "picks.match_1._cstage1": [],
+    "picks_find": [
+      "picks",
+      "picks.eq_1",
+      "picks.eq_3",
+      "picks_find._proof_1"
+    ],
+    "picks_find._proof_1": [],
+    "picks_good": [
+      "picks"
+    ],
+    "picks_len": [
+      "choose",
+      "picks"
+    ],
+    "prefix_equivalence": [
+      "Closed",
+      "PrefixSI",
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.root",
+      "SI",
+      "Trace",
+      "record",
+      "replay"
+    ],
+    "pull": [
+      "Lift",
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "SI",
+      "Trace",
+      "Trace.stop",
+      "image_closed",
+      "snoc"
+    ],
+    "put": [],
+    "put._cstage1": [],
+    "put._cstage2": [
+      "put._rarg"
+    ],
+    "put._rarg._cstage2": [],
+    "put.eq_1": [
+      "put"
+    ],
+    "put_mem": [
+      "put"
+    ],
+    "put_nd": [
+      "put"
+    ],
+    "reach_next": [
+      "Lift",
+      "Program",
+      "Program.edge",
+      "Reach",
+      "Reach.step"
+    ],
+    "record": [
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Trace",
+      "Trace.stop",
+      "snoc"
+    ],
+    "replay": [
+      "Program",
+      "Program.edge",
+      "Reach",
+      "Reach.step",
+      "Trace",
+      "Trace.rec"
+    ],
+    "rest_len": [
+      "list_bound",
+      "rest_len._proof_1",
+      "sel_mem",
+      "sel_nd",
+      "select",
+      "split_len"
+    ],
+    "rest_len._proof_1": [
+      "select"
+    ],
+    "sel_cons": [
+      "select"
+    ],
+    "sel_mem": [
+      "select"
+    ],
+    "sel_nd": [
+      "select"
+    ],
+    "select": [],
+    "select.eq_1": [
+      "select"
+    ],
+    "snoc": [
+      "Program",
+      "Program.edge",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop"
+    ],
+    "some_lift": [
+      "Closed",
+      "Generates",
+      "Lift",
+      "inj"
+    ],
+    "split_len": [
+      "sel_cons",
+      "select",
+      "split_len._proof_1",
+      "split_len._proof_2"
+    ],
+    "split_len._proof_1": [
+      "select"
+    ],
+    "split_len._proof_2": [
+      "select"
+    ],
+    "state_arithmetic": [
+      "choose",
+      "choose_mul_fac",
+      "fac",
+      "fall",
+      "fall_add",
+      "fall_pos",
+      "fall_twice",
+      "state_arithmetic._proof_1",
+      "state_arithmetic._proof_2"
+    ],
+    "state_arithmetic._proof_1": [
+      "choose",
+      "fac",
+      "fall"
+    ],
+    "state_arithmetic._proof_2": [
+      "choose",
+      "fac",
+      "fall"
+    ],
+    "states_exponential": [
+      "Complete",
+      "Expensive",
+      "Generates",
+      "Lift",
+      "Program",
+      "Program.accept",
+      "Reach",
+      "SI",
+      "Sound",
+      "all_inj",
+      "assign",
+      "assign_len",
+      "assign_nd",
+      "assign_range",
+      "choose",
+      "fac",
+      "fall",
+      "finite_occupancy",
+      "inj",
+      "off_assign",
+      "some_lift",
+      "state_arithmetic"
+    ],
+    "strip_mark": [
+      "Mark",
+      "Mark.rec",
+      "SetMark",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.root",
+      "SetMark.trim",
+      "distinct",
+      "distinct.eq_2",
+      "distinct_mem",
+      "distinct_nd",
+      "list_bound",
+      "put",
+      "put.eq_1",
+      "strip_mark._proof_1"
+    ],
+    "strip_mark._proof_1": [
+      "distinct"
+    ]
+  },
+  "local_transitive": {
+    "finite_occupancy": [
+      "Arrive",
+      "AtCut",
+      "Closed",
+      "Cut",
+      "Expensive",
+      "Fixed",
+      "Large",
+      "Lift",
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.root",
+      "Mark.trim",
+      "Program",
+      "Program.accept",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Reach.root",
+      "Reach.step",
+      "SI",
+      "Sound",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop",
+      "at_most_one",
+      "ban",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "choose",
+      "choose.match_1",
+      "common_name",
+      "count_outside",
+      "cover_len",
+      "cover_len._proof_1",
+      "cut_high",
+      "cut_high_aux",
+      "cut_high_aux._proof_1",
+      "enough_headroom",
+      "enough_headroom._proof_1",
+      "enough_headroom._proof_2",
+      "fac",
+      "fac.eq_2",
+      "fac.match_1",
+      "factorial_bound",
+      "fall",
+      "fall.eq_1",
+      "fall.eq_2",
+      "fall.match_1",
+      "finite_occupancy",
+      "image_closed",
+      "inj",
+      "list_bound",
+      "list_bound._proof_1",
+      "need",
+      "need.match_1",
+      "need_nd",
+      "need_step",
+      "need_step._proof_1",
+      "picks",
+      "picks.eq_1",
+      "picks.eq_3",
+      "picks.match_1",
+      "picks_find",
+      "picks_find._proof_1",
+      "picks_good",
+      "picks_len",
+      "pull",
+      "put",
+      "put_mem",
+      "put_nd",
+      "reach_next",
+      "rest_len",
+      "rest_len._proof_1",
+      "sel_cons",
+      "sel_mem",
+      "sel_nd",
+      "select",
+      "snoc",
+      "split_len",
+      "split_len._proof_1",
+      "split_len._proof_2"
+    ],
+    "gkm_bound": [
+      "Arrive",
+      "AtCut",
+      "Closed",
+      "Complete",
+      "Cut",
+      "Expensive",
+      "Fixed",
+      "Generates",
+      "Large",
+      "Lift",
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.rec",
+      "Mark.root",
+      "Mark.trim",
+      "PrefixSI",
+      "Program",
+      "Program.accept",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Reach.root",
+      "Reach.step",
+      "SI",
+      "SetMark",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.root",
+      "SetMark.trim",
+      "Sound",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop",
+      "all_inj",
+      "assign",
+      "assign.eq_2",
+      "assign.match_1",
+      "assign_inj_on",
+      "assign_len",
+      "assign_nd",
+      "assign_range",
+      "at_most_one",
+      "ban",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "block_len",
+      "block_nd",
+      "choose",
+      "choose.eq_3",
+      "choose.match_1",
+      "choose_mul_fac",
+      "choose_mul_fac._proof_1",
+      "choose_mul_fac._proof_2",
+      "choose_mul_fac._proof_3",
+      "choose_mul_fac._proof_4",
+      "choose_mul_fac._proof_5",
+      "choose_mul_fac._proof_6",
+      "choose_mul_fac._proof_7",
+      "choose_mul_fac._proof_8",
+      "choose_mul_fac._proof_9",
+      "common_name",
+      "count_outside",
+      "cover_len",
+      "cover_len._proof_1",
+      "cut_high",
+      "cut_high_aux",
+      "cut_high_aux._proof_1",
+      "distinct",
+      "distinct.eq_2",
+      "distinct.match_1",
+      "distinct_mem",
+      "distinct_nd",
+      "enough_headroom",
+      "enough_headroom._proof_1",
+      "enough_headroom._proof_2",
+      "fac",
+      "fac.eq_2",
+      "fac.match_1",
+      "factorial_bound",
+      "fall",
+      "fall.eq_1",
+      "fall.eq_2",
+      "fall.match_1",
+      "fall_add",
+      "fall_last",
+      "fall_pos",
+      "fall_pos._proof_1",
+      "fall_pos._proof_2",
+      "fall_twice",
+      "fall_twice._proof_1",
+      "finite_occupancy",
+      "gkm_bound",
+      "image_closed",
+      "inj",
+      "list_bound",
+      "list_bound._proof_1",
+      "need",
+      "need.match_1",
+      "need_nd",
+      "need_step",
+      "need_step._proof_1",
+      "off_assign",
+      "off_assign._proof_1",
+      "picks",
+      "picks.eq_1",
+      "picks.eq_3",
+      "picks.match_1",
+      "picks_find",
+      "picks_find._proof_1",
+      "picks_good",
+      "picks_len",
+      "prefix_equivalence",
+      "pull",
+      "put",
+      "put.eq_1",
+      "put_mem",
+      "put_nd",
+      "reach_next",
+      "record",
+      "replay",
+      "rest_len",
+      "rest_len._proof_1",
+      "sel_cons",
+      "sel_mem",
+      "sel_nd",
+      "select",
+      "snoc",
+      "some_lift",
+      "split_len",
+      "split_len._proof_1",
+      "split_len._proof_2",
+      "state_arithmetic",
+      "state_arithmetic._proof_1",
+      "state_arithmetic._proof_2",
+      "states_exponential",
+      "strip_mark",
+      "strip_mark._proof_1"
+    ],
+    "prefix_equivalence": [
+      "Closed",
+      "PrefixSI",
+      "Program",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Reach.root",
+      "Reach.step",
+      "SI",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop",
+      "prefix_equivalence",
+      "record",
+      "replay",
+      "snoc"
+    ],
+    "states_exponential": [
+      "Arrive",
+      "AtCut",
+      "Closed",
+      "Complete",
+      "Cut",
+      "Expensive",
+      "Fixed",
+      "Generates",
+      "Large",
+      "Lift",
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.root",
+      "Mark.trim",
+      "Program",
+      "Program.accept",
+      "Program.edge",
+      "Program.init",
+      "Reach",
+      "Reach.rec",
+      "Reach.root",
+      "Reach.step",
+      "SI",
+      "Sound",
+      "Trace",
+      "Trace.more",
+      "Trace.rec",
+      "Trace.stop",
+      "all_inj",
+      "assign",
+      "assign.eq_2",
+      "assign.match_1",
+      "assign_inj_on",
+      "assign_len",
+      "assign_nd",
+      "assign_range",
+      "at_most_one",
+      "ban",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "block_len",
+      "block_nd",
+      "choose",
+      "choose.eq_3",
+      "choose.match_1",
+      "choose_mul_fac",
+      "choose_mul_fac._proof_1",
+      "choose_mul_fac._proof_2",
+      "choose_mul_fac._proof_3",
+      "choose_mul_fac._proof_4",
+      "choose_mul_fac._proof_5",
+      "choose_mul_fac._proof_6",
+      "choose_mul_fac._proof_7",
+      "choose_mul_fac._proof_8",
+      "choose_mul_fac._proof_9",
+      "common_name",
+      "count_outside",
+      "cover_len",
+      "cover_len._proof_1",
+      "cut_high",
+      "cut_high_aux",
+      "cut_high_aux._proof_1",
+      "enough_headroom",
+      "enough_headroom._proof_1",
+      "enough_headroom._proof_2",
+      "fac",
+      "fac.eq_2",
+      "fac.match_1",
+      "factorial_bound",
+      "fall",
+      "fall.eq_1",
+      "fall.eq_2",
+      "fall.match_1",
+      "fall_add",
+      "fall_last",
+      "fall_pos",
+      "fall_pos._proof_1",
+      "fall_pos._proof_2",
+      "fall_twice",
+      "fall_twice._proof_1",
+      "finite_occupancy",
+      "image_closed",
+      "inj",
+      "list_bound",
+      "list_bound._proof_1",
+      "need",
+      "need.match_1",
+      "need_nd",
+      "need_step",
+      "need_step._proof_1",
+      "off_assign",
+      "off_assign._proof_1",
+      "picks",
+      "picks.eq_1",
+      "picks.eq_3",
+      "picks.match_1",
+      "picks_find",
+      "picks_find._proof_1",
+      "picks_good",
+      "picks_len",
+      "pull",
+      "put",
+      "put_mem",
+      "put_nd",
+      "reach_next",
+      "rest_len",
+      "rest_len._proof_1",
+      "sel_cons",
+      "sel_mem",
+      "sel_nd",
+      "select",
+      "snoc",
+      "some_lift",
+      "split_len",
+      "split_len._proof_1",
+      "split_len._proof_2",
+      "state_arithmetic",
+      "state_arithmetic._proof_1",
+      "state_arithmetic._proof_2",
+      "states_exponential"
+    ],
+    "strip_mark": [
+      "Mark",
+      "Mark.empty",
+      "Mark.fire",
+      "Mark.rec",
+      "Mark.root",
+      "Mark.trim",
+      "SetMark",
+      "SetMark.empty",
+      "SetMark.fire",
+      "SetMark.root",
+      "SetMark.trim",
+      "distinct",
+      "distinct.eq_2",
+      "distinct.match_1",
+      "distinct_mem",
+      "distinct_nd",
+      "list_bound",
+      "list_bound._proof_1",
+      "put",
+      "put.eq_1",
+      "put_mem",
+      "put_nd",
+      "strip_mark",
+      "strip_mark._proof_1"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_theorem_coverage": {
+    "finite_occupancy": [
+      "at_most_one",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "common_name",
+      "count_outside",
+      "cover_len",
+      "cut_high",
+      "cut_high_aux",
+      "enough_headroom",
+      "factorial_bound",
+      "finite_occupancy",
+      "image_closed",
+      "list_bound",
+      "need_nd",
+      "need_step",
+      "picks_find",
+      "picks_good",
+      "picks_len",
+      "pull",
+      "put_mem",
+      "put_nd",
+      "reach_next",
+      "rest_len",
+      "sel_cons",
+      "sel_mem",
+      "sel_nd",
+      "snoc",
+      "split_len"
+    ],
+    "gkm_bound": [
+      "all_inj",
+      "assign_inj_on",
+      "assign_len",
+      "assign_nd",
+      "assign_range",
+      "at_most_one",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "block_len",
+      "block_nd",
+      "choose_mul_fac",
+      "common_name",
+      "count_outside",
+      "cover_len",
+      "cut_high",
+      "cut_high_aux",
+      "distinct_mem",
+      "distinct_nd",
+      "enough_headroom",
+      "factorial_bound",
+      "fall_add",
+      "fall_last",
+      "fall_pos",
+      "fall_twice",
+      "finite_occupancy",
+      "gkm_bound",
+      "image_closed",
+      "list_bound",
+      "need_nd",
+      "need_step",
+      "off_assign",
+      "picks_find",
+      "picks_good",
+      "picks_len",
+      "prefix_equivalence",
+      "pull",
+      "put_mem",
+      "put_nd",
+      "reach_next",
+      "record",
+      "replay",
+      "rest_len",
+      "sel_cons",
+      "sel_mem",
+      "sel_nd",
+      "snoc",
+      "some_lift",
+      "split_len",
+      "state_arithmetic",
+      "states_exponential",
+      "strip_mark"
+    ],
+    "prefix_equivalence": [
+      "prefix_equivalence",
+      "record",
+      "replay",
+      "snoc"
+    ],
+    "states_exponential": [
+      "all_inj",
+      "assign_inj_on",
+      "assign_len",
+      "assign_nd",
+      "assign_range",
+      "at_most_one",
+      "ban_closed",
+      "ban_not_needed",
+      "ban_step",
+      "block_len",
+      "block_nd",
+      "choose_mul_fac",
+      "common_name",
+      "count_outside",
+      "cover_len",
+      "cut_high",
+      "cut_high_aux",
+      "enough_headroom",
+      "factorial_bound",
+      "fall_add",
+      "fall_last",
+      "fall_pos",
+      "fall_twice",
+      "finite_occupancy",
+      "image_closed",
+      "list_bound",
+      "need_nd",
+      "need_step",
+      "off_assign",
+      "picks_find",
+      "picks_good",
+      "picks_len",
+      "pull",
+      "put_mem",
+      "put_nd",
+      "reach_next",
+      "rest_len",
+      "sel_cons",
+      "sel_mem",
+      "sel_nd",
+      "snoc",
+      "some_lift",
+      "split_len",
+      "state_arithmetic",
+      "states_exponential"
+    ],
+    "strip_mark": [
+      "distinct_mem",
+      "distinct_nd",
+      "list_bound",
+      "put_mem",
+      "put_nd",
+      "strip_mark"
+    ]
+  },
+  "original_run": [
+    "'Phase6B.Semantic.need_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.cut_high' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.common_name' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.finite_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.states_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.prefix_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.strip_mark' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Phase6B.Semantic.gkm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "theorems": 52
+}

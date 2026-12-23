@@ -1,0 +1,75 @@
+{
+  "seed": 202612221729,
+  "arithmetic": 240,
+  "masks": 486,
+  "instances": [
+    {
+      "H": 1,
+      "width": 256,
+      "ports": 512,
+      "order": 198400,
+      "constant_count": 66304,
+      "private_arcs": 196096,
+      "peak": 13598,
+      "first_mask": [
+        1,
+        1,
+        131072,
+        1
+      ],
+      "default_queries": 33124,
+      "walk": 264729
+    },
+    {
+      "H": 2,
+      "width": 256,
+      "ports": 2048,
+      "order": 2561536,
+      "constant_count": 854528,
+      "private_arcs": 2552832,
+      "peak": 170534,
+      "first_mask": [
+        3,
+        2,
+        786432,
+        2
+      ],
+      "default_queries": 427912,
+      "walk": 3415859
+    },
+    {
+      "H": 4,
+      "width": 16,
+      "ports": 384,
+      "order": 54720,
+      "constant_count": 18368,
+      "private_arcs": 53120,
+      "peak": 3992,
+      "first_mask": [
+        24,
+        4,
+        21440,
+        4
+      ],
+      "default_queries": 9115,
+      "walk": 72948
+    },
+    {
+      "H": 8,
+      "width": 8,
+      "ports": 512,
+      "order": 61888,
+      "constant_count": 20800,
+      "private_arcs": 59776,
+      "peak": 4354,
+      "first_mask": [
+        60,
+        8,
+        25984,
+        8
+      ],
+      "default_queries": 10374,
+      "walk": 82658
+    }
+  ]
+}

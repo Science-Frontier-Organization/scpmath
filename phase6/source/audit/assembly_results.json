@@ -1,0 +1,57 @@
+{
+  "seed": 202612222026,
+  "J": 16640,
+  "C": 8519680,
+  "full_width": [
+    {
+      "height": 0,
+      "ports": 512,
+      "blocks": 1,
+      "interior_names": 8519680,
+      "links": 1,
+      "required_routes": 65536,
+      "spot_checks": 768
+    },
+    {
+      "height": 1,
+      "ports": 2048,
+      "blocks": 3,
+      "interior_names": 34078720,
+      "links": 7,
+      "required_routes": 851968,
+      "spot_checks": 6912
+    },
+    {
+      "height": 2,
+      "ports": 6144,
+      "blocks": 7,
+      "interior_names": 102236160,
+      "links": 19,
+      "required_routes": 4587520,
+      "spot_checks": 24576
+    },
+    {
+      "height": 3,
+      "ports": 16384,
+      "blocks": 15,
+      "interior_names": 272629760,
+      "links": 43,
+      "required_routes": 20709376,
+      "spot_checks": 70656
+    },
+    {
+      "height": 4,
+      "ports": 40960,
+      "blocks": 31,
+      "interior_names": 681574400,
+      "links": 91,
+      "required_routes": 87556096,
+      "spot_checks": 184320
+    }
+  ],
+  "tiny": {
+    "scanned_cells": 112608,
+    "deleted_unique_producers": 1972
+  },
+  "arithmetic_cases": 112
+}

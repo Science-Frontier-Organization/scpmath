@@ -1,10 +1,10 @@
 cff-version: "1.2.0"
 message: "Please cite this project and the exact Git revision used. This record describes the software and Lean sources. See README.md for the separate license for reports."
-title: "SCP Math: Reproducible experiments and Lean proofs for counterfactual history revision"
+title: "SCP Math: Experiments and Lean proofs for history revision, automata and computational complexity"
 type: software
 authors:
   - name: "SCP Math"
 repository-code: "https://github.com/Science-Frontier-Organization/scpmath"
 url: "https://github.com/Science-Frontier-Organization/scpmath"
-date-released: "2026-12-20"
+date-released: "2026-12-23"
 license: "Apache-2.0"

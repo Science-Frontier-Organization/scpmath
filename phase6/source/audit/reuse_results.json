@@ -1,0 +1,20 @@
+{
+  "chain_flips": 2144,
+  "mass": {
+    "normalized_inputs": 2794,
+    "record_checks": 154
+  },
+  "parity": {
+    "accepted": 128,
+    "all_walks": 256,
+    "honest": 8,
+    "misaddressed": 120
+  },
+  "ruler": {
+    "dags": 683,
+    "intervals": 132629,
+    "max_boundary": 3,
+    "union_pairs": 881508
+  },
+  "seed": 202612221633
+}

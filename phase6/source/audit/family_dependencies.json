@@ -1,0 +1,6247 @@
+{
+  "axioms": {
+    "Binary.accepted_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Binary.cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Binary.exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Binary.lift_thrifty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Binary.paths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.bad_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.card_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.card_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.disperser": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.escape_factor": [
+      "propext"
+    ],
+    "Disperser.few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.filter_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.fits_upd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.restrict_vectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.select_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.uncovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Disperser.vlen": [
+      "propext"
+    ],
+    "Disperser.vmem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EndToEnd.one_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EndToEnd.separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.all_gates": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.ancestors": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.cap_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.collect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.dist": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.finite_binary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.fst": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.gate_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.high": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.low": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.node_count": [
+      "propext"
+    ],
+    "Family.node_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.not_root": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.ordered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.par_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.point_of": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Family.snd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.block_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.depends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.earlier": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.evaluates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.existing": [
+      "propext"
+    ],
+    "Guard.guard_true": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.in_block": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.indegree": [
+      "propext"
+    ],
+    "Guard.out": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.pattern_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.pattern_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Guard.step_take": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.all_honest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.correct_guess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.cube_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.preserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Honest.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.all_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_inj_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.assign_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.at_most_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.ban_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.ban_not_needed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.ban_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.block_len": [
+      "propext"
+    ],
+    "Semantic.block_nd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.choose_mul_fac": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.common_name": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.count_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.cover_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.cut_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.cut_high_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.distinct_mem": [
+      "propext"
+    ],
+    "Semantic.distinct_nd": [
+      "propext"
+    ],
+    "Semantic.enough_headroom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.factorial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.fall_add": [
+      "propext"
+    ],
+    "Semantic.fall_last": [
+      "propext"
+    ],
+    "Semantic.fall_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.fall_twice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.finite_occupancy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.gkm_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.image_closed": [],
+    "Semantic.list_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.need_nd": [
+      "propext"
+    ],
+    "Semantic.need_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.off_assign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.picks_find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.picks_good": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.picks_len": [
+      "propext"
+    ],
+    "Semantic.prefix_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.pull": [],
+    "Semantic.put_mem": [
+      "propext"
+    ],
+    "Semantic.put_nd": [
+      "propext"
+    ],
+    "Semantic.reach_next": [],
+    "Semantic.record": [],
+    "Semantic.replay": [],
+    "Semantic.rest_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.sel_cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.sel_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.sel_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.snoc": [],
+    "Semantic.some_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.split_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.state_arithmetic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.states_exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Semantic.strip_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.count_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.crossing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.dense_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.empty_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.increment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.long_word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.single_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.stack_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.subadd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Stack.thin_segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.bits_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.card_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.choose_small": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.choose_weight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.cube_nd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.cube_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.finite_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.follows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.glue": [],
+    "Thrifty.height_exp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.layer_len": [
+      "propext"
+    ],
+    "Thrifty.layer_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.layer_nd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.local_address": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.matchesCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.part": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.record_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.replay": [],
+    "Thrifty.shorten": [
+      "propext"
+    ],
+    "Thrifty.simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.splice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.touches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.trace": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Thrifty.twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "Disperser.disperser": 23,
+    "EndToEnd.separation": 118,
+    "Family.finite_binary": 102,
+    "Honest.nonempty": 14,
+    "Stack.stack_boundary": 12,
+    "Thrifty.exponential": 47
+  },
+  "files": {
+    "Binary.lean": {
+      "imports": [
+        "Guard",
+        "Thrifty"
+      ],
+      "lines": 109,
+      "named": 5,
+      "sha256": "16ce473811106673abb1faed827d3993a8b0e3c0ffc64bc943c831264f2043a0"
+    },
+    "Disperser.lean": {
+      "imports": [
+        "Semantic",
+        "Stack",
+        "Guard"
+      ],
+      "lines": 258,
+      "named": 15,
+      "sha256": "26492ffc494123cae094aa57b9d834fde3b80df2bbced72415c61b64ad86eca6"
+    },
+    "EndToEnd.lean": {
+      "imports": [
+        "Family",
+        "Honest"
+      ],
+      "lines": 45,
+      "named": 2,
+      "sha256": "c430a4dc897d834940d5c138c30c4c63b9c283e583118652c4d0ee04eca3e405"
+    },
+    "Family.lean": {
+      "imports": [
+        "Binary",
+        "Disperser"
+      ],
+      "lines": 251,
+      "named": 19,
+      "sha256": "d3fde4e55b5f22af5fab726ef9113a9f42fb6b9b25b581b701d5d288499845d5"
+    },
+    "Guard.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 294,
+      "named": 13,
+      "sha256": "b55a932ce7b1ceeb6153f222f3a06f2673d16ac280b30ce5238af825eca7d60c"
+    },
+    "Honest.lean": {
+      "imports": [
+        "Binary"
+      ],
+      "lines": 151,
+      "named": 11,
+      "sha256": "59d1edd3a2f29c0ca12018ce2c2a2124fa815708433ab8e60e9569363a71bf86"
+    },
+    "Semantic.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 994,
+      "named": 52,
+      "sha256": "0590355363222b1fe306f8c5a566cc8cd18245c5520937dea0753e25d921f483"
+    },
+    "Stack.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 246,
+      "named": 13,
+      "sha256": "bc7f9a20ea47d4ae28208ae36011c31d5b5e3cbc1685076ad41ec4f5f83e3192"
+    },
+    "Thrifty.lean": {
+      "imports": [
+        "Semantic",
+        "Stack"
+      ],
+      "lines": 534,
+      "named": 26,
+      "sha256": "a3d250f4ec0574ac696835cedf9a2f312985200271137c893852f90af45fea39"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "Binary.Machine": [],
+    "Binary.Machine._sizeOf_1": [
+      "Binary.Machine",
+      "Binary.Machine.rec",
+      "Guard.Gate"
+    ],
+    "Binary.Machine._sizeOf_inst": [
+      "Binary.Machine",
+      "Binary.Machine._sizeOf_1"
+    ],
+    "Binary.Machine.casesOn": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Binary.Machine.rec",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.edge": [
+      "Binary.Machine",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.goal": [
+      "Binary.Machine"
+    ],
+    "Binary.Machine.mk": [
+      "Binary.Machine",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.mk._flat_ctor": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.mk.inj": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Binary.Machine.noConfusion",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.mk.injEq": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Binary.Machine.noConfusion",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.mk.sizeOf_spec": [
+      "Binary.Machine",
+      "Binary.Machine._sizeOf_inst",
+      "Binary.Machine.mk",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.noConfusion": [
+      "Binary.Machine",
+      "Binary.Machine.casesOn",
+      "Binary.Machine.noConfusionType",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.noConfusionType": [
+      "Binary.Machine",
+      "Binary.Machine.casesOn",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.rec": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.recOn": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Binary.Machine.rec",
+      "Guard.Gate"
+    ],
+    "Binary.Machine.start": [
+      "Binary.Machine"
+    ],
+    "Binary.Path": [
+      "Binary.Machine"
+    ],
+    "Binary.Path.below": [
+      "Binary.Machine",
+      "Binary.Path"
+    ],
+    "Binary.Path.below.casesOn": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.below",
+      "Binary.Path.below.cons",
+      "Binary.Path.below.rec",
+      "Binary.Path.below.refl",
+      "Binary.Path.cons",
+      "Binary.Path.refl",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.below.cons": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.below",
+      "Binary.Path.cons",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.below.rec": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.below",
+      "Binary.Path.below.cons",
+      "Binary.Path.below.refl",
+      "Binary.Path.cons",
+      "Binary.Path.refl",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.below.refl": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.below",
+      "Binary.Path.refl"
+    ],
+    "Binary.Path.casesOn": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.Path.refl",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.cons": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.rec": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.refl",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.recOn": [
+      "Binary.Machine",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.Path.refl",
+      "Binary.physicalStep"
+    ],
+    "Binary.Path.refl": [
+      "Binary.Machine",
+      "Binary.Path"
+    ],
+    "Binary.accepted": [
+      "Binary.Machine",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path"
+    ],
+    "Binary.accepted_iff": [
+      "Binary.Machine",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.accepted",
+      "Binary.logical",
+      "Binary.paths",
+      "Thrifty.Accepts",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Walks"
+    ],
+    "Binary.cells": [
+      "Guard.Gate",
+      "Guard.cell",
+      "Guard.cell.match_1",
+      "Guard.read",
+      "Guard.slot",
+      "Guard.table",
+      "Thrifty.ans"
+    ],
+    "Binary.exponential": [
+      "Binary.Machine",
+      "Binary.accepted",
+      "Binary.accepted_iff",
+      "Binary.honest",
+      "Binary.lift_thrifty",
+      "Binary.logical",
+      "Binary.predecessors",
+      "Binary.solves",
+      "Guard.out",
+      "Guard.output",
+      "Guard.val",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.arcs",
+      "Thrifty.exponential",
+      "Thrifty.tag"
+    ],
+    "Binary.honest": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.kids",
+      "Guard.output",
+      "Guard.read",
+      "Guard.val"
+    ],
+    "Binary.lift_thrifty": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Path",
+      "Binary.cells",
+      "Binary.honest",
+      "Binary.logical",
+      "Binary.paths",
+      "Binary.predecessors",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.guard_true",
+      "Guard.guesses",
+      "Guard.kids",
+      "Guard.out",
+      "Guard.output",
+      "Guard.read",
+      "Guard.slot",
+      "Guard.table",
+      "Guard.val",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Thrifty",
+      "Thrifty.Walks",
+      "Thrifty.ans"
+    ],
+    "Binary.logical": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.guesses",
+      "Guard.slot",
+      "Guard.table",
+      "Thrifty.BP",
+      "Thrifty.BP.mk"
+    ],
+    "Binary.logical._cstage1": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.guesses",
+      "Guard.slot",
+      "Guard.table",
+      "Thrifty.BP",
+      "Thrifty.BP.mk"
+    ],
+    "Binary.logical._cstage2": [
+      "Thrifty.BP.mk"
+    ],
+    "Binary.paths": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.Path.refl",
+      "Binary.cells",
+      "Binary.logical",
+      "Binary.physicalStep",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.guesses",
+      "Guard.read",
+      "Guard.slot",
+      "Guard.table",
+      "Thrifty.BP.edge",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec",
+      "Thrifty.Walks.refl",
+      "Thrifty.ans"
+    ],
+    "Binary.physicalStep": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.read"
+    ],
+    "Binary.predecessors": [],
+    "Binary.predecessors.eq_1": [
+      "Binary.predecessors"
+    ],
+    "Binary.solves": [
+      "Binary.Machine",
+      "Binary.accepted",
+      "Guard.output",
+      "Guard.val"
+    ],
+    "Disperser.Bad": [
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Stack.card"
+    ],
+    "Disperser.Bad.eq_1": [
+      "Disperser.Bad",
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Stack.card"
+    ],
+    "Disperser.Connect": [
+      "Stack.card"
+    ],
+    "Disperser.Fits": [],
+    "Disperser.Fits.eq_1": [
+      "Disperser.Fits"
+    ],
+    "Disperser.avoids": [
+      "Disperser.Fits"
+    ],
+    "Disperser.avoids.eq_1": [
+      "Disperser.Fits",
+      "Disperser.avoids"
+    ],
+    "Disperser.bad_bound": [
+      "Disperser.Bad",
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Disperser.cols",
+      "Disperser.few",
+      "Disperser.samples",
+      "Disperser.samples.eq_1",
+      "Disperser.shrink",
+      "Disperser.vectors",
+      "Disperser.vlen",
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Stack.card"
+    ],
+    "Disperser.card_eq": [
+      "Disperser.card_eq._proof_1",
+      "Disperser.card_eq._proof_2",
+      "Stack.card"
+    ],
+    "Disperser.card_eq._proof_1": [],
+    "Disperser.card_eq._proof_2": [],
+    "Disperser.card_len": [
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Stack.card",
+      "Stack.card.eq_2"
+    ],
+    "Disperser.cols": [
+      "Disperser.vectors"
+    ],
+    "Disperser.cols._cstage1": [
+      "Disperser.vectors"
+    ],
+    "Disperser.cols._cstage2": [
+      "Disperser.vectors._rarg"
+    ],
+    "Disperser.cols.eq_1": [
+      "Disperser.cols",
+      "Disperser.vectors"
+    ],
+    "Disperser.disperser": [
+      "Disperser.Bad",
+      "Disperser.Connect",
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.cols",
+      "Disperser.cols.eq_1",
+      "Disperser.disperser._proof_1",
+      "Disperser.disperser._proof_2",
+      "Disperser.disperser._proof_3",
+      "Disperser.mask",
+      "Disperser.samples",
+      "Disperser.samples.eq_1",
+      "Disperser.uncovered",
+      "Disperser.vectors",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "Guard.pattern_count",
+      "Guard.patterns",
+      "Semantic.block_len",
+      "Stack.card"
+    ],
+    "Disperser.disperser._proof_1": [
+      "Guard.patterns"
+    ],
+    "Disperser.disperser._proof_2": [
+      "Guard.patterns"
+    ],
+    "Disperser.disperser._proof_3": [
+      "Guard.patterns"
+    ],
+    "Disperser.escape_factor": [],
+    "Disperser.few": [
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Disperser.avoids.eq_1",
+      "Disperser.card_len",
+      "Disperser.escape_factor",
+      "Disperser.few._proof_1",
+      "Disperser.filter_power",
+      "Disperser.vectors",
+      "Disperser.vlen",
+      "Semantic.select",
+      "Stack.card",
+      "Stack.complement"
+    ],
+    "Disperser.few._proof_1": [
+      "Stack.card"
+    ],
+    "Disperser.filter_power": [
+      "Disperser.Fits",
+      "Disperser.restrict_vectors",
+      "Disperser.vectors",
+      "Semantic.select"
+    ],
+    "Disperser.fits_upd": [
+      "Disperser.Fits",
+      "Disperser.fits_upd._proof_1",
+      "Disperser.fits_upd._proof_2",
+      "Disperser.fits_upd._proof_3",
+      "Disperser.fits_upd._proof_4",
+      "Disperser.upd"
+    ],
+    "Disperser.fits_upd._proof_1": [],
+    "Disperser.fits_upd._proof_2": [],
+    "Disperser.fits_upd._proof_3": [],
+    "Disperser.fits_upd._proof_4": [],
+    "Disperser.mask": [
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.pattern_exists",
+      "Guard.patterns"
+    ],
+    "Disperser.restrict_vectors": [
+      "Disperser.Fits",
+      "Disperser.fits_upd",
+      "Disperser.restrict_vectors._proof_1",
+      "Disperser.select_map",
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors.eq_2",
+      "Semantic.sel_cons",
+      "Semantic.select"
+    ],
+    "Disperser.restrict_vectors._proof_1": [
+      "Disperser.Fits",
+      "Disperser.fits_upd",
+      "Disperser.upd"
+    ],
+    "Disperser.samples": [
+      "Disperser.cols",
+      "Disperser.vectors"
+    ],
+    "Disperser.samples._closed_1._cstage2": [
+      "Disperser.samples._lambda_1"
+    ],
+    "Disperser.samples._cstage1": [
+      "Disperser.cols",
+      "Disperser.vectors"
+    ],
+    "Disperser.samples._cstage2": [
+      "Disperser.cols",
+      "Disperser.samples._lambda_1",
+      "Disperser.vectors._rarg"
+    ],
+    "Disperser.samples._lambda_1._cstage2": [],
+    "Disperser.samples.eq_1": [
+      "Disperser.cols",
+      "Disperser.samples",
+      "Disperser.vectors"
+    ],
+    "Disperser.select_map": [
+      "Semantic.sel_cons",
+      "Semantic.select"
+    ],
+    "Disperser.shrink": [
+      "Disperser.Fits",
+      "Disperser.restrict_vectors",
+      "Disperser.vectors",
+      "Semantic.select",
+      "Stack.card",
+      "Stack.card.eq_2"
+    ],
+    "Disperser.uncovered": [
+      "Disperser.uncovered._proof_1",
+      "Semantic.cover_len",
+      "Semantic.select"
+    ],
+    "Disperser.uncovered._proof_1": [],
+    "Disperser.upd": [],
+    "Disperser.upd._cstage1": [],
+    "Disperser.upd._cstage2": [
+      "Disperser.upd._rarg"
+    ],
+    "Disperser.upd._rarg._cstage2": [],
+    "Disperser.upd.eq_1": [
+      "Disperser.upd"
+    ],
+    "Disperser.vectors": [
+      "Disperser.upd",
+      "Disperser.vectors.match_1"
+    ],
+    "Disperser.vectors._cstage1": [
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors._elambda_1"
+    ],
+    "Disperser.vectors._cstage2": [
+      "Disperser.vectors._rarg"
+    ],
+    "Disperser.vectors._elambda_1": [],
+    "Disperser.vectors._elambda_1._cstage1": [],
+    "Disperser.vectors._elambda_1._cstage2": [
+      "Disperser.vectors._elambda_1._rarg"
+    ],
+    "Disperser.vectors._elambda_1._rarg._cstage2": [],
+    "Disperser.vectors._rarg._closed_1._cstage2": [],
+    "Disperser.vectors._rarg._cstage2": [
+      "Disperser.vectors._elambda_1"
+    ],
+    "Disperser.vectors._sunfold": [
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors.match_1"
+    ],
+    "Disperser.vectors._unsafe_rec": [
+      "Disperser.upd",
+      "Disperser.vectors._unsafe_rec",
+      "Disperser.vectors.match_1"
+    ],
+    "Disperser.vectors.eq_1": [
+      "Disperser.vectors"
+    ],
+    "Disperser.vectors.eq_2": [
+      "Disperser.upd",
+      "Disperser.vectors"
+    ],
+    "Disperser.vectors.match_1": [],
+    "Disperser.vectors.match_1._cstage1": [],
+    "Disperser.vlen": [
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors.eq_2",
+      "Semantic.block_len"
+    ],
+    "Disperser.vmem": [
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vmem._proof_1",
+      "Disperser.vmem._proof_2"
+    ],
+    "Disperser.vmem._proof_1": [],
+    "Disperser.vmem._proof_2": [],
+    "EndToEnd.one_bit": [
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Valid",
+      "Guard.out",
+      "Guard.output",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.read",
+      "Guard.val"
+    ],
+    "EndToEnd.separation": [
+      "Binary.Machine",
+      "Binary.honest",
+      "Binary.predecessors",
+      "Binary.solves",
+      "EndToEnd.one_bit",
+      "Family.Node",
+      "Family.cap",
+      "Family.finite_binary",
+      "Family.node_mem",
+      "Family.nodes",
+      "Family.rank",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.depends",
+      "Guard.earlier",
+      "Guard.kids",
+      "Guard.output",
+      "Guard.owner",
+      "Guard.patterns",
+      "Guard.read",
+      "Guard.stage",
+      "Guard.val",
+      "Honest.State",
+      "Honest.nonempty",
+      "Thrifty.Ancestors"
+    ],
+    "Family.Matrix": [],
+    "Family.Node": [],
+    "Family.all_gates": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.gates",
+      "Family.node_mem",
+      "Family.nodes",
+      "Family.parents",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.block",
+      "Guard.in_block",
+      "Guard.owner"
+    ],
+    "Family.ancestors": [
+      "Binary.predecessors",
+      "Binary.predecessors.eq_1",
+      "Family.Matrix",
+      "Family.Node",
+      "Family.ancestors._proof_10",
+      "Family.ancestors._proof_11",
+      "Family.ancestors._proof_12",
+      "Family.ancestors._proof_13",
+      "Family.ancestors._proof_14",
+      "Family.ancestors._proof_15",
+      "Family.ancestors._proof_16",
+      "Family.ancestors._proof_5",
+      "Family.ancestors._proof_6",
+      "Family.ancestors._proof_7",
+      "Family.ancestors._proof_8",
+      "Family.ancestors._proof_9",
+      "Family.collect",
+      "Family.par_step",
+      "Family.parents",
+      "Family.point",
+      "Family.point_of",
+      "Family.root",
+      "Thrifty.Ancestors"
+    ],
+    "Family.ancestors._proof_10": [],
+    "Family.ancestors._proof_11": [],
+    "Family.ancestors._proof_12": [],
+    "Family.ancestors._proof_13": [],
+    "Family.ancestors._proof_14": [
+      "Family.Node"
+    ],
+    "Family.ancestors._proof_15": [
+      "Family.Node"
+    ],
+    "Family.ancestors._proof_16": [
+      "Family.Node"
+    ],
+    "Family.ancestors._proof_5": [],
+    "Family.ancestors._proof_6": [],
+    "Family.ancestors._proof_7": [],
+    "Family.ancestors._proof_8": [],
+    "Family.ancestors._proof_9": [],
+    "Family.bound": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.parents",
+      "Family.point"
+    ],
+    "Family.cap": [],
+    "Family.cap._cstage1": [],
+    "Family.cap._cstage2": [],
+    "Family.cap_mono": [
+      "Family.cap",
+      "Family.cap_mono._proof_5"
+    ],
+    "Family.cap_mono._proof_5": [],
+    "Family.collect": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.collect._proof_5",
+      "Family.collect._proof_6",
+      "Family.fst",
+      "Family.parents",
+      "Family.point",
+      "Family.snd"
+    ],
+    "Family.collect._proof_5": [],
+    "Family.collect._proof_6": [],
+    "Family.dist": [
+      "Family.Node",
+      "Family.point",
+      "Family.snd",
+      "Stack.Distinct"
+    ],
+    "Family.expansion": [
+      "Binary.predecessors",
+      "Disperser.Connect",
+      "Family.Matrix",
+      "Family.Node",
+      "Family.expansion._proof_5",
+      "Family.expansion._proof_6",
+      "Family.par_step",
+      "Family.parents",
+      "Family.point",
+      "Stack.Expands",
+      "Stack.ParentOf",
+      "Stack.card",
+      "Stack.complement",
+      "Thrifty.arcs",
+      "Thrifty.tag"
+    ],
+    "Family.expansion._proof_5": [
+      "Binary.predecessors",
+      "Family.Matrix",
+      "Family.Node",
+      "Family.parents",
+      "Family.point",
+      "Stack.ParentOf",
+      "Stack.card",
+      "Thrifty.arcs",
+      "Thrifty.tag"
+    ],
+    "Family.expansion._proof_6": [
+      "Binary.predecessors",
+      "Family.Matrix",
+      "Family.Node",
+      "Family.parents",
+      "Family.point",
+      "Stack.ParentOf",
+      "Stack.card",
+      "Thrifty.arcs",
+      "Thrifty.tag"
+    ],
+    "Family.finite_binary": [
+      "Binary.Machine",
+      "Binary.exponential",
+      "Binary.honest",
+      "Binary.predecessors",
+      "Binary.solves",
+      "Disperser.Connect",
+      "Disperser.disperser",
+      "Family.Node",
+      "Family.all_gates",
+      "Family.ancestors",
+      "Family.bound",
+      "Family.cap",
+      "Family.dist",
+      "Family.expansion",
+      "Family.gate_count",
+      "Family.gates",
+      "Family.node_mem",
+      "Family.nodes",
+      "Family.not_root",
+      "Family.ordered",
+      "Family.parents",
+      "Family.point",
+      "Family.rank",
+      "Family.root",
+      "Guard.Gate",
+      "Guard.Valid",
+      "Guard.evaluates",
+      "Guard.indegree",
+      "Guard.kids",
+      "Guard.out",
+      "Guard.output",
+      "Guard.read",
+      "Guard.val",
+      "Semantic.distinct",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Thrifty.Ancestors"
+    ],
+    "Family.fst": [
+      "Family.point"
+    ],
+    "Family.gate_count": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.bound",
+      "Family.cap",
+      "Family.cap_mono",
+      "Family.gates",
+      "Family.gates.eq_1",
+      "Family.node_count",
+      "Family.nodes",
+      "Family.parents",
+      "Guard.Gate",
+      "Guard.block",
+      "Guard.block_size"
+    ],
+    "Family.gates": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.nodes",
+      "Family.parents",
+      "Guard.Gate",
+      "Guard.block"
+    ],
+    "Family.gates._cstage1": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.nodes",
+      "Family.parents",
+      "Guard.Gate",
+      "Guard.block"
+    ],
+    "Family.gates._cstage2": [
+      "Family.nodes"
+    ],
+    "Family.gates.eq_1": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.gates",
+      "Family.nodes",
+      "Family.parents",
+      "Guard.Gate",
+      "Guard.block"
+    ],
+    "Family.high": [
+      "Family.fst",
+      "Family.high._proof_5",
+      "Family.high._proof_6",
+      "Family.point",
+      "Family.rank",
+      "Family.rank.eq_1",
+      "Family.snd"
+    ],
+    "Family.high._proof_5": [],
+    "Family.high._proof_6": [],
+    "Family.low": [
+      "Family.fst",
+      "Family.low._proof_5",
+      "Family.point",
+      "Family.rank",
+      "Family.rank.eq_1"
+    ],
+    "Family.low._proof_5": [],
+    "Family.node_count": [
+      "Family.Node",
+      "Family.nodes",
+      "Semantic.block_len"
+    ],
+    "Family.node_mem": [
+      "Family.Node",
+      "Family.nodes"
+    ],
+    "Family.nodes": [
+      "Family.Node"
+    ],
+    "Family.nodes._closed_1._cstage2": [
+      "Family.nodes._lambda_1"
+    ],
+    "Family.nodes._closed_2._cstage2": [],
+    "Family.nodes._cstage1": [
+      "Family.Node"
+    ],
+    "Family.nodes._cstage2": [
+      "Family.nodes._lambda_1"
+    ],
+    "Family.nodes._lambda_1._cstage2": [],
+    "Family.not_root": [
+      "Family.Node",
+      "Family.fst",
+      "Family.not_root._proof_5",
+      "Family.not_root._proof_6",
+      "Family.not_root._proof_7",
+      "Family.point",
+      "Family.root",
+      "Family.root.eq_1"
+    ],
+    "Family.not_root._proof_5": [
+      "Family.point"
+    ],
+    "Family.not_root._proof_6": [
+      "Family.point"
+    ],
+    "Family.not_root._proof_7": [],
+    "Family.ordered": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.collect",
+      "Family.fst",
+      "Family.high",
+      "Family.low",
+      "Family.ordered._proof_10",
+      "Family.ordered._proof_11",
+      "Family.ordered._proof_12",
+      "Family.ordered._proof_13",
+      "Family.ordered._proof_14",
+      "Family.ordered._proof_15",
+      "Family.ordered._proof_16",
+      "Family.ordered._proof_5",
+      "Family.ordered._proof_6",
+      "Family.ordered._proof_7",
+      "Family.ordered._proof_8",
+      "Family.ordered._proof_9",
+      "Family.par_step",
+      "Family.parents",
+      "Family.point",
+      "Family.point_of",
+      "Family.rank"
+    ],
+    "Family.ordered._proof_10": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_11": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_12": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_13": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_14": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_15": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_16": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_5": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_6": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_7": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_8": [
+      "Family.Node"
+    ],
+    "Family.ordered._proof_9": [
+      "Family.Node"
+    ],
+    "Family.par_step": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.fst",
+      "Family.par_step._proof_5",
+      "Family.par_step._proof_6",
+      "Family.par_step._proof_7",
+      "Family.parents",
+      "Family.point",
+      "Family.snd"
+    ],
+    "Family.par_step._proof_5": [],
+    "Family.par_step._proof_6": [],
+    "Family.par_step._proof_7": [],
+    "Family.parents": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.point"
+    ],
+    "Family.parents._closed_1._cstage2": [],
+    "Family.parents._cstage1": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.point"
+    ],
+    "Family.parents._cstage2": [
+      "Family.point"
+    ],
+    "Family.parents.eq_1": [
+      "Family.Matrix",
+      "Family.Node",
+      "Family.parents",
+      "Family.point"
+    ],
+    "Family.point": [
+      "Family.Node",
+      "Family.point._proof_3",
+      "Family.point._proof_4"
+    ],
+    "Family.point._cstage1": [
+      "Family.Node"
+    ],
+    "Family.point._cstage2": [],
+    "Family.point._proof_1": [],
+    "Family.point._proof_2": [],
+    "Family.point._proof_3": [
+      "Family.point._proof_1"
+    ],
+    "Family.point._proof_4": [
+      "Family.point._proof_2"
+    ],
+    "Family.point_of": [
+      "Family.Node",
+      "Family.point",
+      "Family.point_of._proof_5",
+      "Family.point_of._proof_6"
+    ],
+    "Family.point_of._proof_5": [
+      "Family.Node"
+    ],
+    "Family.point_of._proof_6": [
+      "Family.Node"
+    ],
+    "Family.rank": [
+      "Family.Node"
+    ],
+    "Family.rank._cstage1": [
+      "Family.Node"
+    ],
+    "Family.rank._cstage2": [],
+    "Family.rank.eq_1": [
+      "Family.Node",
+      "Family.rank"
+    ],
+    "Family.root": [
+      "Family.Node",
+      "Family.point"
+    ],
+    "Family.root._cstage1": [
+      "Family.Node",
+      "Family.point"
+    ],
+    "Family.root._cstage2": [
+      "Family.point"
+    ],
+    "Family.root.eq_1": [
+      "Family.Node",
+      "Family.point",
+      "Family.root"
+    ],
+    "Family.snd": [
+      "Family.point"
+    ],
+    "Guard.Agrees": [
+      "Guard.Agrees._proof_1"
+    ],
+    "Guard.Agrees._proof_1": [],
+    "Guard.Agrees.eq_1": [
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1"
+    ],
+    "Guard.Gate": [],
+    "Guard.Gate._sizeOf_1": [
+      "Guard.Gate",
+      "Guard.Gate.rec"
+    ],
+    "Guard.Gate._sizeOf_inst": [
+      "Guard.Gate",
+      "Guard.Gate._sizeOf_1"
+    ],
+    "Guard.Gate.casesOn": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.rec",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.Gate.data": [
+      "Guard.Gate"
+    ],
+    "Guard.Gate.data.inj": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.noConfusion"
+    ],
+    "Guard.Gate.data.injEq": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.noConfusion"
+    ],
+    "Guard.Gate.data.sizeOf_spec": [
+      "Guard.Gate",
+      "Guard.Gate._sizeOf_inst",
+      "Guard.Gate.data"
+    ],
+    "Guard.Gate.noConfusion": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.noConfusionType"
+    ],
+    "Guard.Gate.noConfusionType": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn"
+    ],
+    "Guard.Gate.rec": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.Gate.recOn": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.rec",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.Gate.test": [
+      "Guard.Gate"
+    ],
+    "Guard.Gate.test.inj": [
+      "Guard.Gate",
+      "Guard.Gate.noConfusion",
+      "Guard.Gate.test"
+    ],
+    "Guard.Gate.test.injEq": [
+      "Guard.Gate",
+      "Guard.Gate.noConfusion",
+      "Guard.Gate.test"
+    ],
+    "Guard.Gate.test.sizeOf_spec": [
+      "Guard.Gate",
+      "Guard.Gate._sizeOf_inst",
+      "Guard.Gate.test"
+    ],
+    "Guard.Gate.total": [
+      "Guard.Gate"
+    ],
+    "Guard.Gate.total.inj": [
+      "Guard.Gate",
+      "Guard.Gate.noConfusion",
+      "Guard.Gate.total"
+    ],
+    "Guard.Gate.total.injEq": [
+      "Guard.Gate",
+      "Guard.Gate.noConfusion",
+      "Guard.Gate.total"
+    ],
+    "Guard.Gate.total.sizeOf_spec": [
+      "Guard.Gate",
+      "Guard.Gate._sizeOf_inst",
+      "Guard.Gate.total"
+    ],
+    "Guard.Valid": [
+      "Guard.Gate",
+      "Guard.Valid.match_1",
+      "Guard.patterns"
+    ],
+    "Guard.Valid.match_1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.Valid.match_1._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.block": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.patterns"
+    ],
+    "Guard.block._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.patterns"
+    ],
+    "Guard.block._cstage2": [
+      "Guard.block._rarg"
+    ],
+    "Guard.block._rarg._closed_1._cstage2": [],
+    "Guard.block._rarg._cstage2": [
+      "Guard.patterns._rarg"
+    ],
+    "Guard.block.eq_1": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.block",
+      "Guard.patterns"
+    ],
+    "Guard.block_size": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.block",
+      "Guard.block.eq_1",
+      "Guard.block_size._proof_2",
+      "Guard.block_size._proof_3",
+      "Guard.pattern_count",
+      "Guard.patterns"
+    ],
+    "Guard.block_size._proof_2": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test"
+    ],
+    "Guard.block_size._proof_3": [],
+    "Guard.cell": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.cell.match_1",
+      "Guard.read",
+      "Guard.slot",
+      "Guard.table"
+    ],
+    "Guard.cell.match_1": [],
+    "Guard.cell.match_1._cstage1": [],
+    "Guard.depends": [
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.kids",
+      "Guard.output",
+      "Guard.patterns",
+      "Guard.read"
+    ],
+    "Guard.earlier": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.Valid",
+      "Guard.earlier._proof_2",
+      "Guard.earlier._proof_3",
+      "Guard.existing",
+      "Guard.kids",
+      "Guard.output",
+      "Guard.owner",
+      "Guard.patterns",
+      "Guard.stage"
+    ],
+    "Guard.earlier._proof_2": [],
+    "Guard.earlier._proof_3": [
+      "Guard.patterns"
+    ],
+    "Guard.evaluates": [
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.Valid",
+      "Guard.out",
+      "Guard.output",
+      "Guard.patterns",
+      "Guard.read",
+      "Guard.step_take",
+      "Guard.val"
+    ],
+    "Guard.existing": [],
+    "Guard.guard_true": [
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.guesses",
+      "Guard.kids",
+      "Guard.slot",
+      "Guard.val"
+    ],
+    "Guard.guesses": [
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.read.match_1"
+    ],
+    "Guard.in_block": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.Valid",
+      "Guard.block",
+      "Guard.owner",
+      "Guard.patterns"
+    ],
+    "Guard.indegree": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.kids",
+      "Guard.output",
+      "Guard.patterns"
+    ],
+    "Guard.kids": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.kids.match_1",
+      "Guard.output",
+      "Guard.patterns"
+    ],
+    "Guard.kids._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.output",
+      "Guard.patterns"
+    ],
+    "Guard.kids._cstage2": [
+      "Guard.kids._rarg"
+    ],
+    "Guard.kids._rarg._cstage2": [
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.output._rarg",
+      "Guard.patterns._rarg"
+    ],
+    "Guard.kids.eq_1": [
+      "Guard.Gate",
+      "Guard.Gate.test",
+      "Guard.kids"
+    ],
+    "Guard.kids.eq_2": [
+      "Guard.Gate",
+      "Guard.Gate.test",
+      "Guard.kids",
+      "Guard.output"
+    ],
+    "Guard.kids.eq_3": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.kids"
+    ],
+    "Guard.kids.eq_4": [
+      "Guard.Gate",
+      "Guard.Gate.total",
+      "Guard.kids"
+    ],
+    "Guard.kids.eq_5": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.total",
+      "Guard.kids",
+      "Guard.patterns"
+    ],
+    "Guard.kids.match_1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.kids.match_1._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.out": [
+      "Guard.Agrees",
+      "Guard.output",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.val"
+    ],
+    "Guard.output": [
+      "Guard.Gate",
+      "Guard.Gate.total",
+      "Guard.patterns"
+    ],
+    "Guard.output._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.total",
+      "Guard.patterns"
+    ],
+    "Guard.output._cstage2": [
+      "Guard.output._rarg"
+    ],
+    "Guard.output._rarg._cstage2": [
+      "Guard.Gate.total",
+      "Guard.patterns._rarg"
+    ],
+    "Guard.output.eq_1": [
+      "Guard.Gate",
+      "Guard.Gate.total",
+      "Guard.output",
+      "Guard.patterns"
+    ],
+    "Guard.owner": [
+      "Guard.Gate",
+      "Guard.Valid.match_1"
+    ],
+    "Guard.owner._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn"
+    ],
+    "Guard.owner._cstage2": [
+      "Guard.owner._rarg"
+    ],
+    "Guard.owner._rarg._cstage2": [
+      "Guard.Gate.casesOn"
+    ],
+    "Guard.pattern_count": [
+      "Guard.pattern_count._proof_1",
+      "Guard.patterns",
+      "Guard.patterns.eq_2"
+    ],
+    "Guard.pattern_count._proof_1": [
+      "Guard.patterns"
+    ],
+    "Guard.pattern_exists": [
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.patterns",
+      "Guard.patterns.eq_2"
+    ],
+    "Guard.patterns": [
+      "Guard.patterns.match_1"
+    ],
+    "Guard.patterns._cstage1": [
+      "Guard.patterns"
+    ],
+    "Guard.patterns._cstage2": [
+      "Guard.patterns._rarg"
+    ],
+    "Guard.patterns._rarg._closed_1._cstage2": [],
+    "Guard.patterns._rarg._cstage2": [
+      "Guard.patterns"
+    ],
+    "Guard.patterns._sunfold": [
+      "Guard.patterns",
+      "Guard.patterns.match_1"
+    ],
+    "Guard.patterns._unsafe_rec": [
+      "Guard.patterns._unsafe_rec",
+      "Guard.patterns.match_1"
+    ],
+    "Guard.patterns.eq_1": [
+      "Guard.patterns"
+    ],
+    "Guard.patterns.eq_2": [
+      "Guard.patterns"
+    ],
+    "Guard.patterns.match_1": [],
+    "Guard.patterns.match_1._cstage1": [],
+    "Guard.read": [
+      "Guard.Gate",
+      "Guard.read.match_1",
+      "Guard.table"
+    ],
+    "Guard.read.eq_1": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.read",
+      "Guard.table"
+    ],
+    "Guard.read.eq_2": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.read",
+      "Guard.read.match_1",
+      "Guard.table"
+    ],
+    "Guard.read.match_1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total"
+    ],
+    "Guard.read.match_1._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data"
+    ],
+    "Guard.slot": [
+      "Guard.Gate",
+      "Guard.Gate.test",
+      "Guard.read.match_1"
+    ],
+    "Guard.slot._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.test"
+    ],
+    "Guard.slot._cstage2": [
+      "Guard.slot._rarg"
+    ],
+    "Guard.slot._rarg._cstage2": [
+      "Guard.Gate.casesOn",
+      "Guard.Gate.test"
+    ],
+    "Guard.slot.eq_1": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.slot"
+    ],
+    "Guard.slot.eq_2": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.read.match_1",
+      "Guard.slot"
+    ],
+    "Guard.stage": [
+      "Guard.Gate",
+      "Guard.Valid.match_1"
+    ],
+    "Guard.stage._cstage1": [
+      "Guard.Gate",
+      "Guard.Gate.casesOn"
+    ],
+    "Guard.stage._cstage2": [
+      "Guard.stage._rarg"
+    ],
+    "Guard.stage._rarg._cstage2": [
+      "Guard.Gate.casesOn"
+    ],
+    "Guard.stage.eq_1": [
+      "Guard.Gate.test",
+      "Guard.stage"
+    ],
+    "Guard.stage.eq_2": [
+      "Guard.Gate.data",
+      "Guard.stage"
+    ],
+    "Guard.stage.eq_3": [
+      "Guard.Gate.total",
+      "Guard.stage"
+    ],
+    "Guard.step_take": [],
+    "Guard.table": [
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.kids.match_1",
+      "Guard.output",
+      "Guard.patterns"
+    ],
+    "Guard.table.eq_1": [
+      "Guard.Gate",
+      "Guard.Gate.test",
+      "Guard.table"
+    ],
+    "Guard.table.eq_2": [
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.test",
+      "Guard.output",
+      "Guard.table"
+    ],
+    "Guard.table.eq_3": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.table"
+    ],
+    "Guard.table.eq_4": [
+      "Guard.Gate",
+      "Guard.Gate.total",
+      "Guard.table"
+    ],
+    "Guard.table.eq_5": [
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.total",
+      "Guard.patterns",
+      "Guard.table"
+    ],
+    "Guard.val": [
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Valid.match_1",
+      "Guard.patterns"
+    ],
+    "Guard.val.eq_1": [
+      "Guard.Agrees",
+      "Guard.Gate.test",
+      "Guard.val"
+    ],
+    "Guard.val.eq_2": [
+      "Guard.Agrees",
+      "Guard.Gate.data",
+      "Guard.val"
+    ],
+    "Guard.val.eq_3": [
+      "Guard.Agrees",
+      "Guard.Gate.total",
+      "Guard.patterns",
+      "Guard.val"
+    ],
+    "Honest.State": [],
+    "Honest.all_honest": [
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.honest",
+      "Binary.physicalStep",
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Gate.test",
+      "Guard.Valid",
+      "Guard.kids",
+      "Guard.output",
+      "Guard.read",
+      "Guard.val",
+      "Honest.State",
+      "Honest.append",
+      "Honest.correct_guess",
+      "Honest.fixed",
+      "Honest.solver",
+      "Honest.tick"
+    ],
+    "Honest.append": [
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.physicalStep",
+      "Honest.State",
+      "Honest.solver"
+    ],
+    "Honest.complete": [
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.accepted",
+      "Binary.solves",
+      "Guard.out",
+      "Guard.output",
+      "Guard.val",
+      "Honest.State",
+      "Honest.finish",
+      "Honest.solver",
+      "Honest.sound"
+    ],
+    "Honest.correct_guess": [
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Honest.State",
+      "Honest.preserve",
+      "Honest.solver"
+    ],
+    "Honest.cube_all": [
+      "Thrifty.cube",
+      "Thrifty.cube.eq_1",
+      "Thrifty.cube.eq_2",
+      "Thrifty.flipAt",
+      "Thrifty.twice"
+    ],
+    "Honest.finish": [
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.refl",
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Valid",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.read",
+      "Honest.State",
+      "Honest.solver",
+      "Honest.tick"
+    ],
+    "Honest.fixed": [
+      "Binary.Path",
+      "Binary.Path.rec",
+      "Binary.physicalStep",
+      "Honest.State",
+      "Honest.solver",
+      "Honest.step",
+      "Honest.tick"
+    ],
+    "Honest.nonempty": [
+      "Binary.Machine",
+      "Binary.honest",
+      "Binary.solves",
+      "Honest.State",
+      "Honest.all_honest",
+      "Honest.complete",
+      "Honest.cube_all",
+      "Honest.solver",
+      "Thrifty.cube"
+    ],
+    "Honest.preserve": [
+      "Binary.Path",
+      "Binary.Path.rec",
+      "Binary.physicalStep",
+      "Honest.State",
+      "Honest.solver",
+      "Honest.step",
+      "Honest.tick"
+    ],
+    "Honest.solver": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Honest.State",
+      "Honest.tick"
+    ],
+    "Honest.solver._cstage1": [
+      "Binary.Machine",
+      "Binary.Machine.mk",
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Honest.State",
+      "Honest.tick"
+    ],
+    "Honest.solver._cstage2": [
+      "Binary.Machine.mk"
+    ],
+    "Honest.sound": [
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.accepted",
+      "Honest.State",
+      "Honest.correct_guess",
+      "Honest.fixed",
+      "Honest.solver"
+    ],
+    "Honest.step": [
+      "Binary.Machine.edge",
+      "Binary.physicalStep",
+      "Guard.Agrees",
+      "Guard.Gate",
+      "Guard.Gate.data",
+      "Guard.Valid",
+      "Guard.read",
+      "Honest.State",
+      "Honest.solver",
+      "Honest.tick"
+    ],
+    "Honest.tick": [],
+    "Honest.tick.eq_1": [
+      "Honest.tick"
+    ],
+    "Semantic.Arrive": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Reach"
+    ],
+    "Semantic.AtCut": [
+      "Semantic.Cut",
+      "Semantic.Program",
+      "Semantic.inj"
+    ],
+    "Semantic.Closed": [],
+    "Semantic.Complete": [
+      "Semantic.Generates",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach"
+    ],
+    "Semantic.Cut": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.Trace",
+      "Semantic.need"
+    ],
+    "Semantic.Expensive": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Fixed": [],
+    "Semantic.Generates": [
+      "Semantic.Closed"
+    ],
+    "Semantic.Large": [
+      "Semantic.Cut",
+      "Semantic.Program"
+    ],
+    "Semantic.Lift": [],
+    "Semantic.Mark": [],
+    "Semantic.Mark.below": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.below.casesOn": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.below.empty",
+      "Semantic.Mark.below.fire",
+      "Semantic.Mark.below.rec",
+      "Semantic.Mark.below.root",
+      "Semantic.Mark.below.trim",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.below.empty": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.empty"
+    ],
+    "Semantic.Mark.below.fire": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.fire"
+    ],
+    "Semantic.Mark.below.rec": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.below.empty",
+      "Semantic.Mark.below.fire",
+      "Semantic.Mark.below.root",
+      "Semantic.Mark.below.trim",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.below.root": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.root"
+    ],
+    "Semantic.Mark.below.trim": [
+      "Semantic.Mark",
+      "Semantic.Mark.below",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.casesOn": [
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.rec",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.empty": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.fire": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.rec": [
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.recOn": [
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.rec",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim"
+    ],
+    "Semantic.Mark.root": [
+      "Semantic.Mark"
+    ],
+    "Semantic.Mark.trim": [
+      "Semantic.Mark"
+    ],
+    "Semantic.PrefixSI": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Trace"
+    ],
+    "Semantic.Program": [],
+    "Semantic.Program._sizeOf_1": [
+      "Semantic.Program",
+      "Semantic.Program.rec"
+    ],
+    "Semantic.Program._sizeOf_inst": [
+      "Semantic.Program",
+      "Semantic.Program._sizeOf_1"
+    ],
+    "Semantic.Program.accept": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.rec"
+    ],
+    "Semantic.Program.edge": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.init": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.mk": [
+      "Semantic.Program"
+    ],
+    "Semantic.Program.mk._flat_ctor": [
+      "Semantic.Program",
+      "Semantic.Program.mk"
+    ],
+    "Semantic.Program.mk.inj": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.noConfusion"
+    ],
+    "Semantic.Program.mk.injEq": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.noConfusion"
+    ],
+    "Semantic.Program.mk.sizeOf_spec": [
+      "Semantic.Program",
+      "Semantic.Program._sizeOf_inst",
+      "Semantic.Program.mk"
+    ],
+    "Semantic.Program.noConfusion": [
+      "Semantic.Program",
+      "Semantic.Program.casesOn",
+      "Semantic.Program.noConfusionType"
+    ],
+    "Semantic.Program.noConfusionType": [
+      "Semantic.Program",
+      "Semantic.Program.casesOn"
+    ],
+    "Semantic.Program.rec": [
+      "Semantic.Program",
+      "Semantic.Program.mk"
+    ],
+    "Semantic.Program.recOn": [
+      "Semantic.Program",
+      "Semantic.Program.mk",
+      "Semantic.Program.rec"
+    ],
+    "Semantic.Reach": [
+      "Semantic.Program"
+    ],
+    "Semantic.Reach.below": [
+      "Semantic.Program",
+      "Semantic.Reach"
+    ],
+    "Semantic.Reach.below.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.below.rec",
+      "Semantic.Reach.below.root",
+      "Semantic.Reach.below.step",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.below.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.below.root",
+      "Semantic.Reach.below.step",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.below.root": [
+      "Semantic.Program",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.root"
+    ],
+    "Semantic.Reach.below.step": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.below",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.recOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.Reach.root",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.Reach.root": [
+      "Semantic.Program",
+      "Semantic.Program.init",
+      "Semantic.Reach"
+    ],
+    "Semantic.Reach.step": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach"
+    ],
+    "Semantic.SI": [
+      "Semantic.Closed",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach"
+    ],
+    "Semantic.SetMark": [],
+    "Semantic.SetMark.below": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.below.casesOn": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.below.empty",
+      "Semantic.SetMark.below.fire",
+      "Semantic.SetMark.below.rec",
+      "Semantic.SetMark.below.root",
+      "Semantic.SetMark.below.trim",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.below.empty": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.empty"
+    ],
+    "Semantic.SetMark.below.fire": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.fire"
+    ],
+    "Semantic.SetMark.below.rec": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.below.empty",
+      "Semantic.SetMark.below.fire",
+      "Semantic.SetMark.below.root",
+      "Semantic.SetMark.below.trim",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.below.root": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.root"
+    ],
+    "Semantic.SetMark.below.trim": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.below",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.casesOn": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.rec",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.empty": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.fire": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.rec": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.recOn": [
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.rec",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim"
+    ],
+    "Semantic.SetMark.root": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.SetMark.trim": [
+      "Semantic.SetMark"
+    ],
+    "Semantic.Sound": [
+      "Semantic.Closed",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach"
+    ],
+    "Semantic.Trace": [
+      "Semantic.Program"
+    ],
+    "Semantic.Trace.below": [
+      "Semantic.Program",
+      "Semantic.Trace"
+    ],
+    "Semantic.Trace.below.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.below.more",
+      "Semantic.Trace.below.rec",
+      "Semantic.Trace.below.stop",
+      "Semantic.Trace.more",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.below.more": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.more"
+    ],
+    "Semantic.Trace.below.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.below.more",
+      "Semantic.Trace.below.stop",
+      "Semantic.Trace.more",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.below.stop": [
+      "Semantic.Program",
+      "Semantic.Trace",
+      "Semantic.Trace.below",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.casesOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.more": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace"
+    ],
+    "Semantic.Trace.rec": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.recOn": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.Trace.stop": [
+      "Semantic.Program",
+      "Semantic.Trace"
+    ],
+    "Semantic.all_inj": [
+      "Semantic.assign",
+      "Semantic.assign_inj_on",
+      "Semantic.assign_range",
+      "Semantic.inj",
+      "Semantic.off_assign"
+    ],
+    "Semantic.assign": [
+      "Semantic.assign.match_1"
+    ],
+    "Semantic.assign._sunfold": [
+      "Semantic.assign",
+      "Semantic.assign.match_1"
+    ],
+    "Semantic.assign._unsafe_rec": [
+      "Semantic.assign._unsafe_rec",
+      "Semantic.assign.match_1"
+    ],
+    "Semantic.assign.eq_1": [
+      "Semantic.assign"
+    ],
+    "Semantic.assign.eq_2": [
+      "Semantic.assign"
+    ],
+    "Semantic.assign.match_1": [],
+    "Semantic.assign.match_1._cstage1": [],
+    "Semantic.assign_inj_on": [
+      "Semantic.assign",
+      "Semantic.assign_range",
+      "Semantic.off_assign"
+    ],
+    "Semantic.assign_len": [
+      "Semantic.assign",
+      "Semantic.assign.eq_2",
+      "Semantic.block_len",
+      "Semantic.fall",
+      "Semantic.fall.eq_2"
+    ],
+    "Semantic.assign_nd": [
+      "Semantic.assign",
+      "Semantic.assign.eq_2",
+      "Semantic.block_nd",
+      "Semantic.off_assign"
+    ],
+    "Semantic.assign_range": [
+      "Semantic.assign",
+      "Semantic.off_assign"
+    ],
+    "Semantic.at_most_one": [],
+    "Semantic.ban": [],
+    "Semantic.ban.eq_1": [
+      "Semantic.ban"
+    ],
+    "Semantic.ban_closed": [
+      "Semantic.Closed",
+      "Semantic.ban"
+    ],
+    "Semantic.ban_not_needed": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.Trace.rec",
+      "Semantic.ban",
+      "Semantic.ban_closed",
+      "Semantic.ban_step",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.need_step"
+    ],
+    "Semantic.ban_step": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.step",
+      "Semantic.ban"
+    ],
+    "Semantic.block_len": [],
+    "Semantic.block_nd": [],
+    "Semantic.choose": [
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose._cstage1": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose._cstage2": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose._sunfold": [
+      "Semantic.choose",
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose._unsafe_rec": [
+      "Semantic.choose._unsafe_rec",
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose.eq_1": [
+      "Semantic.choose",
+      "Semantic.choose.match_1"
+    ],
+    "Semantic.choose.eq_2": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose.eq_3": [
+      "Semantic.choose"
+    ],
+    "Semantic.choose.match_1": [],
+    "Semantic.choose.match_1._cstage1": [],
+    "Semantic.choose_mul_fac": [
+      "Semantic.choose",
+      "Semantic.choose.eq_3",
+      "Semantic.choose_mul_fac._proof_1",
+      "Semantic.choose_mul_fac._proof_2",
+      "Semantic.choose_mul_fac._proof_3",
+      "Semantic.choose_mul_fac._proof_4",
+      "Semantic.choose_mul_fac._proof_5",
+      "Semantic.choose_mul_fac._proof_6",
+      "Semantic.choose_mul_fac._proof_7",
+      "Semantic.choose_mul_fac._proof_8",
+      "Semantic.choose_mul_fac._proof_9",
+      "Semantic.fac",
+      "Semantic.fac.eq_2",
+      "Semantic.fall",
+      "Semantic.fall.eq_2",
+      "Semantic.fall_last"
+    ],
+    "Semantic.choose_mul_fac._proof_1": [],
+    "Semantic.choose_mul_fac._proof_2": [],
+    "Semantic.choose_mul_fac._proof_3": [],
+    "Semantic.choose_mul_fac._proof_4": [],
+    "Semantic.choose_mul_fac._proof_5": [],
+    "Semantic.choose_mul_fac._proof_6": [],
+    "Semantic.choose_mul_fac._proof_7": [],
+    "Semantic.choose_mul_fac._proof_8": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.choose_mul_fac._proof_9": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.common_name": [
+      "Semantic.Arrive",
+      "Semantic.Fixed",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.Trace.rec",
+      "Semantic.image_closed",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.need_step",
+      "Semantic.reach_next"
+    ],
+    "Semantic.count_outside": [
+      "Semantic.AtCut",
+      "Semantic.Cut",
+      "Semantic.Program",
+      "Semantic.SI",
+      "Semantic.cover_len",
+      "Semantic.fac",
+      "Semantic.factorial_bound",
+      "Semantic.fall",
+      "Semantic.fall.eq_1",
+      "Semantic.fall.eq_2",
+      "Semantic.inj",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Semantic.cover_len": [
+      "Semantic.cover_len._proof_1",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Semantic.split_len"
+    ],
+    "Semantic.cover_len._proof_1": [
+      "Semantic.select"
+    ],
+    "Semantic.cut_high": [
+      "Semantic.Expensive",
+      "Semantic.Large",
+      "Semantic.Lift",
+      "Semantic.Mark",
+      "Semantic.Mark.empty",
+      "Semantic.Mark.root",
+      "Semantic.Mark.trim",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.root",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.Trace",
+      "Semantic.ban",
+      "Semantic.ban_not_needed",
+      "Semantic.cut_high_aux",
+      "Semantic.inj",
+      "Semantic.list_bound",
+      "Semantic.need",
+      "Semantic.need_nd",
+      "Semantic.pull"
+    ],
+    "Semantic.cut_high_aux": [
+      "Semantic.Cut",
+      "Semantic.Expensive",
+      "Semantic.Large",
+      "Semantic.Lift",
+      "Semantic.Mark",
+      "Semantic.Mark.fire",
+      "Semantic.Mark.trim",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.ban",
+      "Semantic.ban_closed",
+      "Semantic.ban_not_needed",
+      "Semantic.ban_step",
+      "Semantic.cut_high_aux._proof_1",
+      "Semantic.enough_headroom",
+      "Semantic.inj",
+      "Semantic.list_bound",
+      "Semantic.need",
+      "Semantic.need_nd",
+      "Semantic.need_step",
+      "Semantic.reach_next"
+    ],
+    "Semantic.cut_high_aux._proof_1": [
+      "Semantic.need"
+    ],
+    "Semantic.distinct": [
+      "Semantic.distinct.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.distinct._cstage1": [
+      "Semantic.distinct",
+      "Semantic.put"
+    ],
+    "Semantic.distinct._cstage2": [
+      "Semantic.distinct._rarg"
+    ],
+    "Semantic.distinct._rarg._cstage2": [
+      "Semantic.distinct",
+      "Semantic.put._rarg"
+    ],
+    "Semantic.distinct._sunfold": [
+      "Semantic.distinct",
+      "Semantic.distinct.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.distinct._unsafe_rec": [
+      "Semantic.distinct._unsafe_rec",
+      "Semantic.distinct.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.distinct.eq_1": [
+      "Semantic.distinct"
+    ],
+    "Semantic.distinct.eq_2": [
+      "Semantic.distinct",
+      "Semantic.put"
+    ],
+    "Semantic.distinct.match_1": [],
+    "Semantic.distinct.match_1._cstage1": [],
+    "Semantic.distinct_mem": [
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.put",
+      "Semantic.put_mem"
+    ],
+    "Semantic.distinct_nd": [
+      "Semantic.distinct",
+      "Semantic.put_nd"
+    ],
+    "Semantic.enough_headroom": [
+      "Semantic.enough_headroom._proof_1",
+      "Semantic.enough_headroom._proof_2"
+    ],
+    "Semantic.enough_headroom._proof_1": [],
+    "Semantic.enough_headroom._proof_2": [],
+    "Semantic.fac": [
+      "Semantic.fac.match_1"
+    ],
+    "Semantic.fac._cstage1": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac._cstage2": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac._sunfold": [
+      "Semantic.fac",
+      "Semantic.fac.match_1"
+    ],
+    "Semantic.fac._unsafe_rec": [
+      "Semantic.fac._unsafe_rec",
+      "Semantic.fac.match_1"
+    ],
+    "Semantic.fac.eq_1": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac.eq_2": [
+      "Semantic.fac"
+    ],
+    "Semantic.fac.match_1": [],
+    "Semantic.fac.match_1._cstage1": [],
+    "Semantic.factorial_bound": [
+      "Semantic.Arrive",
+      "Semantic.AtCut",
+      "Semantic.Cut",
+      "Semantic.Fixed",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.at_most_one",
+      "Semantic.common_name",
+      "Semantic.cover_len",
+      "Semantic.fac",
+      "Semantic.fac.eq_2",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Semantic.fall": [
+      "Semantic.fall.match_1"
+    ],
+    "Semantic.fall._cstage1": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall._cstage2": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall._sunfold": [
+      "Semantic.fall",
+      "Semantic.fall.match_1"
+    ],
+    "Semantic.fall._unsafe_rec": [
+      "Semantic.fall._unsafe_rec",
+      "Semantic.fall.match_1"
+    ],
+    "Semantic.fall.eq_1": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall.eq_2": [
+      "Semantic.fall"
+    ],
+    "Semantic.fall.match_1": [],
+    "Semantic.fall.match_1._cstage1": [],
+    "Semantic.fall_add": [
+      "Semantic.fall",
+      "Semantic.fall.eq_2"
+    ],
+    "Semantic.fall_last": [
+      "Semantic.fall",
+      "Semantic.fall.eq_1",
+      "Semantic.fall.eq_2",
+      "Semantic.fall_add"
+    ],
+    "Semantic.fall_pos": [
+      "Semantic.fall",
+      "Semantic.fall_last",
+      "Semantic.fall_pos._proof_1",
+      "Semantic.fall_pos._proof_2"
+    ],
+    "Semantic.fall_pos._proof_1": [],
+    "Semantic.fall_pos._proof_2": [],
+    "Semantic.fall_twice": [
+      "Semantic.fall",
+      "Semantic.fall.eq_2",
+      "Semantic.fall_twice._proof_1"
+    ],
+    "Semantic.fall_twice._proof_1": [
+      "Semantic.fall"
+    ],
+    "Semantic.finite_occupancy": [
+      "Semantic.Cut",
+      "Semantic.Expensive",
+      "Semantic.Large",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.Trace",
+      "Semantic.choose",
+      "Semantic.count_outside",
+      "Semantic.cover_len",
+      "Semantic.cut_high",
+      "Semantic.fac",
+      "Semantic.fall",
+      "Semantic.inj",
+      "Semantic.need",
+      "Semantic.picks",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.rest_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select"
+    ],
+    "Semantic.gkm_bound": [
+      "Semantic.Complete",
+      "Semantic.Expensive",
+      "Semantic.Generates",
+      "Semantic.Mark",
+      "Semantic.PrefixSI",
+      "Semantic.Program",
+      "Semantic.SI",
+      "Semantic.SetMark",
+      "Semantic.Sound",
+      "Semantic.distinct",
+      "Semantic.distinct_mem",
+      "Semantic.prefix_equivalence",
+      "Semantic.states_exponential",
+      "Semantic.strip_mark"
+    ],
+    "Semantic.image_closed": [
+      "Semantic.Closed",
+      "Semantic.Lift"
+    ],
+    "Semantic.inj": [],
+    "Semantic.list_bound": [
+      "Semantic.list_bound._proof_1"
+    ],
+    "Semantic.list_bound._proof_1": [],
+    "Semantic.need": [
+      "Semantic.need.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.need._cstage1": [
+      "Semantic.need",
+      "Semantic.put"
+    ],
+    "Semantic.need._cstage2": [
+      "Semantic.need._rarg"
+    ],
+    "Semantic.need._rarg._closed_1._cstage2": [],
+    "Semantic.need._rarg._cstage2": [
+      "Semantic.need",
+      "Semantic.put._rarg"
+    ],
+    "Semantic.need._sunfold": [
+      "Semantic.need",
+      "Semantic.need.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.need._unsafe_rec": [
+      "Semantic.need._unsafe_rec",
+      "Semantic.need.match_1",
+      "Semantic.put"
+    ],
+    "Semantic.need.eq_1": [
+      "Semantic.need"
+    ],
+    "Semantic.need.eq_2": [
+      "Semantic.need",
+      "Semantic.put"
+    ],
+    "Semantic.need.match_1": [],
+    "Semantic.need.match_1._cstage1": [],
+    "Semantic.need_nd": [
+      "Semantic.need",
+      "Semantic.put",
+      "Semantic.put_nd"
+    ],
+    "Semantic.need_step": [
+      "Semantic.need",
+      "Semantic.need_nd",
+      "Semantic.need_step._proof_1",
+      "Semantic.put"
+    ],
+    "Semantic.need_step._proof_1": [
+      "Semantic.put",
+      "Semantic.put_mem"
+    ],
+    "Semantic.off_assign": [
+      "Semantic.assign",
+      "Semantic.off_assign._proof_1"
+    ],
+    "Semantic.off_assign._proof_1": [],
+    "Semantic.picks": [
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks._cstage1": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks._cstage2": [
+      "Semantic.picks._rarg"
+    ],
+    "Semantic.picks._rarg._closed_1._cstage2": [],
+    "Semantic.picks._rarg._cstage2": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks._sunfold": [
+      "Semantic.picks",
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks._unsafe_rec": [
+      "Semantic.picks._unsafe_rec",
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks.eq_1": [
+      "Semantic.picks",
+      "Semantic.picks.match_1"
+    ],
+    "Semantic.picks.eq_2": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks.eq_3": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks.match_1": [],
+    "Semantic.picks.match_1._cstage1": [],
+    "Semantic.picks_find": [
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks_find._proof_1"
+    ],
+    "Semantic.picks_find._proof_1": [],
+    "Semantic.picks_good": [
+      "Semantic.picks"
+    ],
+    "Semantic.picks_len": [
+      "Semantic.choose",
+      "Semantic.picks"
+    ],
+    "Semantic.prefix_equivalence": [
+      "Semantic.Closed",
+      "Semantic.PrefixSI",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.root",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.record",
+      "Semantic.replay"
+    ],
+    "Semantic.pull": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.SI",
+      "Semantic.Trace",
+      "Semantic.Trace.stop",
+      "Semantic.image_closed",
+      "Semantic.snoc"
+    ],
+    "Semantic.put": [],
+    "Semantic.put._cstage1": [],
+    "Semantic.put._cstage2": [
+      "Semantic.put._rarg"
+    ],
+    "Semantic.put._rarg._cstage2": [],
+    "Semantic.put.eq_1": [
+      "Semantic.put"
+    ],
+    "Semantic.put_mem": [
+      "Semantic.put"
+    ],
+    "Semantic.put_nd": [
+      "Semantic.put"
+    ],
+    "Semantic.reach_next": [
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.step"
+    ],
+    "Semantic.record": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Program.init",
+      "Semantic.Reach",
+      "Semantic.Reach.rec",
+      "Semantic.Trace",
+      "Semantic.Trace.stop",
+      "Semantic.snoc"
+    ],
+    "Semantic.replay": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Reach",
+      "Semantic.Reach.step",
+      "Semantic.Trace",
+      "Semantic.Trace.rec"
+    ],
+    "Semantic.rest_len": [
+      "Semantic.list_bound",
+      "Semantic.rest_len._proof_1",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len"
+    ],
+    "Semantic.rest_len._proof_1": [
+      "Semantic.select"
+    ],
+    "Semantic.sel_cons": [
+      "Semantic.select"
+    ],
+    "Semantic.sel_mem": [
+      "Semantic.select"
+    ],
+    "Semantic.sel_nd": [
+      "Semantic.select"
+    ],
+    "Semantic.select": [],
+    "Semantic.select.eq_1": [
+      "Semantic.select"
+    ],
+    "Semantic.snoc": [
+      "Semantic.Program",
+      "Semantic.Program.edge",
+      "Semantic.Trace",
+      "Semantic.Trace.more",
+      "Semantic.Trace.rec",
+      "Semantic.Trace.stop"
+    ],
+    "Semantic.some_lift": [
+      "Semantic.Closed",
+      "Semantic.Generates",
+      "Semantic.Lift",
+      "Semantic.inj"
+    ],
+    "Semantic.split_len": [
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2"
+    ],
+    "Semantic.split_len._proof_1": [
+      "Semantic.select"
+    ],
+    "Semantic.split_len._proof_2": [
+      "Semantic.select"
+    ],
+    "Semantic.state_arithmetic": [
+      "Semantic.choose",
+      "Semantic.choose_mul_fac",
+      "Semantic.fac",
+      "Semantic.fall",
+      "Semantic.fall_add",
+      "Semantic.fall_pos",
+      "Semantic.fall_twice",
+      "Semantic.state_arithmetic._proof_1",
+      "Semantic.state_arithmetic._proof_2"
+    ],
+    "Semantic.state_arithmetic._proof_1": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.state_arithmetic._proof_2": [
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall"
+    ],
+    "Semantic.states_exponential": [
+      "Semantic.Complete",
+      "Semantic.Expensive",
+      "Semantic.Generates",
+      "Semantic.Lift",
+      "Semantic.Program",
+      "Semantic.Program.accept",
+      "Semantic.Reach",
+      "Semantic.SI",
+      "Semantic.Sound",
+      "Semantic.all_inj",
+      "Semantic.assign",
+      "Semantic.assign_len",
+      "Semantic.assign_nd",
+      "Semantic.assign_range",
+      "Semantic.choose",
+      "Semantic.fac",
+      "Semantic.fall",
+      "Semantic.finite_occupancy",
+      "Semantic.inj",
+      "Semantic.off_assign",
+      "Semantic.some_lift",
+      "Semantic.state_arithmetic"
+    ],
+    "Semantic.strip_mark": [
+      "Semantic.Mark",
+      "Semantic.Mark.rec",
+      "Semantic.SetMark",
+      "Semantic.SetMark.empty",
+      "Semantic.SetMark.fire",
+      "Semantic.SetMark.root",
+      "Semantic.SetMark.trim",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.put",
+      "Semantic.put.eq_1",
+      "Semantic.strip_mark._proof_1"
+    ],
+    "Semantic.strip_mark._proof_1": [
+      "Semantic.distinct"
+    ],
+    "Stack.Boundary": [
+      "Stack.Seen"
+    ],
+    "Stack.Distinct": [],
+    "Stack.Expands": [
+      "Stack.ParentOf",
+      "Stack.card"
+    ],
+    "Stack.Linked": [
+      "Stack.Walk",
+      "Stack.card"
+    ],
+    "Stack.ParentOf": [],
+    "Stack.Seen": [],
+    "Stack.Walk": [],
+    "Stack.Walk.below": [
+      "Stack.Walk"
+    ],
+    "Stack.Walk.below.casesOn": [
+      "Stack.Walk",
+      "Stack.Walk.below",
+      "Stack.Walk.below.rec",
+      "Stack.Walk.below.refl",
+      "Stack.Walk.below.step",
+      "Stack.Walk.refl",
+      "Stack.Walk.step"
+    ],
+    "Stack.Walk.below.rec": [
+      "Stack.Walk",
+      "Stack.Walk.below",
+      "Stack.Walk.below.refl",
+      "Stack.Walk.below.step",
+      "Stack.Walk.refl",
+      "Stack.Walk.step"
+    ],
+    "Stack.Walk.below.refl": [
+      "Stack.Walk",
+      "Stack.Walk.below",
+      "Stack.Walk.refl"
+    ],
+    "Stack.Walk.below.step": [
+      "Stack.Walk",
+      "Stack.Walk.below",
+      "Stack.Walk.step"
+    ],
+    "Stack.Walk.casesOn": [
+      "Stack.Walk",
+      "Stack.Walk.rec",
+      "Stack.Walk.refl",
+      "Stack.Walk.step"
+    ],
+    "Stack.Walk.rec": [
+      "Stack.Walk",
+      "Stack.Walk.refl",
+      "Stack.Walk.step"
+    ],
+    "Stack.Walk.recOn": [
+      "Stack.Walk",
+      "Stack.Walk.rec",
+      "Stack.Walk.refl",
+      "Stack.Walk.step"
+    ],
+    "Stack.Walk.refl": [
+      "Stack.Walk"
+    ],
+    "Stack.Walk.step": [
+      "Stack.Walk"
+    ],
+    "Stack.card": [
+      "Stack.card.match_1"
+    ],
+    "Stack.card._sunfold": [
+      "Stack.card",
+      "Stack.card.match_1"
+    ],
+    "Stack.card._unsafe_rec": [
+      "Stack.card._unsafe_rec",
+      "Stack.card.match_1"
+    ],
+    "Stack.card.eq_1": [
+      "Stack.card"
+    ],
+    "Stack.card.eq_2": [
+      "Stack.card"
+    ],
+    "Stack.card.match_1": [],
+    "Stack.card.match_1._cstage1": [],
+    "Stack.complement": [
+      "Stack.card",
+      "Stack.complement._proof_1",
+      "Stack.complement._proof_2"
+    ],
+    "Stack.complement._proof_1": [
+      "Stack.card"
+    ],
+    "Stack.complement._proof_2": [
+      "Stack.card"
+    ],
+    "Stack.count": [
+      "Stack.Seen",
+      "Stack.card"
+    ],
+    "Stack.count_nil": [
+      "Stack.Seen",
+      "Stack.count",
+      "Stack.count_nil._proof_1",
+      "Stack.empty_count"
+    ],
+    "Stack.count_nil._proof_1": [],
+    "Stack.crossing": [
+      "Stack.Boundary",
+      "Stack.Seen",
+      "Stack.Walk",
+      "Stack.Walk.rec"
+    ],
+    "Stack.cut": [
+      "Stack.Seen",
+      "Stack.count",
+      "Stack.cut._proof_1",
+      "Stack.subadd"
+    ],
+    "Stack.cut._proof_1": [],
+    "Stack.dense_boundary": [
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Stack.ParentOf",
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.count",
+      "Stack.dense_boundary._proof_1",
+      "Stack.subadd",
+      "Stack.thin_segment"
+    ],
+    "Stack.dense_boundary._proof_1": [
+      "Stack.Boundary",
+      "Stack.ParentOf",
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.count"
+    ],
+    "Stack.empty_count": [
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.empty_count._proof_1"
+    ],
+    "Stack.empty_count._proof_1": [],
+    "Stack.increment": [
+      "Stack.Distinct",
+      "Stack.Seen",
+      "Stack.count",
+      "Stack.cut",
+      "Stack.increment._proof_1",
+      "Stack.single_count"
+    ],
+    "Stack.increment._proof_1": [],
+    "Stack.long_word": [
+      "Stack.Distinct",
+      "Stack.count",
+      "Stack.count_nil",
+      "Stack.cut",
+      "Stack.long_word._proof_1",
+      "Stack.long_word._proof_2",
+      "Stack.long_word._proof_3",
+      "Stack.long_word._proof_4",
+      "Stack.long_word._proof_5",
+      "Stack.long_word._proof_6",
+      "Stack.long_word._proof_7",
+      "Stack.long_word._proof_8",
+      "Stack.long_word._proof_9",
+      "Stack.reach"
+    ],
+    "Stack.long_word._proof_1": [],
+    "Stack.long_word._proof_2": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_3": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_4": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_5": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_6": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_7": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_8": [
+      "Stack.count"
+    ],
+    "Stack.long_word._proof_9": [
+      "Stack.count"
+    ],
+    "Stack.reach": [
+      "Stack.Distinct",
+      "Stack.count",
+      "Stack.count_nil",
+      "Stack.increment",
+      "Stack.reach._proof_1",
+      "Stack.reach._proof_10",
+      "Stack.reach._proof_2",
+      "Stack.reach._proof_3",
+      "Stack.reach._proof_4",
+      "Stack.reach._proof_5",
+      "Stack.reach._proof_6",
+      "Stack.reach._proof_7",
+      "Stack.reach._proof_8",
+      "Stack.reach._proof_9"
+    ],
+    "Stack.reach._proof_1": [
+      "Stack.count"
+    ],
+    "Stack.reach._proof_10": [
+      "Stack.count"
+    ],
+    "Stack.reach._proof_2": [],
+    "Stack.reach._proof_3": [],
+    "Stack.reach._proof_4": [],
+    "Stack.reach._proof_5": [],
+    "Stack.reach._proof_6": [],
+    "Stack.reach._proof_7": [
+      "Stack.count"
+    ],
+    "Stack.reach._proof_8": [
+      "Stack.count"
+    ],
+    "Stack.reach._proof_9": [
+      "Stack.count"
+    ],
+    "Stack.single_count": [
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.empty_count",
+      "Stack.single_count._proof_1",
+      "Stack.single_count._proof_2",
+      "Stack.single_count._proof_3",
+      "Stack.single_count._proof_4",
+      "Stack.single_count._proof_5"
+    ],
+    "Stack.single_count._proof_1": [],
+    "Stack.single_count._proof_2": [],
+    "Stack.single_count._proof_3": [],
+    "Stack.single_count._proof_4": [],
+    "Stack.single_count._proof_5": [],
+    "Stack.stack_boundary": [
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Linked",
+      "Stack.Seen",
+      "Stack.Walk",
+      "Stack.card",
+      "Stack.complement",
+      "Stack.count",
+      "Stack.crossing",
+      "Stack.stack_boundary._proof_1",
+      "Stack.thin_segment"
+    ],
+    "Stack.stack_boundary._proof_1": [
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.count"
+    ],
+    "Stack.subadd": [
+      "Stack.card",
+      "Stack.subadd._proof_1",
+      "Stack.subadd._proof_2",
+      "Stack.subadd._proof_3",
+      "Stack.subadd._proof_4",
+      "Stack.subadd._proof_5"
+    ],
+    "Stack.subadd._proof_1": [],
+    "Stack.subadd._proof_2": [
+      "Stack.card"
+    ],
+    "Stack.subadd._proof_3": [
+      "Stack.card"
+    ],
+    "Stack.subadd._proof_4": [
+      "Stack.card"
+    ],
+    "Stack.subadd._proof_5": [
+      "Stack.card"
+    ],
+    "Stack.thin_segment": [
+      "Stack.Distinct",
+      "Stack.count",
+      "Stack.long_word",
+      "Stack.thin_segment._proof_1",
+      "Stack.thin_segment._proof_2",
+      "Stack.thin_segment._proof_3",
+      "Stack.thin_segment._proof_4"
+    ],
+    "Stack.thin_segment._proof_1": [
+      "Stack.count"
+    ],
+    "Stack.thin_segment._proof_2": [
+      "Stack.count"
+    ],
+    "Stack.thin_segment._proof_3": [
+      "Stack.count"
+    ],
+    "Stack.thin_segment._proof_4": [
+      "Stack.count"
+    ],
+    "Thrifty.Accepts": [
+      "Thrifty.BP",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Walks"
+    ],
+    "Thrifty.Ancestors": [],
+    "Thrifty.BP": [],
+    "Thrifty.BP._sizeOf_1": [
+      "Thrifty.BP",
+      "Thrifty.BP.rec"
+    ],
+    "Thrifty.BP._sizeOf_inst": [
+      "Thrifty.BP",
+      "Thrifty.BP._sizeOf_1"
+    ],
+    "Thrifty.BP.casesOn": [
+      "Thrifty.BP",
+      "Thrifty.BP.mk",
+      "Thrifty.BP.rec"
+    ],
+    "Thrifty.BP.edge": [
+      "Thrifty.BP"
+    ],
+    "Thrifty.BP.goal": [
+      "Thrifty.BP"
+    ],
+    "Thrifty.BP.mk": [
+      "Thrifty.BP"
+    ],
+    "Thrifty.BP.mk._flat_ctor": [
+      "Thrifty.BP",
+      "Thrifty.BP.mk"
+    ],
+    "Thrifty.BP.mk.inj": [
+      "Thrifty.BP",
+      "Thrifty.BP.mk",
+      "Thrifty.BP.noConfusion"
+    ],
+    "Thrifty.BP.mk.injEq": [
+      "Thrifty.BP",
+      "Thrifty.BP.mk",
+      "Thrifty.BP.noConfusion"
+    ],
+    "Thrifty.BP.mk.sizeOf_spec": [
+      "Thrifty.BP",
+      "Thrifty.BP._sizeOf_inst",
+      "Thrifty.BP.mk"
+    ],
+    "Thrifty.BP.noConfusion": [
+      "Thrifty.BP",
+      "Thrifty.BP.casesOn",
+      "Thrifty.BP.noConfusionType"
+    ],
+    "Thrifty.BP.noConfusionType": [
+      "Thrifty.BP",
+      "Thrifty.BP.casesOn"
+    ],
+    "Thrifty.BP.rec": [
+      "Thrifty.BP",
+      "Thrifty.BP.mk"
+    ],
+    "Thrifty.BP.recOn": [
+      "Thrifty.BP",
+      "Thrifty.BP.mk",
+      "Thrifty.BP.rec"
+    ],
+    "Thrifty.BP.start": [
+      "Thrifty.BP"
+    ],
+    "Thrifty.Record": [
+      "Stack.Boundary",
+      "Thrifty.BP",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Run",
+      "Thrifty.arcs"
+    ],
+    "Thrifty.Reliable": [
+      "Thrifty.Accepts",
+      "Thrifty.BP"
+    ],
+    "Thrifty.Run": [
+      "Thrifty.BP",
+      "Thrifty.Step"
+    ],
+    "Thrifty.Step": [
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.ans"
+    ],
+    "Thrifty.Thrifty": [
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Walks"
+    ],
+    "Thrifty.Trail": [
+      "Thrifty.BP"
+    ],
+    "Thrifty.Trail.below": [
+      "Thrifty.BP",
+      "Thrifty.Trail"
+    ],
+    "Thrifty.Trail.below.casesOn": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.below",
+      "Thrifty.Trail.below.cons",
+      "Thrifty.Trail.below.rec",
+      "Thrifty.Trail.below.refl",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.refl"
+    ],
+    "Thrifty.Trail.below.cons": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.below",
+      "Thrifty.Trail.cons"
+    ],
+    "Thrifty.Trail.below.rec": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.below",
+      "Thrifty.Trail.below.cons",
+      "Thrifty.Trail.below.refl",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.refl"
+    ],
+    "Thrifty.Trail.below.refl": [
+      "Thrifty.BP",
+      "Thrifty.Trail",
+      "Thrifty.Trail.below",
+      "Thrifty.Trail.refl"
+    ],
+    "Thrifty.Trail.casesOn": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.rec",
+      "Thrifty.Trail.refl"
+    ],
+    "Thrifty.Trail.cons": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail"
+    ],
+    "Thrifty.Trail.rec": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.refl"
+    ],
+    "Thrifty.Trail.recOn": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.rec",
+      "Thrifty.Trail.refl"
+    ],
+    "Thrifty.Trail.refl": [
+      "Thrifty.BP",
+      "Thrifty.Trail"
+    ],
+    "Thrifty.Walks": [
+      "Thrifty.BP"
+    ],
+    "Thrifty.Walks.below": [
+      "Thrifty.BP",
+      "Thrifty.Walks"
+    ],
+    "Thrifty.Walks.below.casesOn": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.below",
+      "Thrifty.Walks.below.cons",
+      "Thrifty.Walks.below.rec",
+      "Thrifty.Walks.below.refl",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.refl"
+    ],
+    "Thrifty.Walks.below.cons": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.below",
+      "Thrifty.Walks.cons"
+    ],
+    "Thrifty.Walks.below.rec": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.below",
+      "Thrifty.Walks.below.cons",
+      "Thrifty.Walks.below.refl",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.refl"
+    ],
+    "Thrifty.Walks.below.refl": [
+      "Thrifty.BP",
+      "Thrifty.Walks",
+      "Thrifty.Walks.below",
+      "Thrifty.Walks.refl"
+    ],
+    "Thrifty.Walks.casesOn": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec",
+      "Thrifty.Walks.refl"
+    ],
+    "Thrifty.Walks.cons": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks"
+    ],
+    "Thrifty.Walks.rec": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.refl"
+    ],
+    "Thrifty.Walks.recOn": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec",
+      "Thrifty.Walks.refl"
+    ],
+    "Thrifty.Walks.refl": [
+      "Thrifty.BP",
+      "Thrifty.Walks"
+    ],
+    "Thrifty.ans": [
+      "Thrifty.ans.match_1"
+    ],
+    "Thrifty.ans._cstage1": [],
+    "Thrifty.ans._cstage2": [
+      "Thrifty.ans._rarg"
+    ],
+    "Thrifty.ans._rarg._cstage2": [],
+    "Thrifty.ans.match_1": [],
+    "Thrifty.ans.match_1._cstage1": [],
+    "Thrifty.arcs": [
+      "Thrifty.arcs.match_1"
+    ],
+    "Thrifty.arcs.match_1": [],
+    "Thrifty.arcs.match_1._cstage1": [],
+    "Thrifty.bits_bound": [
+      "Semantic.at_most_one",
+      "Semantic.cover_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Thrifty.BP",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Thrifty",
+      "Thrifty.splice"
+    ],
+    "Thrifty.card_full": [
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Thrifty.card_full._proof_1",
+      "Thrifty.card_full._proof_2"
+    ],
+    "Thrifty.card_full._proof_1": [],
+    "Thrifty.card_full._proof_2": [],
+    "Thrifty.choose_small": [
+      "Semantic.choose",
+      "Thrifty.choose_weight"
+    ],
+    "Thrifty.choose_weight": [
+      "Semantic.choose",
+      "Semantic.choose.eq_3",
+      "Thrifty.choose_weight._proof_1"
+    ],
+    "Thrifty.choose_weight._proof_1": [
+      "Semantic.choose"
+    ],
+    "Thrifty.cube": [
+      "Thrifty.cube.match_1",
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.cube._sunfold": [
+      "Thrifty.cube",
+      "Thrifty.cube.match_1",
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.cube._unsafe_rec": [
+      "Thrifty.cube._unsafe_rec",
+      "Thrifty.cube.match_1",
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.cube.eq_1": [
+      "Thrifty.cube"
+    ],
+    "Thrifty.cube.eq_2": [
+      "Thrifty.cube",
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.cube.match_1": [],
+    "Thrifty.cube.match_1._cstage1": [],
+    "Thrifty.cube_nd": [
+      "Thrifty.cube",
+      "Thrifty.cube.eq_2",
+      "Thrifty.flipAt",
+      "Thrifty.outside",
+      "Thrifty.twice"
+    ],
+    "Thrifty.cube_size": [
+      "Thrifty.cube",
+      "Thrifty.cube.eq_2",
+      "Thrifty.cube_size._proof_1",
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.cube_size._proof_1": [
+      "Thrifty.cube"
+    ],
+    "Thrifty.exponential": [
+      "Semantic.choose",
+      "Semantic.list_bound",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.Reliable",
+      "Thrifty.Thrifty",
+      "Thrifty.arcs",
+      "Thrifty.choose_small",
+      "Thrifty.cube",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.exponential._proof_1",
+      "Thrifty.exponential._proof_2",
+      "Thrifty.exponential._proof_3",
+      "Thrifty.exponential._proof_4",
+      "Thrifty.exponential._proof_5",
+      "Thrifty.exponential._proof_6",
+      "Thrifty.exponential._proof_7",
+      "Thrifty.exponential._proof_8",
+      "Thrifty.exponential._proof_9",
+      "Thrifty.finite_cover",
+      "Thrifty.height_exp",
+      "Thrifty.layer",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_nd",
+      "Thrifty.outside",
+      "Thrifty.tag"
+    ],
+    "Thrifty.exponential._proof_1": [],
+    "Thrifty.exponential._proof_2": [],
+    "Thrifty.exponential._proof_3": [],
+    "Thrifty.exponential._proof_4": [],
+    "Thrifty.exponential._proof_5": [],
+    "Thrifty.exponential._proof_6": [],
+    "Thrifty.exponential._proof_7": [],
+    "Thrifty.exponential._proof_8": [],
+    "Thrifty.exponential._proof_9": [
+      "Semantic.choose"
+    ],
+    "Thrifty.finite_cover": [
+      "Semantic.choose",
+      "Semantic.cover_len",
+      "Semantic.picks",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.rest_len",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Thrifty",
+      "Thrifty.arcs",
+      "Thrifty.bits_bound",
+      "Thrifty.finite_cover._proof_1",
+      "Thrifty.layer",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_nd",
+      "Thrifty.record_exists",
+      "Thrifty.tag"
+    ],
+    "Thrifty.finite_cover._proof_1": [
+      "Semantic.choose",
+      "Semantic.picks",
+      "Thrifty.layer"
+    ],
+    "Thrifty.flipAt": [],
+    "Thrifty.flipAt.eq_1": [
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.follows": [
+      "Thrifty.BP",
+      "Thrifty.Run",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.refl",
+      "Thrifty.follows._proof_1",
+      "Thrifty.follows._proof_2",
+      "Thrifty.follows._proof_3",
+      "Thrifty.follows._proof_4",
+      "Thrifty.glue"
+    ],
+    "Thrifty.follows._proof_1": [],
+    "Thrifty.follows._proof_2": [],
+    "Thrifty.follows._proof_3": [],
+    "Thrifty.follows._proof_4": [],
+    "Thrifty.glue": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec"
+    ],
+    "Thrifty.height_exp": [
+      "Thrifty.height_exp._proof_1",
+      "Thrifty.height_exp._proof_2"
+    ],
+    "Thrifty.height_exp._proof_1": [],
+    "Thrifty.height_exp._proof_2": [],
+    "Thrifty.layer": [
+      "Thrifty.layer.match_1"
+    ],
+    "Thrifty.layer._cstage1": [
+      "Thrifty.layer"
+    ],
+    "Thrifty.layer._cstage2": [
+      "Thrifty.layer._rarg"
+    ],
+    "Thrifty.layer._rarg._cstage2": [
+      "Thrifty.layer"
+    ],
+    "Thrifty.layer._sunfold": [
+      "Thrifty.layer",
+      "Thrifty.layer.match_1"
+    ],
+    "Thrifty.layer._unsafe_rec": [
+      "Thrifty.layer._unsafe_rec",
+      "Thrifty.layer.match_1"
+    ],
+    "Thrifty.layer.eq_1": [
+      "Thrifty.layer"
+    ],
+    "Thrifty.layer.eq_2": [
+      "Thrifty.layer"
+    ],
+    "Thrifty.layer.match_1": [],
+    "Thrifty.layer.match_1._cstage1": [],
+    "Thrifty.layer_len": [
+      "Thrifty.layer"
+    ],
+    "Thrifty.layer_mem": [
+      "Thrifty.layer",
+      "Thrifty.layer.eq_2",
+      "Thrifty.layer_mem._proof_1",
+      "Thrifty.layer_mem._proof_2"
+    ],
+    "Thrifty.layer_mem._proof_1": [],
+    "Thrifty.layer_mem._proof_2": [],
+    "Thrifty.layer_nd": [
+      "Stack.Distinct",
+      "Thrifty.layer",
+      "Thrifty.layer.eq_2",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_nd._proof_1",
+      "Thrifty.layer_nd._proof_2",
+      "Thrifty.layer_nd._proof_3",
+      "Thrifty.layer_nd._proof_4",
+      "Thrifty.layer_nd._proof_5"
+    ],
+    "Thrifty.layer_nd._proof_1": [],
+    "Thrifty.layer_nd._proof_2": [],
+    "Thrifty.layer_nd._proof_3": [],
+    "Thrifty.layer_nd._proof_4": [],
+    "Thrifty.layer_nd._proof_5": [],
+    "Thrifty.local_address": [
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Run",
+      "Thrifty.Thrifty",
+      "Thrifty.Walks",
+      "Thrifty.follows",
+      "Thrifty.local_address._proof_1",
+      "Thrifty.local_address._proof_2",
+      "Thrifty.local_address._proof_3",
+      "Thrifty.local_address._proof_4",
+      "Thrifty.local_address._proof_5",
+      "Thrifty.local_address._proof_6",
+      "Thrifty.part"
+    ],
+    "Thrifty.local_address._proof_1": [],
+    "Thrifty.local_address._proof_2": [],
+    "Thrifty.local_address._proof_3": [],
+    "Thrifty.local_address._proof_4": [],
+    "Thrifty.local_address._proof_5": [],
+    "Thrifty.local_address._proof_6": [],
+    "Thrifty.matchesCount": [
+      "Semantic.sel_cons",
+      "Semantic.select",
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Thrifty.layer",
+      "Thrifty.layer.eq_2"
+    ],
+    "Thrifty.outside": [
+      "Thrifty.cube",
+      "Thrifty.cube.eq_2",
+      "Thrifty.flipAt"
+    ],
+    "Thrifty.part": [
+      "Thrifty.BP",
+      "Thrifty.Run",
+      "Thrifty.part._proof_1",
+      "Thrifty.part._proof_2"
+    ],
+    "Thrifty.part._proof_1": [],
+    "Thrifty.part._proof_2": [],
+    "Thrifty.record_exists": [
+      "Semantic.list_bound",
+      "Semantic.picks",
+      "Semantic.picks_find",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.count",
+      "Stack.dense_boundary",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Run",
+      "Thrifty.Thrifty",
+      "Thrifty.Trail",
+      "Thrifty.Walks",
+      "Thrifty.arcs",
+      "Thrifty.card_full",
+      "Thrifty.layer",
+      "Thrifty.layer_nd",
+      "Thrifty.matchesCount",
+      "Thrifty.record_exists._proof_1",
+      "Thrifty.record_exists._proof_2",
+      "Thrifty.simple",
+      "Thrifty.tag",
+      "Thrifty.touches",
+      "Thrifty.trace"
+    ],
+    "Thrifty.record_exists._proof_1": [
+      "Stack.Boundary",
+      "Stack.card",
+      "Stack.count",
+      "Thrifty.arcs",
+      "Thrifty.tag"
+    ],
+    "Thrifty.record_exists._proof_2": [
+      "Semantic.select",
+      "Stack.Boundary",
+      "Stack.card",
+      "Stack.count",
+      "Thrifty.arcs",
+      "Thrifty.layer",
+      "Thrifty.tag"
+    ],
+    "Thrifty.replay": [
+      "Stack.Seen",
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.ans"
+    ],
+    "Thrifty.shorten": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.rec"
+    ],
+    "Thrifty.simple": [
+      "Thrifty.BP",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.refl",
+      "Thrifty.Walks",
+      "Thrifty.Walks.rec",
+      "Thrifty.shorten"
+    ],
+    "Thrifty.splice": [
+      "Stack.Boundary",
+      "Stack.Seen",
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.Thrifty",
+      "Thrifty.Walks",
+      "Thrifty.ans",
+      "Thrifty.arcs",
+      "Thrifty.follows",
+      "Thrifty.glue",
+      "Thrifty.local_address",
+      "Thrifty.part",
+      "Thrifty.replay",
+      "Thrifty.splice._proof_1",
+      "Thrifty.splice._proof_10",
+      "Thrifty.splice._proof_11",
+      "Thrifty.splice._proof_12",
+      "Thrifty.splice._proof_13",
+      "Thrifty.splice._proof_14",
+      "Thrifty.splice._proof_15",
+      "Thrifty.splice._proof_16",
+      "Thrifty.splice._proof_2",
+      "Thrifty.splice._proof_3",
+      "Thrifty.splice._proof_4",
+      "Thrifty.splice._proof_5",
+      "Thrifty.splice._proof_6",
+      "Thrifty.splice._proof_7",
+      "Thrifty.splice._proof_8",
+      "Thrifty.splice._proof_9"
+    ],
+    "Thrifty.splice._proof_1": [],
+    "Thrifty.splice._proof_10": [],
+    "Thrifty.splice._proof_11": [],
+    "Thrifty.splice._proof_12": [],
+    "Thrifty.splice._proof_13": [],
+    "Thrifty.splice._proof_14": [],
+    "Thrifty.splice._proof_15": [],
+    "Thrifty.splice._proof_16": [],
+    "Thrifty.splice._proof_2": [],
+    "Thrifty.splice._proof_3": [],
+    "Thrifty.splice._proof_4": [],
+    "Thrifty.splice._proof_5": [],
+    "Thrifty.splice._proof_6": [],
+    "Thrifty.splice._proof_7": [],
+    "Thrifty.splice._proof_8": [],
+    "Thrifty.splice._proof_9": [],
+    "Thrifty.tag": [],
+    "Thrifty.tag._cstage1": [],
+    "Thrifty.tag._cstage2": [
+      "Thrifty.tag._rarg"
+    ],
+    "Thrifty.tag._rarg._cstage2": [],
+    "Thrifty.touches": [
+      "Stack.Seen",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Reliable",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.Thrifty",
+      "Thrifty.Walks",
+      "Thrifty.ans",
+      "Thrifty.flipAt",
+      "Thrifty.follows",
+      "Thrifty.local_address",
+      "Thrifty.replay",
+      "Thrifty.touches._proof_1",
+      "Thrifty.touches._proof_2"
+    ],
+    "Thrifty.touches._proof_1": [],
+    "Thrifty.touches._proof_2": [],
+    "Thrifty.trace": [
+      "Thrifty.BP",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.Trail",
+      "Thrifty.Trail.rec",
+      "Thrifty.trace._proof_1",
+      "Thrifty.trace._proof_2"
+    ],
+    "Thrifty.trace._proof_1": [],
+    "Thrifty.trace._proof_2": [],
+    "Thrifty.twice": [
+      "Thrifty.flipAt"
+    ]
+  },
+  "local_transitive": {
+    "Disperser.disperser": [
+      "Disperser.Bad",
+      "Disperser.Connect",
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Disperser.avoids.eq_1",
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.card_eq._proof_1",
+      "Disperser.card_eq._proof_2",
+      "Disperser.card_len",
+      "Disperser.cols",
+      "Disperser.cols.eq_1",
+      "Disperser.disperser",
+      "Disperser.disperser._proof_1",
+      "Disperser.disperser._proof_2",
+      "Disperser.disperser._proof_3",
+      "Disperser.escape_factor",
+      "Disperser.few",
+      "Disperser.few._proof_1",
+      "Disperser.filter_power",
+      "Disperser.fits_upd",
+      "Disperser.fits_upd._proof_1",
+      "Disperser.fits_upd._proof_2",
+      "Disperser.fits_upd._proof_3",
+      "Disperser.fits_upd._proof_4",
+      "Disperser.mask",
+      "Disperser.restrict_vectors",
+      "Disperser.restrict_vectors._proof_1",
+      "Disperser.samples",
+      "Disperser.samples.eq_1",
+      "Disperser.select_map",
+      "Disperser.shrink",
+      "Disperser.uncovered",
+      "Disperser.uncovered._proof_1",
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors.eq_2",
+      "Disperser.vectors.match_1",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "Disperser.vmem._proof_1",
+      "Disperser.vmem._proof_2",
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.pattern_count",
+      "Guard.pattern_count._proof_1",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.patterns.eq_2",
+      "Guard.patterns.match_1",
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.card.match_1",
+      "Stack.complement",
+      "Stack.complement._proof_1",
+      "Stack.complement._proof_2"
+    ],
+    "EndToEnd.separation": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.mk",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.Path.refl",
+      "Binary.accepted",
+      "Binary.accepted_iff",
+      "Binary.cells",
+      "Binary.exponential",
+      "Binary.honest",
+      "Binary.lift_thrifty",
+      "Binary.logical",
+      "Binary.paths",
+      "Binary.physicalStep",
+      "Binary.predecessors",
+      "Binary.predecessors.eq_1",
+      "Binary.solves",
+      "Disperser.Bad",
+      "Disperser.Connect",
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Disperser.avoids.eq_1",
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.card_eq._proof_1",
+      "Disperser.card_eq._proof_2",
+      "Disperser.card_len",
+      "Disperser.cols",
+      "Disperser.cols.eq_1",
+      "Disperser.disperser",
+      "Disperser.disperser._proof_1",
+      "Disperser.disperser._proof_2",
+      "Disperser.disperser._proof_3",
+      "Disperser.escape_factor",
+      "Disperser.few",
+      "Disperser.few._proof_1",
+      "Disperser.filter_power",
+      "Disperser.fits_upd",
+      "Disperser.fits_upd._proof_1",
+      "Disperser.fits_upd._proof_2",
+      "Disperser.fits_upd._proof_3",
+      "Disperser.fits_upd._proof_4",
+      "Disperser.mask",
+      "Disperser.restrict_vectors",
+      "Disperser.restrict_vectors._proof_1",
+      "Disperser.samples",
+      "Disperser.samples.eq_1",
+      "Disperser.select_map",
+      "Disperser.shrink",
+      "Disperser.uncovered",
+      "Disperser.uncovered._proof_1",
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors.eq_2",
+      "Disperser.vectors.match_1",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "Disperser.vmem._proof_1",
+      "Disperser.vmem._proof_2",
+      "EndToEnd.one_bit",
+      "EndToEnd.separation",
+      "Family.Matrix",
+      "Family.Node",
+      "Family.all_gates",
+      "Family.ancestors",
+      "Family.ancestors._proof_10",
+      "Family.ancestors._proof_11",
+      "Family.ancestors._proof_12",
+      "Family.ancestors._proof_13",
+      "Family.ancestors._proof_14",
+      "Family.ancestors._proof_15",
+      "Family.ancestors._proof_16",
+      "Family.ancestors._proof_5",
+      "Family.ancestors._proof_6",
+      "Family.ancestors._proof_7",
+      "Family.ancestors._proof_8",
+      "Family.ancestors._proof_9",
+      "Family.bound",
+      "Family.cap",
+      "Family.cap_mono",
+      "Family.cap_mono._proof_5",
+      "Family.collect",
+      "Family.collect._proof_5",
+      "Family.collect._proof_6",
+      "Family.dist",
+      "Family.expansion",
+      "Family.expansion._proof_5",
+      "Family.expansion._proof_6",
+      "Family.finite_binary",
+      "Family.fst",
+      "Family.gate_count",
+      "Family.gates",
+      "Family.gates.eq_1",
+      "Family.high",
+      "Family.high._proof_5",
+      "Family.high._proof_6",
+      "Family.low",
+      "Family.low._proof_5",
+      "Family.node_count",
+      "Family.node_mem",
+      "Family.nodes",
+      "Family.not_root",
+      "Family.not_root._proof_5",
+      "Family.not_root._proof_6",
+      "Family.not_root._proof_7",
+      "Family.ordered",
+      "Family.ordered._proof_10",
+      "Family.ordered._proof_11",
+      "Family.ordered._proof_12",
+      "Family.ordered._proof_13",
+      "Family.ordered._proof_14",
+      "Family.ordered._proof_15",
+      "Family.ordered._proof_16",
+      "Family.ordered._proof_5",
+      "Family.ordered._proof_6",
+      "Family.ordered._proof_7",
+      "Family.ordered._proof_8",
+      "Family.ordered._proof_9",
+      "Family.par_step",
+      "Family.par_step._proof_5",
+      "Family.par_step._proof_6",
+      "Family.par_step._proof_7",
+      "Family.parents",
+      "Family.point",
+      "Family.point._proof_1",
+      "Family.point._proof_2",
+      "Family.point._proof_3",
+      "Family.point._proof_4",
+      "Family.point_of",
+      "Family.point_of._proof_5",
+      "Family.point_of._proof_6",
+      "Family.rank",
+      "Family.rank.eq_1",
+      "Family.root",
+      "Family.root.eq_1",
+      "Family.snd",
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.rec",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.Valid",
+      "Guard.Valid.match_1",
+      "Guard.block",
+      "Guard.block.eq_1",
+      "Guard.block_size",
+      "Guard.block_size._proof_2",
+      "Guard.block_size._proof_3",
+      "Guard.cell",
+      "Guard.cell.match_1",
+      "Guard.depends",
+      "Guard.earlier",
+      "Guard.earlier._proof_2",
+      "Guard.earlier._proof_3",
+      "Guard.evaluates",
+      "Guard.existing",
+      "Guard.guard_true",
+      "Guard.guesses",
+      "Guard.in_block",
+      "Guard.indegree",
+      "Guard.kids",
+      "Guard.kids.match_1",
+      "Guard.out",
+      "Guard.output",
+      "Guard.owner",
+      "Guard.pattern_count",
+      "Guard.pattern_count._proof_1",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.patterns.eq_2",
+      "Guard.patterns.match_1",
+      "Guard.read",
+      "Guard.read.match_1",
+      "Guard.slot",
+      "Guard.stage",
+      "Guard.step_take",
+      "Guard.table",
+      "Guard.val",
+      "Honest.State",
+      "Honest.all_honest",
+      "Honest.append",
+      "Honest.complete",
+      "Honest.correct_guess",
+      "Honest.cube_all",
+      "Honest.finish",
+      "Honest.fixed",
+      "Honest.nonempty",
+      "Honest.preserve",
+      "Honest.solver",
+      "Honest.sound",
+      "Honest.step",
+      "Honest.tick",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.choose",
+      "Semantic.choose.eq_3",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.rest_len",
+      "Semantic.rest_len._proof_1",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Stack.ParentOf",
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.card.match_1",
+      "Stack.complement",
+      "Stack.complement._proof_1",
+      "Stack.complement._proof_2",
+      "Stack.count",
+      "Stack.count_nil",
+      "Stack.count_nil._proof_1",
+      "Stack.cut",
+      "Stack.cut._proof_1",
+      "Stack.dense_boundary",
+      "Stack.dense_boundary._proof_1",
+      "Stack.empty_count",
+      "Stack.empty_count._proof_1",
+      "Stack.increment",
+      "Stack.increment._proof_1",
+      "Stack.long_word",
+      "Stack.long_word._proof_1",
+      "Stack.long_word._proof_2",
+      "Stack.long_word._proof_3",
+      "Stack.long_word._proof_4",
+      "Stack.long_word._proof_5",
+      "Stack.long_word._proof_6",
+      "Stack.long_word._proof_7",
+      "Stack.long_word._proof_8",
+      "Stack.long_word._proof_9",
+      "Stack.reach",
+      "Stack.reach._proof_1",
+      "Stack.reach._proof_10",
+      "Stack.reach._proof_2",
+      "Stack.reach._proof_3",
+      "Stack.reach._proof_4",
+      "Stack.reach._proof_5",
+      "Stack.reach._proof_6",
+      "Stack.reach._proof_7",
+      "Stack.reach._proof_8",
+      "Stack.reach._proof_9",
+      "Stack.single_count",
+      "Stack.single_count._proof_1",
+      "Stack.single_count._proof_2",
+      "Stack.single_count._proof_3",
+      "Stack.single_count._proof_4",
+      "Stack.single_count._proof_5",
+      "Stack.subadd",
+      "Stack.subadd._proof_1",
+      "Stack.subadd._proof_2",
+      "Stack.subadd._proof_3",
+      "Stack.subadd._proof_4",
+      "Stack.subadd._proof_5",
+      "Stack.thin_segment",
+      "Stack.thin_segment._proof_1",
+      "Stack.thin_segment._proof_2",
+      "Stack.thin_segment._proof_3",
+      "Stack.thin_segment._proof_4",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.mk",
+      "Thrifty.BP.start",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.Thrifty",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.rec",
+      "Thrifty.Trail.refl",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec",
+      "Thrifty.Walks.refl",
+      "Thrifty.ans",
+      "Thrifty.ans.match_1",
+      "Thrifty.arcs",
+      "Thrifty.arcs.match_1",
+      "Thrifty.bits_bound",
+      "Thrifty.card_full",
+      "Thrifty.card_full._proof_1",
+      "Thrifty.card_full._proof_2",
+      "Thrifty.choose_small",
+      "Thrifty.choose_weight",
+      "Thrifty.choose_weight._proof_1",
+      "Thrifty.cube",
+      "Thrifty.cube.eq_1",
+      "Thrifty.cube.eq_2",
+      "Thrifty.cube.match_1",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.cube_size._proof_1",
+      "Thrifty.exponential",
+      "Thrifty.exponential._proof_1",
+      "Thrifty.exponential._proof_2",
+      "Thrifty.exponential._proof_3",
+      "Thrifty.exponential._proof_4",
+      "Thrifty.exponential._proof_5",
+      "Thrifty.exponential._proof_6",
+      "Thrifty.exponential._proof_7",
+      "Thrifty.exponential._proof_8",
+      "Thrifty.exponential._proof_9",
+      "Thrifty.finite_cover",
+      "Thrifty.finite_cover._proof_1",
+      "Thrifty.flipAt",
+      "Thrifty.follows",
+      "Thrifty.follows._proof_1",
+      "Thrifty.follows._proof_2",
+      "Thrifty.follows._proof_3",
+      "Thrifty.follows._proof_4",
+      "Thrifty.glue",
+      "Thrifty.height_exp",
+      "Thrifty.height_exp._proof_1",
+      "Thrifty.height_exp._proof_2",
+      "Thrifty.layer",
+      "Thrifty.layer.eq_2",
+      "Thrifty.layer.match_1",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_mem._proof_1",
+      "Thrifty.layer_mem._proof_2",
+      "Thrifty.layer_nd",
+      "Thrifty.layer_nd._proof_1",
+      "Thrifty.layer_nd._proof_2",
+      "Thrifty.layer_nd._proof_3",
+      "Thrifty.layer_nd._proof_4",
+      "Thrifty.layer_nd._proof_5",
+      "Thrifty.local_address",
+      "Thrifty.local_address._proof_1",
+      "Thrifty.local_address._proof_2",
+      "Thrifty.local_address._proof_3",
+      "Thrifty.local_address._proof_4",
+      "Thrifty.local_address._proof_5",
+      "Thrifty.local_address._proof_6",
+      "Thrifty.matchesCount",
+      "Thrifty.outside",
+      "Thrifty.part",
+      "Thrifty.part._proof_1",
+      "Thrifty.part._proof_2",
+      "Thrifty.record_exists",
+      "Thrifty.record_exists._proof_1",
+      "Thrifty.record_exists._proof_2",
+      "Thrifty.replay",
+      "Thrifty.shorten",
+      "Thrifty.simple",
+      "Thrifty.splice",
+      "Thrifty.splice._proof_1",
+      "Thrifty.splice._proof_10",
+      "Thrifty.splice._proof_11",
+      "Thrifty.splice._proof_12",
+      "Thrifty.splice._proof_13",
+      "Thrifty.splice._proof_14",
+      "Thrifty.splice._proof_15",
+      "Thrifty.splice._proof_16",
+      "Thrifty.splice._proof_2",
+      "Thrifty.splice._proof_3",
+      "Thrifty.splice._proof_4",
+      "Thrifty.splice._proof_5",
+      "Thrifty.splice._proof_6",
+      "Thrifty.splice._proof_7",
+      "Thrifty.splice._proof_8",
+      "Thrifty.splice._proof_9",
+      "Thrifty.tag",
+      "Thrifty.touches",
+      "Thrifty.touches._proof_1",
+      "Thrifty.touches._proof_2",
+      "Thrifty.trace",
+      "Thrifty.trace._proof_1",
+      "Thrifty.trace._proof_2",
+      "Thrifty.twice"
+    ],
+    "Family.finite_binary": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.Path.refl",
+      "Binary.accepted",
+      "Binary.accepted_iff",
+      "Binary.cells",
+      "Binary.exponential",
+      "Binary.honest",
+      "Binary.lift_thrifty",
+      "Binary.logical",
+      "Binary.paths",
+      "Binary.physicalStep",
+      "Binary.predecessors",
+      "Binary.predecessors.eq_1",
+      "Binary.solves",
+      "Disperser.Bad",
+      "Disperser.Connect",
+      "Disperser.Fits",
+      "Disperser.avoids",
+      "Disperser.avoids.eq_1",
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.card_eq._proof_1",
+      "Disperser.card_eq._proof_2",
+      "Disperser.card_len",
+      "Disperser.cols",
+      "Disperser.cols.eq_1",
+      "Disperser.disperser",
+      "Disperser.disperser._proof_1",
+      "Disperser.disperser._proof_2",
+      "Disperser.disperser._proof_3",
+      "Disperser.escape_factor",
+      "Disperser.few",
+      "Disperser.few._proof_1",
+      "Disperser.filter_power",
+      "Disperser.fits_upd",
+      "Disperser.fits_upd._proof_1",
+      "Disperser.fits_upd._proof_2",
+      "Disperser.fits_upd._proof_3",
+      "Disperser.fits_upd._proof_4",
+      "Disperser.mask",
+      "Disperser.restrict_vectors",
+      "Disperser.restrict_vectors._proof_1",
+      "Disperser.samples",
+      "Disperser.samples.eq_1",
+      "Disperser.select_map",
+      "Disperser.shrink",
+      "Disperser.uncovered",
+      "Disperser.uncovered._proof_1",
+      "Disperser.upd",
+      "Disperser.vectors",
+      "Disperser.vectors.eq_2",
+      "Disperser.vectors.match_1",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "Disperser.vmem._proof_1",
+      "Disperser.vmem._proof_2",
+      "Family.Matrix",
+      "Family.Node",
+      "Family.all_gates",
+      "Family.ancestors",
+      "Family.ancestors._proof_10",
+      "Family.ancestors._proof_11",
+      "Family.ancestors._proof_12",
+      "Family.ancestors._proof_13",
+      "Family.ancestors._proof_14",
+      "Family.ancestors._proof_15",
+      "Family.ancestors._proof_16",
+      "Family.ancestors._proof_5",
+      "Family.ancestors._proof_6",
+      "Family.ancestors._proof_7",
+      "Family.ancestors._proof_8",
+      "Family.ancestors._proof_9",
+      "Family.bound",
+      "Family.cap",
+      "Family.cap_mono",
+      "Family.cap_mono._proof_5",
+      "Family.collect",
+      "Family.collect._proof_5",
+      "Family.collect._proof_6",
+      "Family.dist",
+      "Family.expansion",
+      "Family.expansion._proof_5",
+      "Family.expansion._proof_6",
+      "Family.finite_binary",
+      "Family.fst",
+      "Family.gate_count",
+      "Family.gates",
+      "Family.gates.eq_1",
+      "Family.high",
+      "Family.high._proof_5",
+      "Family.high._proof_6",
+      "Family.low",
+      "Family.low._proof_5",
+      "Family.node_count",
+      "Family.node_mem",
+      "Family.nodes",
+      "Family.not_root",
+      "Family.not_root._proof_5",
+      "Family.not_root._proof_6",
+      "Family.not_root._proof_7",
+      "Family.ordered",
+      "Family.ordered._proof_10",
+      "Family.ordered._proof_11",
+      "Family.ordered._proof_12",
+      "Family.ordered._proof_13",
+      "Family.ordered._proof_14",
+      "Family.ordered._proof_15",
+      "Family.ordered._proof_16",
+      "Family.ordered._proof_5",
+      "Family.ordered._proof_6",
+      "Family.ordered._proof_7",
+      "Family.ordered._proof_8",
+      "Family.ordered._proof_9",
+      "Family.par_step",
+      "Family.par_step._proof_5",
+      "Family.par_step._proof_6",
+      "Family.par_step._proof_7",
+      "Family.parents",
+      "Family.point",
+      "Family.point._proof_1",
+      "Family.point._proof_2",
+      "Family.point._proof_3",
+      "Family.point._proof_4",
+      "Family.point_of",
+      "Family.point_of._proof_5",
+      "Family.point_of._proof_6",
+      "Family.rank",
+      "Family.rank.eq_1",
+      "Family.root",
+      "Family.root.eq_1",
+      "Family.snd",
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.rec",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.Valid",
+      "Guard.Valid.match_1",
+      "Guard.block",
+      "Guard.block.eq_1",
+      "Guard.block_size",
+      "Guard.block_size._proof_2",
+      "Guard.block_size._proof_3",
+      "Guard.cell",
+      "Guard.cell.match_1",
+      "Guard.evaluates",
+      "Guard.guard_true",
+      "Guard.guesses",
+      "Guard.in_block",
+      "Guard.indegree",
+      "Guard.kids",
+      "Guard.kids.match_1",
+      "Guard.out",
+      "Guard.output",
+      "Guard.owner",
+      "Guard.pattern_count",
+      "Guard.pattern_count._proof_1",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.patterns.eq_2",
+      "Guard.patterns.match_1",
+      "Guard.read",
+      "Guard.read.match_1",
+      "Guard.slot",
+      "Guard.step_take",
+      "Guard.table",
+      "Guard.val",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.choose",
+      "Semantic.choose.eq_3",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.distinct",
+      "Semantic.distinct.eq_2",
+      "Semantic.distinct.match_1",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.rest_len",
+      "Semantic.rest_len._proof_1",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Stack.ParentOf",
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.card.match_1",
+      "Stack.complement",
+      "Stack.complement._proof_1",
+      "Stack.complement._proof_2",
+      "Stack.count",
+      "Stack.count_nil",
+      "Stack.count_nil._proof_1",
+      "Stack.cut",
+      "Stack.cut._proof_1",
+      "Stack.dense_boundary",
+      "Stack.dense_boundary._proof_1",
+      "Stack.empty_count",
+      "Stack.empty_count._proof_1",
+      "Stack.increment",
+      "Stack.increment._proof_1",
+      "Stack.long_word",
+      "Stack.long_word._proof_1",
+      "Stack.long_word._proof_2",
+      "Stack.long_word._proof_3",
+      "Stack.long_word._proof_4",
+      "Stack.long_word._proof_5",
+      "Stack.long_word._proof_6",
+      "Stack.long_word._proof_7",
+      "Stack.long_word._proof_8",
+      "Stack.long_word._proof_9",
+      "Stack.reach",
+      "Stack.reach._proof_1",
+      "Stack.reach._proof_10",
+      "Stack.reach._proof_2",
+      "Stack.reach._proof_3",
+      "Stack.reach._proof_4",
+      "Stack.reach._proof_5",
+      "Stack.reach._proof_6",
+      "Stack.reach._proof_7",
+      "Stack.reach._proof_8",
+      "Stack.reach._proof_9",
+      "Stack.single_count",
+      "Stack.single_count._proof_1",
+      "Stack.single_count._proof_2",
+      "Stack.single_count._proof_3",
+      "Stack.single_count._proof_4",
+      "Stack.single_count._proof_5",
+      "Stack.subadd",
+      "Stack.subadd._proof_1",
+      "Stack.subadd._proof_2",
+      "Stack.subadd._proof_3",
+      "Stack.subadd._proof_4",
+      "Stack.subadd._proof_5",
+      "Stack.thin_segment",
+      "Stack.thin_segment._proof_1",
+      "Stack.thin_segment._proof_2",
+      "Stack.thin_segment._proof_3",
+      "Stack.thin_segment._proof_4",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.mk",
+      "Thrifty.BP.start",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.Thrifty",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.rec",
+      "Thrifty.Trail.refl",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec",
+      "Thrifty.Walks.refl",
+      "Thrifty.ans",
+      "Thrifty.ans.match_1",
+      "Thrifty.arcs",
+      "Thrifty.arcs.match_1",
+      "Thrifty.bits_bound",
+      "Thrifty.card_full",
+      "Thrifty.card_full._proof_1",
+      "Thrifty.card_full._proof_2",
+      "Thrifty.choose_small",
+      "Thrifty.choose_weight",
+      "Thrifty.choose_weight._proof_1",
+      "Thrifty.cube",
+      "Thrifty.cube.eq_2",
+      "Thrifty.cube.match_1",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.cube_size._proof_1",
+      "Thrifty.exponential",
+      "Thrifty.exponential._proof_1",
+      "Thrifty.exponential._proof_2",
+      "Thrifty.exponential._proof_3",
+      "Thrifty.exponential._proof_4",
+      "Thrifty.exponential._proof_5",
+      "Thrifty.exponential._proof_6",
+      "Thrifty.exponential._proof_7",
+      "Thrifty.exponential._proof_8",
+      "Thrifty.exponential._proof_9",
+      "Thrifty.finite_cover",
+      "Thrifty.finite_cover._proof_1",
+      "Thrifty.flipAt",
+      "Thrifty.follows",
+      "Thrifty.follows._proof_1",
+      "Thrifty.follows._proof_2",
+      "Thrifty.follows._proof_3",
+      "Thrifty.follows._proof_4",
+      "Thrifty.glue",
+      "Thrifty.height_exp",
+      "Thrifty.height_exp._proof_1",
+      "Thrifty.height_exp._proof_2",
+      "Thrifty.layer",
+      "Thrifty.layer.eq_2",
+      "Thrifty.layer.match_1",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_mem._proof_1",
+      "Thrifty.layer_mem._proof_2",
+      "Thrifty.layer_nd",
+      "Thrifty.layer_nd._proof_1",
+      "Thrifty.layer_nd._proof_2",
+      "Thrifty.layer_nd._proof_3",
+      "Thrifty.layer_nd._proof_4",
+      "Thrifty.layer_nd._proof_5",
+      "Thrifty.local_address",
+      "Thrifty.local_address._proof_1",
+      "Thrifty.local_address._proof_2",
+      "Thrifty.local_address._proof_3",
+      "Thrifty.local_address._proof_4",
+      "Thrifty.local_address._proof_5",
+      "Thrifty.local_address._proof_6",
+      "Thrifty.matchesCount",
+      "Thrifty.outside",
+      "Thrifty.part",
+      "Thrifty.part._proof_1",
+      "Thrifty.part._proof_2",
+      "Thrifty.record_exists",
+      "Thrifty.record_exists._proof_1",
+      "Thrifty.record_exists._proof_2",
+      "Thrifty.replay",
+      "Thrifty.shorten",
+      "Thrifty.simple",
+      "Thrifty.splice",
+      "Thrifty.splice._proof_1",
+      "Thrifty.splice._proof_10",
+      "Thrifty.splice._proof_11",
+      "Thrifty.splice._proof_12",
+      "Thrifty.splice._proof_13",
+      "Thrifty.splice._proof_14",
+      "Thrifty.splice._proof_15",
+      "Thrifty.splice._proof_16",
+      "Thrifty.splice._proof_2",
+      "Thrifty.splice._proof_3",
+      "Thrifty.splice._proof_4",
+      "Thrifty.splice._proof_5",
+      "Thrifty.splice._proof_6",
+      "Thrifty.splice._proof_7",
+      "Thrifty.splice._proof_8",
+      "Thrifty.splice._proof_9",
+      "Thrifty.tag",
+      "Thrifty.touches",
+      "Thrifty.touches._proof_1",
+      "Thrifty.touches._proof_2",
+      "Thrifty.trace",
+      "Thrifty.trace._proof_1",
+      "Thrifty.trace._proof_2",
+      "Thrifty.twice"
+    ],
+    "Honest.nonempty": [
+      "Binary.Machine",
+      "Binary.Machine.edge",
+      "Binary.Machine.goal",
+      "Binary.Machine.mk",
+      "Binary.Machine.start",
+      "Binary.Path",
+      "Binary.Path.cons",
+      "Binary.Path.rec",
+      "Binary.Path.refl",
+      "Binary.accepted",
+      "Binary.honest",
+      "Binary.physicalStep",
+      "Binary.solves",
+      "Guard.Agrees",
+      "Guard.Agrees._proof_1",
+      "Guard.Gate",
+      "Guard.Gate.casesOn",
+      "Guard.Gate.data",
+      "Guard.Gate.rec",
+      "Guard.Gate.test",
+      "Guard.Gate.total",
+      "Guard.Valid",
+      "Guard.Valid.match_1",
+      "Guard.kids",
+      "Guard.kids.match_1",
+      "Guard.out",
+      "Guard.output",
+      "Guard.pattern_exists",
+      "Guard.patterns",
+      "Guard.patterns.eq_2",
+      "Guard.patterns.match_1",
+      "Guard.read",
+      "Guard.read.match_1",
+      "Guard.table",
+      "Guard.val",
+      "Honest.State",
+      "Honest.all_honest",
+      "Honest.append",
+      "Honest.complete",
+      "Honest.correct_guess",
+      "Honest.cube_all",
+      "Honest.finish",
+      "Honest.fixed",
+      "Honest.nonempty",
+      "Honest.preserve",
+      "Honest.solver",
+      "Honest.sound",
+      "Honest.step",
+      "Honest.tick",
+      "Thrifty.cube",
+      "Thrifty.cube.eq_1",
+      "Thrifty.cube.eq_2",
+      "Thrifty.cube.match_1",
+      "Thrifty.flipAt",
+      "Thrifty.twice"
+    ],
+    "Stack.stack_boundary": [
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Linked",
+      "Stack.Seen",
+      "Stack.Walk",
+      "Stack.Walk.rec",
+      "Stack.Walk.refl",
+      "Stack.Walk.step",
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.card.match_1",
+      "Stack.complement",
+      "Stack.complement._proof_1",
+      "Stack.complement._proof_2",
+      "Stack.count",
+      "Stack.count_nil",
+      "Stack.count_nil._proof_1",
+      "Stack.crossing",
+      "Stack.cut",
+      "Stack.cut._proof_1",
+      "Stack.empty_count",
+      "Stack.empty_count._proof_1",
+      "Stack.increment",
+      "Stack.increment._proof_1",
+      "Stack.long_word",
+      "Stack.long_word._proof_1",
+      "Stack.long_word._proof_2",
+      "Stack.long_word._proof_3",
+      "Stack.long_word._proof_4",
+      "Stack.long_word._proof_5",
+      "Stack.long_word._proof_6",
+      "Stack.long_word._proof_7",
+      "Stack.long_word._proof_8",
+      "Stack.long_word._proof_9",
+      "Stack.reach",
+      "Stack.reach._proof_1",
+      "Stack.reach._proof_10",
+      "Stack.reach._proof_2",
+      "Stack.reach._proof_3",
+      "Stack.reach._proof_4",
+      "Stack.reach._proof_5",
+      "Stack.reach._proof_6",
+      "Stack.reach._proof_7",
+      "Stack.reach._proof_8",
+      "Stack.reach._proof_9",
+      "Stack.single_count",
+      "Stack.single_count._proof_1",
+      "Stack.single_count._proof_2",
+      "Stack.single_count._proof_3",
+      "Stack.single_count._proof_4",
+      "Stack.single_count._proof_5",
+      "Stack.stack_boundary",
+      "Stack.stack_boundary._proof_1",
+      "Stack.subadd",
+      "Stack.subadd._proof_1",
+      "Stack.subadd._proof_2",
+      "Stack.subadd._proof_3",
+      "Stack.subadd._proof_4",
+      "Stack.subadd._proof_5",
+      "Stack.thin_segment",
+      "Stack.thin_segment._proof_1",
+      "Stack.thin_segment._proof_2",
+      "Stack.thin_segment._proof_3",
+      "Stack.thin_segment._proof_4"
+    ],
+    "Thrifty.exponential": [
+      "Semantic.at_most_one",
+      "Semantic.choose",
+      "Semantic.choose.eq_3",
+      "Semantic.choose.match_1",
+      "Semantic.cover_len",
+      "Semantic.cover_len._proof_1",
+      "Semantic.list_bound",
+      "Semantic.list_bound._proof_1",
+      "Semantic.picks",
+      "Semantic.picks.eq_1",
+      "Semantic.picks.eq_3",
+      "Semantic.picks.match_1",
+      "Semantic.picks_find",
+      "Semantic.picks_find._proof_1",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.rest_len",
+      "Semantic.rest_len._proof_1",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.select",
+      "Semantic.split_len",
+      "Semantic.split_len._proof_1",
+      "Semantic.split_len._proof_2",
+      "Stack.Boundary",
+      "Stack.Distinct",
+      "Stack.Expands",
+      "Stack.ParentOf",
+      "Stack.Seen",
+      "Stack.card",
+      "Stack.card.eq_2",
+      "Stack.card.match_1",
+      "Stack.count",
+      "Stack.count_nil",
+      "Stack.count_nil._proof_1",
+      "Stack.cut",
+      "Stack.cut._proof_1",
+      "Stack.dense_boundary",
+      "Stack.dense_boundary._proof_1",
+      "Stack.empty_count",
+      "Stack.empty_count._proof_1",
+      "Stack.increment",
+      "Stack.increment._proof_1",
+      "Stack.long_word",
+      "Stack.long_word._proof_1",
+      "Stack.long_word._proof_2",
+      "Stack.long_word._proof_3",
+      "Stack.long_word._proof_4",
+      "Stack.long_word._proof_5",
+      "Stack.long_word._proof_6",
+      "Stack.long_word._proof_7",
+      "Stack.long_word._proof_8",
+      "Stack.long_word._proof_9",
+      "Stack.reach",
+      "Stack.reach._proof_1",
+      "Stack.reach._proof_10",
+      "Stack.reach._proof_2",
+      "Stack.reach._proof_3",
+      "Stack.reach._proof_4",
+      "Stack.reach._proof_5",
+      "Stack.reach._proof_6",
+      "Stack.reach._proof_7",
+      "Stack.reach._proof_8",
+      "Stack.reach._proof_9",
+      "Stack.single_count",
+      "Stack.single_count._proof_1",
+      "Stack.single_count._proof_2",
+      "Stack.single_count._proof_3",
+      "Stack.single_count._proof_4",
+      "Stack.single_count._proof_5",
+      "Stack.subadd",
+      "Stack.subadd._proof_1",
+      "Stack.subadd._proof_2",
+      "Stack.subadd._proof_3",
+      "Stack.subadd._proof_4",
+      "Stack.subadd._proof_5",
+      "Stack.thin_segment",
+      "Stack.thin_segment._proof_1",
+      "Stack.thin_segment._proof_2",
+      "Stack.thin_segment._proof_3",
+      "Stack.thin_segment._proof_4",
+      "Thrifty.Accepts",
+      "Thrifty.Ancestors",
+      "Thrifty.BP",
+      "Thrifty.BP.edge",
+      "Thrifty.BP.goal",
+      "Thrifty.BP.start",
+      "Thrifty.Record",
+      "Thrifty.Reliable",
+      "Thrifty.Run",
+      "Thrifty.Step",
+      "Thrifty.Thrifty",
+      "Thrifty.Trail",
+      "Thrifty.Trail.cons",
+      "Thrifty.Trail.rec",
+      "Thrifty.Trail.refl",
+      "Thrifty.Walks",
+      "Thrifty.Walks.cons",
+      "Thrifty.Walks.rec",
+      "Thrifty.Walks.refl",
+      "Thrifty.ans",
+      "Thrifty.ans.match_1",
+      "Thrifty.arcs",
+      "Thrifty.arcs.match_1",
+      "Thrifty.bits_bound",
+      "Thrifty.card_full",
+      "Thrifty.card_full._proof_1",
+      "Thrifty.card_full._proof_2",
+      "Thrifty.choose_small",
+      "Thrifty.choose_weight",
+      "Thrifty.choose_weight._proof_1",
+      "Thrifty.cube",
+      "Thrifty.cube.eq_2",
+      "Thrifty.cube.match_1",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.cube_size._proof_1",
+      "Thrifty.exponential",
+      "Thrifty.exponential._proof_1",
+      "Thrifty.exponential._proof_2",
+      "Thrifty.exponential._proof_3",
+      "Thrifty.exponential._proof_4",
+      "Thrifty.exponential._proof_5",
+      "Thrifty.exponential._proof_6",
+      "Thrifty.exponential._proof_7",
+      "Thrifty.exponential._proof_8",
+      "Thrifty.exponential._proof_9",
+      "Thrifty.finite_cover",
+      "Thrifty.finite_cover._proof_1",
+      "Thrifty.flipAt",
+      "Thrifty.follows",
+      "Thrifty.follows._proof_1",
+      "Thrifty.follows._proof_2",
+      "Thrifty.follows._proof_3",
+      "Thrifty.follows._proof_4",
+      "Thrifty.glue",
+      "Thrifty.height_exp",
+      "Thrifty.height_exp._proof_1",
+      "Thrifty.height_exp._proof_2",
+      "Thrifty.layer",
+      "Thrifty.layer.eq_2",
+      "Thrifty.layer.match_1",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_mem._proof_1",
+      "Thrifty.layer_mem._proof_2",
+      "Thrifty.layer_nd",
+      "Thrifty.layer_nd._proof_1",
+      "Thrifty.layer_nd._proof_2",
+      "Thrifty.layer_nd._proof_3",
+      "Thrifty.layer_nd._proof_4",
+      "Thrifty.layer_nd._proof_5",
+      "Thrifty.local_address",
+      "Thrifty.local_address._proof_1",
+      "Thrifty.local_address._proof_2",
+      "Thrifty.local_address._proof_3",
+      "Thrifty.local_address._proof_4",
+      "Thrifty.local_address._proof_5",
+      "Thrifty.local_address._proof_6",
+      "Thrifty.matchesCount",
+      "Thrifty.outside",
+      "Thrifty.part",
+      "Thrifty.part._proof_1",
+      "Thrifty.part._proof_2",
+      "Thrifty.record_exists",
+      "Thrifty.record_exists._proof_1",
+      "Thrifty.record_exists._proof_2",
+      "Thrifty.replay",
+      "Thrifty.shorten",
+      "Thrifty.simple",
+      "Thrifty.splice",
+      "Thrifty.splice._proof_1",
+      "Thrifty.splice._proof_10",
+      "Thrifty.splice._proof_11",
+      "Thrifty.splice._proof_12",
+      "Thrifty.splice._proof_13",
+      "Thrifty.splice._proof_14",
+      "Thrifty.splice._proof_15",
+      "Thrifty.splice._proof_16",
+      "Thrifty.splice._proof_2",
+      "Thrifty.splice._proof_3",
+      "Thrifty.splice._proof_4",
+      "Thrifty.splice._proof_5",
+      "Thrifty.splice._proof_6",
+      "Thrifty.splice._proof_7",
+      "Thrifty.splice._proof_8",
+      "Thrifty.splice._proof_9",
+      "Thrifty.tag",
+      "Thrifty.touches",
+      "Thrifty.touches._proof_1",
+      "Thrifty.touches._proof_2",
+      "Thrifty.trace",
+      "Thrifty.trace._proof_1",
+      "Thrifty.trace._proof_2",
+      "Thrifty.twice"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 156,
+  "named_theorem_coverage": {
+    "Disperser.disperser": [
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.card_len",
+      "Disperser.disperser",
+      "Disperser.escape_factor",
+      "Disperser.few",
+      "Disperser.filter_power",
+      "Disperser.fits_upd",
+      "Disperser.mask",
+      "Disperser.restrict_vectors",
+      "Disperser.select_map",
+      "Disperser.shrink",
+      "Disperser.uncovered",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "Guard.pattern_count",
+      "Guard.pattern_exists",
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.split_len",
+      "Stack.complement"
+    ],
+    "EndToEnd.separation": [
+      "Binary.accepted_iff",
+      "Binary.cells",
+      "Binary.exponential",
+      "Binary.lift_thrifty",
+      "Binary.paths",
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.card_len",
+      "Disperser.disperser",
+      "Disperser.escape_factor",
+      "Disperser.few",
+      "Disperser.filter_power",
+      "Disperser.fits_upd",
+      "Disperser.mask",
+      "Disperser.restrict_vectors",
+      "Disperser.select_map",
+      "Disperser.shrink",
+      "Disperser.uncovered",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "EndToEnd.one_bit",
+      "EndToEnd.separation",
+      "Family.all_gates",
+      "Family.ancestors",
+      "Family.bound",
+      "Family.cap_mono",
+      "Family.collect",
+      "Family.dist",
+      "Family.expansion",
+      "Family.finite_binary",
+      "Family.fst",
+      "Family.gate_count",
+      "Family.high",
+      "Family.low",
+      "Family.node_count",
+      "Family.node_mem",
+      "Family.not_root",
+      "Family.ordered",
+      "Family.par_step",
+      "Family.point_of",
+      "Family.snd",
+      "Guard.block_size",
+      "Guard.cell",
+      "Guard.depends",
+      "Guard.earlier",
+      "Guard.evaluates",
+      "Guard.existing",
+      "Guard.guard_true",
+      "Guard.in_block",
+      "Guard.indegree",
+      "Guard.out",
+      "Guard.pattern_count",
+      "Guard.pattern_exists",
+      "Guard.step_take",
+      "Honest.all_honest",
+      "Honest.append",
+      "Honest.complete",
+      "Honest.correct_guess",
+      "Honest.cube_all",
+      "Honest.finish",
+      "Honest.fixed",
+      "Honest.nonempty",
+      "Honest.preserve",
+      "Honest.sound",
+      "Honest.step",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.rest_len",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Stack.complement",
+      "Stack.count_nil",
+      "Stack.cut",
+      "Stack.dense_boundary",
+      "Stack.empty_count",
+      "Stack.increment",
+      "Stack.long_word",
+      "Stack.reach",
+      "Stack.single_count",
+      "Stack.subadd",
+      "Stack.thin_segment",
+      "Thrifty.bits_bound",
+      "Thrifty.card_full",
+      "Thrifty.choose_small",
+      "Thrifty.choose_weight",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.exponential",
+      "Thrifty.finite_cover",
+      "Thrifty.follows",
+      "Thrifty.glue",
+      "Thrifty.height_exp",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_nd",
+      "Thrifty.local_address",
+      "Thrifty.matchesCount",
+      "Thrifty.outside",
+      "Thrifty.part",
+      "Thrifty.record_exists",
+      "Thrifty.replay",
+      "Thrifty.shorten",
+      "Thrifty.simple",
+      "Thrifty.splice",
+      "Thrifty.touches",
+      "Thrifty.trace",
+      "Thrifty.twice"
+    ],
+    "Family.finite_binary": [
+      "Binary.accepted_iff",
+      "Binary.cells",
+      "Binary.exponential",
+      "Binary.lift_thrifty",
+      "Binary.paths",
+      "Disperser.bad_bound",
+      "Disperser.card_eq",
+      "Disperser.card_len",
+      "Disperser.disperser",
+      "Disperser.escape_factor",
+      "Disperser.few",
+      "Disperser.filter_power",
+      "Disperser.fits_upd",
+      "Disperser.mask",
+      "Disperser.restrict_vectors",
+      "Disperser.select_map",
+      "Disperser.shrink",
+      "Disperser.uncovered",
+      "Disperser.vlen",
+      "Disperser.vmem",
+      "Family.all_gates",
+      "Family.ancestors",
+      "Family.bound",
+      "Family.cap_mono",
+      "Family.collect",
+      "Family.dist",
+      "Family.expansion",
+      "Family.finite_binary",
+      "Family.fst",
+      "Family.gate_count",
+      "Family.high",
+      "Family.low",
+      "Family.node_count",
+      "Family.node_mem",
+      "Family.not_root",
+      "Family.ordered",
+      "Family.par_step",
+      "Family.point_of",
+      "Family.snd",
+      "Guard.block_size",
+      "Guard.cell",
+      "Guard.evaluates",
+      "Guard.guard_true",
+      "Guard.in_block",
+      "Guard.indegree",
+      "Guard.out",
+      "Guard.pattern_count",
+      "Guard.pattern_exists",
+      "Guard.step_take",
+      "Semantic.at_most_one",
+      "Semantic.block_len",
+      "Semantic.cover_len",
+      "Semantic.distinct_mem",
+      "Semantic.distinct_nd",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.put_mem",
+      "Semantic.put_nd",
+      "Semantic.rest_len",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Stack.complement",
+      "Stack.count_nil",
+      "Stack.cut",
+      "Stack.dense_boundary",
+      "Stack.empty_count",
+      "Stack.increment",
+      "Stack.long_word",
+      "Stack.reach",
+      "Stack.single_count",
+      "Stack.subadd",
+      "Stack.thin_segment",
+      "Thrifty.bits_bound",
+      "Thrifty.card_full",
+      "Thrifty.choose_small",
+      "Thrifty.choose_weight",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.exponential",
+      "Thrifty.finite_cover",
+      "Thrifty.follows",
+      "Thrifty.glue",
+      "Thrifty.height_exp",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_nd",
+      "Thrifty.local_address",
+      "Thrifty.matchesCount",
+      "Thrifty.outside",
+      "Thrifty.part",
+      "Thrifty.record_exists",
+      "Thrifty.replay",
+      "Thrifty.shorten",
+      "Thrifty.simple",
+      "Thrifty.splice",
+      "Thrifty.touches",
+      "Thrifty.trace",
+      "Thrifty.twice"
+    ],
+    "Honest.nonempty": [
+      "Guard.out",
+      "Guard.pattern_exists",
+      "Honest.all_honest",
+      "Honest.append",
+      "Honest.complete",
+      "Honest.correct_guess",
+      "Honest.cube_all",
+      "Honest.finish",
+      "Honest.fixed",
+      "Honest.nonempty",
+      "Honest.preserve",
+      "Honest.sound",
+      "Honest.step",
+      "Thrifty.twice"
+    ],
+    "Stack.stack_boundary": [
+      "Stack.complement",
+      "Stack.count_nil",
+      "Stack.crossing",
+      "Stack.cut",
+      "Stack.empty_count",
+      "Stack.increment",
+      "Stack.long_word",
+      "Stack.reach",
+      "Stack.single_count",
+      "Stack.stack_boundary",
+      "Stack.subadd",
+      "Stack.thin_segment"
+    ],
+    "Thrifty.exponential": [
+      "Semantic.at_most_one",
+      "Semantic.cover_len",
+      "Semantic.list_bound",
+      "Semantic.picks_find",
+      "Semantic.picks_good",
+      "Semantic.picks_len",
+      "Semantic.rest_len",
+      "Semantic.sel_cons",
+      "Semantic.sel_mem",
+      "Semantic.sel_nd",
+      "Semantic.split_len",
+      "Stack.count_nil",
+      "Stack.cut",
+      "Stack.dense_boundary",
+      "Stack.empty_count",
+      "Stack.increment",
+      "Stack.long_word",
+      "Stack.reach",
+      "Stack.single_count",
+      "Stack.subadd",
+      "Stack.thin_segment",
+      "Thrifty.bits_bound",
+      "Thrifty.card_full",
+      "Thrifty.choose_small",
+      "Thrifty.choose_weight",
+      "Thrifty.cube_nd",
+      "Thrifty.cube_size",
+      "Thrifty.exponential",
+      "Thrifty.finite_cover",
+      "Thrifty.follows",
+      "Thrifty.glue",
+      "Thrifty.height_exp",
+      "Thrifty.layer_len",
+      "Thrifty.layer_mem",
+      "Thrifty.layer_nd",
+      "Thrifty.local_address",
+      "Thrifty.matchesCount",
+      "Thrifty.outside",
+      "Thrifty.part",
+      "Thrifty.record_exists",
+      "Thrifty.replay",
+      "Thrifty.shorten",
+      "Thrifty.simple",
+      "Thrifty.splice",
+      "Thrifty.touches",
+      "Thrifty.trace",
+      "Thrifty.twice"
+    ]
+  }
+}

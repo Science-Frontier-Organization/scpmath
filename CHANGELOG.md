@@ -1,6 +1,15 @@
-# SCP Math 版本记录
+# SCP Math 版本记录 · Change log
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
+
+## 2026-12-23　第六阶段公开审查稿 · Phase 6 working papers
+
+- 合并[第六阶段](phase6/README.md)，按 [38 个单元](phase6/INDEX.md)组织证明、实验、反例和[未决问题](phase6/BARRIERS.md)。保留截至第五阶段的文稿及其历史判断。<br>
+  Added [Phase 6](phase6/README.md) with [38 review units](phase6/INDEX.md) linking proofs, experiments, counterexamples and [open questions](phase6/BARRIERS.md). Earlier texts preserve their historical assessments.
+- 新增[中英研究者声明](RESEARCHER_STATEMENT.md)、[全库目录](CATALOG.md)、[统一复算入口](REVIEW.md)和[第六阶段勘误](phase6/EDITION.md)。双语材料以中文为准。<br>
+  Added the [bilingual statement](RESEARCHER_STATEMENT.md), [catalogue](CATALOG.md), [combined offline checks](REVIEW.md) and [Phase 6 corrections](phase6/EDITION.md). The Chinese text prevails in case of discrepancy.
+- 第六阶段的有限检验、纸笔论证与 [Lean 检查范围](phase6/FORMAL.md)分列。项目未解决一般 P 与 NL 问题，未主张学术优先权。<br>
+  The new materials distinguish finite checks, written arguments and the [scope of Lean verification](phase6/FORMAL_SCOPE_EN.md). No resolution of P versus NL or priority claim is made.
 
 ## 2026-12-22　R9 第五阶段（Phase 5A/5B）　精确三分性、七轨 `Type 1`、三次分支阈值、固定二元字母表与多标记 $d\ge 1$ 推广
 

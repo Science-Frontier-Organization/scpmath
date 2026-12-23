@@ -1,0 +1,196 @@
+{
+  "axioms": {
+    "BlankSlot.blank_slot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BlankSlot.cap_tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BlankSlot.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BlankSlot.plateau": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "BlankSlot.blank_slot": 4
+  },
+  "files": {
+    "BlankSlot.lean": {
+      "imports": [
+        "Std"
+      ],
+      "lines": 92,
+      "named": 4,
+      "sha256": "1964e9e690c6c6d0a3395605eb5a75197df5c7992a8e5037a2d9d68908b0a872"
+    }
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_direct": {
+    "BlankSlot.blank_slot": [
+      "BlankSlot.cap_tally",
+      "BlankSlot.ordered",
+      "BlankSlot.plateau",
+      "BlankSlot.put",
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.cap_tally": [
+      "BlankSlot.cap_tally._proof_1",
+      "BlankSlot.cap_tally._proof_2",
+      "BlankSlot.tally",
+      "BlankSlot.tally.eq_2"
+    ],
+    "BlankSlot.cap_tally._proof_1": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.cap_tally._proof_2": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered": [
+      "BlankSlot.ordered._proof_1",
+      "BlankSlot.ordered._proof_2",
+      "BlankSlot.ordered._proof_3",
+      "BlankSlot.ordered._proof_4",
+      "BlankSlot.ordered._proof_5",
+      "BlankSlot.ordered._proof_6",
+      "BlankSlot.ordered._proof_7",
+      "BlankSlot.ordered._proof_8",
+      "BlankSlot.tally",
+      "BlankSlot.tally.eq_2"
+    ],
+    "BlankSlot.ordered._proof_1": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_2": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_3": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_4": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_5": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_6": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_7": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.ordered._proof_8": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.plateau": [
+      "BlankSlot.plateau._proof_1",
+      "BlankSlot.plateau._proof_10",
+      "BlankSlot.plateau._proof_2",
+      "BlankSlot.plateau._proof_3",
+      "BlankSlot.plateau._proof_4",
+      "BlankSlot.plateau._proof_5",
+      "BlankSlot.plateau._proof_6",
+      "BlankSlot.plateau._proof_7",
+      "BlankSlot.plateau._proof_8",
+      "BlankSlot.plateau._proof_9",
+      "BlankSlot.put",
+      "BlankSlot.put.eq_1"
+    ],
+    "BlankSlot.plateau._proof_1": [],
+    "BlankSlot.plateau._proof_10": [],
+    "BlankSlot.plateau._proof_2": [],
+    "BlankSlot.plateau._proof_3": [],
+    "BlankSlot.plateau._proof_4": [],
+    "BlankSlot.plateau._proof_5": [],
+    "BlankSlot.plateau._proof_6": [
+      "BlankSlot.put"
+    ],
+    "BlankSlot.plateau._proof_7": [
+      "BlankSlot.put"
+    ],
+    "BlankSlot.plateau._proof_8": [
+      "BlankSlot.put"
+    ],
+    "BlankSlot.plateau._proof_9": [],
+    "BlankSlot.put": [],
+    "BlankSlot.put._cstage1": [],
+    "BlankSlot.put._cstage2": [
+      "BlankSlot.put._rarg"
+    ],
+    "BlankSlot.put._rarg._cstage2": [],
+    "BlankSlot.put.eq_1": [
+      "BlankSlot.put"
+    ],
+    "BlankSlot.tally": [
+      "BlankSlot.tally.match_1"
+    ],
+    "BlankSlot.tally._sunfold": [
+      "BlankSlot.tally",
+      "BlankSlot.tally.match_1"
+    ],
+    "BlankSlot.tally._unsafe_rec": [
+      "BlankSlot.tally._unsafe_rec",
+      "BlankSlot.tally.match_1"
+    ],
+    "BlankSlot.tally.eq_1": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.tally.eq_2": [
+      "BlankSlot.tally"
+    ],
+    "BlankSlot.tally.match_1": [],
+    "BlankSlot.tally.match_1._cstage1": []
+  },
+  "local_transitive": {
+    "BlankSlot.blank_slot": [
+      "BlankSlot.blank_slot",
+      "BlankSlot.cap_tally",
+      "BlankSlot.cap_tally._proof_1",
+      "BlankSlot.cap_tally._proof_2",
+      "BlankSlot.ordered",
+      "BlankSlot.ordered._proof_1",
+      "BlankSlot.ordered._proof_2",
+      "BlankSlot.ordered._proof_3",
+      "BlankSlot.ordered._proof_4",
+      "BlankSlot.ordered._proof_5",
+      "BlankSlot.ordered._proof_6",
+      "BlankSlot.ordered._proof_7",
+      "BlankSlot.ordered._proof_8",
+      "BlankSlot.plateau",
+      "BlankSlot.plateau._proof_1",
+      "BlankSlot.plateau._proof_10",
+      "BlankSlot.plateau._proof_2",
+      "BlankSlot.plateau._proof_3",
+      "BlankSlot.plateau._proof_4",
+      "BlankSlot.plateau._proof_5",
+      "BlankSlot.plateau._proof_6",
+      "BlankSlot.plateau._proof_7",
+      "BlankSlot.plateau._proof_8",
+      "BlankSlot.plateau._proof_9",
+      "BlankSlot.put",
+      "BlankSlot.put.eq_1",
+      "BlankSlot.tally",
+      "BlankSlot.tally.eq_2",
+      "BlankSlot.tally.match_1"
+    ]
+  },
+  "map_only_import_Lean": true,
+  "named_count": 4,
+  "named_theorem_coverage": {
+    "BlankSlot.blank_slot": [
+      "BlankSlot.blank_slot",
+      "BlankSlot.cap_tally",
+      "BlankSlot.ordered",
+      "BlankSlot.plateau"
+    ]
+  }
+}
