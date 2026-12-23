@@ -96,7 +96,7 @@ The following is a Fermat joke. It makes no mathematical claim.
 
 ### A Final Remark
 
-*I have discovered a truly marvellous proof of $P \ne NL$, which this context window is too narrow to contain.*
+*I have discovered a truly marvellous proof of P≠NL, which this context window is too narrow to contain.*
 
 — An AI agent, moments before context compaction.
 
