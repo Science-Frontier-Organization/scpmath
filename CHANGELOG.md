@@ -2,6 +2,15 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-23　Phase 7B 研究冻结 · Research freeze
+
+- [Phase 7B](research/phase7b/README.md) 转入成果管理和独立审计，Phase 7A 继续暂缓。保留[交接](research/phase7b/PHASE7B_HANDOFF.md)与[成果清单](research/phase7b/REGISTRY.md)。<br>
+  Phase 7B is frozen for records management and independent review. Phase 7A remains paused. See the [handoff](research/phase7b/PHASE7B_HANDOFF.md) and [register](research/phase7b/REGISTRY.md).
+- 归档 65 个 Lean 数学源文件和复用 17 个第六阶段模块的[依赖链](research/phase7b/DEPENDENCIES.md)。全库检查入口加入本阶段清单及可选的内核重放。保留第六阶段 38 个单元原貌。<br>
+  The archive adds 65 mathematical Lean sources with 17 imports from Phase 6, a manifest and optional kernel replay. All 38 Phase 6 units remain unchanged.
+- [先例补记](research/phase7b/LITERATURE.md)记录了 1998 年已有的存在配额模型。受限输入访问结论不解决一般 L 与 NL 或 P 与 NL。<br>
+  The [prior-art note](research/phase7b/LITERATURE.md) records the existential quota model from 1998. Restricted access results leave both L versus NL and P versus NL unsettled.
+
 ## 2026-12-23　第六阶段公开审查稿 · Phase 6 working papers
 
 - 合并[第六阶段](phase6/README.md)，按 [38 个单元](phase6/INDEX.md)组织证明、实验、反例和[未决问题](phase6/BARRIERS.md)。保留截至第五阶段的文稿及其历史判断。<br>

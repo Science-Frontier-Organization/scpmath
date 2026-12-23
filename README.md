@@ -3,7 +3,10 @@
 **修改一段历史，需要记住多少信息？如果允许重读，能省下多少存储？**<br>
 **How much of the past must we remember to revise it? How much can we save by reading it again?**
 
-[研究者声明 · Researcher’s statement](RESEARCHER_STATEMENT.md) · [完整目录 · Catalogue](CATALOG.md) · [第六阶段 · Phase 6](phase6/README.md) · [复核与复现 · Review and reproduction](REVIEW.md)
+[研究者声明 · Researcher’s statement](RESEARCHER_STATEMENT.md) · [完整目录 · Catalogue](CATALOG.md) · [Phase 6](phase6/README.md) · [Phase 7B](research/phase7b/README.md) · [复核与复现 · Review and reproduction](REVIEW.md)
+
+**当前状态**　Phase 7B 已冻结，Phase 7A 暂缓。项目转入成果管理、独立审计和论文出版准备。[最终交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
+**Status**　Phase 7B is frozen and Phase 7A remains paused. The project is organizing its results for independent audit and publication preparation. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
 
 SCPmath 从修订历史记录的存储问题出发，研究自动机、分支程序和共享计算。下方的手算例子展示了项目最初的问题。第六阶段追问，怎样区分一台机器必须查多少次和它必须同时记住多少信息。
 
@@ -13,10 +16,16 @@ SCPmath began with the storage cost of revising histories and grew into a study 
 |---|---|
 | 数学基线至第五阶段 · Baseline through Phase 5 | [86 篇文稿 · 86 texts](CATALOG.md#history) · [阶段报告 · Phase 5 report](FINAL_REPORT.md) |
 | 第六阶段 · Phase 6 | [38 个审查单元 · 38 review units](phase6/INDEX.md) · [反例 · Counterexamples](phase6/source/COUNTEREXAMPLES.md) · [证明依赖 · Proof dependencies](phase6/PROOF_DEPENDENCIES.md) |
+| 第七阶段 B · Phase 7B | [重读预算 · Reread budgets](research/phase7b/README.md) · [成果清单 · Claims](research/phase7b/REGISTRY.md) · [复核边界 · Scope](research/phase7b/FORMAL.md) |
 | 证据与局限 · Evidence and limits | [分级 · Grades](phase6/EVIDENCE.md) · [形式化范围 · Formal scope](phase6/FORMAL_SCOPE_EN.md) · [P 与 NL 的障碍 · P versus NL barriers](phase6/BARRIERS.md) |
 
-中英文有差异时以中文为准。目录、研究者声明、审查指南和第六阶段的命题摘要提供中英两种文字。正文和技术附件保留各自的原始写作语言。<br>
-The Chinese text prevails in case of discrepancy. The catalogue, researcher’s statement, review guides and Phase 6 claim summaries are bilingual. Manuscripts and technical appendices retain their original languages.
+中英文有差异时以中文为准。目录、研究者声明、审查指南和第六阶段及 Phase 7B 的命题摘要提供中英两种文字。正文和技术附件保留各自的原始写作语言。<br>
+The Chinese text prevails in case of discrepancy. The catalogue, researcher’s statement, review guides and Phase 6 and 7B claim summaries are bilingual. Manuscripts and technical appendices retain their original languages.
+
+## Phase 7B　有多少位置必须重读？ · How many positions must be reread?
+
+每个应接受的输入只须有一条接受路线符合预算。把同一位置读十次，仍只计一个重读位置。即便按这个宽松条件，也有确定性对数空间能判定的语言，要求重读超过一个很小的固定比例。该结论只约束特定读取模型。[定义和证明](research/phase7b/PROOFS.md) · [先例](research/phase7b/LITERATURE.md) · [审计入口](research/phase7b/AUDIT.md)<br>
+Each positive input needs only one accepting computation within budget. Reading one position ten times still counts as one reread coordinate. Even under this convention, a language in deterministic logspace escapes the restriction at a small fixed positive fraction. The separation concerns restricted input access. [Claims](research/phase7b/REGISTRY.md) · [Dependencies](research/phase7b/DEPENDENCIES.md) · [Replay](research/phase7b/REPLAY.md)
 
 ## 第六阶段的研究稿 · Phase 6 working papers
 
@@ -73,8 +82,8 @@ python -I -B -X utf8 phase6/check.py --unit TW
 python -I -B -X utf8 run.py --all-phases --lean lean
 ```
 
-第一条核对[全库清单](SHA256SUMS)和[第六阶段清单](phase6/SHA256SUMS)。中间两条分别重算上例和双向自动机单元的有限检验。最后一条运行全部阶段的实验和 Lean 检查。[复算细节和反驳指南](REVIEW.md)<br>
-The first command checks the [repository manifest](SHA256SUMS) and [Phase 6 manifest](phase6/SHA256SUMS). The middle commands rerun the worked example and the finite checks for two-way automata. The last runs experiments and Lean checks across all phases. [Reproduction and review guide](REVIEW.md)
+第一条核对[全库](SHA256SUMS)、[第六阶段](phase6/SHA256SUMS)和 [Phase 7B](research/phase7b/SHA256SUMS) 清单。中间两条分别重算上例和双向自动机单元的有限检验。最后一条运行归档实验和各阶段 Lean 检查。[复算细节和反驳指南](REVIEW.md)<br>
+The first command checks the repository, Phase 6 and Phase 7B manifests. The middle commands rerun the worked example and the finite checks for two-way automata. The last runs archived experiments and Lean checks across the included phases. [Reproduction and review guide](REVIEW.md)
 
 <a id="licensing"></a>
 

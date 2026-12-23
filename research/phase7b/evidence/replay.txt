@@ -1,0 +1,98 @@
+Built Shift
+Built Semantic
+Built Seeds
+Built Triangle
+Built Wring
+Built Margin
+Built Frequency
+Built Mix
+Built Signature
+Built Eight
+Built Windows
+Built Volume
+Built Rates
+Built Segments
+Built Explicit
+Built Boolean
+Built Ports
+Built Trace
+Built Cache
+Built Coverage
+Built Linear
+Built Address
+Built Flat
+Built Growth
+Built Configurations
+Built Arithmetic
+Built Schedule
+Built WordMachine
+Built Execution
+Built Decider
+Built Stabilize
+Built Tables
+Built WordBounds
+Built Prices
+Built FoldLaws
+Built ShiftLayout
+Built ShiftSeries
+Built ShiftTest
+Built TapeMachine
+Built Separation
+Built Tabulate
+Built Reachability
+Built TableBounds
+Built SourceTrace
+Built ProbePath
+Built Expressible
+Built ProbePair
+Built ProbeLoop
+Built LowerGuard
+Built Counted
+Built Packed
+Built PackedSyntax
+Built Continuation
+Built ProbeNormal
+Built TapeDigits
+Built TapePack
+Built TapeCode
+Built TapeSyntax
+Built TapeReplay
+Built TapeCompiler
+Built Halves
+Built OrderedCut
+Built Ordered
+Built Copies
+Built CopyCode
+Built CopyWalk
+Built OrderedCopy
+Built Window
+Built Virtual
+Built Rescale
+Built BudgetRates
+Built Hierarchy
+Built CopyProjection
+Built PullL
+Built SavedAddress
+Built CacheProgram
+Built CacheExact
+Built Allowance
+Built Plateau
+Built ExplicitPad
+Built Tests
+Built Phase7B
+Lean Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release) 82 modules, 763 named proofs.
+Checked public axiom reports, replaying module declarations at trust 0.
+{
+  "compiler_artifacts_excluded": 1380,
+  "excluded_codegen_axiom_infos": 96,
+  "generated_or_explicit_theorems": 1948,
+  "in_file_checks": 211,
+  "inherited_modules": 17,
+  "inherited_named": 279,
+  "isolated_kernel_replay": 3080,
+  "modules": 82,
+  "named": 763,
+  "private": 6,
+  "public": 757,
+  "selected_named_union": 701
+}

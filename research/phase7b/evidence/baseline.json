@@ -1,0 +1,45 @@
+{
+  "files": {
+    "check.py": "eda4a60f32504be28aeaa295052e78baeb985d4aec93828e942ca1d1c63dac55",
+    "checks.json": "73e7d6844e434b3e864f39b7739189bd1a1d64fb54b2758c285aaf121d84198e",
+    "source/BOOLEAN_EXPLICIT.md": "f9ace2a415214e4fe6a5ace3a0cf42911dfc2c20e345c6a8580fabd08f7fd2b0",
+    "source/BOOLEAN_ONCE_PAPER.md": "c1f921be4aa3845d4487b3875e7dafd4bea6e2fd22b5439c311674c1410ac635",
+    "source/C_BOOLEAN.md": "7c024231237d42d4787b9022d82c778031a850a15516b64d6ea3fd12307534dc",
+    "source/ONCE_REVIEW.md": "3ecd431e425dbd5d31ebbe661d383b3c25e29fc1336d83e2b39391992c817914",
+    "source/audit/once_results.json": "2885c0f6272f7e31531b194b7882229046946524ed35591d94b9967bde495ed1",
+    "source/audit/shift_results.json": "9120751bbadfb53ac62371c427bd4a7cf4d302c81c518f7b10d220fb2ed48ab4",
+    "source/lean/Boolean.lean": "b86cfe1a79f22923609a8c3b4361f4b649d1735349de0e809e99495c0ecbd0fd",
+    "source/lean/Eight.lean": "798207d2ca81b09c46905ad1783e937e0aa2fafea655c31afc7686826b042037",
+    "source/lean/Explicit.lean": "6a9c4412ed3f92820b52ea19ec46767b2b95b8c8980918cf1010dbf1c5553f3c",
+    "source/lean/Frequency.lean": "2f1881a228e146b573dbff81a505eb2022c8f3c2b7a228f732057ddb8f663612",
+    "source/lean/Margin.lean": "5603af596a30733da927d1cd462457319d5109404d541de23b21e5f186ab940a",
+    "source/lean/Mix.lean": "cf3184af345f2cf60855eb8b6b53c5a7e5e19db90d39bfce76763d248f8ca09f",
+    "source/lean/Ports.lean": "1764c453291c1a0f6c80e2b426d00680e6eb8b6a38bf8af4fd818f9d1a3da19b",
+    "source/lean/Rates.lean": "b0e5d76abb987c7326a7f97654f137bc6e6e25c1941c47728cc56ece2624aabc",
+    "source/lean/Seeds.lean": "27315df0fcf1445be28bef1c017160851edf5794951ea16b8736aa2730d8afff",
+    "source/lean/Segments.lean": "4c765371c3fc34130a8f14988c5a885aa432b4b6d5962bcb2ee6eea6c1c480c4",
+    "source/lean/Semantic.lean": "0590355363222b1fe306f8c5a566cc8cd18245c5520937dea0753e25d921f483",
+    "source/lean/Shift.lean": "d421ce5c58e7aeb87183274df34f24308814a3be383a44fd6fb417c4f8e200c1",
+    "source/lean/Signature.lean": "b487b00b35b7a5c9faa8572e4ab947946a84e224d78979200d1e214ff1f2ab15",
+    "source/lean/Triangle.lean": "25f78bb5cc481fc9b48e9d239f704d9675b49acf05cb12e1de1d4622fa31397e",
+    "source/lean/Volume.lean": "4198c5f53efefc2746e26d9ca04632a7b3d5258579af2aaa5159c91f36b77bfe",
+    "source/lean/Windows.lean": "0d1eb104da979f04645b3f0dcbd49e8cb87d87c3337546f9dd4d1568e5b2860b",
+    "source/lean/Wring.lean": "4d72bbbec8956d5aecdeefa96a2e78cd90b975eb3dc71b86d8c4e760524affde",
+    "source/scripts/audit_once.py": "eac1d91eb519dab5d4e41fb6bcf0e0913920cad569392375193acc41dd19cb62",
+    "source/scripts/audit_shift.py": "a13b4ba568cc56874eac6e7814d766d1c3a730be6ef42131f1157b8fcef4ac56",
+    "units/C.md": "10e7fad81ffe2cda00b28afba73ec1c42951dd316f13233af1956dafc0f06505"
+  },
+  "manifest_sha256": "36aba1eeab1a2bec6e3fac2019faa8a21941322cffa3c74d86d8e28bf130c6f9",
+  "phase6_commit": "688032eb8612caa3041e43c65e340d031f0826125473b673b5f378dbe789a642",
+  "previous_replay": {
+    "command": "python -I -B -X utf8 phase6/check.py --unit C --strict",
+    "manifest_entries": 341,
+    "note": "Existing Phase 6 finite checks only. They supply no new experimental claim or proof in Phase 7B.",
+    "passed": [
+      "once",
+      "shift"
+    ],
+    "status": "passed before freeze",
+    "unit": "C"
+  }
+}

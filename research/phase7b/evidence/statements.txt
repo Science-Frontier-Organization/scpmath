@@ -1,0 +1,239 @@
+@[reducible] def Phase7B.Language : Type :=
+(n : Nat) → Phase7B.Tape n → Prop
+def Phase7B.Proper : Phase7B.ClassOf → Phase7B.ClassOf → Prop :=
+fun A B => Phase7B.Sub A B ∧ ∃ f, B f ∧ ¬A f
+def Phase7B.cost : {I : Type} → List I → Nat :=
+fun {I} t => (Phase7B.repeated t).length
+def Phase7B.repeated : {I : Type} → List I → List I :=
+fun {I} x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List I) → List.below x → List I) x with
+      | [] => fun x => []
+      | i :: t => fun x => if i ∈ t ∧ ¬i ∈ x.1 then i :: x.1 else x.1)
+      f
+def Phase7B.System.Bounded : {n : Nat} → {S : Type} → Phase7B.System n S → Nat → Prop :=
+fun {n} {S} A k => ∀ (x : Phase7B.Tape n), A.Accepts x → ∃ t, A.Run x A.initial t ∧ Phase7B.cost t ≤ k
+def Phase7B.Family.Limited : Phase7B.Family → (Nat → Nat) → Prop :=
+fun A k => ∀ (n : Nat), (A.system n).Bounded (k n)
+def Phase7B.SmallWitness : Phase7B.Language → (Nat → Nat) → Prop :=
+fun f k =>
+  ∃ bound,
+    Phase7B.Poly bound ∧
+      ∀ (n : Nat),
+        ∃ Q G qs,
+          (∀ (q : Q), q ∈ qs) ∧
+            qs.length ≤ bound n ∧
+              Phase6B.Eight.Reliable G (f n) ∧ ∀ (x : Phase7B.Tape n), f n x → Phase7B.Cheap G (k n) x
+def Phase7B.hard : Phase7B.Language :=
+fun n x => Phase7B.den ≤ n ∧ Phase6B.Explicit.target (Phase7B.asPorts (Phase7B.units n) (Phase7B.extra n) x)
+def Phase7B.quota : Nat → Nat :=
+fun n => n / Phase7B.den
+structure Phase7B.Uniform.Program : Type
+number of parameters: 0
+fields:
+  Phase7B.Uniform.Program.power : Nat
+  Phase7B.Uniform.Program.guesses : Nat
+  Phase7B.Uniform.Program.guard : Phase7B.Uniform.Formula
+  Phase7B.Uniform.Program.yes : Phase7B.Uniform.Term
+  Phase7B.Uniform.Program.no : Phase7B.Uniform.Term
+constructor:
+  Phase7B.Uniform.Program.mk (power guesses : Nat) (guard : Phase7B.Uniform.Formula) (yes no : Phase7B.Uniform.Term) :
+    Phase7B.Uniform.Program
+def Phase7B.Uniform.Program.language : Phase7B.Uniform.Program → Phase7B.Language :=
+fun P => P.family.language
+def Phase7B.Uniform.L : Phase7B.ClassOf :=
+fun f => ∃ P, P.guesses = 0 ∧ P.language = f
+def Phase7B.Uniform.NL : Phase7B.ClassOf :=
+fun f => ∃ P, P.language = f
+def Phase7B.Uniform.Limited : (Nat → Nat) → Phase7B.ClassOf :=
+fun k f => ∃ P, P.family.Limited k ∧ P.language = f
+def Phase7B.Uniform.RO : Phase7B.ClassOf :=
+Phase7B.Uniform.Limited fun x => 0
+def Phase7B.Uniform.RR : Nat → Phase7B.ClassOf :=
+fun d => Phase7B.Uniform.Limited fun n => n / d
+def Phase7B.Table.P : Phase7B.ClassOf :=
+fun f => ∃ A, A.language = f
+def Phase7B.TapeMachine.Class : (Nat → Nat) → Phase7B.ClassOf :=
+fun k f => ∃ A, A.family.language = f ∧ A.family.Limited k
+def Phase7B.Rates.budget : Nat → Nat → Nat → Nat :=
+fun j d n => n * j / d
+def Phase7B.Rates.At : Nat → Nat → Phase7B.ClassOf :=
+fun j d => Phase7B.Uniform.Limited (Phase7B.Rates.budget j d)
+@Phase6B.Ports.all_lengths : ∀ {N : Nat},
+  2 * Phase6B.Boolean.step + 1 ≤ N →
+    ∃ u p,
+      2 ≤ u ∧
+        p < Phase6B.Boolean.step ∧
+          (Phase6B.Ports.coords (Phase6B.Boolean.width u) Phase6B.Boolean.degreeN (4 * u) p).length = N ∧
+            (Phase6B.Ports.coords (Phase6B.Boolean.width u) Phase6B.Boolean.degreeN (4 * u) p).Nodup ∧
+              (∀ (i : Phase6B.Explicit.Port (Phase6B.Boolean.width u) Phase6B.Boolean.degreeN (4 * u) p),
+                  i ∈ Phase6B.Ports.coords (Phase6B.Boolean.width u) Phase6B.Boolean.degreeN (4 * u) p) ∧
+                Phase6B.Mix.Sensitive Phase6B.Explicit.target ∧
+                  (Phase6B.Ports.domain u p).Nodup ∧
+                    0 < (Phase6B.Ports.domain u p).length ∧
+                      (∀ (w : Phase6B.Frequency.Word (Phase6B.Boolean.Inputs u p)),
+                          w ∈ Phase6B.Ports.domain u p ↔ Phase6B.Explicit.target w) ∧
+                        ∀ (Q : Type) (G : Phase6B.Eight.Graph (Phase6B.Boolean.Inputs u p) Q),
+                          Phase6B.Eight.Reliable G Phase6B.Explicit.target →
+                            ∀ (states : List Q),
+                              (∀ (q : Q), q ∈ states) →
+                                (states.length ≤ 2 ^ (N / Phase6B.Boolean.step) →
+                                    2 ^ (N / Phase6B.Boolean.step) *
+                                        (Phase6B.Semantic.select (Phase6B.Ports.domain u p)
+                                            (Phase6B.Explicit.OnceData G)).length ≤
+                                      (Phase6B.Ports.domain u p).length) ∧
+                                  ((∀
+                                      (w :
+                                        Phase6B.Frequency.Word
+                                          (Phase6B.Explicit.Port (Phase6B.Boolean.width u) Phase6B.Boolean.degreeN
+                                            (4 * u) p)),
+                                      Phase6B.Explicit.target w → Phase6B.Segments.NoRepeat G w) →
+                                    2 ^ (N / Phase6B.Boolean.step) < states.length)
+@Phase7B.twice : ∀ {I : Type} (i : I) (t : List I), i ∈ Phase7B.repeated t ↔ 2 ≤ Phase7B.hits i t
+@Phase7B.transfer : ∀ {I Q : Type} {F : Phase6B.Frequency.Word I → Prop} {X : List (Phase6B.Frequency.Word I)}
+  {S z : Nat},
+  X.Nodup →
+    Phase7B.Covers F X S z →
+      ∀ (xs : List I),
+        (∀ (i : I), i ∈ xs) →
+          ∀ (k : Nat) (G : Phase6B.Eight.Graph I Q),
+            Phase6B.Eight.Reliable G F →
+              ∀ (qs : List Q),
+                (∀ (q : Q), q ∈ qs) →
+                  qs.length + k ≤ S →
+                    z * (Phase6B.Semantic.select X (Phase7B.Cheap G k)).length ≤
+                      Phase6B.Triangle.volume xs.length k * 2 ^ k * X.length
+@Phase7B.binary_coverage : ∀ {n : Nat},
+  Phase7B.den ≤ n →
+    ∃ X,
+      X.Nodup ∧
+        0 < X.length ∧
+          (∀ (x : Phase7B.Tape n), x ∈ X ↔ Phase7B.hard n x) ∧
+            ∀ (Q : Type) (G : Phase6B.Eight.Graph (Fin n) Q),
+              Phase6B.Eight.Reliable G (Phase7B.hard n) →
+                ∀ (qs : List Q),
+                  (∀ (q : Q), q ∈ qs) →
+                    qs.length + Phase7B.quota n ≤ 2 ^ (n / Phase6B.Boolean.step) →
+                      2 ^ (509 * Phase7B.quota n) *
+                          (Phase6B.Semantic.select X (Phase7B.Cheap G (Phase7B.quota n))).length ≤
+                        X.length
+Phase7B.nonuniform_lower : ∀ (budget : Nat → Nat),
+  (∃ N, ∀ (n : Nat), N ≤ n → budget n ≤ Phase7B.quota n) → ¬Phase7B.SmallWitness Phase7B.hard budget
+@Phase7B.System.trace_iff : ∀ {n : Nat} {S : Type} (A : Phase7B.System n S) (x : Phase7B.Tape n) (a : S)
+  (t : List (Fin n)), A.Run x a t ↔ Phase6B.Segments.Reads A.graph x (some a) t none
+Phase7B.TapeMachine.Machine.compile : ∀ (A : Phase7B.TapeMachine.Machine) (n : Nat),
+  let M := A.system n;
+  (Phase7B.liftPool (A.pool n)).length = (A.controls + 1) * (A.W n * (2 ^ A.W n * 2 ^ A.W n)) + 1 ∧
+    (∀ (q : Option (A.Config n)), q ∈ Phase7B.liftPool (A.pool n)) ∧
+      (∀ (x : Phase7B.Tape n) (t : List (Fin n)),
+          M.Run x M.initial t ↔ Phase6B.Segments.Reads M.graph x M.graph.start t M.graph.finish) ∧
+        ∀ (x : Phase7B.Tape n), M.Accepts x ↔ ∃ s, Phase6B.Eight.Walk M.graph x M.graph.start s M.graph.finish
+Phase7B.TapeMachine.Machine.simulate : ∀ (A : Phase7B.TapeMachine.Machine),
+  ∃ P,
+    Phase7B.Probe.Single P ∧
+      P.language = A.family.language ∧
+        ∀ (n : Nat) (x : Phase7B.Tape n) (t : List (Fin n)),
+          (A.system n).Run x (A.system n).initial t ↔ Phase7B.Probe.Success P x t
+Phase7B.Uniform.Program.exact_trace : ∀ (P : Phase7B.Uniform.Program) {n : Nat} (x : Phase7B.Tape n) (q : P.Q n)
+  (t : List (Fin n)), (P.system n).Run x (Sum.inl q) t ↔ P.Macro x q t
+Phase7B.Verifier.in_L : Phase7B.Uniform.L Phase7B.hard
+Phase7B.Probe.single_probe : ∀ (P : Phase7B.Uniform.Program),
+  ∃ A,
+    Phase7B.Probe.Single A ∧
+      A.guesses = P.guesses ∧
+        ∀ {n : Nat} (x : Phase7B.Tape n) (t : List (Fin n)), Phase7B.Probe.Success A x t ↔ Phase7B.Probe.Success P x t
+Phase7B.Table.compiler : ∀ (A : Phase7B.Uniform.Program),
+  ∃ M,
+    M.language = A.language ∧
+      Phase7B.Poly M.price ∧
+        ∃ W,
+          Phase7B.Poly W ∧
+            ∀ (n : Nat) (q : Fin (M.cells n)), Phase7B.Table.Expr.Safe (Phase7B.Table.Machine.slot n ↑q) (W n) M.update
+Phase7B.Uniform.to_P : Phase7B.Sub Phase7B.Uniform.NL Phase7B.Table.P
+@Phase7B.Probe.rescale : ∀ {K : Nat → Nat},
+  Phase7B.Probe.Length K →
+    ∀ (P : Phase7B.Uniform.Program),
+      ∃ A,
+        Phase7B.Probe.Single A ∧
+          (P.guesses = 0 → A.guesses = 0) ∧
+            ∀ {n : Nat} (x : Phase7B.Tape n) (t : List (Fin n)),
+              Phase7B.Probe.Success A x t ↔
+                ∃ r, Phase7B.Probe.Success P (Phase7B.Probe.window (K n) x) r ∧ t = Phase7B.Probe.retape n r
+Phase7B.Probe.memoize : ∀ (P : Phase7B.Uniform.Program),
+  ∃ A,
+    Phase7B.Probe.Single A ∧
+      ∀ {n : Nat} (x : Phase7B.Tape n) (t : List (Fin n)),
+        Phase7B.Probe.Success A x t ↔ ∃ i r, i ≤ n ∧ Phase7B.Probe.Success P x r ∧ t = Phase7B.Probe.saved i r
+Phase7B.Uniform.add_constant : ∀ (k : Nat → Nat) (c : Nat),
+  (Phase7B.Uniform.Limited fun n => k n + c) = Phase7B.Uniform.Limited k
+@Phase7B.Rates.strict_witness : ∀ {a b d : Nat},
+  a < b → b ≤ d → a * Phase7B.den ≤ d → ∃ f, Phase7B.Uniform.L f ∧ Phase7B.Rates.At b d f ∧ ¬Phase7B.Rates.At a d f
+@Phase7B.Rates.hierarchy : ∀ {a b d : Nat},
+  a < b → b ≤ d → a * Phase7B.den ≤ d → Phase7B.Proper (Phase7B.Rates.At a d) (Phase7B.Rates.At b d)
+@Phase7B.Rates.sublinear_gap : ∀ {c : Nat},
+  0 < c →
+    Phase7B.Proper Phase7B.Rates.sublinearClass (Phase7B.Uniform.RR c) ∧
+      Phase7B.Uniform.L (Phase7B.Rates.pad c) ∧ ¬Phase7B.Rates.sublinearClass (Phase7B.Rates.pad c)
+@Phase7B.Rates.plateau : ∀ {a b d : Nat},
+  a < b → b ≤ d → (Phase7B.Rates.At a d = Phase7B.Rates.At b d ↔ Phase7B.Rates.At a d = Phase7B.Uniform.NL)
+@Phase7B.Rates.L_plateau : ∀ {a b d : Nat},
+  a < b → b ≤ d → (Phase7B.Rates.Collapse a b d ↔ Phase7B.Sub Phase7B.Uniform.L (Phase7B.Rates.At a d))
+@Phase7B.Rates.examples : ∀ {a b d : Nat},
+  a < b →
+    b ≤ d →
+      a * Phase7B.den ≤ d →
+        ∃ h,
+          a ≤ h ∧
+            h < d ∧
+              Phase7B.Uniform.L (Phase7B.Probe.changed (Phase7B.Rates.shrink a h) Phase7B.hard) ∧
+                Phase7B.Rates.At b d (Phase7B.Probe.changed (Phase7B.Rates.shrink a h) Phase7B.hard) ∧
+                  ¬Phase7B.Rates.At a d (Phase7B.Probe.changed (Phase7B.Rates.shrink a h) Phase7B.hard)
+Phase7B.Order.proper : Phase7B.Proper Phase7B.Order.OnePass Phase7B.Uniform.RO
+@Phase7B.Copy.representation : ∀ {f : Phase7B.Language},
+  Phase7B.Uniform.NL f → ∃ d g, Phase7B.Order.OnePass g ∧ f = Phase7B.Copy.pullback d g
+Phase7B.Copy.failure_of_closure : ∀ (k : Nat → Nat),
+  (∃ N, ∀ (n : Nat), N ≤ n → k n ≤ Phase7B.quota n) →
+    ∃ d g,
+      Phase7B.Order.OnePass g ∧
+        Phase7B.Uniform.Limited k g ∧
+          Phase7B.Copy.pullback d g = Phase7B.hard ∧ ¬Phase7B.Uniform.Limited k (Phase7B.Copy.pullback d g)
+Phase7B.Copy.limited_vs_L : ∀ (k : Nat → Nat),
+  Phase7B.Sub (Phase7B.Uniform.Limited k) Phase7B.Uniform.L ↔ Phase7B.Uniform.L = Phase7B.Uniform.NL
+@Phase7B.Tests.cost_total : ∀ {Q : Type} {n : Nat} {G : Phase6B.Eight.Graph (Fin n) Q} {x : Phase7B.Tape n}
+  {t : List (Fin n)},
+  Phase7B.den ≤ n →
+    Phase6B.Eight.Reliable G (Phase7B.hard n) →
+      Phase6B.Segments.Reads G x G.start t G.finish → n + Phase7B.cost t ≤ t.length
+@Phase7B.Tests.time_lower : ∀ {Q : Type} {n : Nat},
+  Phase7B.den ≤ n →
+    ∀ (G : Phase6B.Eight.Graph (Fin n) Q),
+      Phase6B.Eight.Reliable G (Phase7B.hard n) →
+        ∀ (qs : List Q),
+          (∀ (q : Q), q ∈ qs) →
+            (∀ (x : Phase7B.Tape n), Phase7B.hard n x → Phase7B.Tests.Fast G x) →
+              2 ^ (n / Phase6B.Boolean.step) < qs.length + Phase7B.quota n
+Phase7B.Results.main : ∀ (k : Nat → Nat),
+  (∃ N, ∀ (n : Nat), N ≤ n → k n ≤ Phase7B.quota n) →
+    Phase7B.Uniform.L Phase7B.hard ∧
+      ¬Phase7B.SmallWitness Phase7B.hard k ∧
+        ¬Phase7B.TapeMachine.Class k Phase7B.hard ∧
+          ¬Phase7B.Uniform.Limited k Phase7B.hard ∧
+            ¬Phase7B.Sub Phase7B.Uniform.L (Phase7B.Uniform.Limited k) ∧
+              Phase7B.Proper (Phase7B.Uniform.Limited k) Phase7B.Uniform.NL ∧
+                Phase7B.Proper (Phase7B.Uniform.Limited k) Phase7B.Table.P
+Phase7B.Results.requested : Phase7B.Proper Phase7B.Uniform.RO Phase7B.Uniform.NL ∧
+  ¬Phase7B.Sub Phase7B.Uniform.L Phase7B.Uniform.RO ∧
+    Phase7B.Proper Phase7B.Uniform.RO Phase7B.Table.P ∧
+      ∃ d,
+        0 < d ∧
+          Phase7B.Proper (Phase7B.Uniform.RR d) Phase7B.Uniform.NL ∧
+            ¬Phase7B.Sub Phase7B.Uniform.L (Phase7B.Uniform.RR d) ∧
+              Phase7B.Proper (Phase7B.Uniform.RR d) Phase7B.Table.P
+Phase7B.Results.constant_value : Phase7B.den =
+    1024 *
+      (Phase6B.Boolean.degreeN * (4 + Phase6B.Boolean.degreeN * (Phase6B.Volume.block * 64)) +
+        Phase6B.Volume.block * 64) ∧
+  Phase6B.Boolean.degreeN = 2 ^ 200 ∧
+    Phase6B.Volume.block = (2 * 2 ^ 42 - 1) * (8 * 2 ^ 42) ∧ 2 ^ 503 < Phase7B.den ∧ Phase7B.den < 2 ^ 504
+Phase7B.Results.comparison : ∀ (k : Nat → Nat),
+  Phase7B.Sub (Phase7B.Uniform.Limited k) Phase7B.Uniform.L ↔ Phase7B.Uniform.L = Phase7B.Uniform.NL

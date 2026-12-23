@@ -1,0 +1,32 @@
+import Lean
+import Phase7B
+open Lean in
+run_cmd do
+  let e ← getEnv
+  let plan : List (String × List String) := PLAN
+  let modules := plan.map Prod.fst
+  let origin := fun (n : Name) => match e.getModuleIdxFor? n with
+    | some k => e.header.moduleNames[k.toNat]!.toString
+    | none => ""
+  let isLocal := fun (n : Name) => modules.contains (origin n)
+  let all := e.constants.toList.filter fun (n, _) => isLocal n
+  for (md, imp) in plan do
+    let new := all.filter (fun (n, _) => origin n == md)
+    let impArr := (#["Init"] ++ imp.toArray).map fun m => ({module := Name.mkSimple m} : Import)
+    let cs := Std.HashMap.ofList new
+    let safe := new.filter fun (_, d) => !d.isUnsafe && !d.isPartial
+    let (before, after) ← Lean.withImportModules impArr {} (fun base => do
+      let overlap := safe.filter (fun (n, _) => base.contains n)
+      let out ← Lean.Environment.replay cs base
+      let absent := safe.filter (fun (n, _) => !out.contains n)
+      pure (overlap.length, absent.length)) (trustLevel:=0)
+    IO.println (Json.mkObj [("replay",toJson md),("checked",toJson safe.length),
+      ("overlap", toJson before),("absent",toJson after)]).compress
+  for (n, d) in all do
+    let dep := (d.getUsedConstantsAsSet.toList.filter isLocal).map Name.toString
+    let ax ← Lean.collectAxioms n
+    let row := Json.mkObj [("name",toJson n.toString),("module",toJson (origin n)),
+        ("theorem",toJson d.isTheorem),("axiom",toJson d.isAxiom),
+        ("unsafe",toJson d.isUnsafe),("partial",toJson d.isPartial),
+        ("deps",toJson dep),("axioms",toJson (ax.toList.map Name.toString))]
+    IO.println row.compress

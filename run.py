@@ -1,6 +1,6 @@
 """Reproduce the public mathematical results offline. Use Python 3.12.
 All inputs are synthetic. Only --export writes to a new directory.
-Use --all-phases for the six baseline groups, the main experiments and Phase 6.
+Use --all-phases for the baseline, main experiments, Phase 6 and frozen Phase 7B.
 Without it, existing invocations keep their scope through Phase 5.
 """
 from pathlib import Path
@@ -78,7 +78,7 @@ def main():
     p.add_argument('--only',nargs='+',choices=MODULES,help='subset of the offline Python checks')
     p.add_argument('--export',type=Path,help='write a new copy in a NEW directory')
     p.add_argument('--all-phases',action='store_true',
-                   help='include baseline checks and Phase 6, requiring a clean phase6/ directory')
+                   help='include baseline, Phase 6 and Phase 7B checks, requiring a clean phase6/ directory')
     a=p.parse_args()
     if a.all_phases and (a.only or a.export):
         p.error('--only and --export select earlier experiments. Omit --all-phases to use them.')
@@ -107,5 +107,7 @@ def main():
         if a.lean:
             options.extend(['--lean', a.lean])
         run_complete_stage('phase6/check.py', *options)
+        phase7b = ['--lean', a.lean] if a.lean else ['--quick']
+        run_complete_stage('research/phase7b/check.py', *phase7b)
     print('All selected checks passed.',flush=True)
 if __name__=='__main__':main()

@@ -2,8 +2,19 @@
 
 [主页 · Home](README.md) · [审查与复算 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
-本目录涵盖基线至第六阶段。题名、指引均有中英文，正文保留原始书写语言。如有差异，以中文为准。文稿篇数、审查单元数与独立定理数应分别理解。<br>
-This catalogue covers the baseline through Phase 6. Titles and guides are bilingual. Manuscripts retain their original languages. The Chinese text prevails in case of discrepancy. Document and review unit counts do not measure the number of distinct theorems.
+本目录涵盖基线至第六阶段及 Phase 7B 冻结档。Phase 7A 暂缓。题名、指引均有中英文，正文保留原始书写语言。如有差异，以中文为准。文稿篇数、审查单元数与独立定理数应分别理解。<br>
+This catalogue covers the baseline through Phase 6 and the frozen Phase 7B archive. Phase 7A remains paused. Titles and guides are bilingual. Technical texts retain their original languages. Chinese prevails in case of discrepancy. Unit counts do not measure independent theorems.
+
+## Phase 7B　受限非确定性对数空间 · Restricted nondeterministic logspace
+
+[概要 · Overview](research/phase7b/README.md) · [分项证据 · Register](research/phase7b/REGISTRY.md) · [交接 · Handoff](research/phase7b/PHASE7B_HANDOFF.md)
+
+| 分类 · Category | 查阅入口 · Entry point |
+|---|---|
+| 7B-M1–M5　主论证 · Principal arguments | [分离 · Separation](research/phase7b/PROOFS.md) · [转移 · Transfer](research/phase7b/TRANSFER.md) · [模型 · Machines](research/phase7b/MACHINES.md) |
+| 7B-C1–C4　推论与特化 · Consequences | [预算 · Rates](research/phase7b/RATES.md) · [顺序与投影 · Order and projections](research/phase7b/ORDER.md) |
+| 7B-A、G、R、U　先例、反例、待审与未完成项 · Prior work, counterexamples, review and open items | [Phase 6 C](phase6/units/C.md) · [先例 · Literature](research/phase7b/LITERATURE.md) · [审计 · Audit](research/phase7b/AUDIT.md) |
+| 机械证据 · Mechanical evidence | [范围 · Scope](research/phase7b/FORMAL.md) · [依赖 · Dependencies](research/phase7b/DEPENDENCIES.md) · [复现 · Replay](research/phase7b/REPLAY.md) |
 
 ## 第六阶段 · Phase 6
 

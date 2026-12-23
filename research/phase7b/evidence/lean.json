@@ -1,0 +1,905 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "format": 1,
+  "modules": {
+    "Address": {
+      "base": false,
+      "imports": [
+        "Linear"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 64,
+      "named": 10,
+      "source": "0520d0076cd8bebbc9a037134ca0e701cefc3ac42bbe719661cc48c979ca26a1"
+    },
+    "Allowance": {
+      "base": false,
+      "imports": [
+        "CacheExact"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 5,
+      "named": 4,
+      "source": "5cafd2f8fe2a6fb5fcf0054bb835d123d6887653b2d75ac55f54e0da8efef3c6"
+    },
+    "Arithmetic": {
+      "base": false,
+      "imports": [
+        "Configurations"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 188,
+      "named": 4,
+      "source": "e18f2024dee2e67476535ded4215d26527f5079012e7b37ca7a8b74383f66333"
+    },
+    "Boolean": {
+      "base": true,
+      "imports": [
+        "Explicit"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 18,
+      "named": 5,
+      "source": "b86cfe1a79f22923609a8c3b4361f4b649d1735349de0e809e99495c0ecbd0fd"
+    },
+    "BudgetRates": {
+      "base": false,
+      "imports": [
+        "Rescale"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 23,
+      "named": 11,
+      "source": "d3400ad76c19fbc35d0c0b909a849b8f862611d09a2a42e190cd74ec93c75734"
+    },
+    "Cache": {
+      "base": false,
+      "imports": [
+        "Trace"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 22,
+      "named": 11,
+      "source": "3712a224ce53174cd7477e80d00b33d245da3a594280de41e7a65c8c7213c09a"
+    },
+    "CacheExact": {
+      "base": false,
+      "imports": [
+        "CacheProgram"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 12,
+      "named": 5,
+      "source": "6b720151f37d9d42811da3a9f97ebd1cb6c9373ace01161325fceed839d7410a"
+    },
+    "CacheProgram": {
+      "base": false,
+      "imports": [
+        "SavedAddress"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 20,
+      "named": 8,
+      "source": "c1b03c568cc586f60947542de649d1619e2477c608145ccd8939c5e52c859bcb"
+    },
+    "Configurations": {
+      "base": false,
+      "imports": [
+        "Growth"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 69,
+      "named": 10,
+      "source": "0e95d6580acf5d81b33f04cf3041e047cd7e61d205b32e6ea406644033c1017f"
+    },
+    "Continuation": {
+      "base": false,
+      "imports": [
+        "PackedSyntax"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 22,
+      "named": 6,
+      "source": "0ef8d627237bcac24e19c0e2c13e67be91c00d26339423298970f7a7f78631e7"
+    },
+    "Copies": {
+      "base": false,
+      "imports": [
+        "Ordered",
+        "Reachability",
+        "PackedSyntax"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 21,
+      "named": 7,
+      "source": "d4e7037f371ddf44477d7e88ce8753fee9e247589732023c52ce3770a8b56840"
+    },
+    "CopyCode": {
+      "base": false,
+      "imports": [
+        "Copies"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 22,
+      "named": 10,
+      "source": "b7c7ec8245910272002282cdaf39ee7922b4e64ec4602bf6533e45d7b6aeec7e"
+    },
+    "CopyProjection": {
+      "base": false,
+      "imports": [
+        "OrderedCopy",
+        "Hierarchy"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 9,
+      "named": 3,
+      "source": "bbc98d3679a117eef28c5a81599494f95665b8a16aa1e958b8996da804859ff6"
+    },
+    "CopyWalk": {
+      "base": false,
+      "imports": [
+        "CopyCode"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 16,
+      "named": 7,
+      "source": "3c1620f3a84363ab441eadc8347bd50bf15f3ccdaaa9a6838f14484592ed5233"
+    },
+    "Counted": {
+      "base": false,
+      "imports": [
+        "LowerGuard"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 42,
+      "named": 6,
+      "source": "5dc99d736c237a7f03738dd1c63ac486af1445234ce7ff7a27ef6f8d75965454"
+    },
+    "Coverage": {
+      "base": false,
+      "imports": [
+        "Cache"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 19,
+      "named": 6,
+      "source": "a7227a7bbd1770a07616d2899ef135979383cf005cbda2feb3aa671977a7a5e3"
+    },
+    "Decider": {
+      "base": false,
+      "imports": [
+        "Execution"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 25,
+      "named": 9,
+      "source": "f2379a1bb0ecc6ef3658afa741067835e21b5d14a8fc5c4df1b5d3e5e69d2957"
+    },
+    "Eight": {
+      "base": true,
+      "imports": [
+        "Signature"
+      ],
+      "in_file_checks": 5,
+      "kernel_replayed": 129,
+      "named": 17,
+      "source": "798207d2ca81b09c46905ad1783e937e0aa2fafea655c31afc7686826b042037"
+    },
+    "Execution": {
+      "base": false,
+      "imports": [
+        "WordMachine"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 40,
+      "named": 7,
+      "source": "4755403c32c966126a12558d4f120d3db1c20ab9df1d65e3a12446d48878e490"
+    },
+    "Explicit": {
+      "base": true,
+      "imports": [
+        "Segments"
+      ],
+      "in_file_checks": 7,
+      "kernel_replayed": 98,
+      "named": 13,
+      "source": "6a9c4412ed3f92820b52ea19ec46767b2b95b8c8980918cf1010dbf1c5553f3c"
+    },
+    "ExplicitPad": {
+      "base": false,
+      "imports": [
+        "Plateau"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 9,
+      "named": 4,
+      "source": "b792236a0347e851d54ece6bb9e1b202933dda789f303e9a21f0a622ae7f6dff"
+    },
+    "Expressible": {
+      "base": false,
+      "imports": [
+        "ProbePath"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 39,
+      "named": 28,
+      "source": "5524d430016174ca988486b10e6135991b1bd4a12c4a4c66cac849a8abe1782d"
+    },
+    "Flat": {
+      "base": false,
+      "imports": [
+        "Address"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 11,
+      "named": 8,
+      "source": "ead930dc00550083cf01a9ef6b1fba68a6043049067ebc0eff55108a45ccb89e"
+    },
+    "FoldLaws": {
+      "base": false,
+      "imports": [
+        "Decider"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 11,
+      "named": 6,
+      "source": "a26271142ea74208ee0dcf9c63f91bc7f2391146d76924295d8ac0c0b64c9594"
+    },
+    "Frequency": {
+      "base": true,
+      "imports": [
+        "Margin"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 23,
+      "named": 13,
+      "source": "2f1881a228e146b573dbff81a505eb2022c8f3c2b7a228f732057ddb8f663612"
+    },
+    "Growth": {
+      "base": false,
+      "imports": [
+        "Flat"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 20,
+      "named": 9,
+      "source": "12244dc425adcc1763278f41e15ffe36a7b862356adaef8f844f7ab58f3196d5"
+    },
+    "Halves": {
+      "base": false,
+      "imports": [
+        "ProbeNormal"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 25,
+      "named": 5,
+      "source": "2aeab26f5d47718026f9452f42c24dccf99b5553f64760d5264a963e64442231"
+    },
+    "Hierarchy": {
+      "base": false,
+      "imports": [
+        "BudgetRates"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 19,
+      "named": 7,
+      "source": "dfbec7220373ede0ad3ba42f16a43a7186c2a8cc7fd794d9c40674b2c30721ce"
+    },
+    "Linear": {
+      "base": false,
+      "imports": [
+        "Coverage"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 16,
+      "named": 7,
+      "source": "8fbd9b1f05cdc8ca8132758d28534d377dde818dc2fa45a049de56ba8c209aae"
+    },
+    "LowerGuard": {
+      "base": false,
+      "imports": [
+        "Expressible",
+        "ProbeLoop"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 27,
+      "named": 11,
+      "source": "a8e922b002df8327e814f65026898fe966df29939f7801e551e12b131a6e345b"
+    },
+    "Margin": {
+      "base": true,
+      "imports": [
+        "Triangle",
+        "Wring"
+      ],
+      "in_file_checks": 5,
+      "kernel_replayed": 52,
+      "named": 19,
+      "source": "5603af596a30733da927d1cd462457319d5109404d541de23b21e5f186ab940a"
+    },
+    "Mix": {
+      "base": true,
+      "imports": [
+        "Frequency"
+      ],
+      "in_file_checks": 5,
+      "kernel_replayed": 36,
+      "named": 12,
+      "source": "cf3184af345f2cf60855eb8b6b53c5a7e5e19db90d39bfce76763d248f8ca09f"
+    },
+    "Ordered": {
+      "base": false,
+      "imports": [
+        "OrderedCut"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 9,
+      "named": 4,
+      "source": "7684f921a17bb126c69fff9a2deff68c62167bd60ad8edf2166d2bdabacb3c33"
+    },
+    "OrderedCopy": {
+      "base": false,
+      "imports": [
+        "CopyWalk"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 11,
+      "named": 4,
+      "source": "f2ed49c5a8c0403b45b9f2db1e2fe8cb2583894130861b008d0f4e1b5185210a"
+    },
+    "OrderedCut": {
+      "base": false,
+      "imports": [
+        "Halves"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 17,
+      "named": 6,
+      "source": "52362702689004923ce17e4098a003c5e672e559f43bf781dede6c39a6710e48"
+    },
+    "Packed": {
+      "base": false,
+      "imports": [
+        "Counted"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 42,
+      "named": 12,
+      "source": "0cc1466312f62b85e91923a095901d2ec93f07642017643cc3ac9a1b4372c683"
+    },
+    "PackedSyntax": {
+      "base": false,
+      "imports": [
+        "Packed"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 11,
+      "named": 10,
+      "source": "7cb166e20b7c26f6ab8b67d385abefa42c8420bde1a21c79cc4a666a87c4f475"
+    },
+    "Phase7B": {
+      "base": false,
+      "imports": [
+        "TableBounds",
+        "TapeCompiler",
+        "PullL",
+        "ExplicitPad",
+        "Tests"
+      ],
+      "in_file_checks": 17,
+      "kernel_replayed": 4,
+      "named": 4,
+      "source": "a409600992bc7ebd1f7d68bdc7a838ba6cbfb24202a2ff312215e0c1842f98d0"
+    },
+    "Plateau": {
+      "base": false,
+      "imports": [
+        "Hierarchy",
+        "Allowance"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 12,
+      "named": 8,
+      "source": "74679878c8fad3ad99074d3a1c1209c71234e6d81ad8f85e2782985a9d433f0d"
+    },
+    "Ports": {
+      "base": true,
+      "imports": [
+        "Boolean"
+      ],
+      "in_file_checks": 5,
+      "kernel_replayed": 37,
+      "named": 18,
+      "source": "1764c453291c1a0f6c80e2b426d00680e6eb8b6a38bf8af4fd818f9d1a3da19b"
+    },
+    "Prices": {
+      "base": false,
+      "imports": [
+        "WordBounds"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 29,
+      "named": 6,
+      "source": "12af23340ffefe2bd23f157274efb5bb112ed8d9ae622c0c733b571ce1fb3ec6"
+    },
+    "ProbeLoop": {
+      "base": false,
+      "imports": [
+        "ProbePair"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 21,
+      "named": 5,
+      "source": "349363c2bffe713a7abdd9da1b5f0b8e21d60101acc1b1d21e1a4424d0f17605"
+    },
+    "ProbeNormal": {
+      "base": false,
+      "imports": [
+        "Continuation",
+        "Separation"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 8,
+      "named": 5,
+      "source": "14535099e3c933871385a4cfb3b4517365623defc41f91c40abde73c7b09363d"
+    },
+    "ProbePair": {
+      "base": false,
+      "imports": [
+        "ProbePath"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 27,
+      "named": 4,
+      "source": "f46173801e1f59933409fd52a1e4d659aa014f9b57d1bd8d3c31d2d6f25d0cad"
+    },
+    "ProbePath": {
+      "base": false,
+      "imports": [
+        "SourceTrace"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 49,
+      "named": 10,
+      "source": "2fd9467b8d257adb70b4212ce7a6598930a9107737406ee7a7b6a4688b9cabbf"
+    },
+    "PullL": {
+      "base": false,
+      "imports": [
+        "CopyProjection"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 14,
+      "named": 9,
+      "source": "118ba2d45e57712bf0eda53fcbafd24ad366dec9b2523e5096b72433ecd78efb"
+    },
+    "Rates": {
+      "base": true,
+      "imports": [
+        "Signature",
+        "Volume"
+      ],
+      "in_file_checks": 5,
+      "kernel_replayed": 39,
+      "named": 10,
+      "source": "b0e5d76abb987c7326a7f97654f137bc6e6e25c1941c47728cc56ece2624aabc"
+    },
+    "Reachability": {
+      "base": false,
+      "imports": [
+        "Separation",
+        "Tabulate"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 9,
+      "named": 8,
+      "source": "27cdc8f2bae72b2e95deae2c3acc3566a7e53773c1d9490797c1a5f629a55007"
+    },
+    "Rescale": {
+      "base": false,
+      "imports": [
+        "Virtual"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 7,
+      "named": 7,
+      "source": "3d80198089d8cb3d098774ac55e082de49bf40e2bc4f66e9aae9a3365b51c70a"
+    },
+    "SavedAddress": {
+      "base": false,
+      "imports": [
+        "Rescale"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 22,
+      "named": 12,
+      "source": "9f01e580b58742df6c0e23e88a4d78f6f725f1f956a8d8935d663e4293406ca1"
+    },
+    "Schedule": {
+      "base": false,
+      "imports": [
+        "Arithmetic"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 121,
+      "named": 10,
+      "source": "e97894e418d1c3b823353393c16b38e772e0ecf860153f4d65db597998097d2e"
+    },
+    "Seeds": {
+      "base": true,
+      "imports": [
+        "Shift",
+        "Semantic"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 36,
+      "named": 15,
+      "source": "27315df0fcf1445be28bef1c017160851edf5794951ea16b8736aa2730d8afff"
+    },
+    "Segments": {
+      "base": true,
+      "imports": [
+        "Windows",
+        "Rates"
+      ],
+      "in_file_checks": 5,
+      "kernel_replayed": 38,
+      "named": 11,
+      "source": "4c765371c3fc34130a8f14988c5a885aa432b4b6d5962bcb2ee6eea6c1c480c4"
+    },
+    "Semantic": {
+      "base": true,
+      "imports": [
+        "Std"
+      ],
+      "in_file_checks": 9,
+      "kernel_replayed": 226,
+      "named": 52,
+      "source": "0590355363222b1fe306f8c5a566cc8cd18245c5520937dea0753e25d921f483"
+    },
+    "Separation": {
+      "base": false,
+      "imports": [
+        "ShiftTest",
+        "TapeMachine"
+      ],
+      "in_file_checks": 4,
+      "kernel_replayed": 8,
+      "named": 6,
+      "source": "264af6c9b3c3aa905150e3a0e21a5a46c2ab0f1e0cd4520cdd0b847dd557d7d3"
+    },
+    "Shift": {
+      "base": true,
+      "imports": [
+        "Std"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 85,
+      "named": 25,
+      "source": "d421ce5c58e7aeb87183274df34f24308814a3be383a44fd6fb417c4f8e200c1"
+    },
+    "ShiftLayout": {
+      "base": false,
+      "imports": [
+        "FoldLaws"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 26,
+      "named": 8,
+      "source": "ef19949da8afaa531bc948329f6efd91e8287c510e368486133ced2158757e5d"
+    },
+    "ShiftSeries": {
+      "base": false,
+      "imports": [
+        "ShiftLayout"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 22,
+      "named": 4,
+      "source": "8070ad759157ec4bebdfdcaa55433432453e940d77b15b69823f0691f61b84b4"
+    },
+    "ShiftTest": {
+      "base": false,
+      "imports": [
+        "ShiftSeries"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 26,
+      "named": 8,
+      "source": "47d5d1dbdd11eee22f82a64a04e77ef881e06acbaecc01daeaa88ff2c0875dad"
+    },
+    "Signature": {
+      "base": true,
+      "imports": [
+        "Mix"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 107,
+      "named": 5,
+      "source": "b487b00b35b7a5c9faa8572e4ab947946a84e224d78979200d1e214ff1f2ab15"
+    },
+    "SourceTrace": {
+      "base": false,
+      "imports": [
+        "Execution"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 39,
+      "named": 8,
+      "source": "44cc3f8013ac696095dcfa9b4b978105d9fbca66b6e93a2b56d8d7949c619579"
+    },
+    "Stabilize": {
+      "base": false,
+      "imports": [
+        "Decider"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 3,
+      "named": 2,
+      "source": "c684fc5ffc9430357961e342eec8050af63c0491adbda7bd597349250c482848"
+    },
+    "TableBounds": {
+      "base": false,
+      "imports": [
+        "Prices",
+        "Reachability"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 32,
+      "named": 4,
+      "source": "85b5733d793e68fe7e3e8d1646bbc4be88a69f517df0d01db6dd4591fb5afeea"
+    },
+    "Tables": {
+      "base": false,
+      "imports": [
+        "Stabilize"
+      ],
+      "in_file_checks": 0,
+      "kernel_replayed": 71,
+      "named": 3,
+      "source": "6b68f106c078d03404c579a8f41960b1f526f8ed7660ab935087e606d09c4dda"
+    },
+    "Tabulate": {
+      "base": false,
+      "imports": [
+        "Tables"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 38,
+      "named": 5,
+      "source": "8a0b6549f2276cf39063befc3f64f004aabc0611b215d2619978468499928577"
+    },
+    "TapeCode": {
+      "base": false,
+      "imports": [
+        "TapePack",
+        "PackedSyntax"
+      ],
+      "in_file_checks": 0,
+      "kernel_replayed": 25,
+      "named": 7,
+      "source": "6751b766f80432667902bf814783517e6cd5c6c1fe33a546262e426a07a3be06"
+    },
+    "TapeCompiler": {
+      "base": false,
+      "imports": [
+        "ProbeNormal",
+        "TapeReplay"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 10,
+      "named": 6,
+      "source": "c5910e64fff697a12011aa55fea9c9ce3c1808da40f945edd7c70c82b3b9f116"
+    },
+    "TapeDigits": {
+      "base": false,
+      "imports": [
+        "TapeMachine"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 40,
+      "named": 8,
+      "source": "ef021bd5442723b8be0b5b67d1482014a9567292dcba5ad7a57bfaffcdd43c22"
+    },
+    "TapeMachine": {
+      "base": false,
+      "imports": [
+        "Configurations"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 106,
+      "named": 9,
+      "source": "0c6fecd17c6a758cc8f78110fd466cdfef9f8b1e42272fa9e64d717f095ce0dc"
+    },
+    "TapePack": {
+      "base": false,
+      "imports": [
+        "TapeDigits"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 65,
+      "named": 11,
+      "source": "2ccd12f23562f4853c678032f4c25b145a4a1eb25503cc50c9ac81f7c31b3638"
+    },
+    "TapeReplay": {
+      "base": false,
+      "imports": [
+        "TapeSyntax"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 15,
+      "named": 7,
+      "source": "bccfd466e61df88a9a6ee026530647bad2b3dc384ea14e5c8225bbf9f8c50086"
+    },
+    "TapeSyntax": {
+      "base": false,
+      "imports": [
+        "TapeCode"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 19,
+      "named": 13,
+      "source": "5af9fdb38aa9924571fd9e50c8f3fc64d0573eaff79e78c9c389d15d03fbd389"
+    },
+    "Tests": {
+      "base": false,
+      "imports": [
+        "Separation"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 19,
+      "named": 6,
+      "source": "10729aae3f530cff74ed9a136a6513f1ced165d2af004d602c5a6ec0bc7f8afe"
+    },
+    "Trace": {
+      "base": false,
+      "imports": [
+        "Ports"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 33,
+      "named": 11,
+      "source": "45be945f87140d4df1ce79f67e41e2812d29b396289c16a14dcd656a4a731fa3"
+    },
+    "Triangle": {
+      "base": true,
+      "imports": [
+        "Semantic"
+      ],
+      "in_file_checks": 7,
+      "kernel_replayed": 105,
+      "named": 22,
+      "source": "25f78bb5cc481fc9b48e9d239f704d9675b49acf05cb12e1de1d4622fa31397e"
+    },
+    "Virtual": {
+      "base": false,
+      "imports": [
+        "Window"
+      ],
+      "in_file_checks": 1,
+      "kernel_replayed": 12,
+      "named": 5,
+      "source": "620177ee3056861130ac7eb2568c40ab1af901e27b78e1aa56378973f71b6ffc"
+    },
+    "Volume": {
+      "base": true,
+      "imports": [
+        "Triangle"
+      ],
+      "in_file_checks": 6,
+      "kernel_replayed": 32,
+      "named": 17,
+      "source": "4198c5f53efefc2746e26d9ca04632a7b3d5258579af2aaa5159c91f36b77bfe"
+    },
+    "Window": {
+      "base": false,
+      "imports": [
+        "ProbeNormal"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 17,
+      "named": 8,
+      "source": "2dcf300de866261aa0365631c94fc2c881d64fbe06633f5cfa0405454df8ff97"
+    },
+    "Windows": {
+      "base": true,
+      "imports": [
+        "Seeds",
+        "Eight"
+      ],
+      "in_file_checks": 4,
+      "kernel_replayed": 30,
+      "named": 16,
+      "source": "0d1eb104da979f04645b3f0dcbd49e8cb87d87c3337546f9dd4d1568e5b2860b"
+    },
+    "WordBounds": {
+      "base": false,
+      "imports": [
+        "Tables"
+      ],
+      "in_file_checks": 2,
+      "kernel_replayed": 63,
+      "named": 5,
+      "source": "82d9a61b98ef3ef2fb53b97a2c2a4bb8129ef8467beebea5e869197bf9cb8609"
+    },
+    "WordMachine": {
+      "base": false,
+      "imports": [
+        "Schedule"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 60,
+      "named": 7,
+      "source": "25532a8d707870f5b71a78f5bfb34f36d283232e63b56d5bf105e082222c28df"
+    },
+    "Wring": {
+      "base": true,
+      "imports": [
+        "Semantic"
+      ],
+      "in_file_checks": 3,
+      "kernel_replayed": 31,
+      "named": 9,
+      "source": "4d72bbbec8956d5aecdeefa96a2e78cd90b975eb3dc71b86d8c4e760524affde"
+    }
+  },
+  "named_axiom_counts": {
+    "Classical.choice, Quot.sound, propext": 332,
+    "Quot.sound": 5,
+    "Quot.sound, propext": 249,
+    "none": 42,
+    "propext": 135
+  },
+  "selected_closure_counts": {
+    "Phase6B.Ports.all_lengths": 238,
+    "Phase7B.Copy.failure_of_closure": 507,
+    "Phase7B.Copy.limited_vs_L": 195,
+    "Phase7B.Copy.representation": 176,
+    "Phase7B.Order.proper": 81,
+    "Phase7B.Probe.memoize": 144,
+    "Phase7B.Probe.rescale": 137,
+    "Phase7B.Probe.single_probe": 124,
+    "Phase7B.Rates.L_plateau": 205,
+    "Phase7B.Rates.examples": 524,
+    "Phase7B.Rates.hierarchy": 498,
+    "Phase7B.Rates.plateau": 204,
+    "Phase7B.Rates.strict_witness": 497,
+    "Phase7B.Rates.sublinear_gap": 513,
+    "Phase7B.Results.comparison": 196,
+    "Phase7B.Results.constant_value": 1,
+    "Phase7B.Results.main": 385,
+    "Phase7B.Results.requested": 381,
+    "Phase7B.System.trace_iff": 3,
+    "Phase7B.Table.compiler": 61,
+    "Phase7B.TapeMachine.Machine.compile": 21,
+    "Phase7B.TapeMachine.Machine.simulate": 128,
+    "Phase7B.Tests.cost_total": 287,
+    "Phase7B.Tests.time_lower": 293,
+    "Phase7B.Uniform.Program.exact_trace": 22,
+    "Phase7B.Uniform.add_constant": 169,
+    "Phase7B.Uniform.to_P": 46,
+    "Phase7B.Verifier.in_L": 68,
+    "Phase7B.binary_coverage": 288,
+    "Phase7B.nonuniform_lower": 292,
+    "Phase7B.transfer": 31,
+    "Phase7B.twice": 3
+  },
+  "totals": {
+    "compiler_artifacts_excluded": 1380,
+    "excluded_codegen_axiom_infos": 96,
+    "generated_or_explicit_theorems": 1948,
+    "in_file_checks": 211,
+    "inherited_modules": 17,
+    "inherited_named": 279,
+    "isolated_kernel_replay": 3080,
+    "modules": 82,
+    "named": 763,
+    "private": 6,
+    "public": 757,
+    "selected_named_union": 701
+  }
+}

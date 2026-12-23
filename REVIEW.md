@@ -7,6 +7,9 @@ The Chinese text prevails in case of discrepancy. The dated papers preserve the 
 
 ## 先选一个可核查的目标 · Choose a check
 
+- [Phase 7B 成果清单](research/phase7b/REGISTRY.md)逐项标明继承、主论证、推论和反例。先核对[量词](research/phase7b/DEFINITIONS.md)，再读[审计要点](research/phase7b/AUDIT.md)与[实际 Lean 类型](research/phase7b/evidence/statements.txt)。<br>
+  The [Phase 7B register](research/phase7b/REGISTRY.md) distinguishes prior work, principal arguments, consequences and counterexamples. Review the quantifiers, [audit notes](research/phase7b/AUDIT.md) and [exact Lean statements](research/phase7b/evidence/statements.txt).
+
 - [第六阶段目录](phase6/INDEX.md)的 38 个单元各列出关键量词和容易出错的步骤。核对[证据分级](phase6/EVIDENCE.md)、[证明依赖](phase6/PROOF_DEPENDENCIES.md)和[勘误](phase6/EDITION.md)，再阅读正文。<br>
   Each of the 38 [Phase 6 units](phase6/INDEX.md) identifies critical quantifiers and possible failure points. Check [grades](phase6/EVIDENCE.md), [dependencies](phase6/PROOF_DEPENDENCIES.md) and [corrections](phase6/EDITION.md) before reading the paper.
 - 例如，先比较 [A](phase6/units/A.md) 对所有相容前缀的要求与 [J](phase6/units/J.md) 对一条成功见证的要求，再看[一般问题的障碍](phase6/BARRIERS.md)。<br>
@@ -51,8 +54,8 @@ Use a clean directory with CPython 3.12.16, the standard library, Lean 4.19.0 an
 
 ### 全库 · All phases
 
-在仓库根目录执行。第一条查两份清单。第二条重放所有实验。第三条从头重放所有实验并检查 Lean。第二、三条任选一条即可。<br>
-Run from the repository root. The first command verifies both manifests. Choose the second for all experiments or the third for experiments plus Lean.
+在仓库根目录执行。第一条查全库、第六阶段和 Phase 7B 三份清单。第二条重放所有归档实验。第三条从头重放归档实验并检查 Lean。第二、三条任选一条即可。<br>
+Run from the repository root. The first command verifies the three manifests. Choose the second for all archived experiments or the third for experiments plus Lean.
 
 ```sh
 python -I -B -X utf8 run.py --all-phases --quick
@@ -62,6 +65,16 @@ python -I -B -X utf8 run.py --all-phases --lean lean
 
 全库重放包括 6 组基线、70 个早期实验、[第六阶段的 43 个检验及 8 个示例](phase6/CHECKS.md)。完整 Lean 检查涉及早期 26 个文件及[第六阶段的 53 个模块](phase6/FORMAL.md)。全库模式会拒绝 `phase6/` 内多出的文件。请把复核笔记放在该目录以外。可用 `python -I -B -X utf8 phase6/check.py --unit A` 单独复算一组，详见[分单元说明](phase6/REVIEW.md)。<br>
 The full run covers six baseline groups, 70 earlier experiments and [43 Phase 6 checks plus eight examples](phase6/CHECKS.md). The Lean option checks 26 earlier files and [53 Phase 6 modules](phase6/FORMAL_SCOPE_EN.md). The all-phases mode rejects unlisted files in `phase6/`. Keep notes elsewhere. To run one unit, try `python -I -B -X utf8 phase6/check.py --unit A`. See the [unit guide](phase6/REVIEW.md).
+
+### Phase 7B　单独验收 · Standalone review
+
+Phase 7B 另有 65 个 Lean 源文件。其依赖链复用第六阶段 17 个模块，共 82 个。全库模式加上 Lean 参数时会从空目录重新构建这条链。此处仅复用 C 单元的既有实验。仅核 Phase 7B 可执行下列命令。[复现记录](research/phase7b/REPLAY.md)<br>
+Phase 7B adds 65 Lean sources and imports 17 Phase 6 modules. The full Lean run builds that 82-module chain in an empty directory. Phase 7B reuses the existing C experiments. To check only this phase, use the commands below. [Replay record](research/phase7b/REPLAY.md)
+
+~~~sh
+python -I -B -X utf8 research/phase7b/check.py --quick
+python -I -B -X utf8 research/phase7b/check.py --lean lean
+~~~
 
 ### 基线至第五阶段 · Baseline through Phase 5
 
