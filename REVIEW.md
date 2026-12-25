@@ -1,6 +1,6 @@
 # 从一个论断到证据 · From a claim to its evidence
 
-[主页 · Home](README.md) · [目录 · Catalogue](CATALOG.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
+[主页 · Home](README.md) · [论文 · Papers](papers/README.md) · [编号文稿 · Notes](notes/README.md) · [目录 · Catalogue](CATALOG.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
 中英文如有差异，以中文为准。历史文稿按写作时点保存，遇到冲突请核查后续勘误、实际证明和源码。<br>
 The Chinese text prevails in case of discrepancy. The dated papers preserve the state of the work when written. Check later corrections, proofs and source code for any disputed claim.
@@ -22,16 +22,16 @@ Write down the input, permitted edits, observation time, output and error criter
 
 | 论断 · Claim | 尝试反驳 · Try to falsify | 核对材料 · Evidence |
 |---|---|---|
-| [两次修订 · Two edits](03_blocks.md) | 比较 P、Q 拼入同一尾段后的末值。将初值从 10 改到 11.25，检查同向实验何时能区分。<br>Append the same tail to P and Q. Change the initial value from 10 to 11.25 and test distinguishability under same-direction perturbations. | [定义 · Definitions](02_profile.md) · [代码 · Code](src/blocks.py) · [记录 · Data](data/blocks.json) |
-| [条件信息 · Conditional storage](04_information.md) | 旧表已知吗？两个历史对同一个问题都合法吗？<br>Is the old answer table known? Is the same query legal for both histories? | [混淆图 · Confusion graphs](06_graphs.md) · [程序 · Code](src/information.py) |
-| [树历史 · Tree histories](05n_trichotomy_r6_const.md) | 先固定自动机、预算、精确误差条件及长度上包络，再看常数、对数、线性三种增长。<br>Fix the automaton, budget, zero-error criterion and length envelope before checking the constant, logarithmic and linear regimes. | [修正 · Corrections](05m_phase4_repair.md) · [见证 · Witnesses](proofs/TripleWitness.lean) · [程序 · Code](src/trichotomy.py) |
-| [多标记 · Multiple marks](05o_multimark_fixed_d.md) | 检查预算是常数、一元输入还是二进制输入。逐项核对代码里仍作为前提的条件。<br>Separate fixed, unary and binary budgets. Check which hypotheses remain premises in the code. | [规范代表 · Canonical representatives](proofs/CanonicalTreeRep.lean) · [模板 · Templates](proofs/MultiMarkTemplate.lean) |
-| [可见证据 · Observable evidence](08_evidence.md) | 能重算的历史里是否真的生产过那条证据？改规则后，目标和人群是否仍相同？<br>Was the evidence ever produced? Are the target and population unchanged after a rule change? | [反例 · Counterexamples](11b_reappraisal.md) · [核对方案 · Protocol](13b_protocol.md) |
+| [两次修订 · Two edits](notes/01-04-history/03_blocks.md) | 比较 P、Q 拼入同一尾段后的末值。将初值从 10 改到 11.25，检查同向实验何时能区分。<br>Append the same tail to P and Q. Change the initial value from 10 to 11.25 and test distinguishability under same-direction perturbations. | [定义 · Definitions](notes/01-04-history/02_profile.md) · [代码 · Code](src/blocks.py) · [记录 · Data](data/blocks.json) |
+| [条件信息 · Conditional storage](notes/01-04-history/04_information.md) | 旧表已知吗？两个历史对同一个问题都合法吗？<br>Is the old answer table known? Is the same query legal for both histories? | [混淆图 · Confusion graphs](notes/06-07-interfaces/06_graphs.md) · [程序 · Code](src/information.py) |
+| [树历史 · Tree histories](notes/05-automata/05n_trichotomy_r6_const.md) | 先固定自动机、预算、精确误差条件及长度上包络，再看常数、对数、线性三种增长。<br>Fix the automaton, budget, zero-error criterion and length envelope before checking the constant, logarithmic and linear regimes. | [修正 · Corrections](notes/05-automata/05m_phase4_repair.md) · [见证 · Witnesses](proofs/TripleWitness.lean) · [程序 · Code](src/trichotomy.py) |
+| [多标记 · Multiple marks](notes/05-automata/05o_multimark_fixed_d.md) | 检查预算是常数、一元输入还是二进制输入。逐项核对代码里仍作为前提的条件。<br>Separate fixed, unary and binary budgets. Check which hypotheses remain premises in the code. | [规范代表 · Canonical representatives](proofs/CanonicalTreeRep.lean) · [模板 · Templates](proofs/MultiMarkTemplate.lean) |
+| [可见证据 · Observable evidence](notes/08-evidence/08_evidence.md) | 能重算的历史里是否真的生产过那条证据？改规则后，目标和人群是否仍相同？<br>Was the evidence ever produced? Are the target and population unchanged after a rule change? | [反例 · Counterexamples](notes/11-14-methods/11b_reappraisal.md) · [核对方案 · Protocol](notes/11-14-methods/13b_protocol.md) |
 
 ## 2　如何读证据标记 · Evidence labels
 
-[05n](05n_trichotomy_r6_const.md) 和 [05o](05o_multimark_fixed_d.md) 使用下表。其他文稿须读本篇图例，尤其是 [09f 的文献分类](09f_r9_complexity.md)。<br>
-This table applies to 05n and 05o. Other papers use local legends, in particular the [literature classifications in 09f](09f_r9_complexity.md).
+[05n](notes/05-automata/05n_trichotomy_r6_const.md) 和 [05o](notes/05-automata/05o_multimark_fixed_d.md) 使用下表。其他文稿须读本篇图例，尤其是 [09f 的文献分类](notes/09-prior-work/09f_r9_complexity.md)。<br>
+This table applies to 05n and 05o. Other papers use local legends, in particular the [literature classifications in 09f](notes/09-prior-work/09f_r9_complexity.md).
 
 | 代码 | 中文 | English |
 |---|---|---|
@@ -101,4 +101,4 @@ python -I -B -X utf8 run.py --quick --lean lean
 请记录版本、文件、定理、原假设、首先失败的步骤、最小反例和受影响的后续结论。复算失败请补充可重算的合成输入。请勿附带个人身份、聊天记录、访问令牌或含用户名的路径。<br>
 Record the revision, file, theorem, hypotheses, first failing step, smallest counterexample and affected downstream claims. For a computational failure include a reproducible synthetic input. Omit personal identifiers, chat logs, access tokens and user-specific paths.
 
-[研究沿革与贡献 · Provenance](18_provenance.md) · [未完成路线 · Incomplete arguments](05f_unfinished.md) · [历史交接 · Historical handoff](RESEARCH_HANDOFF.md)
+[研究沿革与贡献 · Provenance](notes/15-19-recovery/18_provenance.md) · [未完成路线 · Incomplete arguments](notes/05-automata/05f_unfinished.md) · [历史交接 · Historical handoff](RESEARCH_HANDOFF.md)

@@ -3,7 +3,7 @@
 **修改一段历史，需要记住多少信息？如果允许重读，能省下多少存储？**<br>
 **How much of the past must we remember to revise it? How much can we save by reading it again?**
 
-[研究者声明 · Researcher’s statement](RESEARCHER_STATEMENT.md) · [完整目录 · Catalogue](CATALOG.md) · [Phase 6](phase6/README.md) · [Phase 7B](research/phase7b/README.md) · [复核与复现 · Review and reproduction](REVIEW.md)
+[论文索引 · Papers](papers/README.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
 **当前状态**　Phase 7B 已冻结，Phase 7A 暂缓。项目转入成果管理、独立审计和论文出版准备。[最终交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
 **Status**　Phase 7B is frozen and Phase 7A remains paused. The project is organizing its results for independent audit and publication preparation. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
@@ -14,7 +14,8 @@ SCPmath began with the storage cost of revising histories and grew into a study 
 
 | 材料 · Collection | 入口 · Start here |
 |---|---|
-| 数学基线至第五阶段 · Baseline through Phase 5 | [86 篇文稿 · 86 texts](CATALOG.md#history) · [阶段报告 · Phase 5 report](FINAL_REPORT.md) |
+| 论文与配套材料 · Papers and supporting work | [论文 I–VI · Papers I–VI](papers/README.md) · [布尔分支程序下界 · Boolean branching programs · arXiv:2612.38952](https://arxiv.org/abs/2612.38952) |
+| 数学基线至第五阶段 · Baseline through Phase 5 | [2 篇基线 · 2 baseline texts](CATALOG.md#baseline) · [84 篇文稿，8 个主题 · 84 notes by topic](notes/README.md) · [阶段报告 · Phase 5 report](FINAL_REPORT.md) |
 | 第六阶段 · Phase 6 | [38 个审查单元 · 38 review units](phase6/INDEX.md) · [反例 · Counterexamples](phase6/source/COUNTEREXAMPLES.md) · [证明依赖 · Proof dependencies](phase6/PROOF_DEPENDENCIES.md) |
 | 第七阶段 B · Phase 7B | [重读预算 · Reread budgets](research/phase7b/README.md) · [成果清单 · Claims](research/phase7b/REGISTRY.md) · [复核边界 · Scope](research/phase7b/FORMAL.md) |
 | 证据与局限 · Evidence and limits | [分级 · Grades](phase6/EVIDENCE.md) · [形式化范围 · Formal scope](phase6/FORMAL_SCOPE_EN.md) · [P 与 NL 的障碍 · P versus NL barriers](phase6/BARRIERS.md) |
@@ -51,18 +52,18 @@ Start at 10. Add 3 for `+` and subtract 4 for `-`, clipping the result to the in
 | P P | 10 | 8 |
 | Q P | 10 | 11 |
 
-这两段历史有一个更强的共同点。在每次实验只允许一起向上或一起向下调整增量时，给两段历史施加同一组调整，末值总是相同。把第 1、6 步改成零恰好要做一次向上、一次向下的调整。只问“末值是否至少为 9”，就能区分它们。把选择 P 或 Q 的机会重复多次，就能研究必须额外保存多少位。[证明与适用条件](03_blocks.md) · [逐步复算](src/blocks.py)
+这两段历史有一个更强的共同点。在每次实验只允许一起向上或一起向下调整增量时，给两段历史施加同一组调整，末值总是相同。把第 1、6 步改成零恰好要做一次向上、一次向下的调整。只问“末值是否至少为 9”，就能区分它们。把选择 P 或 Q 的机会重复多次，就能研究必须额外保存多少位。[证明与适用条件](notes/01-04-history/03_blocks.md) · [逐步复算](src/blocks.py)
 
-The two histories agree even if we apply any common vector of all nonnegative or all nonpositive adjustments to their increments. Zeroing steps 1 and 6 calls for adjustments of opposite signs. Asking whether the final value reaches 9 now distinguishes the histories. Repeating the choice of P or Q turns this example into a question about storage in bits. [Proof and hypotheses](03_blocks.md) · [Numerical checks](data/blocks.json)
+The two histories agree even if we apply any common vector of all nonnegative or all nonpositive adjustments to their increments. Zeroing steps 1 and 6 calls for adjustments of opposite signs. Asking whether the final value reaches 9 now distinguishes the histories. Repeating the choice of P or Q turns this example into a question about storage in bits. [Proof and hypotheses](notes/01-04-history/03_blocks.md) · [Numerical checks](data/blocks.json)
 
 ## 从哪里开始 · Reading paths
 
 | 研究问题 · Question | 推荐阅读 · Start here |
 |---|---|
-| 改变可问的问题会多花多少存储？<br>How does query access change the storage cost? | [数学基线 · Baseline](baseline/04_revision.md) → [修订预算 · Edit budgets](01b_exact.md) → [额外信息 · Additional information](04_information.md) |
-| 从字到树，分支结构如何影响复杂度？<br>What changes when a history branches? | [R9](05g_p_vs_nl.md) → [树的分支阶数 · Strahler order](05i_strahler.md) → [修正 · Corrections](05m_phase4_repair.md) → [三分性 · Trichotomy](05n_trichotomy_r6_const.md) → [多标记 · Multiple marks](05o_multimark_fixed_d.md) |
-| 过去没有得到的证据，今天还能取得吗？<br>Can missed evidence still be obtained? | [取证权限 · Access](08_evidence.md) → [重开机会 · Reopening](10q_access.md) → [反例与改判 · Reassessment](11b_reappraisal.md) |
-| 如何复核结论、先例和贡献？<br>How can I check a claim, its antecedents and attribution? | [沿革 · Provenance](18_provenance.md) · [文献 · Prior work](09f_r9_complexity.md) · [第六阶段文献对照 · Phase 6 literature](phase6/LITERATURE_AUDIT.md) · [贡献与勘误 · Credits and corrections](phase6/EDITION.md) · [修订记录 · Changes](CHANGELOG.md) |
+| 改变可问的问题会多花多少存储？<br>How does query access change the storage cost? | [数学基线 · Baseline](baseline/04_revision.md) → [修订预算 · Edit budgets](notes/01-04-history/01b_exact.md) → [额外信息 · Additional information](notes/01-04-history/04_information.md) |
+| 从字到树，分支结构如何影响复杂度？<br>What changes when a history branches? | [R9](notes/05-automata/05g_p_vs_nl.md) → [树的分支阶数 · Strahler order](notes/05-automata/05i_strahler.md) → [修正 · Corrections](notes/05-automata/05m_phase4_repair.md) → [三分性 · Trichotomy](notes/05-automata/05n_trichotomy_r6_const.md) → [多标记 · Multiple marks](notes/05-automata/05o_multimark_fixed_d.md) |
+| 过去没有得到的证据，今天还能取得吗？<br>Can missed evidence still be obtained? | [取证权限 · Access](notes/08-evidence/08_evidence.md) → [重开机会 · Reopening](notes/10-observation/10q_access.md) → [反例与改判 · Reassessment](notes/11-14-methods/11b_reappraisal.md) |
+| 如何复核结论、先例和贡献？<br>How can I check a claim, its antecedents and attribution? | [沿革 · Provenance](notes/15-19-recovery/18_provenance.md) · [文献 · Prior work](notes/09-prior-work/09f_r9_complexity.md) · [第六阶段文献对照 · Phase 6 literature](phase6/LITERATURE_AUDIT.md) · [贡献与勘误 · Credits and corrections](phase6/EDITION.md) · [修订记录 · Changes](CHANGELOG.md) |
 
 ## 证据与责任 · Evidence and responsibility
 

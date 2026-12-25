@@ -21,7 +21,12 @@
 !/baseline/src/*.py
 !/baseline/data/
 !/baseline/data/formal.json
-!/[0-9][0-9]*.md
+!/notes/
+!/notes/README.md
+!/notes/*/
+!/notes/*/[0-9][0-9]*.md
+!/papers/
+!/papers/README.md
 !/data/
 !/data/*.json
 !/data/log.tsv
