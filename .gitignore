@@ -27,6 +27,10 @@
 !/notes/*/[0-9][0-9]*.md
 !/papers/
 !/papers/README.md
+!/papers/PLAN.md
+!/papers/MAP.md
+!/papers/RESERVE.md
+!/papers/TREE_QUERY_PLAN.md
 !/data/
 !/data/*.json
 !/data/log.tsv

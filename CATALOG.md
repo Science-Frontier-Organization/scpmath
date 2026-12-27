@@ -1,6 +1,6 @@
 # 分篇目录 · Catalogue
 
-[主页 · Home](README.md) · [论文 · Papers](papers/README.md) · [编号文稿 · Notes](notes/README.md) · [审查与复算 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
+[主页 · Home](README.md) · [论文 · Papers](papers/README.md) · [成果去向 · Source map](papers/MAP.md) · [编号文稿 · Notes](notes/README.md) · [审查与复算 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
 本目录涵盖基线至第六阶段及 Phase 7B 冻结档。Phase 7A 暂缓。题名、指引均有中英文，正文保留原始书写语言。如有差异，以中文为准。文稿篇数、审查单元数与独立定理数应分别理解。<br>
 This catalogue covers the baseline through Phase 6 and the frozen Phase 7B archive. Phase 7A remains paused. Titles and guides are bilingual. Technical texts retain their original languages. Chinese prevails in case of discrepancy. Unit counts do not measure independent theorems.

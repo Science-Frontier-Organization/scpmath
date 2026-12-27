@@ -2,24 +2,84 @@
 
 [主页 · Home](../README.md) · [完整目录 · Catalogue](../CATALOG.md) · [复核指南 · Review](../REVIEW.md) · [研究者声明 · Researcher’s statement](../RESEARCHER_STATEMENT.md)
 
-罗马数字标识论文，文稿编号和阶段代号定位原始研究材料。证明范围请查阅各项复核材料。<br>
-Roman numerals identify papers. Note IDs and phase labels locate the underlying work. Follow the evidence links for the scope of verification.
+**本轮主计划共 24 项**，分四批。4 篇已公开，2 篇在编，18 项待起草或复核。备选课题和新研究不计入本轮篇数。<br>
+**24 entries in four batches** include four public texts, two in preparation and eighteen planned for drafting or review. Reserves and proposed research are tracked separately.
+
+[分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
+
+| 批次 · Batch | 编号 · Papers | 当前任务 · Current work |
+|---|---|---|
+| [第一批 · First](#first) | I–VI | 完成 II、III，维护其余四篇的公开版本 · Finish II and III and maintain the four public links |
+| [第二批 · Second](#second) | VII–XII | 起草 VII–IX，复核 X–XII · Draft VII–IX and review X–XII first |
+| [第三批 · Third](#third) | XIII–XVIII | 组合关联定理，核对依赖 · Combine related results and check dependencies |
+| [第四批 · Fourth](#fourth) | XIX–XXIV | 复核独立贡献，必要时并稿 · Check for distinct contributions and merge overlaps |
+
+点击论文编号查看主张、材料和复核要点。若只知道文稿编号或阶段代码，可从[对照表](MAP.md)反查。编号保留，合稿后注明去向。[本轮完成条件](PLAN.md#finish)<br>
+Select a paper number for its scope and first checks, or look up a note or phase ID in the [map](MAP.md). Retain IDs and record the destination of any merger. [Completion criteria](PLAN.md#finish)
+
+<a id="first"></a>
+
+## 第一批 I–VI · Public texts and work in preparation
 
 **作者公开稿**指已在[作者博客](https://fishelket.com/publications/)公开全文的手稿。另有预印本平台记录时，表中优先标为**预印本**。这两种标记只说明公开渠道，不代表同行评审或录用。<br>
 An **author-posted manuscript** is available in full on the [author’s blog](https://fishelket.com/publications/). When a preprint server also hosts the paper, we list it as a **preprint**. Neither label indicates peer review or acceptance.
 
 | 论文 · Paper | 课题 · Topic | 状态与全文 · Status and full text | 原始材料 · Sources | 复核 · Checks |
 |---|---|---|---|---|
-| I | 布尔语义只读一次非确定性分支程序的指数下界<br>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs | 预印本 · Preprint<br>[arXiv:2612.38952](https://arxiv.org/abs/2612.38952) · [博客 · Blog](https://fishelket.com/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once-nondeterministic-branching-programs/) | [6-C](../phase6/units/C.md) · [移位构造 · Shift construction](../phase6/source/BOOLEAN_EXPLICIT.md) | [组合证明 · Counting](../phase6/source/BOOLEAN_ONCE_PAPER.md) · [Lean](../phase6/source/lean/Ports.lean) |
-| II | 部分正则接口的有理幂空间谱<br>Rational powers in partial regular relations | 计划中 · Planned | [07](../notes/06-07-interfaces/07_spectrum.md) | [程序 · Code](../src/spectrum.py) · [数据 · Data](../data/spectrum.json) |
-| III | 二元传导链与超立方体支配数<br>Binary mediation chains and hypercube domination | 计划中 · Planned | [19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md) · [19c](../notes/15-19-recovery/19c_missing.md) | [程序 · Code](../src/missingpath.py) · [数据 · Data](../data/missingpath.json) |
-| IV | Ulam–Kac 加法过程的对数不变原理<br>A Logarithmic Invariance Principle for the Ulam–Kac Adder | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/a-logarithmic-invariance-principle-for-the-ulam-kac-adder/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/ulam-kac.pdf) | [6-D](../phase6/units/D.md) · [过程极限 · Process limit](../phase6/source/CHAINS.md) | [证明复核 · Review](../phase6/source/CHAIN_REVIEW.md) · [耦合 · Coupling](../phase6/source/scripts/audit_coupling.py) |
-| V | 观测成本未知且与结果相关时的极小极大均值估计<br>Minimax Mean Estimation under Unknown and Informative Observation Costs | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/minimax-mean-estimation.pdf) | [10k](../notes/10-observation/10k_tails.md) · [10l](../notes/10-observation/10l_retries.md) | [程序 · Code](../src/retry.py) · [数据 · Data](../data/retry.json) |
-| VI | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/strict-reread-hierarchies.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
+| [I](PLAN.md#p1) | 布尔语义只读一次非确定性分支程序的指数下界<br>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs | 预印本 · Preprint<br>[arXiv:2612.38952](https://arxiv.org/abs/2612.38952) · [博客 · Blog](https://fishelket.com/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once-nondeterministic-branching-programs/) | [6-C](../phase6/units/C.md) · [移位构造 · Shift construction](../phase6/source/BOOLEAN_EXPLICIT.md) | [组合证明 · Counting](../phase6/source/BOOLEAN_ONCE_PAPER.md) · [Lean](../phase6/source/lean/Ports.lean) |
+| [II](PLAN.md#p2) | 部分正则接口的有理幂空间谱<br>Rational powers in partial regular relations | 在编 · In preparation | [07](../notes/06-07-interfaces/07_spectrum.md) | [程序 · Code](../src/spectrum.py) · [数据 · Data](../data/spectrum.json) |
+| [III](PLAN.md#p3) | 二元传导链与超立方体支配数<br>Binary mediation chains and hypercube domination | 在编 · In preparation | [19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md) · [19c](../notes/15-19-recovery/19c_missing.md) | [程序 · Code](../src/missingpath.py) · [数据 · Data](../data/missingpath.json) |
+| [IV](PLAN.md#p4) | Ulam–Kac 加法过程的对数不变原理<br>A Logarithmic Invariance Principle for the Ulam–Kac Adder | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/a-logarithmic-invariance-principle-for-the-ulam-kac-adder/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/ulam-kac.pdf) | [6-D](../phase6/units/D.md) · [过程极限 · Process limit](../phase6/source/CHAINS.md) | [证明复核 · Review](../phase6/source/CHAIN_REVIEW.md) · [耦合 · Coupling](../phase6/source/scripts/audit_coupling.py) |
+| [V](PLAN.md#p5) | 观测成本未知且与结果相关时的极小极大均值估计<br>Minimax Mean Estimation under Unknown and Informative Observation Costs | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/minimax-mean-estimation.pdf) | [10k](../notes/10-observation/10k_tails.md) · [10l](../notes/10-observation/10l_retries.md) | [程序 · Code](../src/retry.py) · [数据 · Data](../data/retry.json) |
+| [VI](PLAN.md#p6) | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/strict-reread-hierarchies.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
 
-## 复核提示 · Notes for reviewers
+### 复核提示 · Notes for reviewers
 
 - **I 与 VI**　两项共享布尔函数下界。可单独核查 [7B 的饱和判据](../research/phase7b/RATES.md#L43-L73)，再核对[严格分层对下界的依赖](../research/phase7b/DEPENDENCIES.md)。<br>
   **I and VI** share a Boolean lower bound. The [saturation criterion](../research/phase7b/RATES.md#L43-L73) can be reviewed independently. The [dependency guide](../research/phase7b/DEPENDENCIES.md) traces the lower bound used for strict separations.
 - **IV、V 与 VI**　博客页面提供引用信息。引用具体结论时，请注明所读版本，未标版本时请注明访问日期。<br>
   **IV, V and VI** have citation details on their blog pages. Cite the version you consulted or, if no version is given, the date you accessed it.
+
+<a id="second"></a>
+
+## 第二批 VII–XII · Next manuscripts
+
+| 论文 · Paper | 暂定题目 · Working title | 安排 · Plan | 建议主类 · Suggested arXiv |
+|---|---|---|---|
+| [VII](PLAN.md#p7) | 均匀随机压缩树的展开规模、寄存器阶与高度<br>Decompression Size, Register Order, and Height of Uniform Random Compacted Trees | 优先起草 · Draft next | math.CO |
+| [VIII](PLAN.md#p8) | 非确定性语义增量 GEN 的最优状态规模<br>Tight State Bounds for Nondeterministic Semantic-Incremental Generation | 优先起草 · Draft next | cs.CC |
+| [IX](PLAN.md#p9) | 有限多环境决策中期望时间的迭代对数层次<br>An Iterated-Logarithm Hierarchy for Expected Decision Time in Finite Multi-Environment MDPs | 优先起草 · Draft next | cs.LO |
+| [X](PLAN.md#p10) | 树上标记查询的常数与线性空间门槛<br>Constant versus Linear Space Thresholds for Marked Tree Queries | 先复核 · Review first | cs.FL |
+| [XI](PLAN.md#p11) | 几何混合中零点质量的检测与估计<br>Detection and Estimation of a Zero Atom in Geometric Mixtures under Adaptive Budgets | 先复核 · Review first | math.ST |
+| [XII](PLAN.md#p12) | 固定字母表下双向无歧义自动机的 Hankel 秩<br>Hankel Rank of Two-Way Unambiguous Automata over Fixed Alphabets | 先复核 · Review first | cs.FL |
+
+<a id="third"></a>
+
+## 第三批 XIII–XVIII · Thematic papers
+
+| 论文 · Paper | 暂定题目 · Working title | 安排 · Plan | 建议主类 · Suggested arXiv |
+|---|---|---|---|
+| [XIII](PLAN.md#p13) | 限幅累加器的修订空间与宽度分界<br>Space Thresholds for Revisions of Clipped Accumulators | 计划中 · Planned | cs.DM |
+| [XIV](PLAN.md#p14) | 单点与区间承诺查询的通信成本<br>One-Way Communication for Promised Point and Interval Queries | 计划中 · Planned | cs.CC |
+| [XV](PLAN.md#p15) | 布尔 DAG 求值中的真实地址见证<br>Actual-Address Witnesses for Boolean DAG Evaluation | 计划中 · Planned | cs.CC |
+| [XVI](PLAN.md#p16) | 无外部时钟的控制器与多重截止保证<br>Controller Memory under Multiple Deadlines without an External Clock | 计划中 · Planned | cs.LO |
+| [XVII](PLAN.md#p17) | 区分完美匹配与奇割的单调坐标数<br>Monotone Coordinates for Separating Perfect Matchings from Odd Cuts | 计划中 · Planned | cs.CC |
+| [XVIII](PLAN.md#p18) | 事后选题与再次取样的双预算界<br>Two-Stage Sampling under Adaptive Query Selection | 计划中 · Planned | math.ST |
+
+<a id="fourth"></a>
+
+## 第四批 XIX–XXIV · Consolidation
+
+| 论文 · Paper | 暂定题目 · Working title | 安排 · Plan | 建议主类 · Suggested arXiv |
+|---|---|---|---|
+| [XIX](PLAN.md#p19) | 同步词自动机何时需要线性摘要<br>Linear-Space Criteria for One-Way Summaries of Regular Word Relations | 计划中 · Planned | cs.FL |
+| [XX](PLAN.md#p20) | 偏序干预的相容性与最小反驳证书<br>Compatibility and Minimal Refutations under Partially Ordered Interventions | 计划中 · Planned | math.ST |
+| [XXI](PLAN.md#p21) | 生成关系与 Odd 的负查询下界<br>Negative-Probe Lower Bounds for Relational Generation and Odd | 计划中 · Planned | cs.CC |
+| [XXII](PLAN.md#p22) | 重开反馈链能节省多少存储<br>Storage Savings from Reopening Feedback Chains | 计划中 · Planned | cs.IT |
+| [XXIII](PLAN.md#p23) | 受限分支阶下的同形树见证与验证<br>Common-Shape Tree Witnesses under Strahler Bounds | 计划中 · Planned | cs.FL |
+| [XXIV](PLAN.md#p24) | 含环程序的通信秩与有效环流<br>Communication Rank and Productive Cycles in Branching Programs | 计划中 · Planned | cs.CC |
+
+## 其他材料 · Beyond the numbered list
+
+- [十组备选与归档规则 · Ten reserves and archival decisions](RESERVE.md)　每组列出独立成篇的条件和合并去向。<br>Each group has a publication criterion and a fallback.
+- [树上单点查询的随机通信分类 · Randomized one-way communication on trees](TREE_QUERY_PLAN.md)　研究计划，分类表尚待证明。<br>A research plan with a conjectured classification.

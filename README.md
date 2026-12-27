@@ -14,7 +14,7 @@ SCPmath began with the storage cost of revising histories and grew into a study 
 
 | 材料 · Collection | 入口 · Start here |
 |---|---|
-| 论文与配套材料 · Papers and supporting work | [论文 I–VI · Papers I–VI](papers/README.md) · [布尔分支程序下界 · Boolean branching programs · arXiv:2612.38952](https://arxiv.org/abs/2612.38952) |
+| 论文与配套材料 · Papers and supporting work | [论文 I–XXIV · Papers I–XXIV](papers/README.md) · [分批计划 · Writing plan](papers/PLAN.md) · [成果去向 · Source map](papers/MAP.md) · [arXiv:2612.38952](https://arxiv.org/abs/2612.38952) |
 | 数学基线至第五阶段 · Baseline through Phase 5 | [2 篇基线 · 2 baseline texts](CATALOG.md#baseline) · [84 篇文稿，8 个主题 · 84 notes by topic](notes/README.md) · [阶段报告 · Phase 5 report](FINAL_REPORT.md) |
 | 第六阶段 · Phase 6 | [38 个审查单元 · 38 review units](phase6/INDEX.md) · [反例 · Counterexamples](phase6/source/COUNTEREXAMPLES.md) · [证明依赖 · Proof dependencies](phase6/PROOF_DEPENDENCIES.md) |
 | 第七阶段 B · Phase 7B | [重读预算 · Reread budgets](research/phase7b/README.md) · [成果清单 · Claims](research/phase7b/REGISTRY.md) · [复核边界 · Scope](research/phase7b/FORMAL.md) |
