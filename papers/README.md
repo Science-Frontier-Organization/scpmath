@@ -2,15 +2,15 @@
 
 [主页 · Home](../README.md) · [完整目录 · Catalogue](../CATALOG.md) · [复核指南 · Review](../REVIEW.md) · [研究者声明 · Researcher’s statement](../RESEARCHER_STATEMENT.md)
 
-**本轮主计划共 24 项**，分四批。4 篇已公开，2 篇在编，18 项待起草或复核。备选课题和新研究不计入本轮篇数。<br>
-**24 entries in four batches** include four public texts, two in preparation and eighteen planned for drafting or review. Reserves and proposed research are tracked separately.
+**2026-12-29 核对 · 24 个编号，7 篇已公开，17 项待写或复核。** 第一批 I–VI 全部有公开全文，第二批 XI 已公开第 4.0 版。其中 I 和 VI 有 arXiv 记录。备选课题另计。<br>
+**Checked 29 December 2026 · 7 public papers, 17 more entries in the 24-paper plan.** All six first-batch papers and XI v4.0 are available. I and VI are on arXiv. Reserves are counted separately.
 
-[分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
+[逐篇核对与版本 · Audit and versions](AUDIT.md) · [分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
 
 | 批次 · Batch | 编号 · Papers | 当前任务 · Current work |
 |---|---|---|
-| [第一批 · First](#first) | I–VI | 完成 II、III，维护其余四篇的公开版本 · Finish II and III and maintain the four public links |
-| [第二批 · Second](#second) | VII–XII | 起草 VII–IX，复核 X–XII · Draft VII–IX and review X–XII first |
+| [第一批 · First](#first) | I–VI | 6 篇已公开，按版本收集复核意见 · Six public texts, ready for review by version |
+| [第二批 · Second](#second) | VII–XII | XI 已公开。起草 VII–IX，先复核 X、XII · XI is public. Draft VII–IX and review X and XII |
 | [第三批 · Third](#third) | XIII–XVIII | 组合关联定理，核对依赖 · Combine related results and check dependencies |
 | [第四批 · Fourth](#fourth) | XIX–XXIV | 复核独立贡献，必要时并稿 · Check for distinct contributions and merge overlaps |
 
@@ -19,38 +19,40 @@ Select a paper number for its scope and first checks, or look up a note or phase
 
 <a id="first"></a>
 
-## 第一批 I–VI · Public texts and work in preparation
+## 第一批 I–VI · Six public manuscripts
 
 **作者公开稿**指已在[作者博客](https://fishelket.com/publications/)公开全文的手稿。另有预印本平台记录时，表中优先标为**预印本**。这两种标记只说明公开渠道，不代表同行评审或录用。<br>
 An **author-posted manuscript** is available in full on the [author’s blog](https://fishelket.com/publications/). When a preprint server also hosts the paper, we list it as a **preprint**. Neither label indicates peer review or acceptance.
 
 | 论文 · Paper | 课题 · Topic | 状态与全文 · Status and full text | 原始材料 · Sources | 复核 · Checks |
 |---|---|---|---|---|
-| [I](PLAN.md#p1) | 布尔语义只读一次非确定性分支程序的指数下界<br>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs | 预印本 · Preprint<br>[arXiv:2612.38952](https://arxiv.org/abs/2612.38952) · [博客 · Blog](https://fishelket.com/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once-nondeterministic-branching-programs/) | [6-C](../phase6/units/C.md) · [移位构造 · Shift construction](../phase6/source/BOOLEAN_EXPLICIT.md) | [组合证明 · Counting](../phase6/source/BOOLEAN_ONCE_PAPER.md) · [Lean](../phase6/source/lean/Ports.lean) |
-| [II](PLAN.md#p2) | 部分正则接口的有理幂空间谱<br>Rational powers in partial regular relations | 在编 · In preparation | [07](../notes/06-07-interfaces/07_spectrum.md) | [程序 · Code](../src/spectrum.py) · [数据 · Data](../data/spectrum.json) |
-| [III](PLAN.md#p3) | 二元传导链与超立方体支配数<br>Binary mediation chains and hypercube domination | 在编 · In preparation | [19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md) · [19c](../notes/15-19-recovery/19c_missing.md) | [程序 · Code](../src/missingpath.py) · [数据 · Data](../data/missingpath.json) |
+| [I](PLAN.md#p1) | 布尔语义只读一次非确定性分支程序的指数下界<br>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs | 预印本 · Preprint<br>[arXiv:2612.38952v1](https://arxiv.org/abs/2612.38952v1) · [博客 · Blog](https://fishelket.com/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once-nondeterministic-branching-programs/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/2612.38952v1.pdf) | [6-C](../phase6/units/C.md) · [移位构造 · Shift construction](../phase6/source/BOOLEAN_EXPLICIT.md) | [组合证明 · Counting](../phase6/source/BOOLEAN_ONCE_PAPER.md) · [Lean](../phase6/source/lean/Ports.lean) |
+| [II](PLAN.md#p2) | 部分正则接口的有理幂空间谱<br>Rational Powers in Partial Regular Relations | 作者公开稿 · Revised manuscript<br>[博客 · Blog](https://fishelket.com/work/rational-powers-in-partial-regular-relations/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/rational-powers-in-partial-regular-relations.pdf) | [07](../notes/06-07-interfaces/07_spectrum.md) | [程序 · Code](../src/spectrum.py) · [数据 · Data](../data/spectrum.json) |
+| [III](PLAN.md#p3) | 二元传导链与超立方体支配数<br>Binary Mediation Chains and Hypercube Domination | 作者公开稿 · Working paper<br>[博客 · Blog](https://fishelket.com/work/binary-mediation-chains-and-hypercube-domination/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/binary-mediation-chains-and-hypercube-domination.pdf) | [19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md) · [19c](../notes/15-19-recovery/19c_missing.md) | [程序 · Code](../src/missingpath.py) · [数据 · Data](../data/missingpath.json) |
 | [IV](PLAN.md#p4) | Ulam–Kac 加法过程的对数不变原理<br>A Logarithmic Invariance Principle for the Ulam–Kac Adder | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/a-logarithmic-invariance-principle-for-the-ulam-kac-adder/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/ulam-kac.pdf) | [6-D](../phase6/units/D.md) · [过程极限 · Process limit](../phase6/source/CHAINS.md) | [证明复核 · Review](../phase6/source/CHAIN_REVIEW.md) · [耦合 · Coupling](../phase6/source/scripts/audit_coupling.py) |
 | [V](PLAN.md#p5) | 观测成本未知且与结果相关时的极小极大均值估计<br>Minimax Mean Estimation under Unknown and Informative Observation Costs | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/minimax-mean-estimation.pdf) | [10k](../notes/10-observation/10k_tails.md) · [10l](../notes/10-observation/10l_retries.md) | [程序 · Code](../src/retry.py) · [数据 · Data](../data/retry.json) |
-| [VI](PLAN.md#p6) | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/strict-reread-hierarchies.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
+| [VI](PLAN.md#p6) | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 预印本 · Preprint<br>[arXiv:2612.42041v1](https://arxiv.org/abs/2612.42041v1) · [博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/2612.42041v1.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
 
 ### 复核提示 · Notes for reviewers
 
-- **I 与 VI**　两项共享布尔函数下界。可单独核查 [7B 的饱和判据](../research/phase7b/RATES.md#L43-L73)，再核对[严格分层对下界的依赖](../research/phase7b/DEPENDENCIES.md)。<br>
-  **I and VI** share a Boolean lower bound. The [saturation criterion](../research/phase7b/RATES.md#L43-L73) can be reviewed independently. The [dependency guide](../research/phase7b/DEPENDENCIES.md) traces the lower bound used for strict separations.
-- **IV、V 与 VI**　博客页面提供引用信息。引用具体结论时，请注明所读版本，未标版本时请注明访问日期。<br>
-  **IV, V and VI** have citation details on their blog pages. Cite the version you consulted or, if no version is given, the date you accessed it.
+- [I 与 VI](AUDIT.md#p6)　VI 的定理 5.2 可独立于下界检查。定理 6.5 使用 I 的非一致下界，详见[依赖关系](../research/phase7b/DEPENDENCIES.md)及 VI 第 8 节。<br>
+  VI, Theorem 5.2 is independent of the lower bound. Theorem 6.5 uses the nonuniform bound from I. See the [dependencies](../research/phase7b/DEPENDENCIES.md) and VI §8.
+- [V 与 XI](AUDIT.md#p11)　V 估计结果均值，XI 检测和估计零点质量。个体上限下的几何重试均值问题单列为 [F14](RESERVE.md#r11)。<br>
+  V estimates an outcome mean. XI tests for and estimates a zero atom. [F14](RESERVE.md#r11) covers mean estimation with capped geometric retries.
+- 引用时请注明版本。博客未标版本的稿件可用[核对表中的日期和文件校验值](AUDIT.md#versions)定位。<br>
+  Cite the version reviewed. For unversioned texts, the [date and file digest](AUDIT.md#versions) identify the copy.
 
 <a id="second"></a>
 
-## 第二批 VII–XII · Next manuscripts
+## 第二批 VII–XII · One public manuscript and five planned papers
 
-| 论文 · Paper | 暂定题目 · Working title | 安排 · Plan | 建议主类 · Suggested arXiv |
+| 论文 · Paper | 题目 · Title | 状态与安排 · Status and plan | 建议主类 · Suggested arXiv |
 |---|---|---|---|
 | [VII](PLAN.md#p7) | 均匀随机压缩树的展开规模、寄存器阶与高度<br>Decompression Size, Register Order, and Height of Uniform Random Compacted Trees | 优先起草 · Draft next | math.CO |
 | [VIII](PLAN.md#p8) | 非确定性语义增量 GEN 的最优状态规模<br>Tight State Bounds for Nondeterministic Semantic-Incremental Generation | 优先起草 · Draft next | cs.CC |
 | [IX](PLAN.md#p9) | 有限多环境决策中期望时间的迭代对数层次<br>An Iterated-Logarithm Hierarchy for Expected Decision Time in Finite Multi-Environment MDPs | 优先起草 · Draft next | cs.LO |
 | [X](PLAN.md#p10) | 树上标记查询的常数与线性空间门槛<br>Constant versus Linear Space Thresholds for Marked Tree Queries | 先复核 · Review first | cs.FL |
-| [XI](PLAN.md#p11) | 几何混合中零点质量的检测与估计<br>Detection and Estimation of a Zero Atom in Geometric Mixtures under Adaptive Budgets | 先复核 · Review first | math.ST |
+| [XI](PLAN.md#p11) | 几何混合中零点质量的检测与估计<br>Detection and Estimation of a Zero Atom in Geometric Mixtures under Adaptive Budgets | 作者公开稿 · Working paper v4.0<br>[博客 · Blog](https://fishelket.com/work/detection-and-estimation-of-a-zero-atom-in-geometric-mixtures-under-adaptive-budgets/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/paper-xi-v4-0.pdf) · [核对 · Audit](AUDIT.md#p11) | math.ST |
 | [XII](PLAN.md#p12) | 固定字母表下双向无歧义自动机的 Hankel 秩<br>Hankel Rank of Two-Way Unambiguous Automata over Fixed Alphabets | 先复核 · Review first | cs.FL |
 
 <a id="third"></a>
@@ -81,5 +83,5 @@ An **author-posted manuscript** is available in full on the [author’s blog](ht
 
 ## 其他材料 · Beyond the numbered list
 
-- [十组备选与归档规则 · Ten reserves and archival decisions](RESERVE.md)　每组列出独立成篇的条件和合并去向。<br>Each group has a publication criterion and a fallback.
+- [备选与归档规则 · Reserves and archival decisions](RESERVE.md)　每组列出独立成篇的条件和合并去向。<br>Each group has a publication criterion and a fallback.
 - [树上单点查询的随机通信分类 · Randomized one-way communication on trees](TREE_QUERY_PLAN.md)　研究计划，分类表尚待证明。<br>A research plan with a conjectured classification.

@@ -3,10 +3,10 @@
 **修改一段历史，需要记住多少信息？如果允许重读，能省下多少存储？**<br>
 **How much of the past must we remember to revise it? How much can we save by reading it again?**
 
-[论文索引 · Papers](papers/README.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
+[论文索引 · Papers](papers/README.md) · [公开稿核对 · Publication audit](papers/AUDIT.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
-**当前状态**　Phase 7B 已冻结，Phase 7A 暂缓。项目转入成果管理、独立审计和论文出版准备。[最终交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
-**Status**　Phase 7B is frozen and Phase 7A remains paused. The project is organizing its results for independent audit and publication preparation. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
+**当前状态**　第一批 I–VI 和第二批 XI 已公开。I、VI 已收录于 arXiv。[公开稿核对](papers/AUDIT.md)列出各篇新增定理及复核范围。Phase 7B 已冻结，Phase 7A 暂缓。[研究交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
+**Status**　Papers I–VI and XI are public. I and VI are on arXiv. The [publication audit](papers/AUDIT.md) tracks new results and verification scope. Phase 7B is frozen and Phase 7A remains paused. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
 
 SCPmath 从修订历史记录的存储问题出发，研究自动机、分支程序和共享计算。下方的手算例子展示了项目最初的问题。第六阶段追问，怎样区分一台机器必须查多少次和它必须同时记住多少信息。
 
@@ -14,7 +14,7 @@ SCPmath began with the storage cost of revising histories and grew into a study 
 
 | 材料 · Collection | 入口 · Start here |
 |---|---|
-| 论文与配套材料 · Papers and supporting work | [论文 I–XXIV · Papers I–XXIV](papers/README.md) · [分批计划 · Writing plan](papers/PLAN.md) · [成果去向 · Source map](papers/MAP.md) · [arXiv:2612.38952](https://arxiv.org/abs/2612.38952) |
+| 论文与配套材料 · Papers and supporting work | [论文 I–XXIV · Papers I–XXIV](papers/README.md) · [分批计划 · Writing plan](papers/PLAN.md) · [成果去向 · Source map](papers/MAP.md) · [I · arXiv:2612.38952](https://arxiv.org/abs/2612.38952) · [VI · arXiv:2612.42041](https://arxiv.org/abs/2612.42041) |
 | 数学基线至第五阶段 · Baseline through Phase 5 | [2 篇基线 · 2 baseline texts](CATALOG.md#baseline) · [84 篇文稿，8 个主题 · 84 notes by topic](notes/README.md) · [阶段报告 · Phase 5 report](FINAL_REPORT.md) |
 | 第六阶段 · Phase 6 | [38 个审查单元 · 38 review units](phase6/INDEX.md) · [反例 · Counterexamples](phase6/source/COUNTEREXAMPLES.md) · [证明依赖 · Proof dependencies](phase6/PROOF_DEPENDENCIES.md) |
 | 第七阶段 B · Phase 7B | [重读预算 · Reread budgets](research/phase7b/README.md) · [成果清单 · Claims](research/phase7b/REGISTRY.md) · [复核边界 · Scope](research/phase7b/FORMAL.md) |

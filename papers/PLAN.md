@@ -7,8 +7,8 @@
 **按问题组织写作。** 每篇列出核心材料、论文要回答的问题和最先需要核查的条件。标题和学科代码在公开前均为建议。已公开论文的正式版本见[索引](README.md)，公开稿的范围以原文为准。复核状态沿用原材料，计划中的结论均需独立核查。<br>
 **Organize each paper around a question.** The briefs identify sources, scope and the first review task. Working titles and subject codes are provisional. Public texts govern their own scope. A writing plan does not change evidence grades.
 
-代码按[学科分类](https://arxiv.org/category_taxonomy)列出，首项为建议主类，后项为可选交叉方向。I 采用实际登记的主类。<br>
-The first arXiv code is the suggested primary category, followed by any proposed cross-list. I uses its registered primary subject.
+代码按[学科分类](https://arxiv.org/category_taxonomy)列出，首项为建议主类，后项为可选交叉方向。[I](https://arxiv.org/abs/2612.38952v1) 与 [VI](https://arxiv.org/abs/2612.42041v1) 采用实际登记的主类。<br>
+The first arXiv code is the suggested primary category, followed by any proposed cross-list. I and VI use their registered primary subjects.
 
 ## 按研究领域查找 · Browse by subject
 
@@ -23,10 +23,10 @@ The first arXiv code is the suggested primary category, followed by any proposed
 
 <a id="batch1"></a>
 
-## 第一批 I–VI　公开版本与在编稿件 · Released texts and manuscripts in preparation
+## 第一批 I–VI　六篇已公开 · All six papers are public
 
-优先推进 II、III。其余四篇保留原链接，复核意见按版本记录。<br>
-Prioritize II and III. Preserve the four public links and track reviews by version.
+[逐篇核对](AUDIT.md)记录原始材料、定稿增量和证明范围。公开版本及链接见[索引](README.md#first)。<br>
+See the [audit](AUDIT.md) for sources, extensions and proof status, and the [index](README.md#first) for the texts.
 
 <a id="p1"></a>
 
@@ -35,7 +35,7 @@ Prioritize II and III. Preserve the four public links and track reviews by versi
 
 核心 · Main　[6-C](../phase6/units/C.md)　/　记录 · Record　[7B-A2](../research/phase7b/DEPENDENCIES.md)
 
-- **主线**　给出显式布尔函数的覆盖界与指数状态下界。VI 引用这一结果。<br>**Scope**　The explicit Boolean witness and coverage bound used by VI.
+- **主线**　[定理 3 与推论 17](AUDIT.md#p1) 分别约束数据位只读一次和小比例重读时的正例覆盖率。<br>**Scope**　Positive coverage with read-once data and a small linear allowance of reread positions.
 - **首查**　逐条核对相容接受路径、辅助位重读和 Lean 的有限陈述。<br>**First check**　Check accepting paths, auxiliary rereads and the exact Lean statements.
 
 <a id="p2"></a>
@@ -45,8 +45,8 @@ Prioritize II and III. Preserve the four public links and track reviews by versi
 
 核心 · Main　[07](../notes/06-07-interfaces/07_spectrum.md)
 
-- **主线**　对每个有理指数 $0<r\le 1$ 构造一台固定同步机，给出确定性与逐问随机成本的匹配上下界。<br>**Scope**　One fixed synchronous machine for each rational $0<r\le 1$, with matching exact and randomized bounds.
-- **首查**　合法性承诺不能免费泄露历史。把稀疏查询的完整分类留给 XIV。<br>**First check**　Keep the promise separate from side information. Leave sparse query classification to XIV.
+- **主线**　[定理 1](AUDIT.md#p2) 把每个长度的问题精确归约到等价的索引问题，给出确定性位数、逐问随机成本的首项和冲突图的精确参数。<br>**Scope**　Exact equivalence to indexing at each length determines the deterministic bit count, the randomized leading term and the graph parameters.
+- **首查**　分别核对只回答合法查询、获知整张合法域、还要识别非法输入三种要求。稀疏查询分类留给 XIV。<br>**First check**　Distinguish promised queries, a disclosed domain and explicit rejection. XIV covers sparse queries.
 
 <a id="p3"></a>
 
@@ -55,8 +55,8 @@ Prioritize II and III. Preserve the four public links and track reviews by versi
 
 核心 · Main　[19c](../notes/15-19-recovery/19c_missing.md)　/　配套 · Support　[19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md)
 
-- **主线**　从完整路径的匹配缺口到相邻表，最后用 $\lfloor d/2\rfloor$ 维超立方体的支配数刻画 $d$ 列中缺一列的最大误差。<br>**Scope**　Derive the sharp missing-column gap via domination in a cube of half the dimension.
-- **首查**　核对上下界能否在同一观测约束下取等，区分总体表与样本。<br>**First check**　Check tightness under the same observation rules and distinguish population tables from samples.
+- **主线**　[定理 1 与 7](AUDIT.md#p3) 用超立方体支配数刻画一类代价下的最坏识别损失，并将追加样本的极小极大风险精确归约到伯努利估计。<br>**Scope**　Cube domination controls the sharp loss for a family of costs. The risk with extra samples reduces exactly to Bernoulli estimation.
+- **首查**　区分全部删一表、线性重编码后的表及缺少一张指定表。精确总体表和追加样本分开计。<br>**First check**　Compare all deletion tables, linear recoding and withholding the last deletion table. Charge new observations separately.
 
 <a id="p4"></a>
 
@@ -65,7 +65,7 @@ Prioritize II and III. Preserve the four public links and track reviews by versi
 
 核心 · Main　[6-D](../phase6/units/D.md)
 
-- **主线**　固定历史抽样次数下的对数过程极限与首次通过时间。<br>**Scope**　Logarithmic process limits and first passage for a fixed number of draws.
+- **主线**　[定理 1.1–1.2](AUDIT.md#p4) 给出固定历史抽样次数下的对数过程极限与首次通过时间。<br>**Scope**　Logarithmic process limits and first passage for a fixed number of draws.
 - **首查**　核查泊松耦合、过程紧性和首次通过的尺度。VII 使用不同的抽样律。<br>**First check**　Audit coupling, tightness and passage-time scaling. VII uses a different sampling law.
 
 <a id="p5"></a>
@@ -75,8 +75,8 @@ Prioritize II and III. Preserve the four public links and track reviews by versi
 
 核心 · Main　[10l](../notes/10-observation/10l_retries.md)　/　配套 · Support　[10k](../notes/10-observation/10k_tails.md)
 
-- **主线**　未知观测成本下的均值风险、置信半径及几何重试。<br>**Scope**　Mean risk, confidence radii and geometric retries under unknown costs.
-- **首查**　列清总预算和个体上限。XI 仅复用观测机制，目标改为零点质量。<br>**First check**　Specify both budgets. XI estimates the atom at zero.
+- **主线**　[定理 2.1、2.2、8.1](AUDIT.md#p5) 涵盖一般等待成本下的均值风险与置信区间，以及没有个体上限的几何重试。<br>**Scope**　Mean risk and confidence intervals under general waiting costs, plus geometric retries without an individual cap.
+- **首查**　区分逐路径预算和期望预算。个体上限下的几何重试均值定理保留在 [F14](RESERVE.md#r11)，XI 估计零点质量。<br>**First check**　Distinguish pathwise and expected budgets. F14 treats capped geometric mean estimation. XI estimates the zero atom.
 
 <a id="p6"></a>
 
@@ -85,15 +85,15 @@ Prioritize II and III. Preserve the four public links and track reviews by versi
 
 核心 · Main　[7B-M1](../research/phase7b/PROOFS.md) · [7B-M3](../research/phase7b/RATES.md) · [7B-C3](../research/phase7b/RATES.md)　/　配套 · Support　[7B-M2](../research/phase7b/TRANSFER.md) · [7B-M4](../research/phase7b/ORDER.md) · [7B-M5](../research/phase7b/MACHINES.md) · [7B-C1](../research/phase7b/PROOFS.md) · [7B-C2](../research/phase7b/TRANSFER.md) · [7B-C4](../research/phase7b/ORDER.md)　/　边界 · Scope　[7B-G1](../research/phase7b/ORDER.md) · [7B-G2](../research/phase7b/DEFINITIONS.md) · [7B-R1](../research/phase7b/MACHINES.md)　/　记录 · Record　[7B-A1](../research/phase7b/LITERATURE.md)
 
-- **主线**　常数预算消去、变长模拟和饱和判据，分开陈述严格层次所需的下界。<br>**Scope**　Constant elimination, length simulation and saturation, with a separate lower-bound input for strictness.
-- **首查**　区分 I 的既有下界、7B 的转移及独立于下界的命题。投影和机器对应按实际使用范围引用。<br>**First check**　Separate I, the transfer and lower-bound-free results. Cite the projection and model results only as used.
+- **主线**　[定理 5.2、6.5](AUDIT.md#p6) 给出满足缩放条件的一般尺度饱和判据及超对数、次线性预算的严格常数因子层次。<br>**Scope**　General saturation under admissible rescaling and strict constant-factor hierarchies at eligible superlogarithmic sublinear scales.
+- **首查**　分开核对不依赖下界的饱和、调用 I 的严格分离和 7B 的 Lean 覆盖范围。<br>**First check**　Separate lower-bound-free saturation, strict separation using I and the scope of the 7B Lean proofs.
 
 <a id="batch2"></a>
 
 ## 第二批 VII–XII　近期写作 · Next manuscripts
 
-优先起草 VII、VIII、IX。X 先核勘误，XI 先比对 V，XII 先查小字母表转换先例。<br>
-Start with VII, VIII and IX. Check corrections for X, overlap with V for XI and small-alphabet precedents for XII.
+XI 4.0 已公开。优先起草 VII、VIII、IX。X 先核勘误，XII 先查小字母表转换先例。<br>
+XI v4.0 is public. Start with VII, VIII and IX. Check corrections for X and small-alphabet precedents for XII.
 
 <a id="p7"></a>
 
@@ -144,10 +144,10 @@ Start with VII, VIII and IX. Check corrections for X, overlap with V for XI and 
 ### XI　几何混合中零点质量的检测与估计
 *Detection and Estimation of a Zero Atom in Geometric Mixtures under Adaptive Budgets* · math.ST
 
-核心 · Main　[10o](../notes/10-observation/10o_detect.md) · [10p](../notes/10-observation/10p_mass.md)　/　配套 · Support　[10m](../notes/10-observation/10m_ceiling.md) · [10n](../notes/10-observation/10n_arrivals.md)
+核心 · Main　[10o](../notes/10-observation/10o_detect.md) · [10p](../notes/10-observation/10p_mass.md)　/　配套 · Support　[10n](../notes/10-observation/10n_arrivals.md)　/　借用 · Tools　[10m · F14](RESERVE.md#r11)
 
-- **主线**　在正成功概率的尾部有已知上界时，比较检出永久不可见群体与估计其比例所需的预算。<br>**Scope**　Compare detection and estimation of the never-observed fraction under a known tail envelope.
-- **首查**　先与 V 第 8 节划界，再查临界尾指数的对数因子和个体上限的盲区。<br>**First check**　Compare with V §8. Audit critical logarithms and nonidentifiability under individual caps.
+- **主线**　[公开稿 4.0](AUDIT.md#p11) 比较零点质量的检测与估计。定理 2.6 推广无上限估计，定理 2.7 给出快速衰减包络下的深度门槛。<br>**Scope**　Detection versus estimation of a zero atom. Theorem 2.6 extends uncapped estimation. Theorem 2.7 treats depth thresholds for a rapidly decreasing family.
+- **首查**　区分定理 2.1–2.2 的固定倍增包络、2.6 的充分深度和 2.7 的对数阶。<br>**First check**　Separate fixed doubling envelopes, the sufficient cap in 2.6 and the log-scale bounds in 2.7.
 - **对照 · Compare**　[V §8](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [Lee & Valiant](https://arxiv.org/abs/1904.09228)
 
 <a id="p12"></a>
@@ -186,7 +186,7 @@ Group the parameter, feedback and audit results by theorem. Begin XV with a tabl
 核心 · Main　[06c](../notes/06-07-interfaces/06c_onepoint.md) · [06d](../notes/06-07-interfaces/06d_intervals.md)　/　配套 · Support　[04](../notes/01-04-history/04_information.md) · [06](../notes/06-07-interfaces/06_graphs.md) · [06b](../notes/06-07-interfaces/06b_type_levels.md)
 
 - **主线**　当候选问题总数至多线性时，并列精确、公币和私币成本，再用区间问题检验五档分类的边界。<br>**Scope**　Compare exact, public-coin and private-coin costs with a linear query pool. Test the limits on intervals.
-- **首查**　把跨全部历史的候选并集与逐行合法数分开。若 II 已吸收分类，保留区间分离并合稿。<br>**First check**　Count the union of queries over histories. Merge the interval separation into II if the classification overlaps.
+- **首查**　把跨全部历史的候选并集与逐行合法数分开。[II](AUDIT.md#p2) 给出实现指定指数的构造，未覆盖这里的稀疏查询分类。<br>**First check**　Count the union of queries across histories separately from each row’s domain. II constructs examples for specified exponents. The sparse-query classification remains here.
 
 <a id="p15"></a>
 
@@ -302,6 +302,6 @@ Check actual earlier manuscripts first. If a main result is already covered, mer
 
 1. **逐项决定去向。** 写完一篇，在[论文索引](README.md)登记定稿或公开版本。若并稿，保留原编号，注明并入哪篇和对应章节。暂不成篇的材料写明保留原因和位置。<br>**Record each decision.** Mark a completed or public manuscript in the index. Preserve merged IDs and point to the receiving paper and section. For archived items, record why and where.
 2. **核对新增贡献。** 给每篇保留主定理、借用结果、模型限制、证明入口和最小复核材料。尤其核对 I 与 VI、II 与 XIV 与 XIX、V 与 XI、IX 与 XVI、X 与 XXIII。<br>**Distinguish contributions.** Trace each main theorem, inherited result, assumption, proof and check. Review the overlapping groups listed above.
-3. **结束本轮。** 24 个编号都有成稿、并稿或归档记录，且[成果去向](MAP.md)都能追溯时，即可关闭本轮写作清单。投稿、录用和后续复核另行跟踪。十组备选和新研究计划可保留到以后。<br>**Close the writing round** once all 24 entries have a manuscript, merger or archive decision and every source is traceable. Track submission, acceptance and further reviews separately. The reserves and future research are optional.
+3. **结束本轮。** 24 个编号都有成稿、并稿或归档记录，且[成果去向](MAP.md)都能追溯时，即可关闭本轮写作清单。投稿、录用和后续复核另行跟踪。备选课题和新研究计划可保留到以后。<br>**Close the writing round** once all 24 entries have a manuscript, merger or archive decision and every source is traceable. Track submission, acceptance and further reviews separately. The reserves and future research are optional.
 
 [返回论文索引 · Back to papers](README.md)

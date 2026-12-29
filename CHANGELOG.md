@@ -2,6 +2,13 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](notes/15-19-recovery/18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-29　公开稿核对 · Publication audit
+
+- [论文索引](papers/README.md)登记第一批六篇和 XI 4.0，标明 I、VI 的 arXiv 版本。24 个编号中 7 篇有公开全文，17 项待写或复核。<br>
+  The [index](papers/README.md) records the first six papers and XI v4.0, including arXiv versions for I and VI. Seven of 24 entries have public texts.
+- [逐篇核对](papers/AUDIT.md)区分原有证明、写作时新增的结论和验证边界。有限重试均值估计 [F14](papers/RESERVE.md#r11) 保留为独立备选。原研究文稿、冻结档与证据等级不变。<br>
+  The [audit](papers/AUDIT.md) traces inherited results, extensions and verification scope. [F14](papers/RESERVE.md#r11) is a separate candidate. Research notes, frozen archives and evidence grades are unchanged.
+
 ## 2026-12-25　文稿归档与论文索引 · Research notes and paper index
 
 - 将原根目录的 84 篇编号文稿移入 [notes](notes/README.md) 下的八个主题目录，保留编号与文件名。按旧路径查阅请使用[整理前的版本](https://github.com/Science-Frontier-Organization/scpmath/tree/c56a0373)。<br>

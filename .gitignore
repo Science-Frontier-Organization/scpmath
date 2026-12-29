@@ -27,6 +27,8 @@
 !/notes/*/[0-9][0-9]*.md
 !/papers/
 !/papers/README.md
+!/papers/AUDIT.md
+!/papers/check_public.py
 !/papers/PLAN.md
 !/papers/MAP.md
 !/papers/RESERVE.md

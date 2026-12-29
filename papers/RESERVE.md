@@ -4,10 +4,10 @@
 
 ## 何时另写 · When to start another paper
 
-以下十组先留在原研究记录里。只有在**有独立问题、能定位新增证明、经先例对照后仍有实质增量**时，才转入主计划并分配论文编号。否则按各组末行处理。备选编号仅用于查找材料，不占论文编号。<br>
-The ten groups below have no paper numbers. Promote a group only if it addresses a distinct question, has an identifiable new proof and adds materially to prior results. Otherwise follow the disposition given below.
+以下十一组先留在原研究记录里。只有在**有独立问题、能定位新增证明、经先例对照后仍有实质增量**时，才转入主计划并分配论文编号。否则按各组末行处理。备选编号仅用于查找材料，不占论文编号。<br>
+The eleven groups below have no paper numbers. Promote a group only if it addresses a distinct question, has an identifiable new proof and adds materially to prior results. Otherwise follow the disposition given below.
 
-[备选 1](#r1) · [备选 2](#r2) · [备选 3](#r3) · [备选 4](#r4) · [备选 5](#r5) · [备选 6](#r6) · [备选 7](#r7) · [备选 8](#r8) · [备选 9](#r9) · [备选 10](#r10) · [归档 · Archive](#archive)
+[备选 1](#r1) · [备选 2](#r2) · [备选 3](#r3) · [备选 4](#r4) · [备选 5](#r5) · [备选 6](#r6) · [备选 7](#r7) · [备选 8](#r8) · [备选 9](#r9) · [备选 10](#r10) · [备选 11](#r11) · [归档 · Archive](#archive)
 
 <a id="r1"></a>
 
@@ -108,6 +108,17 @@ The ten groups below have no paper numbers. Promote a group only if it addresses
 
 - **独立成篇的条件**　独立验证图与路径表的完整对应和保值归约。有限反例与 GapP 完全性分开评估。<br>**Before drafting**　Audit the path-list translation and parsimonious reduction apart from finite counterexamples.
 - **合并或保留**　保留 DG 反例与归约审查记录，供 XXIV 比较。<br>**Otherwise**　Keep the counterexamples and reduction audit beside XXIV.
+
+<a id="r11"></a>
+
+### 备选 11　个体尝试次数受限时的几何重试均值估计
+*Minimax Mean Estimation in Geometric Mixtures with Individual Retry Caps*
+
+核心 · Main　[10m · F14](../notes/10-observation/10m_ceiling.md)　/　对照 · Compare　[V §8](AUDIT.md#p5) · [XI §8.1](AUDIT.md#p11)
+
+- **独立问题**　成功概率为正，给定类型后首次到达和结果独立。在总预算与个体上限下估计总体均值。V §8 允许无限次重试，XI 估计零点质量并借用了 F14 的残差多项式。<br>**Question**　Estimate the outcome mean with positive success probabilities and both budgets, assuming conditional independence given type. V §8 allows uncapped retries. XI uses F14’s residual polynomial to study a zero atom.
+- **独立成篇的条件**　核验 F14 式 (1) 的上、下界和未知包络时的估计策略。对照已有逼近结果，特别检查幂尾指数为 1/2 时恢复无上限速率所需的深度。<br>**Before drafting**　Check both bounds in F14 (1), the estimator that does not use the envelope, and prior approximation results. Verify the depth needed at tail exponent 1/2.
+- **合并或保留**　若新增内容不足，保留为 V 与 XI 的配套笔记。暂不分配论文编号。<br>**Otherwise**　Keep a companion note to V and XI. No paper number is assigned.
 
 <a id="archive"></a>
 

@@ -1,14 +1,14 @@
 # 成果去向 · Where each result belongs
 
-[论文索引 · Papers](README.md) · [分批计划 · Plan](PLAN.md) · [成果去向 · Map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [研究计划 · Research](TREE_QUERY_PLAN.md)
+[论文索引 · Papers](README.md) · [公开稿核对 · Audit](AUDIT.md) · [分批计划 · Plan](PLAN.md) · [成果去向 · Map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [研究计划 · Research](TREE_QUERY_PLAN.md)
 
 从文稿号查找主稿、备选或归档位置。点左列看原文，点右侧编号看写作范围和复核要点。一个条目只列一个主去向，其他论文按需交叉引用。已公开论文下的条目表示研究关联，未必全部收入公开版本。<br>
 Follow a source ID to the original text or its destination to the writing brief. Each item has one primary home. Links to a public paper show a research connection, not a claim that its text includes every linked result.
 
 | 归属 · Destination | 条目 · Items | 用途 · Use |
 |---|---:|---|
-| [主计划 · Main plan](PLAN.md) | 97 | 主张、证明和范围说明 · Claims, proofs and scope |
-| [备选 · Reserves](RESERVE.md) | 25 | 十组，满足条件再单写 · Ten groups subject to review |
+| [主计划 · Main plan](PLAN.md) | 96 | 主张、证明和范围说明 · Claims, proofs and scope |
+| [备选 · Reserves](RESERVE.md) | 26 | 十一组，满足条件再单写 · Eleven groups subject to review |
 | [归档 · Archive](RESERVE.md#archive) | 17 | 来源、方法和待解边界 · Sources, methods and limits |
 | **合计 · Total** | **139** | 2 篇基线 + 84 篇文稿 + 38 个单元 + 15 条登记项 · 2 baseline texts + 84 notes + 38 units + 15 register entries |
 
@@ -116,7 +116,7 @@ Follow a source ID to the original text or its destination to the writing brief.
 | [10j](../notes/10-observation/10j_rate.md) | 无界深度下的紧阶<br>Rates at unbounded depth | 核心 · Main | [备选 1 · Alt 1](RESERVE.md#r1) |
 | [10k](../notes/10-observation/10k_tails.md) | 可观测概率尾部与适用边界<br>Observation tails and scope | 配套 · Support | [V](PLAN.md#p5) |
 | [10l](../notes/10-observation/10l_retries.md) | 未知等待成本与均值风险<br>Waiting costs and mean risk | 核心 · Main | [V](PLAN.md#p5) |
-| [10m](../notes/10-observation/10m_ceiling.md) | 个体重试上限与残差工具，须对照 V<br>Capped retries and residuals, compare V | 配套 · Support | [XI](PLAN.md#p11) |
+| [10m](../notes/10-observation/10m_ceiling.md) | 有限重试的均值定理。XI 借用残差工具<br>Mean estimation with capped retries. XI uses the residual polynomial | 核心 · Main | [备选 11 · Alt 11](RESERVE.md#r11) |
 | [10n](../notes/10-observation/10n_arrivals.md) | 有限首次到达表与矩条件<br>Arrival tables and moment conditions | 配套 · Support | [XI](PLAN.md#p11) |
 | [10o](../notes/10-observation/10o_detect.md) | 零点质量的检验下界与策略<br>Detection of an atom at zero | 核心 · Main | [XI](PLAN.md#p11) |
 | [10p](../notes/10-observation/10p_mass.md) | 比例估计与检测的区别<br>Estimation versus detection | 核心 · Main | [XI](PLAN.md#p11) |
