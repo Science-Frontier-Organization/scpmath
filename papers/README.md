@@ -7,6 +7,28 @@
 
 [逐篇核对与版本 · Audit and versions](AUDIT.md) · [分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
 
+<a id="fulltext"></a>
+
+## 论文原文与简评 · Full texts and brief assessments
+
+本库收录的七篇 [PDF 原文](pdf/) 与作者公开版逐字节一致。引用请按各篇署名和版本，详见[版本核对表](AUDIT.md#versions)。<br>
+The seven [PDFs](pdf/) match the author-posted copies byte for byte. Cite the [authors and version](AUDIT.md#versions) of each paper.
+
+**增量评级**按公开稿相对仓库原始文稿的数学增量分三档。重大拓展引入新定理或扩大适用范围，定量强化给出更精确的界，证明细化补全已有论证。评级仅供项目内部比较，同行评议和证明验证另计。<br>
+**Advance** compares each manuscript with its source notes. The three levels distinguish new results or wider scope, sharper bounds and proof detail. These internal assessments are separate from peer review and verification.
+
+| 全文 · PDF | 增量评级 · Advance | 成果简评 · Assessment | 证明与复核 · Evidence |
+|---|---|---|---|
+| **[I · PDF](pdf/2612.38952v1.pdf)**<br>语义只读一次 | [定量强化](AUDIT.md#p1)<br>Sharper bounds | 给出可重读小比例数据位时，指数下界仍成立的显式长度条件。<br>An explicit length threshold preserves the exponential bound when a small fraction of data bits may be reread. | 组合核心经 Lean 验证，重读推论为纸证<br>Core in Lean, reread corollary on paper |
+| **[II · PDF](pdf/rational-powers-in-partial-regular-relations.pdf)**<br>有理幂通信成本 | [重大拓展](AUDIT.md#p2)<br>Major | 最小割给出每个长度的精确位数，还能确定随机通信成本的首项。<br>A minimum cut determines the exact bit count and the leading randomized cost. | 纸证，有限枚举<br>Proof and enumeration |
+| **[III · PDF](pdf/binary-mediation-chains-and-hypercube-domination.pdf)**<br>二元传导链 | [重大拓展](AUDIT.md#p3)<br>Major | 同一族分布让多种代价同时达到最坏值，追加样本的风险可精确归约为伯努利估计。<br>One family attains the bounds for several costs. Extra sampling reduces to Bernoulli estimation. | 纸证，小维算例<br>Proof and small cases |
+| **[IV · PDF](pdf/ulam-kac.pdf)**<br>Ulam–Kac 加法过程 | [证明细化](AUDIT.md#p4)<br>Proof detail | 同时控制所有前缀，把对数增长的过程极限用于首次越界时间。<br>Coupling all prefixes transfers the log-growth limit to first passage. | 纸证，耦合算例<br>Proof and coupling checks |
+| **[V · PDF](pdf/minimax-mean-estimation.pdf)**<br>观测成本与均值 | [定量强化](AUDIT.md#p5)<br>Sharper bounds | 用双向界把未知等待成本下的置信区间推广到无个体上限的几何重试。<br>Two-sided bounds extend confidence intervals to uncapped geometric retries. | 纸证，有限预算算例<br>Proof and budget checks |
+| **[VI · PDF](pdf/2612.42041v1.pdf)**<br>重读预算层次 | [重大拓展](AUDIT.md#p6)<br>Major | 对满足缩放条件、增长快于对数的次线性预算，即使只差一个常数因子也能严格分层。<br>Admissible superlogarithmic sublinear scales admit strict constant-factor hierarchies. | 线性核心经 Lean 验证，一般推广为纸证<br>Linear core in Lean, extensions on paper |
+| **[XI · PDF](pdf/paper-xi-v4-0.pdf)**<br>零点质量 · v4.0 | [重大拓展](AUDIT.md#p11)<br>Major | 无上限估计可用任意已知包络。对一族快速衰减包络，还刻画了所需的重试深度。<br>Uncapped estimation covers arbitrary known envelopes. A rapid-decay family yields a retry-depth threshold. | 纸证，有限深度算例<br>Proof and finite-depth checks |
+
+## 写作计划 · Writing plan
+
 | 批次 · Batch | 编号 · Papers | 当前任务 · Current work |
 |---|---|---|
 | [第一批 · First](#first) | I–VI | 6 篇已公开，按版本收集复核意见 · Six public texts, ready for review by version |
@@ -26,12 +48,12 @@ An **author-posted manuscript** is available in full on the [author’s blog](ht
 
 | 论文 · Paper | 课题 · Topic | 状态与全文 · Status and full text | 原始材料 · Sources | 复核 · Checks |
 |---|---|---|---|---|
-| [I](PLAN.md#p1) | 布尔语义只读一次非确定性分支程序的指数下界<br>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs | 预印本 · Preprint<br>[arXiv:2612.38952v1](https://arxiv.org/abs/2612.38952v1) · [博客 · Blog](https://fishelket.com/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once-nondeterministic-branching-programs/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/2612.38952v1.pdf) | [6-C](../phase6/units/C.md) · [移位构造 · Shift construction](../phase6/source/BOOLEAN_EXPLICIT.md) | [组合证明 · Counting](../phase6/source/BOOLEAN_ONCE_PAPER.md) · [Lean](../phase6/source/lean/Ports.lean) |
-| [II](PLAN.md#p2) | 部分正则接口的有理幂空间谱<br>Rational Powers in Partial Regular Relations | 作者公开稿 · Revised manuscript<br>[博客 · Blog](https://fishelket.com/work/rational-powers-in-partial-regular-relations/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/rational-powers-in-partial-regular-relations.pdf) | [07](../notes/06-07-interfaces/07_spectrum.md) | [程序 · Code](../src/spectrum.py) · [数据 · Data](../data/spectrum.json) |
-| [III](PLAN.md#p3) | 二元传导链与超立方体支配数<br>Binary Mediation Chains and Hypercube Domination | 作者公开稿 · Working paper<br>[博客 · Blog](https://fishelket.com/work/binary-mediation-chains-and-hypercube-domination/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/binary-mediation-chains-and-hypercube-domination.pdf) | [19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md) · [19c](../notes/15-19-recovery/19c_missing.md) | [程序 · Code](../src/missingpath.py) · [数据 · Data](../data/missingpath.json) |
-| [IV](PLAN.md#p4) | Ulam–Kac 加法过程的对数不变原理<br>A Logarithmic Invariance Principle for the Ulam–Kac Adder | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/a-logarithmic-invariance-principle-for-the-ulam-kac-adder/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/ulam-kac.pdf) | [6-D](../phase6/units/D.md) · [过程极限 · Process limit](../phase6/source/CHAINS.md) | [证明复核 · Review](../phase6/source/CHAIN_REVIEW.md) · [耦合 · Coupling](../phase6/source/scripts/audit_coupling.py) |
-| [V](PLAN.md#p5) | 观测成本未知且与结果相关时的极小极大均值估计<br>Minimax Mean Estimation under Unknown and Informative Observation Costs | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/minimax-mean-estimation.pdf) | [10k](../notes/10-observation/10k_tails.md) · [10l](../notes/10-observation/10l_retries.md) | [程序 · Code](../src/retry.py) · [数据 · Data](../data/retry.json) |
-| [VI](PLAN.md#p6) | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 预印本 · Preprint<br>[arXiv:2612.42041v1](https://arxiv.org/abs/2612.42041v1) · [博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/2612.42041v1.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
+| [I](PLAN.md#p1) | 布尔语义只读一次非确定性分支程序的指数下界<br>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs | 预印本 · Preprint<br>[arXiv:2612.38952v1](https://arxiv.org/abs/2612.38952v1) · [博客 · Blog](https://fishelket.com/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once-nondeterministic-branching-programs/) · [全文 · PDF](pdf/2612.38952v1.pdf) | [6-C](../phase6/units/C.md) · [移位构造 · Shift construction](../phase6/source/BOOLEAN_EXPLICIT.md) | [组合证明 · Counting](../phase6/source/BOOLEAN_ONCE_PAPER.md) · [Lean](../phase6/source/lean/Ports.lean) |
+| [II](PLAN.md#p2) | 部分正则接口的有理幂空间谱<br>Rational Powers in Partial Regular Relations | 作者公开稿 · Revised manuscript<br>[博客 · Blog](https://fishelket.com/work/rational-powers-in-partial-regular-relations/) · [全文 · PDF](pdf/rational-powers-in-partial-regular-relations.pdf) | [07](../notes/06-07-interfaces/07_spectrum.md) | [程序 · Code](../src/spectrum.py) · [数据 · Data](../data/spectrum.json) |
+| [III](PLAN.md#p3) | 二元传导链与超立方体支配数<br>Binary Mediation Chains and Hypercube Domination | 作者公开稿 · Working paper<br>[博客 · Blog](https://fishelket.com/work/binary-mediation-chains-and-hypercube-domination/) · [全文 · PDF](pdf/binary-mediation-chains-and-hypercube-domination.pdf) | [19](../notes/15-19-recovery/19_path.md) · [19b](../notes/15-19-recovery/19b_adjacent.md) · [19c](../notes/15-19-recovery/19c_missing.md) | [程序 · Code](../src/missingpath.py) · [数据 · Data](../data/missingpath.json) |
+| [IV](PLAN.md#p4) | Ulam–Kac 加法过程的对数不变原理<br>A Logarithmic Invariance Principle for the Ulam–Kac Adder | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/a-logarithmic-invariance-principle-for-the-ulam-kac-adder/) · [全文 · PDF](pdf/ulam-kac.pdf) | [6-D](../phase6/units/D.md) · [过程极限 · Process limit](../phase6/source/CHAINS.md) | [证明复核 · Review](../phase6/source/CHAIN_REVIEW.md) · [耦合 · Coupling](../phase6/source/scripts/audit_coupling.py) |
+| [V](PLAN.md#p5) | 观测成本未知且与结果相关时的极小极大均值估计<br>Minimax Mean Estimation under Unknown and Informative Observation Costs | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [全文 · PDF](pdf/minimax-mean-estimation.pdf) | [10k](../notes/10-observation/10k_tails.md) · [10l](../notes/10-observation/10l_retries.md) | [程序 · Code](../src/retry.py) · [数据 · Data](../data/retry.json) |
+| [VI](PLAN.md#p6) | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 预印本 · Preprint<br>[arXiv:2612.42041v1](https://arxiv.org/abs/2612.42041v1) · [博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [全文 · PDF](pdf/2612.42041v1.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
 
 ### 复核提示 · Notes for reviewers
 
@@ -52,7 +74,7 @@ An **author-posted manuscript** is available in full on the [author’s blog](ht
 | [VIII](PLAN.md#p8) | 非确定性语义增量 GEN 的最优状态规模<br>Tight State Bounds for Nondeterministic Semantic-Incremental Generation | 优先起草 · Draft next | cs.CC |
 | [IX](PLAN.md#p9) | 有限多环境决策中期望时间的迭代对数层次<br>An Iterated-Logarithm Hierarchy for Expected Decision Time in Finite Multi-Environment MDPs | 优先起草 · Draft next | cs.LO |
 | [X](PLAN.md#p10) | 树上标记查询的常数与线性空间门槛<br>Constant versus Linear Space Thresholds for Marked Tree Queries | 先复核 · Review first | cs.FL |
-| [XI](PLAN.md#p11) | 几何混合中零点质量的检测与估计<br>Detection and Estimation of a Zero Atom in Geometric Mixtures under Adaptive Budgets | 作者公开稿 · Working paper v4.0<br>[博客 · Blog](https://fishelket.com/work/detection-and-estimation-of-a-zero-atom-in-geometric-mixtures-under-adaptive-budgets/) · [PDF](https://fishelket.com/wp-content/uploads/2026/12/paper-xi-v4-0.pdf) · [核对 · Audit](AUDIT.md#p11) | math.ST |
+| [XI](PLAN.md#p11) | 几何混合中零点质量的检测与估计<br>Detection and Estimation of a Zero Atom in Geometric Mixtures under Adaptive Budgets | 作者公开稿 · Working paper v4.0<br>[博客 · Blog](https://fishelket.com/work/detection-and-estimation-of-a-zero-atom-in-geometric-mixtures-under-adaptive-budgets/) · [全文 · PDF](pdf/paper-xi-v4-0.pdf) · [核对 · Audit](AUDIT.md#p11) | math.ST |
 | [XII](PLAN.md#p12) | 固定字母表下双向无歧义自动机的 Hankel 秩<br>Hankel Rank of Two-Way Unambiguous Automata over Fixed Alphabets | 先复核 · Review first | cs.FL |
 
 <a id="third"></a>

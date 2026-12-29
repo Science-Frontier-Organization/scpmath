@@ -6,3 +6,4 @@ LICENSE-DOCS -text
 *.py text eol=lf
 *.json text eol=lf
 *.tsv text eol=lf
+papers/pdf/*.pdf binary

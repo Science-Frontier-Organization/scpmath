@@ -26,8 +26,8 @@ Dates and bylines follow the PDF title pages. Page counts link to the copies on 
 <details>
 <summary>博客 PDF 校验值 · SHA-256 of the blog PDFs</summary>
 
-同一网址日后可能换稿。请用对应版本的文件核对页码与定理编号。<br>
-The same URL may serve a revision later. Match the file before using these page and theorem numbers.
+下列文件名和校验值同时适用于[仓库原文](pdf/)和本次核对的博客 PDF。若博客日后换稿，请用仓库副本核对本页的定理编号与页码。<br>
+The [archived PDFs](pdf/) and the blog copies examined here have identical filenames and checksums. Use the archived copies to check these references if the blog is revised.
 
 ```text
 550aa0334afdd2fa9b573b78b67a788acd042b9195fa0cf0cd69d099ffb3f00e  2612.38952v1.pdf
