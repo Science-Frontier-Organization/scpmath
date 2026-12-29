@@ -4,8 +4,8 @@
 
 ## 2026-12-29　公开稿核对 · Publication audit
 
-- [论文首页](papers/README.md#fulltext)可直接打开七篇 [PDF 原文](papers/pdf/)。文件与当日核对的作者公开版逐字节相同。简评和评级仅列在索引中。<br>
-  The [paper index](papers/README.md#fulltext) links to seven [PDFs](papers/pdf/) identical to the author-posted copies. Assessments appear only in the index.
+- [论文首页](papers/README.md#fulltext)可直接打开七篇 [PDF 原文](papers/pdf/)。文件与当日核对的作者公开版逐字节相同。[增量评级与简评](papers/ASSESSMENTS.md)单独维护。<br>
+  The [paper index](papers/README.md#fulltext) links to seven [PDFs](papers/pdf/) identical to the author-posted copies. [Assessments](papers/ASSESSMENTS.md) are maintained separately.
 - [论文索引](papers/README.md)登记第一批六篇和 XI 4.0，标明 I、VI 的 arXiv 版本。24 个编号中 7 篇有公开全文，17 项待写或复核。<br>
   The [index](papers/README.md) records the first six papers and XI v4.0, including arXiv versions for I and VI. Seven of 24 entries have public texts.
 - [逐篇核对](papers/AUDIT.md)区分原有证明、写作时新增的结论和验证边界。有限重试均值估计 [F14](papers/RESERVE.md#r11) 保留为独立备选。原研究文稿、冻结档与证据等级不变。<br>

@@ -5,27 +5,11 @@
 **2026-12-29 核对 · 24 个编号，7 篇已公开，17 项待写或复核。** 第一批 I–VI 全部有公开全文，第二批 XI 已公开第 4.0 版。其中 I 和 VI 有 arXiv 记录。备选课题另计。<br>
 **Checked 29 December 2026 · 7 public papers, 17 more entries in the 24-paper plan.** All six first-batch papers and XI v4.0 are available. I and VI are on arXiv. Reserves are counted separately.
 
-[逐篇核对与版本 · Audit and versions](AUDIT.md) · [分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
-
 <a id="fulltext"></a>
 
-## 论文原文与简评 · Full texts and brief assessments
+[PDF 原文 · Full texts](pdf/) · [增量与简评 · Assessments](ASSESSMENTS.md) · [逐篇核对与版本 · Audit and versions](AUDIT.md)
 
-本库收录的七篇 [PDF 原文](pdf/) 与作者公开版逐字节一致。引用请按各篇署名和版本，详见[版本核对表](AUDIT.md#versions)。<br>
-The seven [PDFs](pdf/) match the author-posted copies byte for byte. Cite the [authors and version](AUDIT.md#versions) of each paper.
-
-**增量评级**按公开稿相对仓库原始文稿的数学增量分三档。重大拓展引入新定理或扩大适用范围，定量强化给出更精确的界，证明细化补全已有论证。评级仅供项目内部比较，同行评议和证明验证另计。<br>
-**Advance** compares each manuscript with its source notes. The three levels distinguish new results or wider scope, sharper bounds and proof detail. These internal assessments are separate from peer review and verification.
-
-| 全文 · PDF | 增量评级 · Advance | 成果简评 · Assessment | 证明与复核 · Evidence |
-|---|---|---|---|
-| **[I · PDF](pdf/2612.38952v1.pdf)**<br>语义只读一次 | [定量强化](AUDIT.md#p1)<br>Sharper bounds | 给出可重读小比例数据位时，指数下界仍成立的显式长度条件。<br>An explicit length threshold preserves the exponential bound when a small fraction of data bits may be reread. | 组合核心经 Lean 验证，重读推论为纸证<br>Core in Lean, reread corollary on paper |
-| **[II · PDF](pdf/rational-powers-in-partial-regular-relations.pdf)**<br>有理幂通信成本 | [重大拓展](AUDIT.md#p2)<br>Major | 最小割给出每个长度的精确位数，还能确定随机通信成本的首项。<br>A minimum cut determines the exact bit count and the leading randomized cost. | 纸证，有限枚举<br>Proof and enumeration |
-| **[III · PDF](pdf/binary-mediation-chains-and-hypercube-domination.pdf)**<br>二元传导链 | [重大拓展](AUDIT.md#p3)<br>Major | 同一族分布让多种代价同时达到最坏值，追加样本的风险可精确归约为伯努利估计。<br>One family attains the bounds for several costs. Extra sampling reduces to Bernoulli estimation. | 纸证，小维算例<br>Proof and small cases |
-| **[IV · PDF](pdf/ulam-kac.pdf)**<br>Ulam–Kac 加法过程 | [证明细化](AUDIT.md#p4)<br>Proof detail | 同时控制所有前缀，把对数增长的过程极限用于首次越界时间。<br>Coupling all prefixes transfers the log-growth limit to first passage. | 纸证，耦合算例<br>Proof and coupling checks |
-| **[V · PDF](pdf/minimax-mean-estimation.pdf)**<br>观测成本与均值 | [定量强化](AUDIT.md#p5)<br>Sharper bounds | 用双向界把未知等待成本下的置信区间推广到无个体上限的几何重试。<br>Two-sided bounds extend confidence intervals to uncapped geometric retries. | 纸证，有限预算算例<br>Proof and budget checks |
-| **[VI · PDF](pdf/2612.42041v1.pdf)**<br>重读预算层次 | [重大拓展](AUDIT.md#p6)<br>Major | 对满足缩放条件、增长快于对数的次线性预算，即使只差一个常数因子也能严格分层。<br>Admissible superlogarithmic sublinear scales admit strict constant-factor hierarchies. | 线性核心经 Lean 验证，一般推广为纸证<br>Linear core in Lean, extensions on paper |
-| **[XI · PDF](pdf/paper-xi-v4-0.pdf)**<br>零点质量 · v4.0 | [重大拓展](AUDIT.md#p11)<br>Major | 无上限估计可用任意已知包络。对一族快速衰减包络，还刻画了所需的重试深度。<br>Uncapped estimation covers arbitrary known envelopes. A rapid-decay family yields a retry-depth threshold. | 纸证，有限深度算例<br>Proof and finite-depth checks |
+[分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
 
 ## 写作计划 · Writing plan
 
@@ -54,15 +38,6 @@ An **author-posted manuscript** is available in full on the [author’s blog](ht
 | [IV](PLAN.md#p4) | Ulam–Kac 加法过程的对数不变原理<br>A Logarithmic Invariance Principle for the Ulam–Kac Adder | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/a-logarithmic-invariance-principle-for-the-ulam-kac-adder/) · [全文 · PDF](pdf/ulam-kac.pdf) | [6-D](../phase6/units/D.md) · [过程极限 · Process limit](../phase6/source/CHAINS.md) | [证明复核 · Review](../phase6/source/CHAIN_REVIEW.md) · [耦合 · Coupling](../phase6/source/scripts/audit_coupling.py) |
 | [V](PLAN.md#p5) | 观测成本未知且与结果相关时的极小极大均值估计<br>Minimax Mean Estimation under Unknown and Informative Observation Costs | 作者公开稿 · Author-posted manuscript<br>[博客 · Blog](https://fishelket.com/work/minimax-mean-estimation-under-unknown-and-informative-observation-costs/) · [全文 · PDF](pdf/minimax-mean-estimation.pdf) | [10k](../notes/10-observation/10k_tails.md) · [10l](../notes/10-observation/10l_retries.md) | [程序 · Code](../src/retry.py) · [数据 · Data](../data/retry.json) |
 | [VI](PLAN.md#p6) | 非确定性对数空间中重读预算的严格常数因子层次<br>Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace | 预印本 · Preprint<br>[arXiv:2612.42041v1](https://arxiv.org/abs/2612.42041v1) · [博客 · Blog](https://fishelket.com/work/strict-constant-factor-hierarchies-for-reread-budgets-in-nondeterministic-logspace/) · [全文 · PDF](pdf/2612.42041v1.pdf) | [7B](../research/phase7b/README.md) · [比例层次 · Rates](../research/phase7b/RATES.md) | [成果清单 · Register](../research/phase7b/REGISTRY.md) · [形式化范围 · Formal scope](../research/phase7b/FORMAL.md) |
-
-### 复核提示 · Notes for reviewers
-
-- [I 与 VI](AUDIT.md#p6)　VI 的定理 5.2 可独立于下界检查。定理 6.5 使用 I 的非一致下界，详见[依赖关系](../research/phase7b/DEPENDENCIES.md)及 VI 第 8 节。<br>
-  VI, Theorem 5.2 is independent of the lower bound. Theorem 6.5 uses the nonuniform bound from I. See the [dependencies](../research/phase7b/DEPENDENCIES.md) and VI §8.
-- [V 与 XI](AUDIT.md#p11)　V 估计结果均值，XI 检测和估计零点质量。个体上限下的几何重试均值问题单列为 [F14](RESERVE.md#r11)。<br>
-  V estimates an outcome mean. XI tests for and estimates a zero atom. [F14](RESERVE.md#r11) covers mean estimation with capped geometric retries.
-- 引用时请注明版本。博客未标版本的稿件可用[核对表中的日期和文件校验值](AUDIT.md#versions)定位。<br>
-  Cite the version reviewed. For unversioned texts, the [date and file digest](AUDIT.md#versions) identify the copy.
 
 <a id="second"></a>
 

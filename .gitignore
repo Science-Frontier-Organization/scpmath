@@ -29,6 +29,7 @@
 !/papers/README.md
 !/papers/pdf/
 !/papers/pdf/*.pdf
+!/papers/ASSESSMENTS.md
 !/papers/AUDIT.md
 !/papers/check_public.py
 !/papers/PLAN.md
