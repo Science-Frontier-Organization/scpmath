@@ -3,10 +3,10 @@
 **修改一段历史，需要记住多少信息？如果允许重读，能省下多少存储？**<br>
 **How much of the past must we remember to revise it? How much can we save by reading it again?**
 
-[论文索引 · Papers](papers/README.md) · [公开稿核对 · Publication audit](papers/AUDIT.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
+[论文索引 · Papers](papers/README.md) · [Lean 4 · I–VI](lean/README.md) · [公开稿核对 · Publication audit](papers/AUDIT.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
-**当前状态**　第一批 I–VI 和第二批 XI 已公开。I、VI 已收录于 arXiv。[公开稿核对](papers/AUDIT.md)列出各篇新增定理及复核范围。Phase 7B 已冻结，Phase 7A 暂缓。[研究交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
-**Status**　Papers I–VI and XI are public. I and VI are on arXiv. The [publication audit](papers/AUDIT.md) tracks new results and verification scope. Phase 7B is frozen and Phase 7A remains paused. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
+**当前状态**　第一批 I–VI 和第二批 XI 已公开。I、VI 已收录于 arXiv。第一批六篇均有逐节形式化，覆盖 [77 项编号结论](lean/first_batch/FirstBatch/Index.md)。第四篇按[修订稿](lean/first_batch/FirstBatch/IV/Revised.md)核对。Phase 7B 已冻结，Phase 7A 暂缓。[研究交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
+**Status**　Papers I–VI and XI are public. I and VI are on arXiv. Lean covers all six first-batch papers, including [77 numbered results](lean/first_batch/FirstBatch/Index.md). Paper IV follows the [revised manuscript](lean/first_batch/FirstBatch/IV/Revised.md). Phase 7B is frozen and Phase 7A remains paused. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
 
 SCPmath 从修订历史记录的存储问题出发，研究自动机、分支程序和共享计算。下方的手算例子展示了项目最初的问题。第六阶段追问，怎样区分一台机器必须查多少次和它必须同时记住多少信息。
 
@@ -83,8 +83,8 @@ python -I -B -X utf8 phase6/check.py --unit TW
 python -I -B -X utf8 run.py --all-phases --lean lean
 ```
 
-第一条核对[全库](SHA256SUMS)、[第六阶段](phase6/SHA256SUMS)和 [Phase 7B](research/phase7b/SHA256SUMS) 清单。中间两条分别重算上例和双向自动机单元的有限检验。最后一条运行归档实验和各阶段 Lean 检查。[复算细节和反驳指南](REVIEW.md)<br>
-The first command checks the repository, Phase 6 and Phase 7B manifests. The middle commands rerun the worked example and the finite checks for two-way automata. The last runs archived experiments and Lean checks across the included phases. [Reproduction and review guide](REVIEW.md)
+第一条核对[全库](SHA256SUMS)、[第六阶段](phase6/SHA256SUMS)和 [Phase 7B](research/phase7b/SHA256SUMS) 清单。中间两条分别重算上例和双向自动机单元的有限检验。最后一条运行归档实验和各阶段 Lean 检查。第一批论文的 [Lean 构建与内核重放](lean/first_batch/README.md#verify)单独运行。[复算细节和反驳指南](REVIEW.md)<br>
+The first command checks the repository, Phase 6 and Phase 7B manifests. The middle commands rerun the worked example and the finite checks for two-way automata. The last runs archived experiments and Lean checks across the included phases. [Build and replay the first six papers](lean/first_batch/README.md#verify) separately. [Reproduction and review guide](REVIEW.md)
 
 <a id="licensing"></a>
 

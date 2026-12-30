@@ -1,0 +1,103 @@
+import Lean
+-- INSERT IMPORTS
+
+/- Kernel replay for verify.py. Each group is replayed over its imports and the preceding groups. Lean internally
+normalizes names of private declarations when adding them to a module.
+Separate groups avoid collisions between private auxiliary theorems that
+have different full names but the same normalized name. No declaration
+of a group may be present in its replay environment.
+CollectAxioms checks the transitive dependencies of every
+logical declaration, including private definitions and generated helpers. -/
+open Lean Elab Command
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let modules : Array String := MODULES
+  let wanted : NameSet := modules.foldl (fun s m => s.insert m.toName) {}
+  let mut found := 0
+  let mut groups : Array (Array (Name × ModuleData)) := #[]
+  let mut group : Array (Name × ModuleData) := #[]
+  let mut taken : NameSet := {}
+  let mut cs : Std.HashMap Name ConstantInfo := {}
+  let mut proofs := 0
+  let mut logic : Array Name := #[]
+  for m in env.header.moduleNames, data in env.header.moduleData do
+    if wanted.contains m then
+      found := found + 1
+      if data.constants.any (fun c => !c.isUnsafe && !c.isPartial && !cs.contains c.name &&
+          taken.contains (privateToUserName c.name)) then
+        groups := groups.push group
+        group := #[]
+        taken := {}
+      group := group.push (m, data)
+      for c in data.constants do
+        -- Lean can realize the same equation lemma in parallel imports.
+        if let some orig := cs[c.name]? then
+          unless orig.isTheorem && c.isTheorem && orig.type == c.type &&
+              orig.value? == c.value? do
+            throwError "incompatible duplicate {c.name}"
+        else
+          cs := cs.insert c.name c
+          if c.isTheorem then
+            proofs := proofs + 1
+            if c.isUnsafe || c.isPartial then
+              throwError "unsafe theorem {c.name}"
+          unless c.isUnsafe || c.isPartial do
+            if c.isAxiom then
+              throwError "local axiom {c.name}"
+            taken := taken.insert (privateToUserName c.name)
+            logic := logic.push c.name
+  unless found == modules.size do
+    throwError "expected {modules.size} modules, found {found}"
+  let indexed : Array (String × String) := INDEXED_PAIRS
+  for (owner, thm) in indexed do
+    let n := thm.toName
+    let some c := cs[n]? | throwError "indexed declaration not compiled: {n}"
+    unless c.isTheorem do throwError "not a theorem: {n}"
+    let some midx := env.getModuleIdxFor? n | throwError "no module for {n}"
+    let actual := env.header.moduleNames[midx.toNat]!
+    unless actual == owner.toName do
+      throwError "{n} is in {actual}, indexed under {owner}"
+  let (_, ax) := ((logic.forM CollectAxioms.collect).run env).run {}
+  for a in ax.axioms do
+    unless [`Classical.choice, `propext, `Quot.sound].contains a do
+      throwError "unexpected axiom {a}"
+  groups := groups.push group
+  let mut checked := 0
+  let mut previous : Array Import := #[{module := `Init}]
+  let mut replayed : NameSet := {}
+  for batch in groups do
+    let members := batch.foldl (fun (s : NameSet) p => s.insert p.1) {}
+    let mut imports := previous
+    let mut seen := previous.foldl (fun (s : NameSet) i => s.insert i.module) {}
+    let mut decls : Std.HashMap Name ConstantInfo := {}
+    for (m, data) in batch do
+      previous := previous.push {module := m}
+      for i in data.imports do
+        unless members.contains i.module || seen.contains i.module do
+          imports := imports.push i
+          seen := seen.insert i.module
+      for c in data.constants do
+        unless replayed.contains c.name do
+          decls := decls.insert c.name c
+          replayed := replayed.insert c.name
+    let constants := decls
+    let logical := constants.toList.filterMap fun (n, c) =>
+      if c.isUnsafe || c.isPartial then none else some n
+    Lean.withImportModules imports {} (fun base => do
+      for n in logical do
+        if base.contains n then
+          throw <| IO.userError s!"external name overlap: {n}"
+      let out ← Lean.Environment.replay constants base
+      for n in logical do
+        unless out.contains n do
+          throw <| IO.userError s!"missing after replay: {n}"
+    ) (trustLevel := 0)
+    checked := checked + logical.length
+  unless checked == logic.size do throwError "replay count mismatch"
+  IO.println <| (Json.mkObj [
+    ("indexed_theorems", toJson indexed.size),
+    ("modules", toJson found), ("theorems", toJson proofs),
+    ("kernel_replayed", toJson logic.size),
+    ("codegen_skipped", toJson (cs.size - logic.size)),
+    ("axioms", toJson (ax.axioms.map Name.toString))]).compress
