@@ -3,10 +3,10 @@
 **修改一段历史，需要记住多少信息？如果允许重读，能省下多少存储？**<br>
 **How much of the past must we remember to revise it? How much can we save by reading it again?**
 
-[论文索引 · Papers](papers/README.md) · [Lean 4 · I–VI](lean/README.md) · [公开稿核对 · Publication audit](papers/AUDIT.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
+[论文索引 · Papers](papers/README.md) · [I–VI 修订稿 · Revisions](papers/revisions/2026-12-31/README.md) · [Lean 4 · I–VI](lean/README.md) · [公开稿核对 · Publication audit](papers/AUDIT.md) · [编号文稿 · Research notes](notes/README.md) · [完整目录 · Catalogue](CATALOG.md) · [复核与复现 · Review](REVIEW.md) · [研究者声明 · Statement](RESEARCHER_STATEMENT.md)
 
-**当前状态**　第一批 I–VI 和第二批 XI 已公开。I、VI 已收录于 arXiv。第一批六篇均有逐节形式化，覆盖 [77 项编号结论](lean/first_batch/FirstBatch/Index.md)。第四篇按[修订稿](lean/first_batch/FirstBatch/IV/Revised.md)核对。Phase 7B 已冻结，Phase 7A 暂缓。[研究交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
-**Status**　Papers I–VI and XI are public. I and VI are on arXiv. Lean covers all six first-batch papers, including [77 numbered results](lean/first_batch/FirstBatch/Index.md). Paper IV follows the [revised manuscript](lean/first_batch/FirstBatch/IV/Revised.md). Phase 7B is frozen and Phase 7A remains paused. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
+**当前状态**　第一批 I–VI 和第二批 XI 已公开，I、VI 有 arXiv 记录。第一批六篇均有逐节形式化。在 2026 年 12 月 31 日修订稿中，点击 [77 项结论](papers/revisions/2026-12-31/PROOFS.md)的编号可直接查看 Lean 声明。Phase 7B 已冻结，Phase 7A 暂缓。[研究交接](research/phase7b/PHASE7B_HANDOFF.md)<br>
+**Status**　Papers I–VI and XI are public. I and VI have arXiv records. All six first-batch papers have section-by-section Lean guides. In the 31 December 2026 revisions, click any of the [77 numbered results](papers/revisions/2026-12-31/PROOFS.md) to open its Lean declaration. Phase 7B is frozen and Phase 7A remains paused. [Handoff](research/phase7b/PHASE7B_HANDOFF.md)
 
 SCPmath 从修订历史记录的存储问题出发，研究自动机、分支程序和共享计算。下方的手算例子展示了项目最初的问题。第六阶段追问，怎样区分一台机器必须查多少次和它必须同时记住多少信息。
 

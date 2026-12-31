@@ -7,7 +7,7 @@
 
 <a id="fulltext"></a>
 
-[PDF 原文 · Full texts](pdf/) · [增量与简评 · Assessments](ASSESSMENTS.md) · [逐篇核对与版本 · Audit and versions](AUDIT.md)
+[I–VI 修订稿 · Revised manuscripts](revisions/2026-12-31/README.md) · [公开版存档 · Archived PDFs](pdf/) · [增量与简评 · Assessments](ASSESSMENTS.md) · [逐篇核对与版本 · Audit and versions](AUDIT.md)
 
 [分批计划与学科 · Plan by batch and field](PLAN.md) · [成果去向 · Source map](MAP.md) · [备选与归档 · Reserves](RESERVE.md) · [树上随机查询 · Research plan](TREE_QUERY_PLAN.md)
 
@@ -26,6 +26,11 @@ Select a paper number for its scope and first checks, or look up a note or phase
 <a id="first"></a>
 
 ## 第一批 I–VI · Six public manuscripts
+
+**2026-12-31 小修**　[六篇修订稿与 LaTeX 源文件](revisions/2026-12-31/README.md) · [77 项编号结论与 Lean 源码行](revisions/2026-12-31/PROOFS.md)。下表保留此前公开的版本。<br>
+**31 December 2026**　[Revised PDFs and LaTeX sources](revisions/2026-12-31/README.md) · [77 numbered results with Lean source lines](revisions/2026-12-31/PROOFS.md). The table below preserves the earlier public versions.
+
+**修订稿 PDF · Revised PDFs**　[I](revisions/2026-12-31/paper-I.pdf) · [II](revisions/2026-12-31/paper-II.pdf) · [III](revisions/2026-12-31/paper-III.pdf) · [IV](revisions/2026-12-31/paper-IV.pdf) · [V](revisions/2026-12-31/paper-V.pdf) · [VI](revisions/2026-12-31/paper-VI.pdf)
 
 [逐篇 Lean 4 源码 · Lean by paper](../lean/README.md) · [77 项编号结论 · Statement index](../lean/first_batch/FirstBatch/Index.md) · [复验 · Verification](../lean/first_batch/README.md#verify) · [校勘与反例 · Corrections and counterexamples](../lean/first_batch/README.md#corrections)
 

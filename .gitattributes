@@ -7,3 +7,5 @@ LICENSE-DOCS -text
 *.json text eol=lf
 *.tsv text eol=lf
 papers/pdf/*.pdf binary
+papers/revisions/**/*.pdf binary
+papers/revisions/**/*.tex text eol=lf

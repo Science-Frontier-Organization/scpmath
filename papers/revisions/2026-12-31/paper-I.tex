@@ -1,0 +1,695 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary]{hyperref}
+
+\definecolor{primary}{RGB}{20,55,105}
+\definecolor{accentbg}{RGB}{240,244,248}
+
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{plain}
+% Pinned SCPmath source, with one primary link per numbered result.
+\newcommand{\leanbase}{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/}
+\newcommand{\leansource}[2]{\href{\leanbase#1}{#2}}
+\newcommand{\leanat}[1]{\def\leanpath{#1}}
+\newtheoremstyle{linkedplain}{}{}{\itshape}{}{\bfseries}{.}{ }%
+  {\leansource{\leanpath}{\thmname{#1}\thmnumber{ #2}}%
+   \thmnote{ {\normalfont(#3)}}}
+\theoremstyle{linkedplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\tagfn}{\mathrm{tag}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{Boolean Semantic Read-Once NBPs}}
+\rhead{\small\textit{Chengyao Xiao and Leyu Huang}}
+\cfoot{\thepage}
+
+\title{\textbf{An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs}}
+\author{Chengyao Xiao\thanks{Guangdong University of Foreign Studies.}
+  \and Leyu Huang\thanks{School of Mathematics and Statistics, Hunan Normal University.}}
+\date{\normalsize December 23, 2026 \quad (revised December 31, 2026)}
+\hypersetup{pdftitle={An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs},pdfauthor={Chengyao Xiao and Leyu Huang}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose an explicit family of Boolean functions for which every semantic (weakly) read-once nondeterministic branching program requires $2^{\Omega(N)}$ states, addressing Jukna's Research Problem~16.12. The argument bounds the fraction of positive inputs that a small program can accept along even one walk that reads each data bit at most once. The program may contain cycles and free edges, read auxiliary bits arbitrarily often, and follow unrestricted alternative walks, provided it rejects every negative input.
+
+The construction combines binary shift interpolation with a parity check. We divide accepting walks into eight segments and use a counting argument to bound the number of inputs sharing the same intermediate states. All 14 numbered results have corresponding proofs in Lean~4.19.0, including the uniform upper bounds and the extension to a small linear fraction of reread data bits.
+\end{abstract}
+
+\section{Introduction and Related Work}
+\label{sec:intro}
+
+A nondeterministic branching program (NBP) over a finite domain $\Sigma^N$ is a directed acyclic graph with distinguished start and accept vertices whose edges carry single-coordinate tests $w_i = a$ ($a \in \Sigma$) or are unlabeled (free edges). It accepts an input $w$ if some start-to-accept path has all its tests consistent with $w$. The program is \emph{semantic read-once} (termed \emph{weakly read-once} in~\cite{jukna-book}) if along every \emph{consistent} start-to-accept path no variable is tested more than once; inconsistent paths are completely unrestricted.
+
+\subsection{Related Work and Model Distinctions}
+
+Exponential lower bounds for \emph{syntactic} read-$k$ branching programs (where no variable may appear more than $k$ times on any graph path, consistent or inconsistent) have long been known. In the semantic setting, Jukna and Razborov~\cite{jukna-razborov-1998} proved exponential lower bounds for nondeterministic branching programs allowed to read a small number of variables more than once (and for related ``read-damage'' semantic models), and introduced notions of semantic bounded-multiplicity branching programs whose exact definitions differ from purely path-wise consistency. Jukna, Razborov, Savick\'y, and Wegener~\cite{jrsw-1999} further investigated the relationship between $\mathrm{P}$ and $\mathrm{NP} \cap \mathrm{coNP}$ for decision trees and read-once branching programs.
+
+For purely path-wise \emph{semantic read-once} NBPs (where inconsistent paths are unconstrained), Jukna's Research Problem~16.12~\cite{jukna-book} asks for an explicit exponential lower bound on the number of nodes. Earlier bounds required very large domain sizes (such as $|\Sigma| \ge 2^{13}$ for read-once, and $|\Sigma| \ge 2^{3k+10}$ for read-$k$, as summarized in~\cite{cook-emp-2016}). A major breakthrough was achieved by Cook, Edmonds, Medabalimi, and Pitassi~\cite{cook-emp-2016} (ICALP~2016; see also Jukna's online addendum~\cite{jukna-1nbpa}), who proved exponential lower bounds for semantic read-once \textbf{$3$-ary} NBPs ($|\Sigma| = 3$) via a rectangle bound applied to low-degree polynomials over finite fields. As noted in~\cite{jukna-1nbpa}, their rectangle bound becomes trivial when $|\Sigma| = 2$ because a binary rectangle cannot supply enough density to overcome the $2^{-n}$ normalization. Later work such as~\cite{emp-2018} extended semantic read-once techniques to composition hardness and time-space tradeoffs.
+
+In a repository commit dated December~15, 2026, Pothula~\cite{Pothula2026} reported an independent Lean~4 proof of an exponential lower bound for the Boolean case of Problem~16.12. Both bounds apply when each positive input has at least one read-once accepting walk. Pothula's function uses parity together with quadratic checks on pairs indexed by sums from a finite-field parabola, whose Sidon property underlies the construction. The proof uses an entropy argument on segment certificates and also treats a small fraction of repeated coordinates. Here we use binary shift interpolation and an eight-segment count. We bound the fraction of positive inputs covered by walks that read each data bit at most once, with unrestricted access to auxiliary bits. Neither work claims priority.
+
+\subsection{Contribution and Scope Boundaries}
+
+Our argument targets the binary domain $\Sigma = \{0,1\}$ directly by combining three elementary ingredients:
+\begin{enumerate}
+  \item an explicit $\F_2$-linear shift operator $A_x$ yielding exact $d$-point interpolation over $\F_2$ without finite-field extensions or real-analytic approximations;
+  \item a global parity check bit enforcing sensitivity on the entire input and guaranteeing that every accepting walk on a fixed-row slice reads every data coordinate; and
+  \item a self-contained eight-segment combinatorial bound combining a triangular-moment private-certificate tail bound, support-and-value privacy, a trimmed half-support fiber multiplicity bound, and a $513/512$ density-increment recursion.
+\end{enumerate}
+
+Every Jukna weakly read-once 1NBP computing $f_N$ is a sound directed NBP in which every positive input admits at least one accepting walk that reads no coordinate of the data word $x$ twice. Theorem~\ref{thm:main} therefore forces its state count (and hence node count) to exceed $2^{\lfloor N/M \rfloor}$. Problem~16.12 does not require the hard function to be exact perfect matching, for which Proposition~16.13 in~\cite{jukna-book} gives a small weakly read-once program.
+
+Because $M$ is astronomically large ($M$ has 149 decimal digits, with $\log_{10} M \approx 148.71$; $2M+1$ has 150 decimal digits, with $\log_{10}(2M+1) \approx 149.01$), Theorem~\ref{thm:main} is strictly asymptotic. Moreover, $f_N$ belongs to deterministic logspace ($\mathrm{L}$) and logspace-uniform $\AC^0[2]$ when rereads are unrestricted (Proposition~\ref{prop:complexity}), so this result carries no implication for $\mathrm{P}$ vs.\ $\mathrm{NL}$ or general branching programs.
+
+\section{Model, Explicit Function Family, and Main Theorem}
+\label{sec:model}
+
+All logarithms in exponents are base~2. For integers $n, k \ge 0$, write $V(n,k) = \sum_{i=0}^{k} \binom{n}{i}$. For a finite index set $I$, write a Boolean word as $x : I \to \{0,1\}$ (identifying $\{0,1\}$ with $\F_2$). Given a mask $u : I \to \{0,1\}$, write $\bar{u}(i) = 1 - u(i)$ for its complement, $(u \wedge x)(i) = u(i) x(i)$ for the restriction of $x$ to $u$ (zeroed outside $u$), and $\mathrm{patch}(u, x, y)$ for the word equal to $x_i$ when $u(i)=1$ and $y_i$ when $u(i)=0$. Define the \emph{support-and-value tag} of $x$ under a support map $T : \{0,1\}^I \to \{0,1\}^I$ by
+\[
+  \tagfn_T(x) = \bigl(T(x),\, T(x) \wedge x\bigr).
+\]
+For a finite collection $\mathcal{X} \subseteq \{0,1\}^I$ and a feature map $\varphi$, define the bucket $\mathcal{B}(\mathcal{X}, \varphi, y) = \{x \in \mathcal{X} : \varphi(x) = y\}$, and write $\mathrm{Big}(\mathcal{X}, \varphi, \eta, x)$ for $|\mathcal{B}(\mathcal{X}, \varphi, \varphi(x))| > 2^\eta$.
+
+\begin{definition}[Directed NBP, soundness, and walks]
+A \emph{directed nondeterministic branching program} $G$ over variable set $I$ and state set $Q$ consists of distinguished states $q_{\mathrm{start}}, q_{\mathrm{acc}} \in Q$, a relation $E_{\mathrm{free}} \subseteq Q \times Q$ of unlabeled (free) edges, and a relation $E_{\mathrm{test}} \subseteq Q \times I \times \{0,1\} \times Q$ of single-literal test edges. Cycles and parallel edges are allowed. A \emph{walk} from $a$ to $b$ accepting $x \in \{0,1\}^I$ with test-support mask $s : I \to \{0,1\}$ is defined inductively:
+\begin{itemize}
+  \item at any state $a \in Q$, there is a length-$0$ walk from $a$ to $a$ with mask $s \equiv 0$;
+  \item if $(a,b) \in E_{\mathrm{free}}$ and there is a walk from $b$ to $c$ on $x$ with mask $s$, then there is a walk from $a$ to $c$ on $x$ with mask $s$;
+  \item if $(a, i, x_i, b) \in E_{\mathrm{test}}$ and there is a walk from $b$ to $c$ on $x$ with mask $s$, then there is a walk from $a$ to $c$ on $x$ with mask $s \cup \{i\}$.
+\end{itemize}
+The program $G$ is \emph{sound} for $F : \{0,1\}^I \to \{0,1\}$ if whenever there is a walk from $q_{\mathrm{start}}$ to $q_{\mathrm{acc}}$ on $x$ (with any mask), we have $F(x) = 1$. For a subset $X \subseteq I$, an accepting walk is \emph{read-once on $X$} if no coordinate $i \in X$ appears in more than one test edge along the walk. There is no bound on tests outside $X$, on inconsistent walks, or on the number of distinct accepting walks.
+\end{definition}
+
+Two elementary properties follow immediately by induction on walk length:
+\begin{itemize}
+  \item \emph{Exchange:} if a walk from $a$ to $b$ on $x$ has test mask $u$, and $y \in \{0,1\}^I$ satisfies $y_i = x_i$ for all $i$ with $u(i)=1$, then the same sequence of edges forms a walk from $a$ to $b$ on $y$ with mask $u$.
+  \item \emph{Concatenation:} walks from $a$ to $b$ and from $b$ to $c$ on $x$ compose to a walk from $a$ to $c$ on $x$.
+\end{itemize}
+
+\begin{definition}[Sensitivity and $r \times r$ grid-freeness]
+A predicate $F : \{0,1\}^I \to \{0,1\}$ is \emph{sensitive} if for all $z, y \in \{0,1\}^I$ and $j \in I$, whenever $F(z) = F(y) = 1$ and $z_i = y_i$ for all $i \ne j$, then $z_j = y_j$. For an integer $r \ge 1$, $F$ is \emph{$r \times r$ grid-free} (or \emph{rectangle-free}) if for every mask $u : I \to \{0,1\}$ and all finite sets $L, R \subseteq \{0,1\}^I$ such that $u \wedge y = y$ for all $y \in L$, $\bar{u} \wedge z = z$ for all $z \in R$, and $F(\mathrm{patch}(u,y,z)) = 1$ for all $(y,z) \in L \times R$, we have $|L| < r$ or $|R| < r$.
+\end{definition}
+
+\subsection{Explicit Parameters and the Shift-Based Function \texorpdfstring{$f_N$}{fN}}
+
+Fix the absolute integer constants
+\begin{equation}
+  P = 2^{42}, \quad
+  C = (2P-1)\cdot 8P = 2^{88} - 2^{45}, \quad
+  r = 2^{100}, \quad
+  D = r^2 = 2^{200}, \quad
+  M = D(4 + 64DC) + 64C.
+  \label{eq:params}
+\end{equation}
+Note that $\log_2 P = 42$, $8P = 2^{45}$, $\log_2 C < 88$ strictly ($\log_2 C \approx 87.99999999999984$), $\log_2 r = 100$, $\log_2 D = 200$, $M$ has 149 decimal digits ($\log_{10} M \approx 148.7088$), and $2M+1$ has 150 decimal digits ($\log_{10}(2M+1) \approx 149.0098$).
+
+For every integer $N \ge 2M+1$, put
+\[
+  u = \left\lfloor \frac{N-1}{M} \right\rfloor \ge 2, \qquad
+  p = (N-1) \bmod M \in \{0, \ldots, M-1\}, \qquad
+  m = 64Cu, \qquad
+  \ell = 4u.
+\]
+Partition the $N$ Boolean input coordinates into four disjoint parts: a \emph{data word} $x \in \{0,1\}^m$, $D$ \emph{coefficient rows} $a_0,\ldots,a_{D-1} \in \{0,1\}^{\ell + Dm}$, $p$ \emph{padding bits}, and one \emph{check (seal) bit}. Indeed, $D(\ell + Dm) + m + 1 + p = Mu + 1 + p = N$.
+
+For a Boolean stream $s : \N \to \F_2$ (extending any finite row by zero beyond its length), define the linear shift operator $A_x$ over $\F_2$ by
+\begin{equation}
+  (A_x s)(t) = \bigoplus_{i=0}^{m-1} x_i \, s(t+i) \qquad (t \ge 0).
+  \label{eq:shift}
+\end{equation}
+For $N < 2M+1$, let $f_N$ be the parity check over all $N$ bits. For $N \ge 2M+1$, define $f_N(w) = 1$ iff:
+\begin{enumerate}
+  \item the parity (XOR) of all $N$ input bits is $0$ (even); and
+  \item the first $\ell$ bits ($t = 0, \ldots, \ell - 1$) of
+  \begin{equation}
+    a_0 + A_x a_1 + A_x^2 a_2 + \cdots + A_x^{D-1} a_{D-1}
+    \label{eq:C1}
+  \end{equation}
+  all vanish over $\F_2$.
+\end{enumerate}
+
+\leanat{lean/first_batch/FirstBatch/I/FlatBounds.lean\#L81} % FirstBatch.I.Flat.theorem3
+\begin{theorem}[Main Theorem / Theorem C]
+\label{thm:main}
+Let $N \ge 2M+1$ with $u = \lfloor (N-1)/M \rfloor$, $m = 64Cu$, and $\ell = 4u$. Let $G$ be any directed NBP over $\{0,1\}^N$ with state count $S$ that is sound for $f_N$. Let $X$ be the number of positive inputs $w \in f_N^{-1}(1)$ admitting at least one accepting walk in $G$ that reads no coordinate of $x$ twice, and let $Y = |f_N^{-1}(1)| > 0$. If $S \le 2^{4u}$, then
+\[
+  \frac{X}{Y} \le 2^{-16u}.
+\]
+In particular, if $G$ computes $f_N$ and provides every positive input with at least one walk that is read-once on $x$ (which holds for every Jukna weakly read-once 1NBP computing $f_N$), then $S > 2^{\lfloor N/M \rfloor}$.
+\end{theorem}
+
+\leanat{lean/first_batch/FirstBatch/I/Physical.lean\#L15} % FirstBatch.I.proposition4_tables
+\begin{proposition}[Complexity of $f_N$]
+\label{prop:complexity}
+The family $\{f_N\}$ lies in deterministic logspace ($\mathrm{L}$) and is computable by logspace-uniform, polynomial-size, constant-depth circuits with parity gates ($\AC^0[2]$).
+\end{proposition}
+\begin{proof}
+For each fixed $j \in \{0,\ldots,D-1\}$ and $t \in \{0,\ldots,\ell-1\}$, expanding $(A_x^j a_j)(t)$ yields the parity over all $m^j$ tuples $(i_1,\ldots,i_j) \in \{0,\ldots,m-1\}^j$ of $x_{i_1}\cdots x_{i_j} a_j(t + \sum_{s=1}^j i_s)$. Every accessed index satisfies $t + \sum_{s=1}^j i_s \le (\ell - 1) + j(m-1) < \ell + Dm$. Since $D$ is an absolute constant, enumerating tuples, summing indices, and accumulating parities uses $O(\log N)$ workspace (with a hidden constant depending on $D$). Assigning one AND gate per tuple and parity gates for the sums, followed by zero checks on the $\ell$ outputs and the global parity check, yields logspace-uniform polynomial-size $\AC^0[2]$ circuits.
+\end{proof}
+
+\section{Exact Finite Interpolation and Grid Exclusion}
+\label{sec:interp}
+
+\leanat{phase6/source/lean/Shift.lean\#L132} % Phase6B.Shift.distinct_onto
+\begin{lemma}[Commutativity and surjectivity of shift differences]
+\label{lem:shift-alg}
+For all $x, y \in \{0,1\}^m$: (1) $A_x A_y = A_y A_x$ on $\F_2^{\N}$; and (2) if $x \ne y$, then $A_x + A_y : \F_2^{\N} \to \F_2^{\N}$ is surjective.
+\end{lemma}
+\begin{proof}
+For (1), swap the two finite sums:
+\[
+  (A_x(A_y s))(t) = \bigoplus_{i=0}^{m-1} x_i \bigoplus_{j=0}^{m-1} y_j s(t+i+j)
+  = \bigoplus_{j=0}^{m-1} y_j \bigoplus_{i=0}^{m-1} x_i s(t+j+i) = (A_y(A_x s))(t).
+\]
+For (2), let $k \in \{0,\ldots,m-1\}$ be the largest index where $x_k \ne y_k$, so $x_k \oplus y_k = 1$ and $x_i \oplus y_i = 0$ for all $i > k$. Given any $v \in \F_2^{\N}$, choose $s(0),\ldots,s(k-1)$ arbitrarily. Then for each $t = 0,1,2,\ldots$ in order, $((A_x + A_y)s)(t) = v(t)$ reads $s(t+k) \oplus \bigoplus_{i=0}^{k-1} (x_i \oplus y_i) s(t+i) = v(t)$, uniquely determining $s(t+k)$ from earlier entries. This also covers $k=0$ ($s(t) = v(t)$).
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/I/Private.lean\#L24} % FirstBatch.I.lemma6_indexed
+\begin{lemma}[Exact $d$-point interpolation and fiber probability]
+\label{lem:interp}
+Let $d \ge 0$, let $x^{(1)},\ldots,x^{(d)} \in \{0,1\}^m$ be pairwise distinct, and let $y^{(1)},\ldots,y^{(d)} \in \{0,1\}^\ell$. There exist rows $a_0,\ldots,a_{d-1} \in \{0,1\}^{\ell + dm}$ such that the first $\ell$ bits of $\sum_{j=0}^{d-1} A_{x^{(c)}}^j a_j$ equal $y^{(c)}$ for all $c \in \{1,\ldots,d\}$. For a uniformly random row array $(a_0,\ldots,a_{D-1})$ with $D \ge d$, the probability that~\eqref{eq:C1} vanishes on its first $\ell$ bits at all $d$ points is exactly $2^{-\ell d}$.
+\end{lemma}
+\begin{proof}
+We interpolate arbitrary infinite streams $Y^{(1)},\ldots,Y^{(d)} \in \F_2^{\N}$ by induction on $d$. For $d=0$ take the empty list; for $d=1$ set $a_0 = Y^{(1)}$. For $d \ge 2$, let $z = x^{(1)}$ and $s = Y^{(1)}$. By Lemma~\ref{lem:shift-alg}(2), for each $c \in \{2,\ldots,d\}$ solve $(A_{x^{(c)}} + A_z)v^{(c)} = Y^{(c)} + s$. By induction, interpolate $v^{(2)},\ldots,v^{(d)}$ by a stream-coefficient polynomial $Q(X) = \sum_{j=0}^{d-2} X^j q_j$. By commutativity (Lemma~\ref{lem:shift-alg}(1)), $s + (X + A_z)Q(X)$ has degree at most $d-1$ and evaluates to $s = Y^{(1)}$ at $A_z$ and to $s + (A_{x^{(c)}} + A_z)v^{(c)} = Y^{(c)}$ at $A_{x^{(c)}}$ for all $c \ge 2$.
+
+For any $j \le d-1$ and $t < \ell$, $(A_x^j a_j)(t)$ reads only indices $t + i_1 + \cdots + i_j < \ell + dm$, so truncating each $a_j$ to $\ell + dm$ bits leaves all $\ell d$ output bits unchanged. Because the map from $(a_0,\ldots,a_{D-1})$ to these $\ell d$ bits is $\F_2$-linear and surjective, all fibers have equal cardinality by translation, so the zero fiber has probability exactly $2^{-\ell d}$.
+\end{proof}
+
+For a single point $x$ and any $D \ge 1$, varying the first $\ell$ bits of $a_0$ gives acceptance probability $2^{-\ell}$ for~\eqref{eq:C1}. Enforcing even global parity via the check bit halves the positive count. Writing $A = 2^{D(\ell + Dm)}$ for the number of row arrays, the positive count $Y$ satisfies
+\begin{equation}
+  2^\ell Y = A \cdot 2^p \cdot 2^m.
+  \label{eq:pos-count}
+\end{equation}
+
+\leanat{phase6/source/lean/Boolean.lean\#L59} % Phase6B.Boolean.rate_count
+\begin{lemma}[Bad-row bound]
+\label{lem:bad-rows}
+Call a row array $a = (a_0,\ldots,a_{D-1})$ \emph{bad} if the zero test on the first $\ell$ bits of~\eqref{eq:C1} accepts an entire $r \times r$ grid in $\{0,1\}^m$. Let $B_{\mathrm{bad}}$ be the number of bad row arrays. Then
+\begin{equation}
+  B_{\mathrm{bad}} \cdot 2^{\ell r^2} \le 2^{m + 2mr} A,
+  \qquad\text{and hence}\qquad
+  B_{\mathrm{bad}} \cdot 2^{64u} \le A.
+  \label{eq:C2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each $r \times r$ grid contains $r^2 = D$ pairwise distinct points and is determined by a mask $J \subseteq [m]$ ($2^m$ choices) and two ordered vectors of $r$ words in $\{0,1\}^m$ ($2^{2mr}$ choices) whose projections to $J$ and $[m]\setminus J$ form the grid sides. Applying Lemma~\ref{lem:interp} with $d = D = r^2$ and a union bound yields the first inequality in~\eqref{eq:C2}. For the second, substitute $m = 64Cu$ and $\ell = 4u$: dividing $m + 2mr + 64u \le 4ur^2$ by $u$ (valid since $u \ge 2$) gives $64C + 128Cr + 64 \le 4r^2$. Because $C = 2^{88} - 2^{45}$ and $r = 2^{100}$, we compute explicitly:
+\[
+  64C + 128Cr + 64 = 2^7(2^{88} - 2^{45})2^{100} + 2^6(2^{88} - 2^{45}) + 64
+  = 2^{195} - 2^{152} + 2^{94} - 2^{51} + 64 < 2^{195}.
+\]
+Since $4r^2 = 2^{202} = 128 \cdot 2^{195}$, the ratio $4r^2 / (64C + 128Cr + 64)$ is strictly greater than $128$, establishing~\eqref{eq:C2}.
+\end{proof}
+
+\section{The Eight-Segment Combinatorial Bound}
+\label{sec:eight}
+
+Fix all input bits outside $x$. Restricting a sound directed NBP $G$ to this slice (replacing satisfied fixed-bit tests by free edges and deleting falsified ones) preserves soundness and the state set $Q$, and every walk read-once on $x$ remains read-once on the slice. The global parity check makes the slice sensitive, and if the row array is good, the slice is $r \times r$ grid-free. In this section we prove completely that for any sensitive, $r \times r$ grid-free predicate $F : \{0,1\}^n \to \{0,1\}$ with $n = Cb$ ($b \ge 100$, $r \le 2^{16Pb}$) and any sound directed NBP $G$ with $S$ states, at most $S^7 2^{n-b+4}$ inputs in $F^{-1}(1)$ admit a read-once accepting walk.
+
+\subsection{Private-Certificate Tail Bound (\texttt{Triangle.lean}, \texttt{Frequency.lean})}
+
+\leanat{lean/first_batch/FirstBatch/I/Private.lean\#L109} % FirstBatch.I.lemma8_sets
+\begin{lemma}[Triangular-moment private-certificate tail bound]
+\label{lem:private}
+Let $\mathcal{C}_1, \ldots, \mathcal{C}_s$ be disjoint nonempty subsets of $\{0,1\}^n$, each of size at most $2^e$. Suppose each $\mathcal{C}_i$ has a \emph{private certificate}: a conjunction of at most $q$ literals evaluating to $1$ on all of $\mathcal{C}_i$ and to $0$ on all earlier classes $\mathcal{C}_h$ ($h < i$). Put $M_{\mathrm{tot}} = \sum_{i=1}^s |\mathcal{C}_i|$. Then for every integer $k \ge 0$,
+\begin{equation}
+  2(k+1)\bigl(M_{\mathrm{tot}} - V(n,k)\bigr)_+ \le (2q + e) M_{\mathrm{tot}}.
+  \label{eq:tri-tail}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Inside each $\mathcal{C}_i$, build a binary decision tree splitting on coordinates in a fixed order (omitting empty branches). At each internal node with child sizes $a \ge b \ge 1$, place the larger child on the left and the smaller on the right. Let $w(x)$ be the number of right (minority) branches taken by $x \in \mathcal{C}_i$. By induction on tree size $c \ge 1$, we have $4^{\sum_x w(x)} \le c^c$: the base $c=1$ is trivial, and at an internal node of size $c = a+b$ with $a \ge b \ge 1$, every point in the right child adds $1$ to $w(x)$, so it suffices to check $4^b a^a b^b \le (a+b)^{a+b}$, which follows from $(a+b)^2 \ge 4ab$ (to the $b$-th power) times $(a+b)^{a-b} \ge a^{a-b}$. Taking base-2 logarithms and using $|\mathcal{C}_i| \le 2^e$ gives $2\sum_{x\in\mathcal{C}_i} w(x) \le e|\mathcal{C}_i|$, hence $\sum_x (2q + 2w(x)) \le (2q+e)M_{\mathrm{tot}}$.
+
+Order all points in $\bigcup_i \mathcal{C}_i$ first by class index $i$ (increasing) and within each class by depth-first order visiting the left child before the right. For each $x \in \mathcal{C}_i$, define an extended conjunction $c_x$ by conjoining $\mathcal{C}_i$'s certificate (width $\le q$) with the $w(x)$ literals along $x$'s right-child steps (width $w(x)$). Then $c_x$ has width $\le q + w(x)$, satisfies $c_x(x) = 1$, and satisfies $c_x(y) = 0$ for every $y$ strictly preceding $x$ (earlier classes fail $\mathcal{C}_i$'s certificate; earlier points in $\mathcal{C}_i$ entered the left child where $x$ entered the right child).
+
+Let $L_k = \{x : q + w(x) \le k\}$, ordered as above. Consider the $|L_k| \times |L_k|$ matrix $E$ over $\F_2$ with row index $x$, column index $y$, and entry $E_{x,y} = c_x(y)$. For all $y < x$ (strictly below the main diagonal), $E_{x,y} = c_x(y) = 0$; on the main diagonal, $E_{x,x} = c_x(x) = 1$. Hence $E$ is \emph{upper-triangular} with $1$s on the diagonal, and therefore has full rank $|L_k|$ over $\F_2$. On the other hand, expanding each negative literal as $1 \oplus x_j$ expresses every $c_x$ ($x\in L_k$) as an $\F_2$-linear combination of the $V(n,k)$ multilinear monomials of degree $\le k$, so the row space of $E$ has dimension at most $V(n,k)$. Hence $|L_k| \le V(n,k)$. Since every $x \notin L_k$ satisfies $q + w(x) \ge k+1$ and every $x \in L_k$ satisfies $q + w(x) \ge 0$, we obtain
+\[
+  (k+1)\bigl(M_{\mathrm{tot}} - V(n,k)\bigr)_+ \le (k+1)\bigl(M_{\mathrm{tot}} - |L_k|\bigr) \le \sum_x \bigl(q + w(x)\bigr) \le \frac{2q+e}{2} M_{\mathrm{tot}},
+\]
+giving~\eqref{eq:tri-tail}.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/I/Private.lean\#L130} % FirstBatch.I.corollary9_set
+\begin{corollary}[Small-bucket filter count, \texttt{Frequency.lean: small\_count}]
+\label{cor:small-count}
+Let $\mathcal{X} \subseteq \{0,1\}^n$ and let $\varphi : \mathcal{X} \to Y$ be a map such that for every realized value $y \in \varphi(\mathcal{X})$ there exists a literal conjunction of width $\le q$ evaluating to $1$ on $x \in \mathcal{X}$ iff $\varphi(x) = y$. If integers $e, k, s \ge 0$ satisfy
+\begin{equation}
+  2(k+1) V(n,k) + (2q + e) s < 2(k+1) s,
+  \label{eq:tail-ok}
+\end{equation}
+then $|\{x \in \mathcal{X} : \neg \mathrm{Big}(\mathcal{X}, \varphi, e, x)\}| < s$.
+\end{corollary}
+\begin{proof}
+List the distinct values $y \in \varphi(\mathcal{X})$ whose bucket $\mathcal{B}(\mathcal{X},\varphi,y)$ has size $\le 2^e$, and let $w$ be the union size of these buckets. By Lemma~\ref{lem:private}, $2(k+1)(w - V(n,k))_+ \le (2q+e)w$. Note~\eqref{eq:tail-ok} implies $2q+e \le 2(k+1)$. If $w \ge s$, then subtracting $(2q+e)(w-s) \le 2(k+1)(w-s)$ from $2(k+1)(w - V(n,k)) \le (2q+e)w$ yields $2(k+1)(s - V(n,k)) \le (2q+e)s$, contradicting~\eqref{eq:tail-ok}. Thus $w < s$.
+\end{proof}
+
+\subsection{Support-and-Value Privacy and Half-Support Fiber Bound (\texttt{Mix.lean})}
+
+Say a support map $T : \{0,1\}^I \to \{0,1\}^I$ \emph{mixes} on $\mathcal{X} \subseteq \{0,1\}^I$ with respect to $F$ (written $\mathrm{Mixes}(F, \mathcal{X}, T)$) if for all $x, y \in \mathcal{X}$ and all $z \in \{0,1\}^I$,
+\[
+  \bigl(\forall i \in I,\; T(x)_i = 1 \Rightarrow z_i = x_i\bigr) \;\land\;
+  \bigl(\forall i \in I,\; T(y)_i = 0 \Rightarrow z_i = y_i\bigr)
+  \;\Longrightarrow\; F(z) = 1.
+\]
+
+\leanat{phase6/source/lean/Mix.lean\#L62} % Phase6B.Mix.private_tag
+\begin{lemma}[Privacy and exact tag characterization, \texttt{Mix.lean: tag\_unique, private\_tag}]
+\label{lem:privacy}
+Assume $F$ is sensitive and $\mathrm{Mixes}(F, \mathcal{X}, T)$ holds.
+\begin{enumerate}
+  \item If $x, y \in \mathcal{X}$ satisfy $x_i = y_i$ for all $i \in I$ with $T(x)_i = 1$, then $\tagfn_T(x) = \tagfn_T(y)$.
+  \item If $|T(x)| \le q$ for all $x \in \mathcal{X}$, then for every tag $\tau = (u, v)$ realized in $\mathcal{X}$, the literal conjunction $\bigwedge_{i : u_i = 1} (x_i = v_i)$ has width $\le q$ and evaluates to $1$ on $x \in \mathcal{X}$ iff $\tagfn_T(x) = \tau$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), we first show $T(y)_j = 1 \Rightarrow T(x)_j = 1$. Suppose for contradiction that $T(y)_j = 1$ and $T(x)_j = 0$. Define $z$ by flipping coordinate $j$ of $y$ (leaving all other coordinates equal to $y$). Taking $x = y$ in $\mathrm{Mixes}$ gives $F(y) = 1$. Also, for every $i$ with $T(x)_i = 1$ we have $i \ne j$, so $z_i = y_i = x_i$; and for every $i$ with $T(y)_i = 0$ we have $i \ne j$, so $z_i = y_i$. By $\mathrm{Mixes}(F,\mathcal{X},T)$, $F(z) = 1$. Since $z$ and $y$ differ only at $j$, this contradicts sensitivity of $F$.
+
+Applying the same inclusion with $x$ and $y$ swapped yields $T(x) = T(y)$, and agreement on $T(x)$ implies $T(x) \wedge x = T(y) \wedge y$, so $\tagfn_T(x) = \tagfn_T(y)$. Part~(2) follows immediately from~(1): any $x \in \mathcal{X}$ matching the conjunction for $\tau = \tagfn_T(y)$ agrees with $y$ on $T(y)$, so $\tagfn_T(x) = \tagfn_T(y) = \tau$; the converse is trivial.
+\end{proof}
+
+\leanat{phase6/source/lean/Mix.lean\#L136} % Phase6B.Mix.small_values
+\begin{lemma}[Projections on big tags, \texttt{Mix.lean: small\_values}]
+\label{lem:small-vals}
+Assume $\mathrm{Mixes}(F, \mathcal{X}, T)$, $F$ is $r \times r$ grid-free, and $r \le 2^\eta$. For any $x \in \mathcal{X}$ satisfying $\mathrm{Big}(\mathcal{X}, \tagfn_T, \eta, x)$, let $u = T(x)$ and $\mathcal{B}_u = \{y \in \mathcal{X} : T(y) = u\}$. Then
+\[
+  \bigl|\{u \wedge y : y \in \mathcal{B}_u\}\bigr| < r.
+\]
+\end{lemma}
+\begin{proof}
+Let $L = \{u \wedge y : y \in \mathcal{B}_u\}$ and $R = \{\bar{u} \wedge y : y \in \mathcal{B}_u\}$. On the tag bucket $\mathcal{B}_{\tau} = \{y \in \mathcal{X} : \tagfn_T(y) = \tagfn_T(x)\} \subseteq \mathcal{B}_u$, every $y$ has the same $u \wedge y$, so the map $y \mapsto \bar{u} \wedge y$ is injective on $\mathcal{B}_\tau$. Hence $|R| \ge |\mathcal{B}_\tau| > 2^\eta \ge r$. On the other hand, for any $a = u \wedge y \in L$ and $b = \bar{u} \wedge y' \in R$ (with $y, y' \in \mathcal{B}_u$), the word $\mathrm{patch}(u, a, b)$ agrees with $y$ on $u = T(y)$ and with $y'$ on $\bar{u} = \overline{T(y')}$, so $F(\mathrm{patch}(u,a,b)) = 1$ by $\mathrm{Mixes}$. Since $F$ is $r \times r$ grid-free and $|R| \ge r$, we must have $|L| < r$.
+\end{proof}
+
+\leanat{phase6/source/lean/Mix.lean\#L259} % Phase6B.Mix.halves_cap
+\begin{lemma}[Trimmed half-support multiplicity cap, \texttt{Mix.lean: half\_images, halves\_cap}]
+\label{lem:halves-cap}
+Let $F : \{0,1\}^n \to \{0,1\}$ be $r \times r$ grid-free, let $r \le 2^f$, and let $\mathcal{X} \subseteq \{0,1\}^n$. Let $P, T_L, T_R$ be support maps such that $\mathrm{Mixes}(F, \mathcal{X}, T_L)$, $\mathrm{Mixes}(F, \mathcal{X}, T_R)$, and for all $x \in \mathcal{X}$:
+\[
+  T_L(x) \subseteq P(x) \text{ with } |P(x) \setminus T_L(x)| \le g, \qquad
+  T_R(x) \subseteq \overline{P(x)} \text{ with } |\overline{P(x)} \setminus T_R(x)| \le g.
+\]
+If a subset $\mathcal{Y} \subseteq \mathcal{X}$ satisfies both $\mathrm{Big}(\mathcal{X}, \tagfn_{T_L}, f, y)$ and $\mathrm{Big}(\mathcal{X}, \tagfn_{T_R}, f, y)$ for every $y \in \mathcal{Y}$, then for every mask $u \in \{0,1\}^n$,
+\[
+  \bigl|\{y \in \mathcal{Y} : P(y) = u\}\bigr| \le \bigl(V(n,g)\, r\, 2^g\bigr)^2.
+\]
+\end{lemma}
+\begin{proof}
+Fix $u$ and set $\mathcal{V} = \{y \in \mathcal{Y} : P(y) = u\}$. We first bound $|\{u \wedge y : y \in \mathcal{V}\}| \le V(n,g)\,r\,2^g$. For each $y \in \mathcal{V}$, the difference set $K = u \setminus T_L(y) \subseteq [n]$ has size $|K| \le g$ and satisfies $T_L(y) = u \setminus K$. There are exactly $V(n,g)$ subsets $K \subseteq [n]$ of size at most $g$. Fix one such $K$ and write $u' = u \setminus K$. If at least one $w \in \mathcal{V}$ satisfies $T_L(w) = u'$, then since $w$ satisfies $\mathrm{Big}(\mathcal{X}, \tagfn_{T_L}, f, w)$, Lemma~\ref{lem:small-vals} gives $|\{u' \wedge y : y \in \mathcal{X}, T_L(y) = u'\}| < r$. Moreover, any vector $u \wedge y$ is uniquely determined by the pair $(u' \wedge y, y|_K)$, for which there are at most $r \cdot 2^{|K|} \le r \cdot 2^g$ choices. Summing over all $K$ gives $|\{u \wedge y : y \in \mathcal{V}\}| \le V(n,g)\,r\,2^g$.
+
+By the exact same argument applied to $\overline{P}$ and $T_R$, we have $|\{\bar{u} \wedge y : y \in \mathcal{V}\}| \le V(n,g)\,r\,2^g$. Because every $y \in \mathcal{V}$ is uniquely determined by $(u \wedge y, \bar{u} \wedge y)$, we conclude $|\mathcal{V}| \le (V(n,g)\,r\,2^g)^2$.
+\end{proof}
+
+\subsection{Density Increment and Three-Support Margin (\texttt{Wring.lean}, \texttt{Margin.lean})}
+
+\leanat{phase6/source/lean/Wring.lean\#L164} % Phase6B.Wring.density_bound
+\begin{lemma}[$513/512$ density-increment recursion]
+\label{lem:wring}
+Let $\mathcal{X}$ be a finite set with maps $\alpha : \mathcal{X} \to Y$ and $\beta : \mathcal{X} \to Z$ such that $\alpha(x) \in L$ and $\beta(x) \in R$ for all $x \in \mathcal{X}$ (say $\mathcal{X}$ is \emph{covered} by $(L,R)$). Assume every fiber $\{(y,z)\}$ has size at most $b$: $|\{x \in \mathcal{X} : \alpha(x) = y \land \beta(x) = z\}| \le b$. Say a subset $\mathcal{X}' \subseteq \mathcal{X}$ has a \emph{disjoint $1/8$-witness} if there exist predicates $p$ on $Y$ and $q$ on $Z$ such that no $x \in \mathcal{X}'$ satisfies both $p(\alpha(x))$ and $q(\beta(x))$, while both $|\{x \in \mathcal{X}' : p(\alpha(x))\}| \ge |\mathcal{X}'|/8$ and $|\{x \in \mathcal{X}' : q(\beta(x))\}| \ge |\mathcal{X}'|/8$.
+
+Let $m > 0$ and $t \ge 0$ be integers. If every subset $\mathcal{X}' \subseteq \mathcal{X}$ with $|\mathcal{X}'| \ge m$ admits a disjoint $1/8$-witness, and $4096^t m \le |\mathcal{X}|$, then
+\begin{equation}
+  513^t |\mathcal{X}| \le 512^t |L|\,|R|\, b.
+  \label{eq:wring}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induct on $t$ over all triples $(\mathcal{X}, L, R)$. For $t=0$, the fiber bound directly yields $|\mathcal{X}| \le |L|\,|R|\,b$.
+
+For $t \to t+1$, assume $4096^{t+1} m \le |\mathcal{X}|$, so $|\mathcal{X}| \ge m$. Call a sub-instance $(\mathcal{X}', L', R')$ covered by $(L', R')$ \emph{improving} if $|\mathcal{X}| \le 4096|\mathcal{X}'|$ and $513|\mathcal{X}|\,|L'|\,|R'| \le 512|\mathcal{X}'|\,|L|\,|R|$. If an improving sub-instance exists, then $|\mathcal{X}'| \ge 4096^t m$ (so $|L'|\,|R'| > 0$ as $m > 0$), and the induction hypothesis gives $513^t|\mathcal{X}'| \le 512^t|L'|\,|R'|\,b$; multiplying by $512|L|\,|R|$ and using $513|\mathcal{X}|\,|L'|\,|R'| \le 512|\mathcal{X}'|\,|L|\,|R|$ yields $513^{t+1}|\mathcal{X}| \le 512^{t+1}|L|\,|R|\,b$.
+
+To find an improving sub-instance, let $(p,q)$ be a disjoint $1/8$-witness for $\mathcal{X}$. Partition $L = L_1 \sqcup L_0$ where $L_1 = \{y \in L : p(y)\}$, and $R = R_1 \sqcup R_0$ where $R_1 = \{z \in R : q(z)\}$. Partition $\mathcal{X} = \mathcal{X}_1 \sqcup \mathcal{X}_2 \sqcup \mathcal{X}_0$ according to whether $p(\alpha(x))$, $q(\beta(x))$, or neither holds (disjointness ensures no overlap).
+\begin{itemize}
+  \item If $16|L_1| \le |L|$, take $(\mathcal{X}_1, L_1, R)$: we have $|\mathcal{X}| \le 8|\mathcal{X}_1| \le 4096|\mathcal{X}_1|$ and $513|\mathcal{X}|\,|L_1| \le 4104|\mathcal{X}_1|\,|L_1| \le 8192|\mathcal{X}_1|\,|L_1| = 512\cdot 16|\mathcal{X}_1|\,|L_1| \le 512|\mathcal{X}_1|\,|L|$.
+  \item If $16|R_1| \le |R|$, symmetrically take $(\mathcal{X}_2, L, R_1)$.
+  \item Otherwise $|L| < 16|L_1|$ and $|R| < 16|R_1|$, so $256|L_1|\,|R_1| > |L|\,|R|$. The three cells $L_1 \times R_0$, $L_0 \times R_1$, and $L_0 \times R_0$ cover $\mathcal{X}_1, \mathcal{X}_2, \mathcal{X}_0$, respectively, and satisfy
+  \[
+    256\bigl(|L_1||R_0| + |L_0||R_1| + |L_0||R_0|\bigr) = 256\bigl(|L||R| - |L_1||R_1|\bigr) \le 255|L||R|.
+  \]
+  Write $z = |L||R|$ and let $w_1, w_2, w_3$ be the three cell areas. If no cell were improving, then for each $i \in \{1,2,3\}$ either $|\mathcal{X}| > 4096|\mathcal{X}_i|$ or $512|\mathcal{X}_i|z < 513|\mathcal{X}|w_i$ (implying $4096|\mathcal{X}_i|z < 4104|\mathcal{X}|w_i$); in either case $4096|\mathcal{X}_i|z \le |\mathcal{X}|z + 4104|\mathcal{X}|w_i$. Summing over $i$ yields $4096|\mathcal{X}|z \le 3|\mathcal{X}|z + 4104|\mathcal{X}|(w_1+w_2+w_3)$, so $4093 \cdot 256 \cdot z \le 4104 \cdot 255 \cdot z$, contradicting $1047808 > 1046520$ (since $z > 0$). \qedhere
+\end{itemize}
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/I/Combinatorics.lean\#L55} % FirstBatch.I.lemma14
+\begin{lemma}[Three-support margin bound, \texttt{Margin.lean: partition\_count}]
+\label{lem:margin}
+Let $\mathcal{X}$ be a finite set with three maps $A, B, C : \mathcal{X} \to \{0,1\}^n$ that are coordinate-wise pairwise disjoint on $\mathcal{X}$. Assume each pairwise union $A \cup B$, $A \cup C$, $B \cup C$ has multiplicity at most $b$ (at most $b$ elements of $\mathcal{X}$ share any single output vector). Suppose $m > 0$ satisfies
+\begin{equation}
+  11 \, V\!\bigl(a', \lfloor 11a'/24 \rfloor\bigr)\, 2^{n - a'}\, b < m
+  \qquad \text{for all integers } a' \text{ with } n/3 \le a' \le n.
+  \label{eq:threshold}
+\end{equation}
+If $\mathcal{X}$ is covered by $(L, R)$ under $(A, B)$ and $4096^t m \le |\mathcal{X}|$, then $513^t |\mathcal{X}| \le 512^t |L|\,|R|\, b$.
+\end{lemma}
+\begin{proof}
+We verify Lemma~\ref{lem:wring} for $(A,B)$. By disjointness, $(A(x), B(x))$ uniquely determines $A(x) \cup B(x)$, giving the fiber bound $b$. Now take any subset $\mathcal{X}' \subseteq \mathcal{X}$ with $|\mathcal{X}'| \ge m$. For any map $F : \mathcal{X}' \to \{0,1\}^n$ of multiplicity at most $b$, call $i \in [n]$ \emph{bad for $F$} if $|\{x \in \mathcal{X}' : F(x)_i = 1\}|/|\mathcal{X}'| \notin (5/12, 7/12)$.
+
+If the bad set $J$ had size $a' = |J| \ge n/3$, let $c_i \in \{0,1\}$ be the majority bit of $F(x)_i$ on $\mathcal{X}'$ for each $i \in J$. Then the disagreement fraction at each $i \in J$ is at most $5/12$, so by double counting the average Hamming distance $d_J(F(x), c)$ on $J$ is at most $(5/12)a'$. Setting $k = \lfloor 11a'/24 \rfloor$, Markov's inequality gives $(k+1)|\{x \in \mathcal{X}' : d_J(F(x),c) > k\}| \le (5/12)a'|\mathcal{X}'|$. Since $k+1 > 11a'/24$, strictly less than $(5/12)/(11/24) = 10/11$ of $\mathcal{X}'$ has distance $> k$, so at least $|\mathcal{X}'|/11$ elements lie in the Hamming ball of radius $k$ around $c$ on $J$. Specifying such a vector $F(x)$ takes at most $V(a',k) 2^{n-a'}$ choices, and each vector has multiplicity at most $b$, so $|\mathcal{X}'| \le 11 V(a',k) 2^{n-a'} b < m$ by~\eqref{eq:threshold}, contradiction.
+
+Thus each of $A \cup B$, $A \cup C$, $B \cup C$ has strictly fewer than $n/3$ bad coordinates. By pigeonhole, some coordinate $i \in [n]$ is simultaneously good for all three. Writing $p_A, p_B, p_C$ for the $1$-frequencies of $A, B, C$ at $i$, disjointness yields $5/12 < p_A + p_B, p_A + p_C, p_B + p_C < 7/12$. Hence $2p_A = (p_A+p_B) + (p_A+p_C) - (p_B+p_C) > 5/12 + 5/12 - 7/12 = 1/4$, so $p_A > 1/8$, and symmetrically $p_B > 1/8$. Since $A(x)_i$ and $B(x)_i$ are disjoint, they form a disjoint $1/8$-witness for $\mathcal{X}'$. Lemma~\ref{lem:wring} concludes the proof.
+\end{proof}
+
+\subsection{Assembly of the Eight-Segment Slice Bound (\texttt{Signature.lean}, \texttt{Eight.lean})}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  seg/.style={draw=primary, fill=accentbg, minimum height=0.82cm, font=\scriptsize, rounded corners=2pt},
+  node distance=0.14cm,
+  cut/.style={circle, draw=primary, fill=primary, inner sep=1.5pt, minimum size=4.5pt}
+]
+  \node[seg, minimum width=0.95cm] (s0) {0: $g$};
+  \node[seg, minimum width=1.65cm, right=of s0] (s1) {1: $q{-}g$};
+  \node[seg, minimum width=0.95cm, right=of s1] (s2) {2: $g$};
+  \node[seg, minimum width=1.65cm, right=of s2] (s3) {3: $q{-}g$};
+  \node[seg, minimum width=0.95cm, right=of s3] (s4) {4: $g$};
+  \node[seg, minimum width=1.65cm, right=of s4] (s5) {5: $q{-}g$};
+  \node[seg, minimum width=0.95cm, right=of s5] (s6) {6: $g$};
+  \node[seg, minimum width=1.65cm, right=of s6] (s7) {7: $q{-}g$};
+
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,6} {
+    \node[cut] at ($ (s\i.east)!0.5!(s\j.west) $) (c\i) {};
+    \node[above=3pt of c\i, font=\scriptsize, color=primary] {$q_\j$};
+  }
+  \node[left=5pt of s0, font=\scriptsize] {$q_0$};
+  \node[right=5pt of s7, font=\scriptsize] {$q_8$};
+
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick,primary]
+    (s0.south west) -- (s1.south east) node[midway,below=5pt,font=\scriptsize] {$A = \{0,1\}$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick,primary]
+    (s2.south west) -- (s3.south east) node[midway,below=5pt,font=\scriptsize] {$B = \{2,3\}$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick,primary]
+    (s4.south west) -- (s5.south east) node[midway,below=5pt,font=\scriptsize] {$C = \{4,5\}$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick,primary]
+    (s6.south west) -- (s7.south east) node[midway,below=5pt,font=\scriptsize] {tail $\{6,7\}$};
+\end{tikzpicture}
+\caption{Partition of a read-once accepting walk into eight segments indexed $0,\ldots,7$ of alternating capacities $g$ and $q-g$ ($q=n/4$), with internal endpoint signature $\sigma = (q_1,\ldots,q_7)$. The three disjoint supports are $A = \{0,1\}$, $B = \{2,3\}$, $C = \{4,5\}$.}
+\label{fig:eight-seg}
+\end{figure}
+
+\leanat{lean/first_batch/FirstBatch/I/Combinatorics.lean\#L80} % FirstBatch.I.lemma15
+\begin{lemma}[Eight-segment slice bound]
+\label{lem:slice}
+Let $b \ge 100$, $n = Cb = (2P-1)\cdot 8Pb$, and $r \le 2^{16Pb}$. Let $F : \{0,1\}^n \to \{0,1\}$ be sensitive and $r \times r$ grid-free, and let $G$ be a sound directed NBP for $F$ with $S$ states. Then at most $S^7 \cdot 2^{n-b+4}$ inputs in $F^{-1}(1)$ admit a read-once accepting walk in $G$.
+\end{lemma}
+\begin{proof}
+Set the integral parameters (noting $4 \mid n$ and $65536 \mid n$ since $P = 2^{42}$)
+\begin{gather*}
+  L = 8Pb, \qquad n = (2P-1)L, \qquad q = \frac{n}{4}, \qquad g = f = 2L = 16Pb, \\
+  h = e = \frac{n}{2} - g, \qquad k = j = (P-1)L, \qquad
+  s = 2^{n-b}, \qquad t = \frac{n}{65536}, \qquad M_0 = 2^{n-b-12t}.
+\end{gather*}
+Observe that $r \le 2^{16Pb} = 2^g = 2^f$ directly from the hypothesis and definitions of $g$ and $f$. For each $x \in F^{-1}(1)$ with a read-once accepting walk, fix one such walk. By sensitivity, it tests every coordinate in $[n]$ exactly once (flipping an untested bit yields another accepted word at Hamming distance~1). Partition the walk by test counts into eight consecutive segments indexed $0,\ldots,7$ of alternating sizes $g, q-g, g, q-g, g, q-g, g, q-g$, assigning free edges to either adjacent segment (Figure~\ref{fig:eight-seg}). Record the endpoint states $q_0 = q_{\mathrm{start}}, q_1, \ldots, q_7, q_8 = q_{\mathrm{acc}}$ and the segment-painting map $\pi_x : [n] \to \{0,\ldots,7\}$ sending each coordinate to the unique segment in which it is tested.
+
+There are at most $S^7$ internal endpoint signatures $\sigma = (q_1,\ldots,q_7) \in Q^7$. Fix one signature $\sigma$ and let $\mathcal{E}_\sigma$ be the set of inputs mapped to $\sigma$. It suffices to prove
+\begin{equation}
+  |\mathcal{E}_\sigma| \le 8s + 4096^t M_0 = 8\cdot 2^{n-b} + 2^{12t}\cdot 2^{n-b-12t} = 9\cdot 2^{n-b} \le 2^{n-b+4}.
+  \label{eq:sig-goal}
+\end{equation}
+
+\emph{Step 1: Segment-subset supports and walk splicing (\texttt{Eight.lean: all\_mix}).}
+For any subset $T \subseteq \{0,\ldots,7\}$, define $Z_T(x) \in \{0,1\}^n$ by $Z_T(x)_i = 1 \iff \pi_x(i) \in T$. We verify $\mathrm{Mixes}(F, \mathcal{E}_\sigma, Z_T)$: take any $x, y \in \mathcal{E}_\sigma$ and $z \in \{0,1\}^n$ agreeing with $x$ on $Z_T(x)$ and with $y$ on $\overline{Z_T(y)}$. For each segment $i \in \{0,\ldots,7\}$:
+\begin{itemize}
+  \item if $i \in T$, every coordinate tested in $x$'s segment $i$ lies in $Z_T(x)$, so by exchange $x$'s segment $i$ is a valid walk from $q_i$ to $q_{i+1}$ on $z$;
+  \item if $i \notin T$, every coordinate tested in $y$'s segment $i$ lies in $\overline{Z_T(y)}$, so by exchange $y$'s segment $i$ is a valid walk from $q_i$ to $q_{i+1}$ on $z$.
+\end{itemize}
+Concatenating all eight walks yields an accepting walk from $q_0 = q_{\mathrm{start}}$ to $q_8 = q_{\mathrm{acc}}$ on $z$. Since $G$ is sound for $F$, we conclude $F(z) = 1$. (The spliced walk need not belong to $\mathcal{E}_\sigma$.)
+
+\emph{Step 2: Support triple and eight filtering conditions (\texttt{Eight.lean: make\_data}, \texttt{Signature.lean: conditions}).}
+Define the three pairwise disjoint quarter-size supports (each of size $\le g + (q-g) = q$):
+\[
+  A = Z_{\{0,1\}}, \qquad B = Z_{\{2,3\}}, \qquad C = Z_{\{4,5\}}.
+\]
+For each pairwise union, define its left and right trimmed half-supports (each dropping one segment of capacity $g$, leaving capacity $(q-g)+g+(q-g) = 2q - g = h$):
+\begin{align*}
+  A \cup B = Z_{\{0,1,2,3\}} &\colon\quad L_{AB} = Z_{\{1,2,3\}} \;\;(\text{drops } 0), & R_{AB} &= Z_{\{5,6,7\}} \;\;(\text{drops } 4), \\
+  A \cup C = Z_{\{0,1,4,5\}} &\colon\quad L_{AC} = Z_{\{1,4,5\}} \;\;(\text{drops } 0), & R_{AC} &= Z_{\{3,6,7\}} \;\;(\text{drops } 2), \\
+  B \cup C = Z_{\{2,3,4,5\}} &\colon\quad L_{BC} = Z_{\{3,4,5\}} \;\;(\text{drops } 2), & R_{BC} &= Z_{\{1,6,7\}} \;\;(\text{drops } 0).
+\end{align*}
+Filter $\mathcal{E}_\sigma$ by the eight conditions:
+\begin{gather*}
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_A, e, x), \qquad
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_B, e, x), \\
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_{L_{AB}}, f, x), \qquad
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_{R_{AB}}, f, x), \qquad
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_{L_{AC}}, f, x), \\
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_{R_{AC}}, f, x), \qquad
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_{L_{BC}}, f, x), \qquad
+  \mathrm{Big}(\mathcal{E}_\sigma, \tagfn_{R_{BC}}, f, x).
+\end{gather*}
+By Step~1 and Lemma~\ref{lem:privacy}(2), each of the eight tag maps admits private literal conjunctions of width $\le q$ (for $A, B$) or $\le h$ (for the six trimmed halves).
+
+\emph{Step 3: Tail inequalities and filtering loss (\texttt{Signature.lean: retain}).}
+We use the following binomial tail bound: for integers $p' \ge 1$, $z \ge 0$, and $n' = 2k' + j'$ with $k' \le (p'-1)j'$ and $4p'z \le j'$, we have $V(n',k') 2^z \le 2^{n'}$. Indeed, putting $a = 2p'-1$ and $c = 2p'+1$ in $V(n',k') a^{k'} c^{n'-k'} \le (a+c)^{n'}$ and using Bernoulli's inequality yields
+\[
+  \left(1 - \frac{1}{4p'^2}\right)^{k'} \left(1 + \frac{1}{2p'}\right)^{j'}
+  \ge \left[\left(1 - \frac{p'-1}{4p'^2}\right)\left(1 + \frac{1}{2p'}\right)\right]^{j'}
+  \ge \left(1 + \frac{1}{4p'}\right)^{j'} \ge 2^{j'/(4p')} \ge 2^z,
+\]
+since $(1 - \frac{p'-1}{4p'^2})(1 + \frac{1}{2p'}) = 1 + \frac{1}{4p'} + \frac{p'+1}{8p'^3} > 1 + \frac{1}{4p'}$ and $(1 + 1/(4p'))^{4p'} \ge 2$.
+
+Apply this with $p' = P$, $z = 2b$, $n' = n$, $k' = k = (P-1)L$, and $j' = L = 8Pb = 4P(2b)$: we get $V(n,k) \cdot 2^{2b} \le 2^n$, i.e., $V(n,k) \le s \cdot 2^{-b}$. Since $2q + e = 2h + f = n - 2L = 2k - L$, we have $2(k+1) - (2q+e) = 2(k+1) - (2h+f) = L + 2$. Because $2(k+1) = 2(P-1)L + 2 \le 2PL \le L \cdot 2^b$ (as $2P = 2^{43} \le 2^{100} \le 2^b$), condition~\eqref{eq:tail-ok} holds for both $(q,e,k,s)$ and $(h,f,j,s)$. By Corollary~\ref{cor:small-count}, each of the eight conditions excludes strictly fewer than $s$ elements of $\mathcal{E}_\sigma$. Letting $\mathcal{E}'_\sigma \subseteq \mathcal{E}_\sigma$ be the subset satisfying all eight conditions simultaneously, we have $|\mathcal{E}_\sigma| \le |\mathcal{E}'_\sigma| + 8s$.
+
+\emph{Step 4: Multiplicity cap, cover size, and margin contradiction (\texttt{Signature.lean: eight\_bound}).}
+Since $r \le 2^{16Pb} = 2^g = 2^f$, Lemma~\ref{lem:halves-cap} applies to each of $(A\cup B; L_{AB}, R_{AB})$, $(A\cup C; L_{AC}, R_{AC})$, and $(B\cup C; L_{BC}, R_{BC})$ on $\mathcal{E}'_\sigma \subseteq \mathcal{E}_\sigma$, giving multiplicity cap
+\[
+  B_{\mathrm{cap}} = \bigl(V(n,g)\, r\, 2^g\bigr)^2
+\]
+for all three pairwise unions. Applying $V(n,g) a^g c^{n-g} \le (a+c)^n$ with $a=1, c=P=2^{42}$, and using $n = (2P-1)L < 2PL = Pg$ and $(1+1/P)^{P/2} \le e^{1/2} < 2$, gives
+\[
+  V(n,g) \le P^g \left(1 + \frac{1}{P}\right)^n \le 2^{42g} \cdot 2^{2g} = 2^{44g}.
+\]
+Using the assumption $r \le 2^{16Pb} = 2^g$ directly, we obtain
+\[
+  B_{\mathrm{cap}} = \bigl(V(n,g)\, r\, 2^g\bigr)^2 \le \bigl(2^{44g} \cdot 2^g \cdot 2^g\bigr)^2 = 2^{92g}.
+\]
+Meanwhile, for $T \in \{A, B\}$, the distinct tags $\tau$ passing $\mathrm{Big}(\mathcal{E}_\sigma, \tagfn_T, e, \cdot)$ have pairwise disjoint buckets of size $> 2^e$ inside $\mathcal{E}_\sigma$, so there are at most $|\mathcal{E}_\sigma|/2^e \le 2^n/2^e$ such tags, and hence at most $U = \lfloor 2^n/2^e \rfloor \le 2^{n/2+g}$ distinct supports $T(x)$ on $\mathcal{E}'_\sigma$.
+
+To verify the volume threshold~\eqref{eq:threshold} for Lemma~\ref{lem:margin} with $b \leftarrow B_{\mathrm{cap}}$ and $m \leftarrow M_0$, take any integer $a'$ with $n/3 \le a' \le n$, put $k' = \lfloor 11a'/24 \rfloor$, and put $j' = a' - 2k' \ge a'/12 \ge n/36$. Applying the binomial bound above with $p'=7$ and $z=n/2048$ (checking $k' \le (11/24)a' \le 6(a'/12) \le 6j'$ and $4p'z = 28n/2048 = 7n/512 < n/36 \le j'$) gives $V(a',k') 2^{n/2048} \le 2^{a'}$. Therefore
+\[
+  11 \, V(a',k')\, 2^{n-a'}\, B_{\mathrm{cap}} \le 11 \cdot 2^{n - n/2048 + 92g} < 2^{n - b - 12t} = M_0,
+\]
+since $11 < 16 = 2^4$ and $n/2048 \ge 12t + 92g + b + 4$ (with ratio $> 2.66$).
+
+Suppose for contradiction that $|\mathcal{E}'_\sigma| \ge 4096^t M_0$. Lemma~\ref{lem:margin} yields $513^t |\mathcal{E}'_\sigma| \le 512^t U^2 B_{\mathrm{cap}}$, so
+\[
+  \left(\frac{513}{512}\right)^t \le \frac{U^2 B_{\mathrm{cap}}}{4096^t M_0} \le \frac{2^{n+2g}\cdot 2^{92g}}{2^{n-b}} = 2^{94g + b}.
+\]
+Yet $(513/512)^{512} \ge 2$ implies $(513/512)^t \ge 2^{t/512}$, and with $t = n/65536$ and $g = 2L = 16Pb$ we have $(t/512)/(94g+b) > 1394 > 1$, a contradiction. Thus $|\mathcal{E}'_\sigma| < 4096^t M_0$, establishing~\eqref{eq:sig-goal} and the lemma.
+\end{proof}
+
+\section{Conditioning, Total Length Conversion, and Linear Rereads}
+\label{sec:conditioning}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:slice} with $b = 64u$, so $n = Cb = 64Cu = m$, $b \ge 128 \ge 100$ (since $u \ge 2$), and $r = 2^{100} \le 2^{16Pb}$. Let $G$ be a sound directed NBP for $f_N$ with $S \le 2^{4u}$ states. Summing over all $A$ row arrays and all $2^{p+1}$ choices of padding and check bits:
+\[
+  X \le B_{\mathrm{bad}} \cdot 2^{p+1} 2^m + A \cdot 2^{p+1} S^7 2^{m - 64u + 4}.
+\]
+Dividing by $Y = A \cdot 2^p 2^m / 2^\ell$ from~\eqref{eq:pos-count} and substituting $\ell = 4u$, $S \le 2^{4u}$, and~\eqref{eq:C2} ($B_{\mathrm{bad}}/A \le 2^{-64u}$) gives
+\[
+  \frac{X}{Y} \le 2 \cdot 2^{4u} \cdot 2^{-64u} + 2 \cdot 2^{4u} \cdot 2^{28u} \cdot 2^{-64u + 4}
+  = 2^{1 - 60u} + 2^{5 - 32u}.
+\]
+For every integer $u \ge 2$, we have $1 - 60u \le -1 - 16u$ (since $44u \ge 88 \ge 2$) and $5 - 32u \le -1 - 16u$ (since $16u \ge 32 \ge 6$). Hence
+\[
+  \frac{X}{Y} \le 2^{1 - 60u} + 2^{5 - 32u} \le 2^{-1 - 16u} + 2^{-1 - 16u} = 2^{-16u}
+\]
+for all $u \ge 2$. Since $N = Mu + 1 + p$ with $p \le M-1$, we have $\lfloor N/M \rfloor \le u + 1 < 4u$ for $u \ge 2$. If every positive input admits a read-once accepting walk on $x$, then $X = Y$ (with $Y > 0$), so $X/Y = 1 > 2^{-16u}$, forcing $S > 2^{4u} \ge 2^{\lfloor N/M \rfloor}$.
+\end{proof}
+
+\begin{remark}[Scope distinction for Corollary~\ref{cor:reread}]
+Theorem~\ref{thm:main} gives the bound $X/Y\le 2^{-16u}$ for $u\ge2$.
+The proof below obtains the same bound for $X_\kappa/Y$ once
+$u\ge \max\{2,\lceil(C+7)/7\rceil\}$. The Lean proof also gives
+$X_\kappa/Y\le 2^{-16u}$ for every $u\ge2$ (Section~\ref{sec:lean}).
+\end{remark}
+
+\leanat{lean/first_batch/FirstBatch/I/FlatBounds.lean\#L126} % FirstBatch.I.Flat.corollary17
+\begin{corollary}[Linear allowance of reread data bits]
+\label{cor:reread}
+Fix any $0<\kappa\le 1$ satisfying $H_2(\kappa) + \kappa < 1/(8C)$, where $H_2$ is the binary entropy function. For every $N \ge 2M+1$ with $u = \lfloor (N-1)/M \rfloor$ and every sound directed NBP $G$ for $f_N$ with $S \le 2^{4u}$ states, let $X_\kappa$ be the number of positive inputs admitting an accepting walk that rereads at most $\lfloor\kappa m\rfloor$ distinct coordinates of $x$. Then
+\[
+  \frac{X_\kappa}{Y} \le 2^{1 - 60u} + 2^{6 + C - (24 - 64\kappa)u}.
+\]
+In particular, since $\kappa < 1/(8C) < 1/64$ implies $24 - 64\kappa > 23$, for all $u \ge \max\{2, \lceil (C+7)/7 \rceil\}$ we have $X_\kappa/Y \le 2^{-16u}$, so any sound program accepting all positives via walks with at most $\kappa m$ reread data bits requires $S > 2^{\lfloor N/M \rfloor}$.
+\end{corollary}
+\begin{proof}
+Note first that $H_2(\kappa) + \kappa < 1/(8C)$ implies $\kappa < 1/(8C) < 1/64$ (and in particular $\kappa < 1/2$). For each positive input $w$ admitting an accepting walk that rereads at most $\lfloor \kappa m \rfloor$ coordinates of $x$, let $S_R \subseteq [m]$ be the set of reread data coordinates ($k = |S_R| \le \lfloor \kappa m \rfloor$) and let $v \in \{0,1\}^k$ be their values under $w$. Set $r_{\mathrm{pad}} = (m - k) \bmod C \in \{0,\ldots,C-1\}$, and let $S_{\mathrm{pad}} \subseteq [m] \setminus S_R$ be the lexicographically first $r_{\mathrm{pad}}$ remaining data coordinates, with values $v_{\mathrm{pad}} \in \{0,1\}^{r_{\mathrm{pad}}}$ under $w$.
+
+Freeze all coordinates in $S_R \cup S_{\mathrm{pad}}$ to $(v, v_{\mathrm{pad}})$, leaving $n' = m - k - r_{\mathrm{pad}} = Cb'$ free data coordinates. Since $k \le \kappa m = 64C\kappa u$ and $r_{\mathrm{pad}} < C$, we have $b' \ge (1-\kappa)64u - 1$. For $u \ge 2$ and $\kappa < 1/64$, this gives $b' \ge 125 \ge 100$ and $r = 2^{100} \le 2^{16Pb'}$. On each restricted slice:
+\begin{itemize}
+  \item \emph{Sensitivity} holds on the free data coordinates, because fixing $S_R \cup S_{\mathrm{pad}}$ (together with the rows, padding, and check bit) fixes the parity of the remaining $n'$ bits.
+  \item \emph{$r \times r$ grid-freeness} holds whenever the row array is good, because any $r \times r$ grid on the $n'$ free coordinates extends (by attaching the frozen values on $S_R \cup S_{\mathrm{pad}}$) to an $r \times r$ grid on $\{0,1\}^m$.
+  \item The restricted walk tests no free data coordinate more than once, and replacing satisfied tests on frozen coordinates by free edges (deleting falsified ones) preserves soundness and the state set $Q$.
+\end{itemize}
+Applying Lemma~\ref{lem:slice} bounds the number of accepted free assignments for a fixed good row array, fixed padding/check bits, and fixed restriction record $(S_R, v, v_{\mathrm{pad}})$ by $S^7 2^{n' - b' + 4} \le S^7 2^{m - b' + 4}$.
+
+To count the total number of restriction records $(S_R, v, v_{\mathrm{pad}})$, note that $S_{\mathrm{pad}}$ is uniquely determined by $S_R$. For each $k \in \{0,\ldots,\lfloor \kappa m\rfloor\}$, there are $\binom{m}{k} 2^k$ choices for $(S_R, v)$ and $2^{r_{\mathrm{pad}}} < 2^C$ choices for $v_{\mathrm{pad}}$. Using the standard entropy bound $\sum_{k=0}^{\lfloor \kappa m \rfloor} \binom{m}{k} \le 2^{H_2(\kappa)m}$ (valid for $\kappa \in (0, 1/2]$), the total number of records is at most
+\[
+  2^C \sum_{k=0}^{\lfloor \kappa m \rfloor} \binom{m}{k} 2^k
+  \le 2^C \cdot 2^{\kappa m} \sum_{k=0}^{\lfloor \kappa m \rfloor} \binom{m}{k}
+  \le 2^{(H_2(\kappa) + \kappa)m + C}
+  \le 2^{m/(8C) + C} = 2^{8u + C}.
+\]
+Summing over all row arrays and all $2^{p+1}$ choices of padding and check bits yields
+\[
+  X_\kappa \le B_{\mathrm{bad}} \cdot 2^{p+1} 2^m + A \cdot 2^{p+1} \cdot 2^{8u + C} \cdot S^7 \cdot 2^{m - (1-\kappa)64u + 1 + 4}.
+\]
+Dividing by $Y = A \cdot 2^p 2^m / 2^{4u}$ and using $S \le 2^{4u}$ and~\eqref{eq:C2} yields
+\[
+  \frac{X_\kappa}{Y} \le 2^{1 - 60u} + 2^{1 + 4u + 8u + C + 28u + 5 - (1-\kappa)64u}
+  = 2^{1 - 60u} + 2^{6 + C - (24 - 64\kappa)u}.
+\]
+For $u \ge 2$, $2^{1-60u} \le 2^{-1-16u}$. Since $\kappa < 1/64$, we have $24 - 64\kappa - 16 = 8 - 64\kappa > 7$. Thus for all $u \ge \lceil (C+7)/7 \rceil$, we have $6 + C - (24-64\kappa)u \le 6 + C - (C+7) - 16u = -1 - 16u$, giving $X_\kappa/Y \le 2^{-16u}$.
+\end{proof}
+
+\clearpage
+\section{Lean 4.19.0 Formalization and Verification Scope}
+\label{sec:lean}
+
+All 14 numbered results have corresponding proofs of their encoded statements in Lean~4.19.0 with mathlib. The entry point is \texttt{FirstBatch.I}. The original Phase~6 proof uses only Lean's standard library~\cite{scpmath-repo,scpmath-explicit,scpmath-review}. The expanded development adds ordinary bit addresses, uniform upper bounds and the reread extension. Table~\ref{tab:evidence} uses the namespace \texttt{FirstBatch.I} unless the name begins with \texttt{Phase6B}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Selected Lean declarations for the numbered results.}\label{tab:evidence}
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Result} & \textbf{Subject} & \textbf{Lean declaration} \\
+\midrule
+Theorem~3 & Positive coverage & \texttt{Flat.theorem3} \\
+Proposition~4 & Uniform upper bounds & \texttt{proposition4\_tables} \\
+\addlinespace[2pt]
+Lemma~5 & Shift differences & \texttt{Phase6B.Shift.distinct\_onto} \\
+Lemma~6 & Exact interpolation & \texttt{lemma6\_indexed} \\
+Lemma~7 & Bad rows & \texttt{Phase6B.Boolean.rate\_count} \\
+\addlinespace[2pt]
+Lemma~8 & Private certificates & \texttt{lemma8\_sets} \\
+Corollary~9 & Small buckets & \texttt{corollary9\_set} \\
+Lemma~10 & Privacy & \texttt{Phase6B.Mix.private\_tag} \\
+Lemma~11 & Projections & \texttt{Phase6B.Mix.small\_values} \\
+Lemma~12 & Half-support multiplicity & \texttt{Phase6B.Mix.halves\_cap} \\
+\addlinespace[2pt]
+Lemma~13 & Density increment & \texttt{Phase6B.Wring.density\_bound} \\
+Lemma~14 & Three-support margin & \texttt{lemma14} \\
+Lemma~15 & Eight-segment bound & \texttt{lemma15} \\
+\addlinespace[2pt]
+Corollary~17 & Reread allowance & \texttt{Flat.corollary17} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+In Theorem~\ref{thm:main}, \texttt{Flat.theorem3} gives $Y>0$, the coverage ratio and the state lower bound. The implication from the universal path condition in Section~\ref{sec:intro} to the witness condition is explicit in \texttt{Flat.weakly\_read\_once\_lower}. For Proposition~\ref{prop:complexity}, two fixed transition tables decide $f_N$ and output its circuit description, respectively. For Corollary~\ref{cor:reread}, \texttt{Flat.corollary17} gives both the displayed estimate and the bound $2^{-16u}$ for $u\ge2$. The latter also follows by caching the repeated data coordinates.
+
+Each numbered result links to a Lean declaration. For results with several parts, see the
+\href{\leanbase lean/first_batch/FirstBatch/Index.md}{full index} and
+\href{\leanbase lean/first_batch/README.md\#verify}{replay instructions}
+in SCPmath (commit \texttt{6f9c2f05a169}). The kernel checks the definitions and proofs supplied to it. Comparing the encoded model with Jukna's formulation remains a matter of mathematical interpretation.
+
+\section{Author contributions and use of AI}
+\label{sec:transparency}
+
+\textbf{Chengyao Xiao} formulated the original theoretical and engineering questions, directed the research, coordinated the AI systems and cross-model reviews, and maintained the research records. Xiao cannot independently derive or verify every mathematical argument in this paper.
+
+\textbf{Leyu Huang} reviewed the original manuscript and independently verified the Lean results reported in that version. This statement concerns the original formalization.
+
+\textbf{Acknowledgment.} We thank Stasys Jukna for drawing our attention to Pothula's repository~\cite{Pothula2026} after the first submission.
+
+\textbf{Use of AI.} Under Xiao's direction, OpenAI GPT-6.3 Astra, Google Gemini 4 Neon and Google Gemini 4 Helium carried out most of the mathematical derivations, proof construction, Lean formalization, cross-model checks, literature searches and initial drafting. We used DeepSeek V4.1 Flash to help revise the text. Neither these checks nor the authors' own review constitute external peer review. We make no claim of priority.
+
+\clearpage
+\begin{thebibliography}{10}
+
+\bibitem{jukna-book}
+Stasys Jukna.
+\emph{Boolean Function Complexity: Advances and Frontiers}.
+Algorithms and Combinatorics, Vol.~27, Springer, 2012.
+ISBN~978-3-642-24507-7.
+DOI: \href{https://doi.org/10.1007/978-3-642-24508-4}{10.1007/978-3-642-24508-4}.
+(Research Problem~16.12, p.~464; Proposition~16.13.)
+
+\bibitem{jukna-1nbpa}
+Stasys Jukna.
+\emph{Exponential lower bound for semantic read-once branching programs}.
+Online addendum to~\cite{jukna-book}.
+\url{https://web.vu.lt/mif/s.jukna/boolean/1NBPa.html}.
+
+\bibitem{cook-emp-2016}
+Stephen A. Cook, Jeff Edmonds, Venkatesh Medabalimi, and Toniann Pitassi.
+Lower bounds for nondeterministic semantic read-once branching programs.
+In \emph{43rd International Colloquium on Automata, Languages, and Programming (ICALP 2016)},
+LIPIcs, Vol.~55, pp.~36:1--36:13. Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik, 2016.
+DOI: \href{https://doi.org/10.4230/LIPIcs.ICALP.2016.36}{10.4230/LIPIcs.ICALP.2016.36}.
+
+\bibitem{emp-2018}
+Jeff Edmonds, Venkatesh Medabalimi, and Toniann Pitassi.
+Hardness of function composition for semantic read-once branching programs.
+In \emph{33rd Computational Complexity Conference (CCC 2018)},
+LIPIcs, Vol.~102, pp.~15:1--15:22. Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik, 2018.
+DOI: \href{https://doi.org/10.4230/LIPIcs.CCC.2018.15}{10.4230/LIPIcs.CCC.2018.15}.
+
+\bibitem{jukna-razborov-1998}
+Stasys Jukna and Alexander A. Razborov.
+Neither reading few bits twice nor reading illegally helps much.
+\emph{Discrete Applied Mathematics}, 85(3):223--238, 1998.
+DOI: [10.1016/S0166-218X(98)00042-0].
+
+\bibitem{jrsw-1999}
+Stasys Jukna, Alexander A. Razborov, Petr Savick\'y, and Ingo Wegener.
+On P versus $\mathrm{NP} \cap \mathrm{co\text{-}NP}$ for decision trees and read-once branching programs.
+\emph{Computational Complexity}, 8(4):357--370, 1999.
+DOI: \href{https://doi.org/10.1007/s000370050005}{10.1007/s000370050005}.
+
+\bibitem{scpmath-repo}
+Chengyao Xiao (Science-Frontier-Organization).
+\emph{scpmath: Phase 6 working papers, Lean~4.19.0 proofs, and audit scripts}.
+\href{https://github.com/Science-Frontier-Organization/scpmath}{GitHub repository}, 2026.
+
+\bibitem{scpmath-explicit}
+Chengyao Xiao.
+\emph{A shift-based Boolean function for semantic read-once lower bounds}.
+Working paper \texttt{phase6/source/BOOLEAN\_EXPLICIT.md} in~\cite{scpmath-repo}, December~22, 2026.
+
+\bibitem{scpmath-review}
+Chengyao Xiao.
+\emph{Adversarial audit of Boolean time-space lower bounds}.
+Companion record \texttt{phase6/source/ONCE\_REVIEW.md} in~\cite{scpmath-repo}, December~22, 2026.
+
+\bibitem{Pothula2026}
+Abhinav Reddy Pothula, \emph{An exponential size lower bound for Boolean semantic read-once nondeterministic branching programs}.
+GitHub repository, December~15, 2026.
+\href{https://github.com/abhinavrdy4/semantic-readonce-nbp-lower-bound/tree/e3fa65990f98b188499cf9ff82b5f898f859a976}{Revision \texttt{e3fa65990f98}}.
+
+\end{thebibliography}
+
+\end{document}

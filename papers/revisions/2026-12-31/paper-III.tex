@@ -1,0 +1,808 @@
+% Compile twice with pdflatex. The figure and bibliography are self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\definecolor{linkblue}{RGB}{20,55,105}
+\usepackage[colorlinks=true,allcolors=linkblue,
+  pdftitle={Binary Mediation Chains and Hypercube Domination},
+  pdfauthor={Chengyao Xiao}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Binary Mediation Chains and Hypercube Domination}
+\fancyhead[R]{\small\itshape Chengyao Xiao}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+% Pinned SCPmath source, with one primary link per numbered result.
+\newcommand{\leanbase}{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/}
+\newcommand{\leansource}[2]{\href{\leanbase#1}{#2}}
+\newcommand{\leanat}[1]{\def\leanpath{#1}}
+\newtheoremstyle{linkedplain}{}{}{\itshape}{}{\bfseries}{.}{ }%
+  {\leansource{\leanpath}{\thmname{#1}\thmnumber{ #2}}%
+   \thmnote{ {\normalfont(#3)}}}
+\theoremstyle{linkedplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\parity}{\operatorname{par}}
+\newcommand{\del}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cube}{\mathbb F_2}
+\newcommand{\kw}[1]{\smallskip\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\sourceurl}{https://github.com/Science-Frontier-Organization/scpmath}
+\newcommand{\rev}{2d9c7734fd902ecf46f002144845257a6756ef6f4eebc6deef8de860875355f8}
+\newcommand{\noteurl}[2]{\href{\sourceurl/blob/\rev/notes/#1}{#2}}
+
+\newcommand{\doilink}[1]{\mbox{DOI \href{https://doi.org/#1}{\detokenize{#1}}}}
+\title{\bfseries Binary Mediation Chains and Hypercube Domination}
+\author{Chengyao Xiao\thanks{Guangdong University of Foreign Studies.}}
+\date{\normalsize December 29, 2026 \quad (revised December 31, 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a binary mediation chain, two potential paths of the same unit must
+agree forever once they meet. Given the path law in each arm of a randomized
+experiment, consider the smallest fraction of units that must violate this
+rule. Suppose the control law is known and the treatment law is reported
+through all its marginals obtained by deleting one coordinate. We prove
+that the largest possible change in this fraction between two completions
+at total variation distance \(\tau\) is
+\(\tau(1-\gamma(Q_n)/2^n)\), where \(n=\lfloor d/2\rfloor\), \(d\) is the
+path length and \(\gamma(Q_n)\) is the domination number of the binary cube.
+
+The same formula holds for the minimum mean number of times the paths
+separate after meeting. We obtain the upper bound by extracting dominating
+sets from transport potentials. A minimum dominating set gives one family
+attaining both bounds. For this family, observing a fresh treatment path
+is equivalent to observing its parity, which yields an exact minimax risk
+for estimation from additional samples.
+\end{abstract}
+
+\section{Introduction and Related Work}\label{sec:intro}
+A randomized treatment may affect an outcome through a sequence of binary
+decisions. Suppose each decision depends only on its immediate predecessor
+and the unit's response type. If a unit would make the same decision under
+either assignment, all its subsequent decisions must also agree. The two
+arms reveal separate distributions of paths. How many units must violate
+this restriction, even under the most favorable pairing of the two distributions?
+
+\subsection{Two Decisions}
+Suppose every control path is \(00\). The following treatment laws have
+identical one-coordinate marginals.
+\[
+\begin{array}{c|cccc}
+ \text{path} &00&01&10&11\\ \hline
+ q_0 &1/2&0&0&1/2\\
+ q_1 &0&1/2&1/2&0
+\end{array}
+\]
+Both paths under \(q_0\) are compatible with the chain. Under \(q_1\)
+the path \(01\) agrees with the control at the first decision and differs
+at the second. Exactly half the units must violate the restriction.
+
+With fifteen decisions there are fifteen ways to omit one column. We can
+give the analyst every one of the resulting fourteen-column tables, each
+uniform, and the entire control distribution. One completion still fits
+the chain perfectly, while another requires exceptions on seven eighths of
+the population. We show that this is the largest possible discrepancy.
+The proof reduces this example to covering
+the seven-dimensional cube by balls of radius one.
+
+\subsection{Related Work and Contribution}
+Balke and Pearl~\cite{BP} optimized over response types to bound treatment
+effects under imperfect compliance. Kwon and Roth~\cite{KR} test full
+mediation and bound the fraction of units whose outcome changes while
+their mediator remains fixed. A chain imposes such restrictions at several
+positions on a \emph{single} coupling. Dawid, Humphreys and Musio~\cite{DHM}
+study probabilities of causation along chains under independence assumptions
+on successive response types. Here all stages may share the same latent
+variable. Our observations are joint path distributions or specified
+marginals of those distributions.
+
+We build on the complete-path, adjacent-table and missing-column arguments
+in Notes 19, 19b and 19c of SCP Math~\cite{SCP}. The last note gives the
+domination formula for the fraction of exceptional units. The proof here
+uses transport duality to cover a class of costs that includes counting
+each violation separately. It also gives the effect of changing the reported
+binary coordinates. The covering results we use are classical. Our question
+is which cube controls the loss of information about the chain.
+
+\section{Model and Main Theorem}\label{sec:model}
+Let \(Z\in\bits\) be randomized independently of a response type \(U\),
+with both assignments possible. A pure chain of length \(d\ge1\) satisfies
+\[
+ X_0(z)=z,\qquad X_j(z)=f_j(X_{j-1}(z),U),\qquad 1\le j\le d.
+\]
+Each \(f_j\) is binary valued. We impose no monotonicity or independence
+across stages. Write \(p,q\) for the laws of the paths under \(z=0,1\),
+respectively, and \(\Pi(p,q)\) for their couplings. The stages have the same
+meaning in both arms, and each unit has well-defined potential paths.
+
+For a pair \(x,y\in\bits^d\), let \(e_j=x_j\oplus y_j\), where \(\oplus\)
+denotes addition modulo two. Set \(e_0=1\), \(e_{d+1}=0\), and count
+\[
+ r(x,y)=\sum_{j=1}^d\ind\{e_{j-1}=0,\ e_j=1\}.
+\]
+We call each such transition a \emph{separation}. At precisely these
+stages the same input would require two different outputs. Allowing the
+stage to read \(Z\) resolves the conflict. Elsewhere the two prescriptions
+are consistent and unused function values can be filled arbitrarily. Thus
+\(r\) counts the fewest extra reads for this unit. A pure pair differs
+exactly on an initial segment, possibly empty. Any coupling of pure pairs realizes
+a pure chain by taking the pair itself as \(U\) and randomizing \(Z\)
+independently.
+
+For a nondecreasing cost \(c\) on the nonnegative integers, put
+\begin{equation}\label{eq:cost}
+ F_c(p,q)=\min_{\pi\in\Pi(p,q)}\E_\pi c(r(x,y)),\quad
+ c(0)=0,\quad c(1)=1,\quad 0\le c(k+1)-c(k)\le1.
+\end{equation}
+The costs \(c(k)=\ind\{k>0\}\) and \(c(k)=k\) give the minimum exception fraction
+\(\eta\) and the minimum mean count \(\rho\), respectively. In general
+\(\eta\le F_c\le\rho\). A point mass at \(0000\) paired with one at \(0101\)
+gives \(\eta=1\) and \(\rho=2\). These minima describe what the arm laws
+force. The actual pairing is unobserved.
+
+Write \(\del q=(q_{-j})_{j=1}^d\) for the list of joint laws obtained by
+deleting each column in turn. These are exact population tables, with no
+identifiers linking records across tables. Let \(Q_n\) be the graph on
+\(\bits^n\) joining strings at Hamming distance one. A dominating set
+meets every closed neighborhood. Write \(\gamma(Q_n)\) for its minimum
+size, with \(\gamma(Q_0)=1\), and put
+\[
+ n=\lfloor d/2\rfloor,\qquad \Lambda_d=1-\frac{\gamma(Q_n)}{2^n}.
+\]
+
+\newpage
+\leanat{lean/first_batch/FirstBatch/III/Main.lean\#L121} % FirstBatch.III.theorem1
+\begin{theorem}[Sharp loss from a missing column]\label{thm:main}
+For every \(d\ge1\), \(0\le\tau\le1\) and cost in \eqref{eq:cost},
+\begin{equation}\label{eq:main}
+ \max_{\substack{p,q,q'\ \text{on }\bits^d\\
+            \del q=\del q',\ \TV(q,q')=\tau}}
+ \big|F_c(p,q')-F_c(p,q)\big|=\tau\Lambda_d .
+\end{equation}
+In fact, there exist one control law \(p_*\) and two treatment laws
+\(q_0,q_1\), uniform on even and odd paths respectively, such that
+\begin{equation}\label{eq:line}
+ F_c(p_*,(1-\tau)q_0+\tau q_1)=\tau\Lambda_d\qquad(0\le\tau\le1)
+\end{equation}
+simultaneously for all these costs.
+\end{theorem}
+
+The control law stays fixed within each comparison. The maximum allows
+its choice. For instance, if \(p\) is uniform, both parity laws in
+\eqref{eq:line} admit pure pairings with \(p\) by flipping the first
+coordinate whenever needed. For these same reports the cost then vanishes
+on the entire segment.
+
+\section{Complete Paths and Adjacent Tables}\label{sec:local}
+\subsection{A Matching Criterion}
+Append a zero to each path and take successive differences starting at
+the assignment. With coordinates indexed from \(0\) to \(d\), the map
+\[
+ D_z(x)=(z\oplus x_1,\ x_1\oplus x_2,\ldots,x_{d-1}\oplus x_d,\ x_d)
+\]
+is a bijection onto the \((d+1)\)-bit strings of parity \(z\). Indeed,
+successive summation recovers \(x\), and the parity fixes the final bit.
+The differing coordinates of \(D_0(x),D_1(y)\) are the changes in
+\(e_0,\ldots,e_{d+1}\). There is one more fall than rise, so
+\begin{equation}\label{eq:dist}
+ d_H(D_0(x),D_1(y))=1+2r(x,y).
+\end{equation}
+Thus pure pairs form the edges of \(Q_{d+1}\) between its parity classes.
+
+For a set \(T\) of treatment paths, let \(N(T)\) be the set of their pure
+control neighbors. Then
+\begin{equation}\label{eq:cut}
+ \eta(p,q)=\max_T\{q(T)-p(N(T))\}.
+\end{equation}
+Send flow from a source through treatment paths to control paths and
+then to a sink, with capacities \(q\), \(2\) on pure edges, and \(p\),
+respectively. A minimum cut avoids the middle edges, since cutting at
+the source costs one. Keeping \(T\) on the source side costs at least
+\(1-q(T)+p(N(T))\), attained by keeping exactly \(N(T)\) there on the
+control side. The maximum flow~\cite{FF} pairs the largest possible pure
+mass, and the residual masses can be paired arbitrarily.
+
+\kw{A common coupling matters}
+Take equal masses on \(0000,0010\) under control and on \(1000,1111\)
+under treatment. In the displayed order, pairing corresponding rows
+respects the rule that agreement at stage~2 implies agreement thereafter.
+Crossing the rows respects that rule at stage~3. Stage~1 always differs,
+yet \(0010\) has no pure partner. The minimum exception fraction is \(1/2\).
+
+\subsection{What Adjacent Tables Determine}\label{sec:adj}
+Suppose we are given just the one-stage and consecutive two-stage laws
+in each arm, with consistent overlaps. Let
+\[
+ p_j^z=\Pr(X_j(z)=1),\qquad a_j^z=\Pr(X_j(z)\ne X_{j+1}(z)),\qquad
+ I(s,t)=[|s-t|,\min\{s+t,2-s-t\}].
+\]
+Two binary variables of means \(s,t\) can disagree with any probability
+in \(I(s,t)\). Specifying that probability \(u\) fixes their whole joint
+law, since the mass at \(11\) is \((s+t-u)/2\).
+
+\leanat{lean/first_batch/FirstBatch/III.lean\#L36} % FirstBatch.III.proposition2
+\begin{proposition}[Adjacent tables]\label{prop:adj}
+The jointly attainable profiles \(\phi_j=\Pr(e_j=1)\) in pure chains
+completing these tables are exactly the solutions of
+\begin{equation}\label{eq:adj}
+ \phi_j\in I(p_j^0,p_j^1)\quad(1\le j\le d),\qquad
+ \phi_j-\phi_{j+1}\in I(a_j^0,a_j^1)\quad(1\le j<d).
+\end{equation}
+Feasibility and all sharp coordinate ranges take \(O(d)\) arithmetic
+operations and comparisons.
+\end{proposition}
+
+\begin{proof}
+For \(d=1\) the assertion is the disagreement interval itself.
+For consecutive stages \(X,Y\), consider the random matrix
+\[
+ \begin{pmatrix}
+ X(0)&Y(0)&X(0)\oplus Y(0)\\
+ X(1)&Y(1)&X(1)\oplus Y(1)\\
+ e_j & e_{j+1} & e_j\oplus e_{j+1}
+ \end{pmatrix}.
+\]
+Every row and column has even parity. In a pure chain \(e_j\ge e_{j+1}\),
+so the last entry has mean \(\phi_j-\phi_{j+1}\). Applying the disagreement
+interval to each column gives necessity.
+
+For sufficiency, prescribe the means of the first two rows by the data
+and of the third by \((\phi_j,\phi_{j+1},\phi_j-\phi_{j+1})\). Each row
+and column belongs to the tetrahedron \(P=\operatorname{conv}\{000,011,101,110\}\).
+For the columns this is precisely \eqref{eq:adj}. For the third row it
+follows from \(0\le\phi_{j+1}\le\phi_j\le1\).
+
+Such a matrix of means is a mixture of binary matrices with even rows
+and columns. This is the three-column case of the transformed Kimura-3
+polytope of Mauhar, Rusinko and Vernon~\cite{MRV}. Here is a direct
+argument. At a candidate extreme point, join each row to each column
+where their entry is fractional. Degree one is impossible since two fixed
+bits force the third. At degree two the fixed bit forces the two fractions
+to be equal if it is zero and complementary if it is one. At degree three
+at most one facet of \(P\) is tight, since every edge of \(P\) fixes a bit.
+Thus each incident vertex imposes at most one independent tight equation
+on the fractional entries. If any degree is three, the edges outnumber
+the incident vertices. The tight equations then admit a nonzero two-sided
+perturbation, contradicting extremality.
+
+Otherwise the fractional edges, if any, form a single cycle, since two
+disjoint cycles would require at least eight vertices. An even number of
+its vertices impose complementation. Indeed, fixed ones have an even
+total number of incidences and each off-cycle vertex contributes an even
+number. A perturbation can therefore be carried around the cycle,
+reversing sign at each complementation, again contradicting extremality.
+All vertices are integral, proving the mixture assertion.
+
+The first two rows now have the prescribed laws. The third has
+\(\Pr(e_j=0,e_{j+1}=1)=0\). The law of the shared pair
+\((X_j(0),X_j(1))\) is fixed by \(p_j^0,p_j^1,\phi_j\), so consecutive
+couplings agree on their overlap. Glue them by conditioning successively
+on these pairs. The resulting joint law is supported on pure paths.
+
+Finally write the stage intervals as \(J_j\) and the difference intervals
+as \([\ell_j,u_j]\). Start at \(J_1\). From the reachable interval
+\([A,B]\) at stage \(j\), the next is exactly
+\(J_{j+1}\cap[A-u_j,B-\ell_j]\). An empty interval rejects the tables.
+In reverse order, intersect each saved interval with
+\([A'+\ell_j,B'+u_j]\) for the already tightened successor \([A',B']\).
+Every retained value has both a prefix and a suffix that meet there.
+\end{proof}
+
+\kw{Counting separations with adjacent data}
+Allow separations and let \(w_j\) be the mean of the bottom right entry.
+The same matrix and gluing argument gives the exact conditions
+\[
+ \phi_j\in I(p_j^0,p_j^1)\quad(1\le j\le d),\qquad
+ w_j\in I(a_j^0,a_j^1)\cap I(\phi_j,\phi_{j+1})\quad(1\le j<d).
+\]
+The probability of a separation at stage \(j+1\) is
+\((w_j-\phi_j+\phi_{j+1})/2\). Minimizing
+the sum of these terms gives the smallest possible mean count over all
+completions by a linear program of size \(O(d)\). A unit with two separations
+contributes twice to this sum and only once to the exception fraction.
+
+For \(d\ge3\) the reports of Theorem~\ref{thm:main} include all adjacent
+tables. In \eqref{eq:line} these tables admit a pure completion for every
+\(\tau\), even when the full laws force a positive exception fraction.
+
+\section{Proof of the Main Theorem}\label{sec:proof}
+\subsection{One Free Parameter}
+For \(d=1\) every pair is pure and \(\gamma(Q_0)=1\) gives \(\Lambda_1=0\).
+
+Let \(E,O\) be the even and odd \emph{original} paths, each of size
+\(N=2^{d-1}\). If \(\del q=\del q'\), the difference \(q'-q\) sums to
+zero on each pair of paths differing in just one coordinate. The cube
+is connected, so the difference is constant on each parity class, with
+opposite signs. Interchange the laws to make \(F_c(p,q')\ge F_c(p,q)\).
+If necessary, flip the same coordinate of every path in both arms. This
+preserves \(r\) and interchanges the parity classes. Thus
+\begin{equation}\label{eq:parity}
+ q'-q=\frac{\tau}{N}(\ind_O-\ind_E),\qquad
+ \tau=\TV(q,q')=\tfrac12\sum_y|q'(y)-q(y)|.
+\end{equation}
+Conversely, this difference vanishes under every deletion.
+
+By finite transport duality~\cite{PC}, take optimal potentials \(f,g\)
+for \(p,q'\) with
+\[
+ F_c(p,q')=\E_p f+\E_{q'}g,\qquad
+ g(y)=\min_x\{c(r(x,y))-f(x)\}.
+\]
+Indeed the dual inequalities are \(f(x)+g(y)\le c(r(x,y))\), so raising
+each \(g(y)\) to the indicated minimum preserves optimality, even at
+zero-mass paths. The same potentials are feasible for \(p,q\). Hence
+\begin{equation}\label{eq:dual}
+ F_c(p,q')-F_c(p,q)
+ \le\frac{\tau}{N}\left(\sum_{y\in O}g(y)-\sum_{y\in E}g(y)\right).
+\end{equation}
+
+\subsection{A Partition into Cubes}\label{sec:slices}
+Group the odd-indexed coordinates of \(D_1(y)\) into \(u\) and the
+even-indexed coordinates into \(v\). Their lengths are
+\[
+ a=\lfloor(d+1)/2\rfloor,\qquad b=\lceil(d+1)/2\rceil=n+1.
+\]
+The bits of \(u\) sum modulo two to the parity of \(y\), since they
+contain each original bit exactly once. As \(D_1(y)\) has odd parity,
+the paths in \(E\) have \(u\) even and \(v\) odd. Those in \(O\) have
+\(u\) odd and \(v\) even.
+
+Choose a surjection \(h:\{1,\ldots,b\}\to\{1,\ldots,a\}\). Let
+\(H:\cube^b\to\cube^a\) be the linear map taking the \(j\)-th unit vector
+to the \(h(j)\)-th. It preserves parity. The treatment paths split into
+\(2^{a-1}\) disjoint sets, one for each odd \(a\)-bit string \(s\), by
+\begin{equation}\label{eq:slice}
+ u=Hv\oplus s .
+\end{equation}
+On each such set, called a slice, \(v\) ranges freely. Write
+\(v_i(t)=(i\oplus\parity(t),t)\) for the extension of \(t\in Q_n\)
+to a string of parity \(i\). On a fixed slice, denote the paths with
+\(v=v_1(t),v_0(t)\) by \(E_t,O_t\), respectively. Each slice has
+\(2^n\) paths of either kind.
+
+Let \(B[t]\) be the closed neighborhood of \(t\) in \(Q_n\).
+The strings \(v_1(t)\) and \(v_0(w)\) differ in one bit exactly when
+\(w\in B[t]\). By \eqref{eq:slice} that flip in \(v\) also flips exactly
+one bit of \(u\). This is where the smaller cube enters the proof.
+
+\leanat{lean/first_batch/FirstBatch/III.lean\#L47} % FirstBatch.III.lemma3
+\begin{lemma}[Potentials on a slice]\label{lem:potential}
+Put \(A_t=g(O_t)\) and \(B_t=g(E_t)\). Then
+\[
+ |A_w-B_t|\le1\quad(w\in B[t]),\qquad
+ \min_{w\in B[t]} A_w\le B_t .
+\]
+Consequently \(\sum_{t\in Q_n}(A_t-B_t)\le 2^n-\gamma(Q_n)\).
+\end{lemma}
+
+\begin{proof}
+For neighboring indices as above, the two transformed treatment paths
+differ in two bits. By \eqref{eq:dist}, for any fixed \(x\) the separation
+counts differ by at most one. The increment bound in \eqref{eq:cost}
+and minimization over \(x\) give the first inequality.
+
+Fix \(t\) and choose \(x\) attaining the minimum defining \(g(E_t)\).
+The vectors \(D_0(x),D_1(E_t)\) have opposite parity, so choose a
+coordinate where they differ. If it is \(v_j\), flip \(v_j\) and
+\(u_{h(j)}\) in \(D_1(E_t)\). If it is \(u_i\), choose a \(j\) with
+\(h(j)=i\) and flip the same pair of coordinates. The result stays on
+the slice and represents \(O_w\) for some \(w\in B[t]\). One flip
+removes a disagreement with \(D_0(x)\), and the other adds at most one.
+Monotonicity of \(c\) gives
+\[
+ A_w\le c(r(x,O_w))-f(x)\le c(r(x,E_t))-f(x)=B_t .
+\]
+
+First suppose the labels are integers. Mark each \(t\) for which
+\(A_t\le B_t\). At an unmarked vertex \(A_t=B_t+1\). Choose
+\(w\in B[t]\) with \(A_w\le B_t\). By symmetry of the neighborhood,
+\[
+ B_w\ge A_t-1=B_t\ge A_w .
+\]
+Thus \(w\) is marked. The marked vertices dominate \(Q_n\), and only
+unmarked vertices can contribute positively, each by one.
+
+For real labels, replace every label \(z\) by \(\lfloor z+V\rfloor\)
+using one common \(V\) uniform on \([0,1)\). This preserves both local
+inequalities, since rounding is monotone and commutes with adding one.
+Each rounded label has expectation \(z\). Averaging proves the bound.
+\end{proof}
+
+Summing Lemma~\ref{lem:potential} over the slices and using
+\(2^{a-1}2^n=N\) in \eqref{eq:dual} gives the upper bound
+\(\tau\Lambda_d\).
+
+\subsection{One Family Attains All the Bounds}\label{sec:sharp}
+Take a minimum dominating set \(C\) of \(Q_n\). For each \(t\), choose
+\(k(t)\in B[t]\cap C\), taking \(k(t)=t\) when \(t\in C\). Independently
+choose \(t\) uniformly in \(Q_n\) and \(u\) uniformly among the even
+\(a\)-bit strings. Let \(u'\) be \(u\) with its first bit flipped. Use the
+same grouping of difference coordinates on both sides and define
+\begin{equation}\label{eq:witness}
+ \begin{aligned}
+ D_0(x)&=(u,  v_0(k(t))),\\
+ D_1(y_0)&=(u,  v_1(t)),\\
+ D_1(y_1)&=(u', v_0(t)).
+ \end{aligned}
+\end{equation}
+Write \(p_*,q_0,q_1\) for the respective laws. The maps to \(y_0\) and \(y_1\)
+are bijections onto \(E\) and \(O\), respectively. Hence \(q_0,q_1\) are
+uniform on their classes and every deletion table is uniform. Both
+pairings use the same control path \(x\).
+
+The pair \(x,y_0\) is pure since \(v_0(k(t))\) and \(v_1(t)\) differ
+in one bit. For \(x,y_1\), the \(u\) blocks differ in one bit and the
+\(v\) blocks differ in zero or two, according as \(t\in C\) or \(t\notin C\).
+The latter pairs therefore have exactly one separation.
+
+A path \(y_1\) with \(t\notin C\) has no pure partner. Every supported
+control path has even \(u\), so a pure partner could differ only in that
+block. Its \(v\) block would be \(v_0(t)\), which is absent. Replacing
+\(y_0\) by \(y_1\) with probability \(\tau\) independently forces exception
+mass \(\tau(1-|C|/2^n)\) and incurs exactly that mean count. This proves
+\eqref{eq:line} and gives equality in~\eqref{eq:main}.\hfill\(\square\)
+
+\begin{figure}[!ht]
+\centering
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (2.5,0);
+\coordinate (c) at (0,1.75);
+\coordinate (d) at (2.5,1.75);
+\coordinate (e) at (1.12,0.8);
+\coordinate (f) at (3.62,0.8);
+\coordinate (g) at (1.12,2.55);
+\coordinate (h) at (3.62,2.55);
+\draw[black!40] (c)--(d)--(b)--(f)--(e)--(g)--cycle;
+\draw[line width=0.95pt] (b)--(a)--(c) (a)--(e)
+                          (g)--(h)--(f) (h)--(d);
+\foreach \i in {b,c,d,e,f,g} \draw[fill=white] (\i) circle (2.5pt);
+\foreach \i in {a,h} \fill (\i) circle (3.5pt);
+\foreach \i/\lab/\pos in {a/000/below,b/100/below,c/010/left,d/110/below left,
+ e/001/above right,f/101/right,g/011/above,h/111/above}
+ \node[\pos=2pt] at (\i) {\(\lab\)};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.60\linewidth}
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{ccccc}
+ \(t\)&\(v_1(t)\)&\(v_0(k(t))\)&\(v_0(t)\)&\(r(x,y_1)\)\\ \hline
+ \(000\)&\(1000\)&\(0000\)&\(0000\)&0\\
+ \(100\)&\(0100\)&\(0000\)&\(1100\)&1\\
+ \(110\)&\(1110\)&\(1111\)&\(0110\)&1\\
+ \(111\)&\(0111\)&\(1111\)&\(1111\)&0
+\end{tabular}
+\end{minipage}
+\caption{For \(d=6\) or \(7\), the two black vertices dominate \(Q_3\).
+The table gives one representative of each Hamming weight. In the middle
+two rows the new treatment block differs from the control block twice.
+The additional flip in \(u\) gives distance three, hence one separation.
+Six of the eight vertices incur this cost.}\label{fig:cube}
+\end{figure}
+
+\subsection{Values and Asymptotics}
+Each center covers \(n+1\) points. For a construction, take the largest
+\(m=2^k-1\le n\) and label the first \(m\) positions by the distinct
+nonzero vectors of \(\cube^k\). Sum the labels of positions carrying a
+one. The kernel of this surjective linear map has size \(2^{n-k}\).
+It dominates, since a nonzero sum can be canceled by flipping its label.
+This Hamming code construction~\cite{Ham} and the volume bound give
+\[
+ 1-2^{-\lfloor\log_2(n+1)\rfloor}
+ \ \le\ \Lambda_d\ \le\ 1-\frac{1}{n+1}.
+\]
+The bounds coincide when \(n+1\) is a power of two, as in
+Figure~\ref{fig:cube}. For \(d=15\) we have \(n=7\), with 16 centers
+among 128 vertices. Taking
+one unit per choice of \((u,t)\) in \eqref{eq:witness} gives exactly
+14,336 exceptions among 16,384 units.
+
+The asymptotic covering theorem of Kabatiansky and Panchenko~\cite{KP}
+yields \(1-\Lambda_d\sim1/(n+1)\). The identity reduces exact evaluation
+in other dimensions to the radius-one covering problem~\cite{WC}.
+
+\section{Which Coordinates Are Reported?}\label{sec:reports}
+\subsection{Linear Changes of Coordinates}
+Suppose the treatment report deletes each column in turn from \(Ly\)
+for a known invertible binary matrix \(L\), while the chain still runs
+in the original order. Let \(P_i\) be the string with \(i\) initial ones
+followed by \(d-i\) zeros, including \(P_0=0\). Define
+\[
+ b_j=\#\{i\in\{0,\ldots,d\}:\parity(LP_i)=j\},\qquad
+ n_L=\max(b_0,b_1)-1 .
+\]
+\leanat{lean/first_batch/FirstBatch/III/Main.lean\#L91} % FirstBatch.III.corollary4
+\begin{corollary}\label{cor:basis}
+For the recoded reports the maximum in \eqref{eq:main} equals
+\(\tau(1-\gamma(Q_{n_L})/2^{n_L})\). Among invertible linear encodings,
+reporting the original coordinates minimizes this worst-case loss.
+\end{corollary}
+
+\begin{proof}
+A treatment path satisfies \(y=\bigoplus_{i=0}^d D_1(y)_i P_i\), by
+summing the differences from the right. Thus the parity of \(Ly\) is
+the parity of the difference coordinates indexed by
+\(\{i:\parity(LP_i)=1\}\). Both blocks are nonempty, since \(P_0=0\),
+the other prefixes form a basis and \(\parity\circ L\) is nonzero.
+On odd difference strings the two block parities are complementary.
+
+Apply \eqref{eq:parity} in the reported coordinates. Use the smaller
+block for \(u\), the larger for \(v\), interchanging the names of the
+parity classes if necessary. Translating both original paths by
+a vector of odd reported parity reverses the sign without changing \(r\).
+The slice proof and construction \eqref{eq:witness} now apply
+with \(b=n_L+1\). Finally, \(n_L\ge\lfloor d/2\rfloor\) and
+\(\gamma(Q_{j+1})\le2\gamma(Q_j)\) by copying a dominating set into
+both layers. The original coordinates attain the smallest dimension.
+\end{proof}
+
+For example, recording \(y_1,y_1\oplus y_2,\ldots,y_{d-1}\oplus y_d\)
+makes the reported parity \(y_d\). Only \(P_d\) has a one there, so
+\(n_L=d-1\). At \(d=4\) the loss at distance one increases from \(1/2\)
+to \(3/4\), although the two complete records determine each other.
+
+\subsection{Withholding a Single Table}
+The report obtained by deleting the last column has a special role.
+It gives the joint law of the entire prefix preceding the final outcome.
+
+\leanat{lean/first_batch/FirstBatch/III/Partial.lean\#L157} % FirstBatch.III.proposition5
+\begin{proposition}\label{prop:terminal}
+Let \(d\ge2\). If the analyst receives \(p\) and the tables \(q_{-j}\)
+for \(1\le j<d\) only, the maximum in \eqref{eq:main} with these reduced
+constraints is \(\tau\), for every cost in \eqref{eq:cost}.
+\end{proposition}
+\begin{proof}
+Equality of even one deletion table, say at \(j\), permits us to turn
+\(q\) into \(q'\) by flipping bit \(j\) on mass exactly \(\tau\).
+Indeed, within each pair of cells agreeing off \(j\), transfer the excess
+to the other cell. Apply this change to the treatment paths of an optimal
+coupling. A single flip changes two difference coordinates, so by
+\eqref{eq:dist} the cost increases by at most one on the moved mass.
+Interchanging the laws proves the upper bound.
+
+Now fix only the final outcome \(X_d=Z\). Let control prefixes of length
+\(d-1\) be uniform on even strings. Complement the whole control path
+to obtain \(y_0\), and flip one fixed prefix bit of \(y_0\) to obtain
+\(y_1\). Their prefixes are uniform on opposite parity classes. Deleting
+any prefix position therefore gives identical tables. Every \(y_1\)
+must agree somewhere in the prefix with every supported control path,
+since a complete complement has the wrong parity. The final outcomes
+differ, so a separation is forced. The specified pairing has exactly
+one. Replacing \(y_0\) by \(y_1\) with probability \(\tau\) proves equality.
+\end{proof}
+
+For \(d\ge4\) every adjacent pair omits some prefix position. Thus the
+same construction hides an exception fraction of one from all adjacent
+tables, even with the full control distribution available.
+
+\section{Exact Counts and Additional Samples}\label{sec:stats}
+Return to \(p,\del q\) with all \(d\) deletions in the original coordinates.
+The possible treatment laws form a segment parametrized by \(\theta=q(O)\).
+Given any completion \(q^*\), they are
+\[
+ q_\theta=q^*+\frac{\theta-q^*(O)}{N}(\ind_O-\ind_E).
+\]
+Nonnegativity gives a closed interval \(J\) of possible \(\theta\).
+For every \(\theta,\theta'\in J\), \(\TV(q_\theta,q_{\theta'})=
+|\theta-\theta'|\). Hence \(F_c(p,q_\theta)\) is
+\(\Lambda_d\)-Lipschitz on \(J\).
+
+The range for a \emph{given} set of reports can also be computed exactly.
+Mixing optimal couplings shows that \(F_c(p,q_\theta)\) is convex in
+\(\theta\). Its maximum is therefore the larger of the two endpoint
+values. For its minimum, solve a single transport program with fixed row
+sums \(p\) and impose the observed deletion tables on the column sums.
+These are linear constraints. Continuity gives every intermediate value.
+
+An adaptive observer reading fewer than \(d\) distinct coordinates per
+unit cannot distinguish completions. Fix the observer's independent coins.
+Each leaf of the resulting decision tree specifies values on a proper
+subset and therefore has the same probability throughout \(J\).
+Conditioning on the past gives the same conclusion for successive
+independent units. This argument requires that unread values do not
+influence the choice of the next column.
+
+\subsection{How Many Extra Bits?}
+Each arm has \(K\ge1\) equally weighted units. A deterministic encoder
+with the complete tables sends a fixed-length binary message. The decoder
+knows \(K,p,\del q\) and must recover \(F_c\) exactly. Only the message
+length is charged.
+
+\leanat{lean/first_batch/FirstBatch/III/Counts.lean\#L114} % FirstBatch.III.proposition6
+\begin{proposition}\label{prop:bits}
+Let \(R=\lfloor K/N\rfloor\). Over all public reports, the
+largest width of the set of compatible \(F_c\) values is \(RN\Lambda_d/K\). For \(d\ge2\), the exact
+worst-case message length for recovering \(F_c\) is
+\(\lceil\log_2(R+1)\rceil\) bits. For \(d=1\) it is zero.
+\end{proposition}
+\begin{proof}
+Integer cell counts can move only by a common integer on one parity
+class and its negative on the other. Each step changes the odd count
+by \(N\), so at most \(R+1\) tables are possible. Sending the index
+suffices, and the Lipschitz bound gives the claimed upper bound on width.
+
+Use \(R\) copies of the \(N\) pairs in \eqref{eq:witness}. In \(j\)
+copies use \(y_1\) and in the rest \(y_0\). Fill the remaining \(K-RN\)
+slots with repeats of one pure pair \(x,y_0\) from the construction.
+The control support acquires no new paths. The same obstruction proves
+that the exact cost is \(jN\Lambda_d/K\) for \(j=0,\ldots,R\), with
+identical public tables. These values are distinct when \(d\ge2\).
+For \(d=1\) all pairs are pure.
+\end{proof}
+
+\subsection{How Many Extra Observations?}
+Return to arbitrary population laws. In addition to \(p,\del q\), the
+analyst receives \(m\) independent new paths from \(q\), or just the
+parity of each. Computing parity requires access to all positions of
+that unit. For a nondecreasing Borel loss \(\ell:[0,\infty)\to[0,\infty)\),
+write \(\mathcal R_m(\ell)\) for the infimum over estimators of the
+supremum over \(p,q\) of \(\E\ell(|\widehat F-F_c(p,q)|)\). Both sampling
+schemes allow randomized estimators.
+
+\leanat{lean/first_batch/FirstBatch/III/Minimax.lean\#L129} % FirstBatch.III.theorem7
+\begin{theorem}[Reduction to Bernoulli estimation]\label{thm:risk}
+For either observation scheme,
+\begin{equation}\label{eq:risk}
+ \mathcal R_m(\ell)=\inf_{\widehat\theta}\ \sup_{0\le\theta\le1}
+  \E_\theta\ell\big(\Lambda_d|\widehat\theta-\theta|\big),
+\end{equation}
+where \(\widehat\theta\) uses \(m\) independent Bernoulli observations of
+mean \(\theta\). In particular, for every \(m\ge0\),
+\[
+ \mathcal R_m(s\mapsto s^2)=\frac{\Lambda_d^2}{4(1+\sqrt m)^2}.
+\]
+\end{theorem}
+\begin{proof}
+The observed parities are Bernoulli with mean \(\theta\). Apply any
+Bernoulli estimator, project its output onto \(J\), and evaluate \(F_c\)
+at that completion. Projection and the Lipschitz bound give the upper
+bound in \eqref{eq:risk}.
+
+Conversely, on the family \eqref{eq:line} we have \(\theta=\tau\). The
+public data are constant and the target is \(\theta\Lambda_d\). A Bernoulli
+observation of mean \(\theta\) simulates a full path by choosing uniformly
+within the indicated parity class.
+For \(\Lambda_d>0\), dividing an estimate of the target by
+\(\Lambda_d\) gives the reverse bound. For \(\Lambda_d=0\), both risks
+equal \(\ell(0)\).
+
+For squared error use the classical binomial minimax rule~\cite{LC}.
+If \(m>0\) and \(S\) is the number of ones, take
+\(\widehat\theta=(S+\sqrt m/2)/(m+\sqrt m)\). Its risk is
+\[
+ \frac{m\theta(1-\theta)+m(1/2-\theta)^2}{(m+\sqrt m)^2}
+ =\frac{1}{4(1+\sqrt m)^2}.
+\]
+This is the posterior mean for a beta prior with both parameters
+\(\sqrt m/2\), so its constant risk equals its Bayes risk and is minimax.
+With no samples the midpoint is optimal by considering \(\theta=0,1\).
+\end{proof}
+
+For a failure probability at most \(\delta\) and absolute error at most
+\(\varepsilon\), the required sample size is
+\(\Theta((\Lambda_d/\varepsilon)^2\log(1/\delta))\) when
+\(0<\varepsilon\le\Lambda_d/8\) and \(0<\delta\le1/8\).
+Indeed, set \(h=\varepsilon/\Lambda_d\) and use \eqref{eq:risk} for
+the loss \(\ind\{s>\varepsilon\}\). Hoeffding's inequality~\cite{Hoeff}
+gives the upper bound. For the lower bound, estimation to within \(h\)
+distinguishes Bernoulli means \(1/2\) and \(1/2+3h\) with both errors at
+most \(\delta\). Applying the log-sum inequality to the two decision
+events gives
+\[
+ -\frac{m}{2}\log(1-36h^2)\ \ge\
+ (1-2\delta)\log\frac{1-\delta}{\delta}.
+\]
+The left side is \(O(mh^2)\). These risks charge only new observations
+after the exact marginal tables have been supplied.
+
+\paragraph{Formal verification.}
+All seven numbered results have corresponding proofs in Lean~4.19.0 with mathlib in \texttt{FirstBatch.III}. The same minimum dominating set yields equality for both path costs in Theorem~1 and the family used for the lower bound in Theorem~7. The formalization covers both full paths and parity observations, including the case \(\Lambda_d=0\). Each numbered result links to a Lean declaration. For results with several parts, see the
+\href{\leanbase lean/first_batch/FirstBatch/Index.md}{full index} and
+\href{\leanbase lean/first_batch/README.md\#verify}{replay instructions}
+in SCPmath (commit \texttt{6f9c2f05a169}).
+
+\section{Use of AI}
+AI tools contributed substantially to the proofs, drafting, and computational checks.
+
+\begin{thebibliography}{99}
+
+\bibitem{BP}
+Alexander Balke and Judea Pearl.
+Bounds on treatment effects from studies with imperfect compliance.
+\emph{Journal of the American Statistical Association}, 92(439):1171--1176,
+1997. \doilink{10.1080/01621459.1997.10474074}.
+
+\bibitem{DHM}
+Philip Dawid, Macartan Humphreys, and Monica Musio.
+Bounding causes of effects with mediators.
+\emph{Sociological Methods \& Research}, 53(1):28--56, 2024.
+\doilink{10.1177/00491241211036161}.
+
+\bibitem{FF}
+L.~R. Ford, Jr. and D.~R. Fulkerson.
+Maximal flow through a network.
+\emph{Canadian Journal of Mathematics}, 8:399--404, 1956.
+\doilink{10.4153/CJM-1956-045-5}.
+
+\bibitem{Ham}
+R.~W. Hamming.
+Error detecting and error correcting codes.
+\emph{Bell System Technical Journal}, 29(2):147--160, 1950.
+\doilink{10.1002/j.1538-7305.1950.tb00463.x}.
+
+\bibitem{Hoeff}
+Wassily Hoeffding.
+Probability inequalities for sums of bounded random variables.
+\emph{Journal of the American Statistical Association}, 58(301):13--30,
+1963. \doilink{10.1080/01621459.1963.10500830}.
+
+\bibitem{KP}
+G.~A. Kabatiansky and V.~I. Panchenko.
+\href{https://www.mathnet.ru/eng/ppi717}{Unit sphere packings and coverings
+of the Hamming space}.
+\emph{Problems of Information Transmission}, 24(4):261--272, 1988.
+
+\bibitem{KR}
+Soonwoo Kwon and Jonathan Roth.
+Testing mechanisms.
+\emph{The Review of Economic Studies}, rdag028, 2026.
+\doilink{10.1093/restud/rdag028}.
+
+\bibitem{LC}
+E.~L. Lehmann and George Casella.
+\emph{Theory of Point Estimation}, second edition.
+Springer, 1998, pp.~311--312. \doilink{10.1007/b98854}.
+
+\bibitem{MRV}
+Marie Mauhar, Joseph Rusinko, and Zoe Vernon.
+H-representation of the Kimura-3 polytope for the \(m\)-claw tree.
+\emph{SIAM Journal on Discrete Mathematics}, 31(2):783--795, 2017.
+\doilink{10.1137/15M1051890}.
+
+\bibitem{PC}
+Gabriel Peyr\'e and Marco Cuturi.
+Computational optimal transport.
+\emph{Foundations and Trends in Machine Learning}, 11(5--6):355--607,
+2019. \doilink{10.1561/2200000073}.
+
+\bibitem{SCP}
+SCP Math. \emph{SCPmath}. GitHub repository, revision
+\href{\sourceurl/tree/\rev}{\texttt{2d9c7734fd90}}, 2026.
+\noteurl{15-19-recovery/19_path.md}{Note 19, complete paths},
+\noteurl{15-19-recovery/19b_adjacent.md}{Note 19b, adjacent tables},
+and \noteurl{15-19-recovery/19c_missing.md}{Note 19c, missing columns}
+(in Chinese).\newline
+\mbox{\url{https://github.com/Science-Frontier-Organization/scpmath}}.
+
+\bibitem{WC}
+Ying-Sian Wu and Jun-Yo Chen.
+Improved lower bounds on the domination number of hypercubes and binary
+codes with covering radius one.
+\emph{Discrete Mathematics}, 347(2), article 113752, 2024.
+\doilink{10.1016/j.disc.2023.113752}.
+
+\end{thebibliography}
+\end{document}

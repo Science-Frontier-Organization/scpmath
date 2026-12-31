@@ -1,6 +1,6 @@
 # 第一批论文的 Lean 4 证明 · Lean 4 proofs for Papers I–VI
 
-[论文与全文 · Papers and PDFs](../papers/README.md#first) · [77 项编号结论 · Statement index](first_batch/FirstBatch/Index.md) · [六篇总入口 · All papers](first_batch/FirstBatch.lean) · [构建与复验 · Verification](first_batch/README.md#verify)
+[12 月 31 日修订稿 · Revisions](../papers/revisions/2026-12-31/README.md) · [77 项结论与源码行 · Source lines](../papers/revisions/2026-12-31/PROOFS.md) · [完整索引 · Full index](first_batch/FirstBatch/Index.md) · [六篇总入口 · All papers](first_batch/FirstBatch.lean) · [构建与复验 · Verification](first_batch/README.md#verify)
 
 六篇论文都有逐节说明和对应源码。按论文查阅时，入口文件列出主要声明，源码目录按证明主题拆分。按定理号查阅时，索引给出原文页码、Lean 定理名和定义所在文件。
 
@@ -17,11 +17,11 @@ Each paper has a section guide, an entry module and a source directory. The inde
 
 ## 版本、反例与校勘 · Versions and corrections
 
-第四篇以 [2026-12-29 修订稿](../papers/pdf/ulam-kac-2026-12-29.pdf)为准。[12 月 24 日原稿](../papers/pdf/ulam-kac.pdf)的式 (2.9) 有[计数为 4、右侧为 3 的反例](first_batch/FirstBatch/IV/Erratum.lean)。修订稿改用[外侧窗口](first_batch/FirstBatch/IV/RevisedCut.lean)，并在 §2.5 更正了[整窗泊松点数的期望](first_batch/FirstBatch/IV/WindowScale.lean)。
+**2026-12-31**　六篇修订稿沿用现有 Lean 声明，保留 77 项结论的编号和起始页。[I](../papers/revisions/2026-12-31/paper-I.pdf) 调整了数值舍入，[IV](../papers/revisions/2026-12-31/paper-IV.pdf) 修正了附录 A.3–A.5 的可积性条件、估计常数和矩阶范围，[V](../papers/revisions/2026-12-31/paper-V.pdf) 澄清了固定等待的权重与重试条件。
 
-两版附录 A.3–A.5 仍需区分原文措辞和证明实际使用的条件，详见[两版对照](first_batch/FirstBatch/IV/Revised.md)。第一篇的数值舍入、第五篇的[固定等待权重反例](first_batch/FirstBatch/V/FixedPatience.lean)和重试条件见[逐项校勘](first_batch/README.md#corrections)。
+**早期版本**　第四篇 [12 月 24 日原稿](../papers/pdf/ulam-kac.pdf)的式 (2.9) 有[计数为 4、右侧为 3 的反例](first_batch/FirstBatch/IV/Erratum.lean)。[12 月 29 日稿](../papers/pdf/ulam-kac-2026-12-29.pdf)改用[外侧窗口](first_batch/FirstBatch/IV/RevisedCut.lean)，并在 §2.5 更正了[整窗泊松点数的期望](first_batch/FirstBatch/IV/WindowScale.lean)。详见[第四篇两版对照](first_batch/FirstBatch/IV/Revised.md)、[第五篇固定等待权重反例](first_batch/FirstBatch/V/FixedPatience.lean)与[早期版本校勘](first_batch/README.md#corrections)。
 
-Paper IV follows the December 29 revision. The [version comparison](first_batch/FirstBatch/IV/Revised.md) separates the two changes in the main text from the qualifications that apply to both versions of Appendix A. The [correction notes](first_batch/README.md#corrections) also cover Papers I and V.
+The December 31 revisions retain the numbering and starting pages of all 77 results. Papers I, IV and V incorporate the corrections on rounding, Appendix A and waiting rules, respectively. The [comparison of Paper IV](first_batch/FirstBatch/IV/Revised.md) covers December 24 and 29. The [correction notes](first_batch/README.md#corrections) document those earlier texts and the previous versions of I and V.
 
 ## 复验 · Verification
 

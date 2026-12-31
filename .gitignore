@@ -45,6 +45,12 @@
 !/papers/README.md
 !/papers/pdf/
 !/papers/pdf/*.pdf
+!/papers/revisions/
+!/papers/revisions/2026-12-31/
+!/papers/revisions/2026-12-31/README.md
+!/papers/revisions/2026-12-31/PROOFS.md
+!/papers/revisions/2026-12-31/paper-*.tex
+!/papers/revisions/2026-12-31/paper-*.pdf
 !/papers/ASSESSMENTS.md
 !/papers/AUDIT.md
 !/papers/check_public.py

@@ -2,6 +2,13 @@
 
 时间均按 UTC。早期工作先在本地完成，公开仓库从首次授权时开始保留提交。不能从导入次序或 Git 时间倒推独创性。详细脉络和勘误见[研究沿革](notes/15-19-recovery/18_provenance.md)及[阶段日志](data/log.tsv)。
 
+## 2026-12-31　第一批论文小修 · Minor revisions to Papers I–VI
+
+- [六篇修订稿](papers/revisions/2026-12-31/README.md)保留原编号与页数。点击定理、引理、命题和推论的编号可查看相应的 Lean 声明。[对照表](papers/revisions/2026-12-31/PROOFS.md)列出每项结论涉及的各条声明。<br>
+  The [six revisions](papers/revisions/2026-12-31/README.md) preserve numbering and page counts. Each numbered result links to a Lean declaration. The [index](papers/revisions/2026-12-31/PROOFS.md) lists the corresponding declarations for all 77 results.
+- 第一篇补引 Pothula 关于布尔语义只读一次下界的工作并致谢 Jukna 教授，第六篇同步更新相关工作。原公开稿和 Lean 源码保持不变。<br>
+  Paper I cites Pothula’s work on the Boolean semantic read-once lower bound and thanks Stasys Jukna. Paper VI updates the related work accordingly. The archived PDFs and Lean sources are unchanged.
+
 ## 2026-12-29　公开稿核对 · Publication audit
 
 - [论文首页](papers/README.md#fulltext)可直接打开七篇 [PDF 原文](papers/pdf/)。文件与当日核对的作者公开版逐字节相同。[增量评级与简评](papers/ASSESSMENTS.md)单独维护。<br>

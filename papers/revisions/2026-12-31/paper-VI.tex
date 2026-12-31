@@ -1,0 +1,1215 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,62,112}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Strict Constant-Factor Hierarchies for Reread Budgets in Nondeterministic Logspace},
+  pdfauthor={Chengyao Xiao}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Reread Budgets and Constant-Factor Hierarchies in NL}
+\fancyhead[R]{\small\itshape Chengyao Xiao}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% Theorem environments
+\theoremstyle{plain}
+% Pinned SCPmath source, with one primary link per numbered result.
+\newcommand{\leanbase}{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/}
+\newcommand{\leansource}[2]{\href{\leanbase#1}{#2}}
+\newcommand{\leanat}[1]{\def\leanpath{#1}}
+\newtheoremstyle{linkedplain}{}{}{\itshape}{}{\bfseries}{.}{ }%
+  {\leansource{\leanpath}{\thmname{#1}\thmnumber{ #2}}%
+   \thmnote{ {\normalfont(#3)}}}
+\theoremstyle{linkedplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Macros
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Lclass}{\mathrm{L}}
+\newcommand{\NLclass}{\mathrm{NL}}
+\newcommand{\Pclass}{\mathrm{P}}
+\newcommand{\oneNL}{\mathrm{1\text{-}NL}}
+\newcommand{\ACz}{\mathrm{AC}^0[2]}
+\newcommand{\Nbb}{\mathbb{N}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}[1]{\{0,1\}^{#1}}
+
+\title{\textbf{Strict Constant-Factor Hierarchies for Reread Budgets\\in Nondeterministic Logspace}}
+
+\author{%
+  Chengyao Xiao\thanks{Guangdong University of Foreign Studies.}%
+}
+
+\date{\normalsize December 25, 2026 \quad (revised December 31, 2026)}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We study the number of distinct input positions reread along an accepting computation as a quantitative resource in uniform nondeterministic logarithmic space. A binary language $F$ belongs to $\Rcal(k)$ if a fixed-description nondeterministic random-access logspace machine decides $F$ globally (accepting no negative input on any computation path) such that every positive input of length $n$ admits at least one accepting computation $\pi$ whose reread support $r(\pi)$, the number of distinct valid input addresses queried at least twice, satisfies $r(\pi) \le k(n)$. Neither the machine nor its transition function has free access to read history, reread markers, or real-valued budget parameters.
+
+We develop a structural theory of the classes $\Rcal(k)$ built from two model-level transformations: uniform constant-overhead elimination ($\Rcal(k+c)=\Rcal(k)$ for every fixed integer $c \ge 0$) and virtual-length simulation under prefix truncation and zero-padding. From these alone, without invoking any lower bound, we prove a general saturation theorem: for any scale $h(n) \to \infty$ admitting logspace-computable, polynomially bounded length maps $K(n) \le n \le U(n)$ with $K(U(n))=n$ and asymptotic ratio $h(K(n))/h(n) \to \lambda \in (a/b, 1)$, any plateau $\Rcal(h,a) = \Rcal(h,b)$ forces full collapse $\Rcal(h,a) = \bigcup_{c>0} \Rcal(h,c)$, with an analogous collapse criterion inside $\Lclass$. At linear scale $h(n)=n$, this yields $\Rcal_\alpha = \Rcal_\beta \iff \Rcal_\alpha = \NLclass$ for all $0 \le \alpha < \beta \le 1$.
+
+Combining general saturation with a black-box invocation of the explicit Boolean semantic read-once lower bound of Xiao and Huang~\cite{XiaoHuang2026}, we prove strict constant-factor hierarchies across sublinear scales: for every logspace-computable scale $h(n)=\omega(\log n)$ with $h(n)=o(n)$ and every pair of real constants $0 \le a < b < \infty$ admitting an $(a,b)$-rescaling pair $(K,U)$, $\Rcal(h,a) \subsetneq \Rcal(h,b)$ holds with separating witnesses in $\Lclass$ and in logspace-uniform $\ACz$ (and analogously for the deterministic logspace reread classes $\mathcal{D}(h,c)$). As concrete specializations, we obtain strict constant-factor hierarchies at every rational polynomial scale $h(n)=\lfloor n^\theta \rfloor$ ($0 < \theta < 1$), such as $\Rcal(\lfloor \sqrt{n} \rfloor) \subsetneq \Rcal(\lfloor 1.01\sqrt{n} \rfloor)$, and at every polylogarithmic scale $h(n)=(\lfloor \log_2(n+2)\rfloor)^p$ for every fixed integer $p \ge 2$. We explain why the method stops at $h(n)=O(\log n)$, establish the separation $\oneNL \subseteq \Ocal \subsetneq \Rcal_0$, and analyze copy-projection representations and inverse non-closure. All 22 numbered results have checked Lean~4.19.0 counterparts.
+\end{abstract}
+
+%======================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+%======================================================================
+
+In space-bounded computation, input access restrictions sit at the boundary between tractable lower bounds and open complexity separations. When a nondeterministic logspace machine is allowed unrestricted two-way random access to its input, its power is $\NLclass$; when input access is restricted to a single left-to-right pass, its power is one-way nondeterministic logspace ($\oneNL$). Between these two extremes lies a natural, fine-grained resource: the number of distinct input positions that a computation reads more than once.
+
+Consider a fixed-description nondeterministic random-access logspace machine $A$ operating on binary inputs $x \in \bits{n}$, with input length $n$ available and all workspace, input addresses, retained guesses, and counters charged to $O(\log(n+2))$ space. For a finite accepting computation $\pi$ of $A$ on $x$, let $r(\pi)$ denote the \emph{reread support} of $\pi$: the number of distinct valid input indices $i \in \{0,\dots,n-1\}$ queried at least twice along $\pi$. Querying the same bit ten times contributes $1$ to $r(\pi)$, not $9$ or $10$. For any budget function $k : \Nbb \to \Nbb$, we say that a language $F \subseteq \bits{*}$ belongs to $\Rcal(k)$ if there exists a uniform machine $A$ such that:
+\begin{enumerate}[(i)]
+  \item $A$ decides $F$ globally: $x \in F$ if and only if $A$ has at least one accepting computation on $x$ (in particular, no computation of $A$ may accept a negative input, regardless of its reread support); and
+  \item every positive input $x \in F \cap \bits{n}$ admits at least one accepting computation $\pi$ with $r(\pi) \le k(n)$.
+\end{enumerate}
+Other accepting computations on positive inputs and rejecting computations on any input may reread arbitrarily. The machine has no free read-history bitset, no free reread counter, and no non-uniform advice encoding $k$ or any real parameter. For a real rate $\alpha \in [0,1]$, we write $\Rcal_\alpha = \Rcal(n \mapsto \lfloor \alpha n \rfloor)$, so $\Rcal_0 = \Rcal(0)$ is the existential read-once logspace class and $\Rcal_1 = \NLclass$. More generally, for an integer scale function $h : \Nbb \to \Nbb$ and a real constant $c \ge 0$, we define
+\[
+  \Rcal(h,c) \coloneqq \Rcal\bigl(n \mapsto \lfloor c\, h(n) \rfloor\bigr),
+  \qquad
+  \Rcal(h,*) \coloneqq \bigcup_{c > 0} \Rcal(h,c).
+\]
+
+This existential reread-support quantifier has a direct non-uniform antecedent in Jukna and Razborov~\cite{JuknaRazborov1998}, who introduced the ordinary ``strong'' variant of $(1,+s)$ nondeterministic branching programs in the paragraph following Definition~16 of~\cite{JuknaRazborov1998}. Our focus is the \emph{uniform structural theory} of the resulting logspace resource classes $\Rcal(k)$: whether reread support forms a genuine complexity resource with strict constant-factor hierarchies, sharp saturation laws, and well-defined closure properties.
+
+\subsection{Relationship to Prior Work and Scope of Contributions}
+
+A companion preprint by Xiao and Huang~\cite{XiaoHuang2026} (arXiv:2612.38952) constructed an explicit binary function family $\{f_N\}$ in $\Lclass$ and logspace-uniform $\ACz$ (Proposition~4 of~\cite{XiaoHuang2026}) and proved an exponential state lower bound $S > 2^{\lfloor N/M \rfloor}$ for every sound directed nondeterministic branching program accepting every positive input via a walk that is read-once on the data coordinates (Theorem~3 of~\cite{XiaoHuang2026}), together with an extension to a small linear fraction $\kappa m$ of reread data bits (Corollary~17 of~\cite{XiaoHuang2026}).
+
+We enforce a strict separation between prior results and the contributions of this paper. As we verify quantitatively in Appendix~\ref{app:overlap}, choosing $\kappa = 1/(1024C)$ in Corollary~17 of~\cite{XiaoHuang2026} already satisfies $H_2(\kappa) + \kappa < 1/(8C)$ and yields $\kappa m = u/16 > \lfloor N/(1024M) \rfloor$. Consequently, the asymptotic separation $H \in \Lclass \setminus \Rcal(n \mapsto \lfloor n/B \rfloor)$ (and hence $\Rcal(k) \subsetneq \NLclass$ and $\Rcal(k) \subsetneq \Pclass$ for $k(n) \le \lfloor n/B \rfloor$) is a \emph{direct consequence} of~\cite{XiaoHuang2026} combined with the standard configuration-graph conversion. We therefore treat the lower bound for $H$ strictly as a black-box input from~\cite{XiaoHuang2026} and do not claim it, its eight-segment combinatorial proof, or the basic linear-budget separation from $\NLclass$ as primary contributions of this paper.
+
+Instead, the independent research question of this paper is structural: \emph{how do the uniform classes $\Rcal(k)$ behave across scales, constant factors, access orders, and projections?}
+
+\subsection{Summary of Main Results}
+
+Our results divide cleanly into \emph{lower-bound-independent structural theorems} (which hold unconditionally without invoking~\cite{XiaoHuang2026}) and \emph{hierarchy theorems} (which combine our structural framework with a black-box call to the non-uniform lower bound of~\cite{XiaoHuang2026}).
+
+\begin{enumerate}[1.]
+  \item \textbf{Constant-overhead elimination and virtual-length simulation (Section~\ref{sec:transforms}, independent of~\cite{XiaoHuang2026}).}
+  For every budget $k : \Nbb \to \Nbb$ and every fixed integer $c \ge 0$, nondeterministic prefetching of true input bits eliminates any additive constant without violating soundness:
+  \[
+    \Rcal(k + c) = \Rcal(k).
+  \]
+  In particular, $\Rcal(O(1)) = \Rcal_0$, and eventual budget dominance ($k(n) \le u(n)$ for all $n \ge N_0$) implies $\Rcal(k) \subseteq \Rcal(u)$ (Theorem~\ref{thm:add_const} and Corollary~\ref{cor:ev_mono}). Furthermore, for any logspace-computable, polynomially bounded length map $K : \Nbb \to \Nbb$, the window transformation $T_K F(x) = F(W_{K(|x|)}(x))$ (prefix truncation when $K(n) \le n$, zero-padding when $K(n) > n$) preserves $\Lclass$ and maps $\Rcal(k)$ into $\Rcal(k \circ K)$ (Theorem~\ref{thm:rescale}).
+
+  \item \textbf{General saturation under length rescaling (Section~\ref{sec:saturation}, independent of~\cite{XiaoHuang2026}).}
+  Let $h : \Nbb \to \Nbb$ satisfy $h(n) \to \infty$, and fix reals $0 \le a < b$. Suppose there exist logspace-computable, polynomially bounded length functions $K, U : \Nbb \to \Nbb$ such that $K(n) \le n \le U(n)$ and $K(U(n)) = n$ for all sufficiently large $n$, and
+  \[
+    \frac{h(K(n))}{h(n)} \longrightarrow \lambda \in \left(\frac{a}{b},\, 1\right)
+    \quad (n \to \infty).
+  \]
+  Then any plateau between $a$ and $b$ forces complete saturation at scale $h$ (Theorem~\ref{thm:gen_sat}):
+  \[
+    \Rcal(h,a) = \Rcal(h,b) \iff \Rcal(h,a) = \Rcal(h,*),
+  \]
+  and inside deterministic logspace,
+  \[
+    \Lclass \cap \Rcal(h,a) = \Lclass \cap \Rcal(h,b) \iff \Lclass \cap \Rcal(h,*) \subseteq \Rcal(h,a).
+  \]
+  At linear scale $h(n)=n$, where $\Rcal(n,*)=\NLclass$, this yields $\Rcal_\alpha = \Rcal_\beta \iff \Rcal_\alpha = \NLclass$ and $\Lclass \cap \Rcal_\alpha = \Lclass \cap \Rcal_\beta \iff \Lclass \subseteq \Rcal_\alpha$ for all real $0 \le \alpha < \beta \le 1$ (Corollary~\ref{cor:lin_sat}). For rational endpoints $a/d < b/d$, a discrete variant additionally confines a separating witness to an explicit finite candidate list of at most $d-a$ rescaled copies of any hard language (Proposition~\ref{prop:finite_list}), while highlighting that existence in a finite list does not by itself yield an effective selection algorithm.
+
+  \item \textbf{Strict constant-factor hierarchies at sublinear scales (Section~\ref{sec:hierarchies}, combining Theorem~\ref{thm:gen_sat} with~\cite{XiaoHuang2026}).}
+  If $h : \Nbb \to \Nbb$ is logspace-computable from input length (in $O(\log(n+2))$ workspace), satisfies $h(n) = \omega(\log n)$ and $h(n) = o(n)$, and admits an $(a,b)$-rescaling pair $(K,U)$ for a pair of real constants $0 \le a < b < \infty$ (allowing $(K,U)$ to depend on $(a,b)$), then (Theorem~\ref{thm:sublinear_hier}):
+  \[
+    \Rcal(h,a) \subsetneq \Rcal(h,b),
+    \qquad
+    \bigl(\Rcal(h,b) \setminus \Rcal(h,a)\bigr) \cap \Lclass \cap \text{logspace-uniform }\ACz \neq \varnothing.
+  \]
+  Crucially, this proof requires the full-length \emph{non-uniform} exponential state lower bound of~\cite{XiaoHuang2026} (applied to suffix-frozen configuration graphs of size $n^{O(1)} < 2^{\Omega(h(n))}$), not merely the uniform exclusion of $H$ from a small-rate class. Specializing to two canonical scales (Corollaries~\ref{cor:poly_scale} and~\ref{cor:polylog_scale}):
+  \begin{itemize}
+    \item For every fixed rational $\theta \in (0,1)$ and reals $0 \le a < b < \infty$, $\Rcal(n \mapsto \lfloor a n^\theta \rfloor) \subsetneq \Rcal(n \mapsto \lfloor b n^\theta \rfloor)$; in particular, $\Rcal(\lfloor \sqrt{n} \rfloor) \subsetneq \Rcal(\lfloor 1.01\sqrt{n} \rfloor)$.
+    \item For every fixed integer $p \ge 2$ and reals $0 \le a < b < \infty$, $\Rcal(h_p, a) \subsetneq \Rcal(h_p, b)$ for $h_p(n) = (\lfloor \log_2(n+2)\rfloor)^p$; in particular, any two distinct positive constant multiples of $(\lfloor \log_2(n+2)\rfloor)^2$ strictly separate.
+  \end{itemize}
+  At linear scale, the lower bound gives strict separation $\Rcal_\alpha \subsetneq \Rcal_\beta$ with witnesses in $\Lclass$ and logspace-uniform $\ACz$ whenever $0 \le \alpha < \beta \le 1$ and $\alpha \le 1/B$ (Theorem~\ref{thm:linear_hier}), and a formalized refinement extends the range to $\alpha \le 1/(16M) = 64/B$ (and further to $\alpha \le 1/(7M)$; Remark~\ref{rem:wider_linear}). Moreover, the same rescaling method yields strict constant-factor hierarchies for deterministic logspace reread classes $\mathcal{D}(h,c)$ (Remark~\ref{rem:det_hier}). By contrast, our prefix-restriction method provably breaks down at $h(n) = O(\log n)$, because a logspace machine can cache an $O(\log n)$-bit prefix directly in workspace with zero rereads (Section~\ref{sec:log_barrier}).
+
+  \item \textbf{Ordered access, copy projections, and reverse containment (Section~\ref{sec:order}, independent of~\cite{XiaoHuang2026} except for the closure counterexample).}
+  Let $\Ocal$ denote the class of languages whose positive inputs each admit a strictly increasing accepting query trace. Then $\oneNL \subseteq \Ocal \subsetneq \Rcal_0$, separated by the half-equality language in $\Lclass \cap \Rcal_0$ (Theorem~\ref{thm:order_sep}). Every language $F \in \NLclass$ admits a copy-projection representation $F(x) = G(D_d(x))$ with $G \in \Ocal$ and $D_d(x) = (x00)^{(n+2)^{d+2}}$ (Theorem~\ref{thm:copy_rep}), showing that $\Rcal(k)$ fails to be closed under copy-projection pullbacks whenever $k(n) \le \lfloor n/B \rfloor$ eventually (Corollary~\ref{cor:nonclosure}) and yielding $\Rcal(k) \subseteq \Lclass \iff \Lclass = \NLclass$ for every budget $k$ (Corollary~\ref{cor:rev_L}). We explicitly note that the equivalence $\Rcal(k) \subseteq \Lclass \iff \Lclass = \NLclass$ is a classical consequence of the $\oneNL$-completeness theory of Hartmanis and Mahaney~\cite{HartmanisMahaney1981}; our contribution here is a self-contained, mechanically verified proof via explicit copy projections.
+
+  \item \textbf{Function-independent coverage transfer and formal verification scope (Section~\ref{sec:formal} and Appendix~\ref{app:transfer}).}
+  We include a self-contained, function-independent coverage transfer lemma (Theorem~\ref{thm:transfer}) converting any read-once positive-coverage bound into a $k$-reread bound with state overhead $+k$ and counting factor $2^k \sum_{j=0}^k \binom{n}{j}$, emphasizing the necessity of prefix validation for soundness. Section~\ref{sec:formal} maps all 22 numbered results to Lean~4.19.0, including general saturation and the sublinear hierarchy.
+\end{enumerate}
+
+None of our results resolves $\Lclass$ versus $\NLclass$, $\NLclass$ versus $\Pclass$, or the exact linear saturation threshold $\alpha^* = \inf\{\alpha \in [0,1] : \Rcal_\alpha = \NLclass\}$.
+
+%======================================================================
+\section{Related Work and Originality Boundaries}
+\label{sec:related}
+%======================================================================
+
+\paragraph{Semantic read-once and bounded-repetition branching programs.}
+Branching programs with restricted variable repetitions have been studied since Masek and Wegener~\cite{Wegener2000,Jukna2012}. In the deterministic setting, Babai, Hajnal, Szemer\'edi, and Tur\'an~\cite{BabaiHajnalSzemerediTuran1987} proved exponential lower bounds for read-once-only branching programs and formulated the corresponding \emph{eraser RAM} model, in which each input cell is erased immediately after it is read. Razborov~\cite{Razborov1991} surveyed lower bounds for deterministic and nondeterministic branching programs, including eraser Turing machines and read-$k$ constraints on consistent prefixes.
+
+In the nondeterministic setting, syntactic read-$k$ programs restrict all graph paths (including inconsistent ones), whereas semantic models restrict only consistent paths. Jukna and Razborov~\cite{JuknaRazborov1998} proved exponential lower bounds for $(1,+s)$ branching programs and related read-damage models; critically, in Section~4 (pp.~236--237, immediately following Definition~16), they introduced the ordinary \emph{strong} variant of $(1,+s)$ nondeterministic branching programs, requiring only that every positive input admit \emph{some} accepting path reading at most $s$ variables more than once while forbidding false positives on all paths. That paragraph is the direct non-uniform antecedent of our existential reread-support quantifier. We therefore claim no originality for the quantifier or the $(1,+s)$ reread-support measure itself.
+
+For purely path-wise semantic read-once NBPs (Jukna's Research Problem~16.12~\cite{Jukna2012}), Cook, Edmonds, Medabalimi, and Pitassi~\cite{CookEdmondsMedabalimiPitassi2016} achieved exponential lower bounds over ternary domains ($|\Sigma|=3$), and Edmonds, Medabalimi, and Pitassi~\cite{EdmondsMedabalimiPitassi2018} extended semantic read-once techniques to function composition. Jukna~\cite{Jukna2009} also used an existential short-witness quantifier for total test counts over large finite fields. Sofronova and Sokolov~\cite{SofronovaSokolov2021} proved lower bounds for semantic $(1,+k)$ branching programs solving search problems on contradictory Flow formulas, where the repetition bound applies universally to all consistent source-to-sink paths. Li and McKenzie~\cite{LiMcKenzie2023} reviewed complexity measures targeting read-once branching programs and noted the Boolean semantic read-once problem as open at that time. An earlier repository by Pothula~\cite{Pothula2026} gives a Boolean construction based on a finite-field parabola and an entropy argument. Independently, Xiao and Huang~\cite{XiaoHuang2026} proved an explicit exponential lower bound for Boolean semantic read-once NBPs via binary shift interpolation and an eight-segment counting argument, which serves as the black-box lower-bound input to Section~\ref{sec:hierarchies}. Recent 2025--2026 literature on branching programs has also addressed weighted pseudorandom generators for read-once branching programs~\cite{ChengWu2025} and uniform logspace simulations of nondeterministic branching programs by modular branching programs~\cite{Applebaum2026}; these study derandomization and parity/modular acceptance rather than existential reread-support hierarchies.
+
+\paragraph{One-way logspace and NL-completeness.}
+Hartmanis and Mahaney~\cite{HartmanisMahaney1981} proved the existence of languages simultaneously complete for one-way ($\oneNL$) and two-way ($\NLclass$) nondeterministic log-tape automata under logspace reductions. It follows immediately from their theorem that $\oneNL \subseteq \Lclass \iff \Lclass = \NLclass$, and hence that any class $\mathcal{C}$ with $\oneNL \subseteq \mathcal{C} \subseteq \NLclass$ satisfies $\mathcal{C} \subseteq \Lclass \iff \Lclass = \NLclass$. Our Section~\ref{sec:order} recovers this equivalence for all $\Rcal(k)$ through an explicit, mechanically verified copy-projection construction without invoking graph-reachability completeness; we assign this equivalence classical-consequence weight rather than claiming novelty.
+
+\paragraph{Translation, padding, and hierarchy theorems.}
+Translational lemmas and padding arguments have been standard tools in structural complexity since Book~\cite{Book1972} and are surveyed thoroughly by Fortnow and Santhanam~\cite{FortnowSanthanam2007}. We do not claim padding or upward translation as a novel technique. Rather, our technical contribution is showing that the combination of nondeterministic constant-overhead caching (Section~\ref{sec:caching}) and exact inverse length-rescaling pairs $(K,U)$ turns padding into a sharp \emph{constant-factor saturation law} for reread support, and that coupling this saturation law with a non-uniform exponential lower bound yields strict constant-factor hierarchies across every logspace-computable sublinear scale $h(n) = \omega(\log n)$ with $h(n) = o(n)$ that admits $(a,b)$-rescaling pairs, without giving the machine any advice or access to real parameters.
+
+\begin{table}[!htbp]
+\centering
+\caption{Originality and attribution boundary across results used or proved in this paper.}
+\label{tab:originality}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Result / Component} & \textbf{Status and Attribution} & \textbf{Provenance} \\
+\midrule
+Existential $(1,+s)$ quantifier & Direct non-uniform antecedent in Jukna--Razborov~\cite[§4]{JuknaRazborov1998}. & Prior art \\
+Hard language $H \in \Lclass \cap \ACz$, read-once \& $\kappa m$ bounds & Xiao--Huang~\cite{XiaoHuang2026} (Thm.~3, Prop.~4, Cor.~17); asymptotic $H \notin \Rcal(\lfloor n/B\rfloor)$ follows directly. & Prior work / direct corollary \\
+$\Rcal(k) \subseteq \Lclass \iff \Lclass = \NLclass$ & Classical consequence of $\oneNL$-completeness~\cite{HartmanisMahaney1981}; self-contained copy-projection proof here. & Classical / mechanized \\
+Constant-overhead elimination $\Rcal(k+c)=\Rcal(k)$ & Nondeterministic true-bit prefetching in uniform logspace. & Structural / mechanized \\
+Function-independent coverage transfer & Black-box prefix-verified caching with $+k$ state overhead. & Transfer / mechanized \\
+Linear-scale rational saturation \& hierarchy ($\alpha \le 1/B$) & Upward translation via exact integer rounding. & Structural / mechanized \\
+General saturation (Thm.~\ref{thm:gen_sat}) & Arbitrary scales $h(n)\to\infty$ with $(K,U)$ rescaling pairs. & New / mechanized \\
+Sublinear constant-factor hierarchies (Thm.~\ref{thm:sublinear_hier}, Cor.~\ref{cor:poly_scale}, \ref{cor:polylog_scale}) & Every $0 \le a < b < \infty$ at $h(n)=\lfloor n^\theta\rfloor$ ($\theta \in \Qbb \cap (0,1)$) and $(\lfloor\log_2(n+2)\rfloor)^p$ (fixed integer $p\ge 2$), witnesses in $\Lclass \cap \ACz$. & New / mechanized \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Computational Model and Preliminaries}
+\label{sec:model}
+%======================================================================
+
+All logarithms are base $2$ unless stated otherwise. For $n \in \Nbb$, write $[n] = \{0,1,\dots,n-1\}$ and identify a binary input $x \in \bits{n}$ with a function $x : [n] \to \{0,1\}$. For integers $n, k \ge 0$, write $V(n,k) = \sum_{j=0}^{k} \binom{n}{j}$ (with $\binom{n}{j}=0$ for $j>n$).
+
+\subsection{Uniform Nondeterministic Random-Access Logspace Machines}
+
+\begin{definition}[Random-access logspace machine and query traces]
+\label{def:machine}
+A \emph{nondeterministic random-access logspace machine} $A$ has a fixed finite description independent of input length $n$. On input $x \in \bits{n}$:
+\begin{enumerate}[(1)]
+  \item The input length $n$ is available in binary on a read-only register, independent of the input bits.
+  \item Every computation branch uses at most $c_A \log_2(n+2)$ bits of writable memory, where $c_A \in \Nbb$ depends only on $A$. All workspace, input-address registers, loop counters, retained nondeterministic guesses, auxiliary pointers, and explicit step counters are charged to this space bound.
+  \item Each atomic transition is either an \emph{internal step} (which may branch nondeterministically without reading $x$) or an \emph{input query} at an explicit address $i \in \Nbb$ stored in the address register.
+  \item If $i < n$, the query returns $x_i$ and appends $i$ to the query trace. If $i \ge n$ (an out-of-bounds query), it returns $0$ without appending an address to the query trace and without exposing extra memory.
+  \item Every valid query $i < n$ is recorded in the trace, including repeated queries to the same address or queries whose result is immediately discarded. Reading a previously stored bit from writable workspace does not constitute an input query.
+\end{enumerate}
+A \emph{finite accepting computation} $\pi$ of $A$ on $x$ is a finite sequence of valid transitions from the initial configuration to an accepting configuration. Let $\Acc_A(x,\pi)$ denote this predicate, and let $t(\pi) \in [n]^*$ be the finite sequence of valid input addresses queried along $\pi$.
+\end{definition}
+
+\begin{definition}[Reread support and budget classes]
+\label{def:classes}
+For any finite trace $t = (i_1,\dots,i_\ell) \in [n]^*$, its \emph{reread support} is the number of distinct coordinates queried at least twice:
+\[
+  r(t) \coloneqq \bigl|\{i \in [n] : |\{j \in \{1,\dots,\ell\} : i_j = i\}| \ge 2\}\bigr|.
+\]
+For a finite accepting computation $\pi$, set $r(\pi) \coloneqq r(t(\pi))$.
+
+Given a budget function $k : \Nbb \to \Nbb$, a binary language $F \subseteq \bits{*}$ belongs to $\Rcal(k)$ if there exists a fixed nondeterministic random-access logspace machine $A$ such that for every $n \in \Nbb$ and every $x \in \bits{n}$:
+\begin{align}
+  x \in F &\iff \exists \pi,\ \Acc_A(x,\pi), \label{eq:sound}\\
+  x \in F &\implies \exists \pi,\ \bigl(\Acc_A(x,\pi) \land r(\pi) \le k(n)\bigr). \label{eq:budget}
+\end{align}
+We define the exact-rate classes $\Rcal_\alpha \coloneqq \Rcal(n \mapsto \lfloor \alpha n \rfloor)$ for $\alpha \in [0,1]$, and for any scale function $h : \Nbb \to \Nbb$ and real $c \ge 0$,
+\[
+  \Rcal(h,c) \coloneqq \Rcal\bigl(n \mapsto \lfloor c\, h(n) \rfloor\bigr),
+  \qquad
+  \Rcal(h,*) \coloneqq \bigcup_{c > 0} \Rcal(h,c).
+\]
+\end{definition}
+
+\begin{remark}[Semantic boundaries]
+Several features of Definition~\ref{def:classes} are essential and will be audited throughout:
+\begin{itemize}
+  \item \textbf{Global soundness.} Condition~\eqref{eq:sound} forbids false positives on \emph{every} computation path, including paths with $r(\pi) > k(n)$.
+  \item \textbf{Existential compliance.} Condition~\eqref{eq:budget} requires only \emph{one} compliant accepting path per positive input; other accepting paths on positive inputs and rejecting paths may reread arbitrarily. The witness path may depend on $x$.
+  \item \textbf{No free history or advice.} Transitions depend solely on the current configuration and (on a query step) the single returned bit $x_i$. Neither the trace $t(\pi)$ nor the budget function $k$ (nor any real parameter $\alpha, c$) is available to the machine.
+  \item \textbf{Cycles and halting.} Definition~\ref{def:machine} uses reachability acceptance and allows non-halting branches. If total halting is desired, removing configuration-repeating cycles from any finite accepting computation preserves acceptance and cannot increase $r(\pi)$; adding a logspace step counter up to the polynomial configuration bound yields an equivalent always-halting machine without adding any input queries.
+\end{itemize}
+\end{remark}
+
+\subsection{Non-Uniform Directed Branching Programs and Configuration Graphs}
+
+\begin{definition}[Directed NBP and soundness]
+\label{def:nbp}
+A \emph{directed nondeterministic branching program} (directed NBP) $G$ on variable set $I$ with finite state set $Q$ consists of distinguished states $q_{\mathrm{start}}, q_{\mathrm{acc}} \in Q$, a relation $E_{\mathrm{free}} \subseteq Q \times Q$ of unlabeled (free) edges, and a relation $E_{\mathrm{test}} \subseteq Q \times I \times \{0,1\} \times Q$ of single-literal test edges. Cycles and parallel edges are allowed. A finite walk from $q_{\mathrm{start}}$ to $q_{\mathrm{acc}}$ consistent with $x \in \bits{I}$ produces a query trace $t \in I^*$ by recording each tested coordinate in order and ignoring free edges. The program $G$ is \emph{sound} for $F : \bits{I} \to \{0,1\}$ if every input $x$ admitting any consistent accepting walk satisfies $F(x)=1$.
+\end{definition}
+
+\leanat{lean/first_batch/FirstBatch/VI/Footprint.lean\#L21} % FirstBatch.VI.Footprint.proposition35
+\begin{proposition}[Trace-preserving configuration graph]
+\label{prop:config_graph}
+Let $A$ be a nondeterministic random-access logspace machine with space bound $c_A \log_2(n+2)$. For every $n \in \Nbb$, there exists a directed NBP $G_n$ on $[n]$ with state count $S_n = |Q_n| \le (n+2)^{d_A}$ (for a constant $d_A$ depending only on $A$) such that for every $x \in \bits{n}$ and every trace $t \in [n]^*$, $A$ has a finite accepting computation on $x$ with query trace $t$ if and only if $G_n$ has a consistent accepting walk on $x$ with query trace $t$.
+\end{proposition}
+
+\begin{proof}
+Let $Q_n$ consist of all configurations of $A$ at input length $n$ (finite control state, workspace contents, head positions, and address register, excluding the read-only input $x$ and fixed length $n$) together with a fresh sink state $q_{\mathrm{acc}}$ having no outgoing edges. Since writable memory is at most $c_A \log_2(n+2)$ bits, $|Q_n| \le (n+2)^{d_A}$ for a constant $d_A$ depending only on $A$. Put $q_{\mathrm{start}}$ as the initial configuration of $A$ at length $n$. Add a free edge $(q, q') \in E_{\mathrm{free}}$ for each internal transition or out-of-bounds query (which returns $0$ without recording an address), add a test edge $(q, i, b, q') \in E_{\mathrm{test}}$ for each valid query at $i \in [n]$ returning $b \in \{0,1\}$, and add a free edge $(q, q_{\mathrm{acc}})$ from every accepting configuration $q$. Induction on computation length and walk length establishes exact trace-by-trace equivalence.
+\end{proof}
+
+%======================================================================
+\section{Caching and Length Transformations}
+\label{sec:transforms}
+%======================================================================
+
+This section establishes the two uniform structural operations underlying all saturation and hierarchy proofs in this paper. Both theorems are completely independent of any lower bound.
+
+\subsection{Constant-Overhead Elimination}
+\label{sec:caching}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepPhysical.lean\#L35} % FirstBatch.VI.Sweep.lemma41
+\begin{lemma}[Single-bit nondeterministic prefetching]
+\label{lem:prefetch}
+For every nondeterministic random-access logspace machine $A$, there exists a nondeterministic random-access logspace machine $A'$ recognizing the exact same language as $A$ such that for every $n \in \Nbb$, every $x \in \bits{n}$, and every trace $t' \in [n]^*$, $A'$ has an accepting computation on $x$ with query trace $t'$ if and only if there exist an index $i \in \{0,\dots,n\}$ and an accepting computation of $A$ on $x$ with query trace $t$ such that
+\[
+  t' = S_i(t) \coloneqq
+  \begin{cases}
+    (i) \mathbin{\Vert} \operatorname{del}(i, t), & i < n, \\
+    t, & i = n,
+  \end{cases}
+\]
+where $\operatorname{del}(i,t)$ deletes all occurrences of $i$ from $t$.
+\end{lemma}
+
+\begin{proof}
+On input $x \in \bits{n}$, $A'$ begins without querying $x$ by nondeterministically choosing an integer $i \in \{0,1,\dots,n\}$ in $O(\log(n+2))$ workspace.
+\begin{itemize}
+  \item If $i = n$, $A'$ executes $A$ unmodified. The resulting accepting traces are precisely the accepting traces $t$ of $A$.
+  \item If $i < n$, $A'$ performs a single real input query at address $i$, obtains the true bit $b = x_i$, and stores the pair $(i, b)$ in dedicated workspace registers (using $\lceil \log_2(n+2) \rceil + 1$ additional bits). Thereafter, $A'$ simulates $A$ step by step: whenever $A$ issues a valid query at address $j < n$, $A'$ checks in workspace whether $j = i$. If $j = i$, $A'$ supplies the cached true bit $b$ via an internal step without querying the input; if $j \neq i$, $A'$ queries $x_j$ as normal. Out-of-bounds queries and internal nondeterministic choices of $A$ are simulated identically.
+\end{itemize}
+Because $b = x_i$ is obtained by an actual read of $x_i$ rather than guessed, every simulated step of $A$ receives the exact true input bit $x_j$. Thus every accepting computation of $A'$ on $x$ simulates a genuine accepting computation of $A$ on $x$ (preserving global soundness on negative inputs unconditionally), and conversely every accepting computation of $A$ with trace $t$ lifts to an accepting computation of $A'$ with trace $S_i(t)$ for every choice $i \in \{0,\dots,n\}$.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepPhysical.lean\#L45} % FirstBatch.VI.Sweep.theorem42
+\begin{theorem}[Constant-overhead elimination]
+\label{thm:add_const}
+For every budget function $k : \Nbb \to \Nbb$ and every fixed integer $c \ge 0$,
+\[
+  \Rcal(k + c) = \Rcal(k).
+\]
+In particular, $\Rcal(c) = \Rcal_0$ for every constant $c \in \Nbb$, and $\bigcup_{c \in \Nbb} \Rcal(c) = \Rcal_0$.
+\end{theorem}
+
+\begin{proof}
+The inclusion $\Rcal(k) \subseteq \Rcal(k+c)$ is immediate by monotonicity of the inequality $r(\pi) \le k(n) \le k(n)+c$. For the reverse inclusion, it suffices by induction on $c$ to prove $\Rcal(k+1) \subseteq \Rcal(k)$.
+
+Let $F \in \Rcal(k+1)$ be witnessed by a machine $A$, and let $A'$ be the prefetched machine from Lemma~\ref{lem:prefetch}. Then $A'$ decides $F$ globally. Fix any $n \in \Nbb$ and any positive input $x \in F \cap \bits{n}$, and let $t$ be the query trace of an accepting computation of $A$ on $x$ with $r(t) \le k(n) + 1$.
+\begin{itemize}
+  \item If $r(t) \le k(n)$, choose $i = n$. By Lemma~\ref{lem:prefetch}, $A'$ accepts $x$ with trace $S_n(t) = t$, so $r(S_n(t)) = r(t) \le k(n)$.
+  \item If $r(t) = k(n) + 1 \ge 1$, then $t$ contains at least one coordinate $i \in [n]$ appearing at least twice. Choose this $i$. By Lemma~\ref{lem:prefetch}, $A'$ accepts $x$ with trace $S_i(t) = (i) \mathbin{\Vert} \operatorname{del}(i, t)$. In $S_i(t)$, coordinate $i$ appears exactly once, and every other coordinate $j \neq i$ appears the exact same number of times as in $t$. Hence $r(S_i(t)) = r(t) - 1 = k(n)$.
+\end{itemize}
+Thus $F \in \Rcal(k)$. Iterating $c$ times adds $c \cdot (\lceil \log_2(n+2) \rceil + 1) = O(\log(n+2))$ workspace for fixed $c$.
+\end{proof}
+
+\begin{remark}[Role of nondeterminism]
+The proof of Theorem~\ref{thm:add_const} relies essentially on nondeterminism to guess the repeated coordinate $i$ (which may depend on $x$) before simulation begins. It does not yield a corresponding constant-overhead elimination theorem for deterministic logspace machines.
+\end{remark}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepPatching.lean\#L11} % FirstBatch.VI.Sweep.corollary44
+\begin{corollary}[Eventual monotonicity]
+\label{cor:ev_mono}
+Let $k, u : \Nbb \to \Nbb$ be budget functions such that $k(n) \le u(n)$ for all $n \ge N_0$ (for some fixed $N_0 \in \Nbb$). Then $\Rcal(k) \subseteq \Rcal(u)$.
+\end{corollary}
+
+\begin{proof}
+Let $A$ witness $F \in \Rcal(k)$. For every positive input $x \in F$ of length $n$, choose an accepting computation $\pi$ of $A$ on $x$ with $r(\pi) \le k(n)$. Because any query trace on length $n$ contains at most $n$ distinct valid addresses, its actual reread support satisfies $r(\pi) \le \min\{k(n), n\}$. For $n < N_0$ this gives $r(\pi) \le n < N_0 \le u(n) + N_0$, while for $n \ge N_0$ it gives $r(\pi) \le k(n) \le u(n) \le u(n) + N_0$. Hence $A$ witnesses $F \in \Rcal(n \mapsto u(n) + N_0)$, and Theorem~\ref{thm:add_const} yields $F \in \Rcal(u)$. (Alternatively, patching the finitely many lengths $n < N_0$ via Lemma~\ref{lem:finite_patch} gives a proof that also preserves determinism.)
+\end{proof}
+
+\subsection{Virtual-Length Transformations}
+\label{sec:rescaling}
+
+For any $m \in \Nbb$ and $x \in \bits{n}$, define the length-$m$ window word $W_m(x) \in \bits{m}$ by
+\[
+  W_m(x)_j \coloneqq
+  \begin{cases}
+    x_j, & 0 \le j < \min(m, n), \\
+    0, & n \le j < m.
+  \end{cases}
+\]
+Thus $W_m(x)$ is the length-$m$ prefix of $x$ when $m \le n$, and the zero-padded extension $x 0^{m-n}$ when $m > n$. For any integer length function $K : \Nbb \to \Nbb$ and language $F \subseteq \bits{*}$, define the rescaled language
+\[
+  (T_K F)(x) \coloneqq F\bigl(W_{K(|x|)}(x)\bigr).
+\]
+
+We say that $K : \Nbb \to \Nbb$ is \emph{logspace-computable and polynomially bounded} if there is a deterministic Turing machine that, given $n$ in binary, computes $K(n)$ in binary using $O(\log(n+2))$ workspace bits (equivalently, a deterministic logspace transducer on unary input $1^n$), and there exists a constant $e_K \in \Nbb$ such that $K(n) \le (n+2)^{e_K}$ for all $n \in \Nbb$.
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepNetwork.lean\#L41} % FirstBatch.VI.Sweep.theorem45
+\begin{theorem}[Virtual-length simulation]
+\label{thm:rescale}
+Let $K : \Nbb \to \Nbb$ be logspace-computable and polynomially bounded. For every language $F \subseteq \bits{*}$ and every budget function $k : \Nbb \to \Nbb$:
+\begin{enumerate}[(1)]
+  \item If $F \in \Rcal(k)$, then $T_K F \in \Rcal(k \circ K)$ (in fact, $T_K F \in \Rcal(n \mapsto \min\{k(K(n)),\, K(n),\, n\})$).
+  \item If $F \in \Lclass$, then $T_K F \in \Lclass$.
+  \item If $K(n) \le n$ for all $n \in \Nbb$ and $F$ is in logspace-uniform $\ACz$, then $T_K F$ is in logspace-uniform $\ACz$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $A$ be a machine witnessing $F \in \Rcal(k)$ (respectively, a deterministic logspace machine witnessing $F \in \Lclass$). Construct a uniform machine $A_K$ operating on input $x \in \bits{n}$ as follows:
+\begin{enumerate}[(a)]
+  \item Without querying $x$, $A_K$ computes $m = K(n)$ in binary and stores $m$ in workspace. Since $K$ is logspace-computable and $K(n) \le (n+2)^{e_K}$, both the computation and storage of $m$ use $O(\log(n+2))$ space.
+  \item $A_K$ simulates $A$ with virtual input length $m$ instead of physical length $n$. Because $A$ uses at most $c_A \log_2(m+2) \le c_A e_K \log_2(n+2) + O(1)$ bits of workspace, the simulated configurations of $A$ fit in $O(\log(n+2))$ workspace. Any invalid configuration or nondeterministic choice outside $A$'s valid range at length $m$ is rejected immediately.
+  \item Whenever the simulated machine $A$ queries address $j \in \Nbb$:
+  \begin{itemize}
+    \item If $j \ge m$, the query is out of bounds for the virtual input $W_m(x)$; $A_K$ returns $0$ internally \emph{without querying physical input $x$} (even if $m \le j < n$).
+    \item If $n \le j < m$, then $W_m(x)_j = 0$; $A_K$ returns $0$ internally without querying $x$.
+    \item If $j < \min(m, n)$, then $W_m(x)_j = x_j$; $A_K$ issues a real physical query at address $j$ and feeds $x_j$ to $A$.
+  \end{itemize}
+\end{enumerate}
+By construction, $A_K$ introduces no new nondeterministic choices (so determinism is preserved for part~(2)). Every accepting computation $\pi$ of $A$ on $W_m(x)$ with trace $t \in [m]^*$ yields an accepting computation $\pi_K$ of $A_K$ on $x$ whose physical query trace is $\operatorname{retape}_n(t)$ (keeping only entries $j < n$), and conversely every accepting computation of $A_K$ on $x$ arises from an accepting computation of $A$ on $W_m(x)$. In particular, $A_K$ decides $T_K F$ globally (preserving soundness on negative inputs). Moreover, deleting indices $j \ge n$ from a trace cannot create new repeated indices, so every corresponding pair $(\pi, \pi_K)$ satisfies
+\[
+  r(\pi_K) = r\bigl(\operatorname{retape}_n(t)\bigr) \le \min\bigl\{r(t),\, m,\, n\bigr\}.
+\]
+Now fix any positive input $x \in (T_K F) \cap \bits{n}$, so $W_m(x) \in F \cap \bits{m}$. By the budget condition for $A$ on $W_m(x)$, there exists an accepting computation $\pi$ of $A$ on $W_m(x)$ with $r(\pi) \le k(m) = k(K(n))$. Its corresponding accepting computation $\pi_K$ of $A_K$ on $x$ therefore satisfies $r(\pi_K) \le \min\{k(K(n)),\, K(n),\, n\}$. This proves (1) and (2).
+
+For part~(3), assume $K(n) \le n$ and let $M_F$ be a deterministic logspace circuit generator for $F$ in $\ACz$. On input $1^n$, a deterministic logspace generator $M'$ computes $m = K(n) \le n$ in $O(\log(n+2))$ space, then simulates $M_F$ on virtual input $1^m$ (maintaining $M_F$'s input head position in $\{0,\dots,m\}$ using $O(\log(n+2))$ space) to output the circuit $C_m^F$ over input wires $x_0, \dots, x_{m-1}$. Since $m \le n$, the circuit $C_m^F$ has the exact same constant depth as $F$'s family, polynomial size $\poly(m) \le \poly(n)$, and ignores input wires $x_m, \dots, x_{n-1}$, thereby computing $(T_K F)_n$.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepPatching.lean\#L17} % FirstBatch.VI.Sweep.lemma46
+\begin{lemma}[Composition and exact inversion of windows]
+\label{lem:window_inv}
+Let $K, U : \Nbb \to \Nbb$.
+\begin{enumerate}[(1)]
+  \item If $K(n) \le n$ for all $n \in \Nbb$, then for every $x \in \bits{n}$ we have $W_{K(K(n))}(W_{K(n)}(x)) = W_{K(K(n))}(x)$, and hence $T_K(T_K F) = T_{K \circ K} F$.
+  \item If $U(n) \ge n$ and $K(U(n)) = n$ for a given $n \in \Nbb$, then for every $x \in \bits{n}$,
+  \[
+    W_{K(U(n))}\bigl(W_{U(n)}(x)\bigr) = x, \qquad \text{and hence } (T_U(T_K F))(x) = F(x).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), since $K(K(n)) \le K(n) \le n$, both sides are the length-$K(K(n))$ prefix of $x$. For (2), $W_{U(n)}(x) = x 0^{U(n)-n}$ since $U(n) \ge n$, and taking its prefix of length $K(U(n)) = n$ recovers $x$ identically.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepPatching.lean\#L34} % FirstBatch.VI.Sweep.lemma47
+\begin{lemma}[Patching finitely many input lengths]
+\label{lem:finite_patch}
+If two languages $F, F' \subseteq \bits{*}$ agree on all inputs of length $n \ge N_0$ (for some fixed $N_0 \in \Nbb$), then for every budget function $k : \Nbb \to \Nbb$:
+\[
+  F \in \Rcal(k) \iff F' \in \Rcal(k),
+  \qquad
+  F \in \Lclass \iff F' \in \Lclass.
+\]
+\end{lemma}
+
+\begin{proof}
+Given a machine $A$ for $F$, modify it to check in internal control whether $n < N_0$. If $n \ge N_0$, run $A$ unchanged. If $n < N_0$, read $x_0, \dots, x_{n-1}$ once in order into finite control (possible since $N_0$ is fixed) and accept iff $x \in F' \cap \bits{n}$. The modified machine decides $F'$ globally, preserves determinism, has reread support $0 \le k(n)$ on all $n < N_0$, and has identical traces to $A$ on all $n \ge N_0$.
+\end{proof}
+
+%======================================================================
+\section{A General Saturation Theorem}
+\label{sec:saturation}
+%======================================================================
+
+We now prove our main structural theorem: under a mild length-rescaling condition on a scale function $h$, any plateau between two constant multiples $a < b$ forces complete collapse of the entire constant-factor scale $\Rcal(h,*)$ down to $\Rcal(h,a)$. This theorem is completely independent of any lower bound.
+
+\begin{definition}[Admissible rescaling pair]
+\label{def:rescaling_pair}
+Let $h : \Nbb \to \Nbb$ satisfy $h(n) \to \infty$ as $n \to \infty$, and let $0 \le a < b$ be real numbers. A pair of functions $(K, U)$ with $K, U : \Nbb \to \Nbb$ is an \emph{$(a,b)$-rescaling pair for $h$} if:
+\begin{enumerate}[(1)]
+  \item $K$ and $U$ are logspace-computable and polynomially bounded;
+  \item there exists $N_0 \in \Nbb$ such that $K(n) \le n$, $U(n) \ge n$, and $K(U(n)) = n$ for all $n \ge N_0$; and
+  \item the limit superior and limit inferior of $h(K(n))/h(n)$ satisfy
+  \[
+    \frac{a}{b} < \liminf_{n \to \infty} \frac{h(K(n))}{h(n)} \le \limsup_{n \to \infty} \frac{h(K(n))}{h(n)} < 1.
+  \]
+  (In particular, this holds whenever $h(K(n))/h(n) \to \lambda$ for some real $\lambda \in (a/b, 1)$.)
+\end{enumerate}
+\end{definition}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepSaturation.lean\#L27} % FirstBatch.VI.Sweep.theorem52
+\begin{theorem}[General saturation under length rescaling]
+\label{thm:gen_sat}
+Let $h : \Nbb \to \Nbb$ satisfy $h(n) \to \infty$, let $0 \le a < b$ be real numbers, and suppose there exists an $(a,b)$-rescaling pair $(K, U)$ for $h$. Then:
+\begin{enumerate}[(1)]
+  \item $\Rcal(h,a) = \Rcal(h,b) \iff \Rcal(h,a) = \Rcal(h,*)$.
+  \item $\Lclass \cap \Rcal(h,a) = \Lclass \cap \Rcal(h,b) \iff \Lclass \cap \Rcal(h,*) \subseteq \Rcal(h,a)$.
+  \item More concretely, for every language $F \in \Rcal(h,*) \setminus \Rcal(h,a)$, there exists a fixed integer $j \ge 0$ such that
+  \[
+    T_K^j F \in \Rcal(h,b) \setminus \Rcal(h,a),
+  \]
+  where $T_K^0 F = F$ and $T_K^{j+1} F = T_K(T_K^j F)$. Moreover, if $F \in \Lclass$ (respectively, if $F$ is in logspace-uniform $\ACz$ and $K(n) \le n$ for all $n$), then $T_K^j F \in \Lclass$ (respectively, $T_K^j F$ is in logspace-uniform $\ACz$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Note first that parts (1) and (2) follow immediately from part (3) and the inclusions $\Rcal(h,a) \subseteq \Rcal(h,b) \subseteq \Rcal(h,*)$. Indeed, if $\Rcal(h,a) \neq \Rcal(h,*)$, picking any $F \in \Rcal(h,*) \setminus \Rcal(h,a)$ produces $T_K^j F \in \Rcal(h,b) \setminus \Rcal(h,a)$, so $\Rcal(h,a) \neq \Rcal(h,b)$; the same argument with $F \in (\Lclass \cap \Rcal(h,*)) \setminus \Rcal(h,a)$ proves (2). It therefore suffices to prove part (3).
+
+Let $\alpha_- = \liminf_{n\to\infty} h(K(n))/h(n)$ and $\alpha_+ = \limsup_{n\to\infty} h(K(n))/h(n)$, so $a/b < \alpha_- \le \alpha_+ < 1$. First, we verify that $K(n) \to \infty$ as $n \to \infty$: if there were a bounded subsequence $K(n_t) \le M_0$, then $h(K(n_t)) \le \max_{0 \le m \le M_0} h(m)$ would be bounded while $h(n_t) \to \infty$, forcing $h(K(n_t))/h(n_t) \to 0$, contradicting $\alpha_- > 0$. By induction on $i \ge 0$, every fixed iterate $K^i(n)$ satisfies $K^i(n) \to \infty$ as $n \to \infty$.
+
+Consequently, for every fixed integer $j \ge 1$, writing the telescoping product (well-defined for all sufficiently large $n$ since $h(K^i(n)) \to \infty$):
+\[
+  \frac{h(K^j(n))}{h(n)} = \prod_{i=0}^{j-1} \frac{h(K(K^i(n)))}{h(K^i(n))},
+\]
+we obtain
+\begin{equation}
+  \limsup_{n \to \infty} \frac{h(K^j(n))}{h(n)} \le \alpha_+^j.
+  \label{eq:iter_ratio}
+\end{equation}
+Similarly, since $U(n) \ge n$ for $n \ge N_0$, we have $U(n) \to \infty$ as $n \to \infty$, and $K(U(n)) = n$ for $n \ge N_0$. Substituting $m = U(n)$ into the definition of $\alpha_-$ gives
+\[
+  \liminf_{n \to \infty} \frac{h(n)}{h(U(n))} = \liminf_{n \to \infty} \frac{h(K(U(n)))}{h(U(n))} \ge \alpha_- > \frac{a}{b},
+\]
+and hence
+\begin{equation}
+  \limsup_{n \to \infty} \frac{a\, h(U(n))}{h(n)} \le \frac{a}{\alpha_-} < b.
+  \label{eq:up_ratio}
+\end{equation}
+(When $a = 0$, the left-hand side of~\eqref{eq:up_ratio} is identically $0 < b$.)
+
+Now let $F \in \Rcal(h,*) \setminus \Rcal(h,a)$. Choose a real $c > 0$ such that $F \in \Rcal(h,c)$. Since $0 < \alpha_+ < 1$ and $b > 0$, there exists a fixed integer $j_0 \ge 0$ such that $c \alpha_+^{j_0} < b$. By $j_0$ applications of Theorem~\ref{thm:rescale}(1), we have
+\[
+  T_K^{j_0} F \in \Rcal\bigl(n \mapsto \lfloor c\, h(K^{j_0}(n)) \rfloor\bigr).
+\]
+By~\eqref{eq:iter_ratio}, $\limsup_{n\to\infty} c\, h(K^{j_0}(n))/h(n) \le c \alpha_+^{j_0} < b$, so $c\, h(K^{j_0}(n)) < b\, h(n)$ for all sufficiently large $n$. Taking floors gives $\lfloor c\, h(K^{j_0}(n)) \rfloor \le \lfloor b\, h(n) \rfloor$ for all sufficiently large $n$, whence $T_K^{j_0} F \in \Rcal(h,b)$ by Corollary~\ref{cor:ev_mono}.
+
+Let $j \in \{0, 1, \dots, j_0\}$ be the \emph{smallest} nonnegative integer such that $T_K^j F \in \Rcal(h,b)$. We claim that $T_K^j F \notin \Rcal(h,a)$:
+\begin{itemize}
+  \item If $j = 0$, then $T_K^0 F = F \notin \Rcal(h,a)$ by hypothesis.
+  \item If $j \ge 1$, suppose for contradiction that $T_K^j F \in \Rcal(h,a)$. Applying Theorem~\ref{thm:rescale}(1) with $U$ gives
+  \[
+    T_U(T_K^j F) \in \Rcal\bigl(n \mapsto \lfloor a\, h(U(n)) \rfloor\bigr).
+  \]
+  By~\eqref{eq:up_ratio}, $a\, h(U(n)) < b\, h(n)$ for all sufficiently large $n$, so $\lfloor a\, h(U(n)) \rfloor \le \lfloor b\, h(n) \rfloor$ eventually. By Corollary~\ref{cor:ev_mono}, $T_U(T_K^j F) \in \Rcal(h,b)$. On the other hand, for every $n \ge N_0$ and every $x \in \bits{n}$, Lemma~\ref{lem:window_inv}(2) gives
+  \[
+    \bigl(T_U(T_K^j F)\bigr)(x) = \bigl(T_K^{j-1} F\bigr)\bigl(W_{K(U(n))}(W_{U(n)}(x))\bigr) = (T_K^{j-1} F)(x).
+  \]
+  Thus $T_U(T_K^j F)$ and $T_K^{j-1} F$ agree on all inputs of length $n \ge N_0$. By Lemma~\ref{lem:finite_patch}, $T_K^{j-1} F \in \Rcal(h,b)$, contradicting the minimality of $j$.
+\end{itemize}
+Therefore $T_K^j F \in \Rcal(h,b) \setminus \Rcal(h,a)$. Because $j$ is a fixed constant, iterating Theorem~\ref{thm:rescale}(2) (and~(3) when $K(n) \le n$ globally) preserves membership in $\Lclass$ (and in logspace-uniform $\ACz$). Crucially, none of the real parameters $a, b, c, \alpha_-, \alpha_+$ is passed to any machine; only the fixed integer-valued functions $K, U$ and the fixed integer $j$ enter the constructions.
+\end{proof}
+
+\subsection{Linear-Scale Saturation and the Finite Candidate List}
+
+Specializing Theorem~\ref{thm:gen_sat} to the identity scale $h(n) = n$ immediately yields the real-endpoint saturation theorem for linear reread rates.
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepRational.lean\#L15} % FirstBatch.VI.Sweep.corollary53
+\begin{corollary}[Linear-scale saturation]
+\label{cor:lin_sat}
+For every pair of real numbers $0 \le \alpha < \beta \le 1$:
+\[
+  \Rcal_\alpha = \Rcal_\beta \iff \Rcal_\alpha = \NLclass,
+  \qquad
+  \Lclass \cap \Rcal_\alpha = \Lclass \cap \Rcal_\beta \iff \Lclass \subseteq \Rcal_\alpha.
+\]
+\end{corollary}
+
+\begin{proof}
+For $h(n) = n$, every computation on length $n$ has reread support at most $n$, so $\Rcal(n, 1) = \NLclass$ and hence $\Rcal(n, *) = \NLclass$. Given $0 \le \alpha < \beta \le 1$, pick any rational $r = u/v \in (\alpha/\beta, 1)$ with integers $1 \le u < v$, and define
+\[
+  K(n) = \left\lfloor \frac{u n}{v} \right\rfloor,
+  \qquad
+  U(n) = \left\lceil \frac{v n}{u} \right\rceil = \left\lfloor \frac{v n + u - 1}{u} \right\rfloor.
+\]
+Clearly $K$ and $U$ are logspace-computable, $K(n) \le n \le U(n) = O(n)$, and for every $n \in \Nbb$,
+\[
+  v n \le u\, U(n) \le v n + u - 1 < v(n + 1),
+\]
+so $K(U(n)) = \lfloor u\, U(n)/v \rfloor = n$. Moreover, $K(n)/n \to u/v = r \in (\alpha/\beta, 1)$. Thus $(K, U)$ is an $(\alpha,\beta)$-rescaling pair for $h(n)=n$, and Theorem~\ref{thm:gen_sat} applies directly.
+\end{proof}
+
+For rational endpoints $\alpha = a/d < b/d = \beta$, an alternative discrete-step argument (mechanized in Lean 4.19.0 as \texttt{Phase7B.Rates.list\_witness} and \texttt{Phase7B.Rates.plateau}) avoids iterating $T_K$ and instead locates a single rescaling inside an explicit finite list of length $d-a$.
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepRational.lean\#L40} % FirstBatch.VI.Sweep.proposition54
+\begin{proposition}[Discrete rational saturation and finite candidate list]
+\label{prop:finite_list}
+Fix integers $0 \le a < b \le d$, and write $\mathcal{C}_j \coloneqq \Rcal_{j/d}$. For every language $F \in \NLclass \setminus \mathcal{C}_a$, there exists an integer $h \in \{a, a+1, \dots, d-1\}$ such that for $K_h(m) = \lfloor (a+1)m/(h+1) \rfloor$,
+\[
+  T_{K_h} F \in \mathcal{C}_b \setminus \mathcal{C}_a.
+\]
+If $F \in \Lclass$ (respectively, logspace-uniform $\ACz$), then $T_{K_h} F \in \Lclass$ (respectively, logspace-uniform $\ACz$).
+\end{proposition}
+
+\begin{proof}
+Since $\mathcal{C}_d = \NLclass$, monotonicity of the finite chain $\mathcal{C}_a \subseteq \mathcal{C}_{a+1} \subseteq \dots \subseteq \mathcal{C}_d$ yields an index $h \in \{a,\dots,d-1\}$ such that $F \notin \mathcal{C}_h$ and $F \in \mathcal{C}_{h+1}$. Because $(h+1)K_h(m) \le (a+1)m$, we have $\lfloor (h+1)K_h(m)/d \rfloor \le \lfloor (a+1)m/d \rfloor$, so Theorem~\ref{thm:rescale}(1) gives $T_{K_h} F \in \mathcal{C}_{a+1} \subseteq \mathcal{C}_b$.
+
+Suppose for contradiction that $T_{K_h} F \in \mathcal{C}_a$. Define $U_h(n) = \lceil (h+1)n/(a+1) \rceil = \lfloor ((h+1)n + a)/(a+1) \rfloor$. Since $a \le h$, we have $n(h+1) \le U_h(n)(a+1) \le n(h+1)+a < (n+1)(h+1)$, so $U_h(n) \ge n$ and $K_h(U_h(n)) = n$ for all $n \in \Nbb$. By Lemma~\ref{lem:window_inv}(2), $T_{U_h}(T_{K_h} F) = F$, and Theorem~\ref{thm:rescale}(1) places $F$ in $\Rcal(n \mapsto \lfloor a\, U_h(n)/d \rfloor)$. If $h = a$, then $U_h(n) = n$ and $F \in \mathcal{C}_a = \mathcal{C}_h$, contradiction. If $h > a$, then for all $n \ge a^2$ we have $(h-a)n \ge a^2$, hence
+\[
+  a\, U_h(n)(a+1) \le a n (h+1) + a^2 \le h n (a+1),
+\]
+so $a\, U_h(n) \le h n$ and $\lfloor a\, U_h(n)/d \rfloor \le \lfloor h n / d \rfloor$. Corollary~\ref{cor:ev_mono} yields $F \in \mathcal{C}_h$, contradiction.
+\end{proof}
+
+\begin{remark}[Existence, finite candidate lists, and effective selection]
+\label{rem:non_effective}
+Proposition~\ref{prop:finite_list} (and Theorem~\ref{thm:gen_sat}(3)) guarantee that a separating witness exists inside an explicit finite family $\{T_{K_h} F : a \le h < d\}$ (respectively, $\{T_K^j F : 0 \le j \le j_0\}$). However, selecting the exact index $h$ (or $j$) depends on the unknown membership of $F$ in the intermediate classes $\mathcal{C}_h$ (or of $T_K^j F$ in $\Rcal(h,b)$). We do not claim an effective algorithm that computes a specific separating witness from the endpoints $(a,b)$ alone, except at $a = 0$ where direct prefix padding succeeds explicitly (Remark~\ref{rem:explicit_zero}).
+\end{remark}
+
+%======================================================================
+\section{Strict Constant-Factor Hierarchies}
+\label{sec:hierarchies}
+%======================================================================
+
+We now combine our structural theorems with a black-box invocation of the non-uniform lower bound of Xiao and Huang~\cite{XiaoHuang2026}.
+
+\subsection{Black-Box Non-Uniform Lower Bound}
+
+Fix the explicit absolute constants from~\cite{XiaoHuang2026}:
+\begin{gather*}
+  P_0 = 2^{42}, \qquad
+  C = (2P_0 - 1) \cdot 8P_0 = 2^{88} - 2^{45}, \qquad
+  D_0 = 2^{200}, \\
+  M = D_0(4 + 64 D_0 C) + 64 C, \qquad
+  B = 1024 M.
+\end{gather*}
+Note that $2^{503} < B < 2^{504}$ and $1/B \approx 1.9093 \times 10^{-152}$. Let $g(m) \coloneqq \lfloor m / B \rfloor$.
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepHierarchy.lean\#L34} % FirstBatch.VI.Sweep.theorem61
+\begin{theorem}[Black-box lower bound, from~\cite{XiaoHuang2026} and Appendix~\ref{app:transfer}]
+\label{thm:blackbox}
+There exists an explicit binary language $H \subseteq \bits{*}$ such that:
+\begin{enumerate}[(1)]
+  \item $H \in \Lclass$ and $H$ is computable by logspace-uniform $\ACz$ circuits.
+  \item For every integer $m \ge B$, every directed NBP $G$ on $[m]$ with state count $S$ that is sound for $H_m$ and provides every positive input $w \in H_m^{-1}(1)$ with an accepting walk of reread support at most $g(m) = \lfloor m/B \rfloor$ satisfies
+  \begin{equation}
+    S + g(m) > 2^{\lfloor m/M \rfloor}.
+    \label{eq:nonuniform_lb}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Provenance note]
+For $m \ge B$, $H_m$ agrees with the shift-interpolation and parity predicate $f_m$ of~\cite[Section~2.1]{XiaoHuang2026} under an explicit logspace-computable coordinate bijection (and $H_m = \varnothing$ for $m < B$). Part~(1) is Proposition~4 of~\cite{XiaoHuang2026} (with a constant-$0$ gate for $m < B$). Part~(2) follows by applying the function-independent coverage transfer lemma (Appendix~\ref{app:transfer}, Theorem~\ref{thm:transfer}) to the read-once coverage bound of~\cite[Theorem~3]{XiaoHuang2026}; this entire chain from \texttt{Phase6B.Ports.all\_lengths} to~\eqref{eq:nonuniform_lb} is also mechanically verified in Lean 4.19.0 as \texttt{Phase7B.binary\_lower}. (As verified in Appendix~\ref{app:overlap}, an asymptotic version of~\eqref{eq:nonuniform_lb} for $m \ge M \lceil (C+7)/7 \rceil + 1$ also follows directly from Corollary~17 of~\cite{XiaoHuang2026} with $\kappa = 1/(1024C)$.)
+\end{proof}
+
+\subsection{Linear-Scale Hierarchy}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepHierarchy.lean\#L40} % FirstBatch.VI.Sweep.theorem62
+\begin{theorem}[Linear-scale strict hierarchy]
+\label{thm:linear_hier}
+For all real numbers $0 \le \alpha < \beta \le 1$ with $\alpha \le 1/B$,
+\[
+  \Rcal_\alpha \subsetneq \Rcal_\beta,
+  \qquad
+  (\Rcal_\beta \setminus \Rcal_\alpha) \cap \Lclass \cap \text{logspace-uniform }\ACz \neq \varnothing.
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:config_graph} and Theorem~\ref{thm:blackbox}(2), any uniform machine for $H$ has configuration-graph size $S_m \le (m+2)^d$, which is strictly smaller than $2^{\lfloor m/M \rfloor} - g(m)$ for sufficiently large $m$; hence $H \notin \Rcal_{1/B}$, and therefore $H \notin \Rcal_\alpha$ for every $\alpha \le 1/B$. Since $H \in \Lclass \cap \text{logspace-uniform }\ACz \subseteq \NLclass$, pick a rational $r \in (\alpha/\beta, 1)$ and apply Theorem~\ref{thm:gen_sat}(3) (with $K(n)=\lfloor rn \rfloor \le n$ and $U(n)=\lceil n/r \rceil$, as in Corollary~\ref{cor:lin_sat}) to obtain $T_K^j H \in (\Rcal_\beta \setminus \Rcal_\alpha) \cap \Lclass \cap \text{logspace-uniform }\ACz$.
+\end{proof}
+
+\begin{remark}[Explicit witness at $\alpha = 0$]
+\label{rem:explicit_zero}
+When $\alpha = 0$ and $\beta > 0$, no finite candidate search is needed: choose any fixed integer $c \ge 1/\beta$ and let $F_c(x) = H(W_{\lfloor |x|/c \rfloor}(x))$. Then $F_c \in \Lclass \cap \text{logspace-uniform }\ACz \cap \Rcal_{1/c} \subseteq \Rcal_\beta$. Moreover, $F_c \notin \Rcal(k)$ for \emph{every} sublinear budget $k(n) = o(n)$ (in particular, $F_c \notin \Rcal_0$): if $F_c \in \Rcal(k)$, zero-padding via $U(n) = c n$ recovers $H = T_U F_c \in \Rcal(n \mapsto k(cn)) \subseteq \Rcal_{1/B}$ (since $k(cn) \le \lfloor n/B \rfloor$ eventually), contradicting Theorem~\ref{thm:blackbox}(2). This separates $\bigcup_{k=o(n)} \Rcal(k) \subsetneq \Rcal_\beta$ explicitly (mechanized as \texttt{Phase7B.Rates.sublinear\_gap}).
+\end{remark}
+
+\begin{remark}[Wider linear range]
+\label{rem:wider_linear}
+Appendix~\ref{app:overlap} extends the range of admissible $\alpha$ in two steps. Corollary~17 of~\cite{XiaoHuang2026} implies $H\notin\Rcal_\alpha$ for $\alpha\le1/(16M)=64/B$, and counting only repeated data coordinates directly against Theorem~3 of~\cite{XiaoHuang2026} extends this exclusion to $\alpha\le1/(7M)$. The declaration \texttt{Sweep.remark64} in Section~\ref{sec:formal} covers the wider hierarchy. The sublinear results use only the bound at $1/B$.
+\end{remark}
+
+\subsection{Strict Constant-Factor Hierarchies at Sublinear Scales}
+
+The linear lower bound extends from $1/B$ to $1/(7M)$ by Appendix~\ref{app:overlap}. At \emph{sublinear} scales $h(n) = o(n)$ with $h(n) = \omega(\log n)$, any fixed linear threshold disappears completely: for every pair of real constants $0 \le a < b < \infty$ admitting an $(a,b)$-rescaling pair, we obtain strict separation $\Rcal(h,a) \subsetneq \Rcal(h,b)$. The growth assumptions on $h$ alone do not guarantee an $(a,b)$-rescaling pair: for example, $h(0)=1$ and $h(n)=2^{\lfloor (\log_2 n)/2 \rfloor}$ for $n \ge 1$ is logspace-computable and $\Theta(\sqrt{n})$, yet every ratio $h(K(n))/h(n)$ is a power of $2$, so any $\limsup < 1$ forces the ratio to be at most $1/2$, preventing $a/b \ge 1/2$.
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepHierarchy.lean\#L48} % FirstBatch.VI.Sweep.theorem65
+\begin{theorem}[Sublinear constant-factor hierarchy]
+\label{thm:sublinear_hier}
+Let $h : \Nbb \to \Nbb$ be a logspace-computable length function satisfying
+\[
+  h(n) = \omega(\log n) \qquad \text{and} \qquad h(n) = o(n).
+\]
+Fix real numbers $0 \le a < b < \infty$, and suppose $h$ admits an $(a,b)$-rescaling pair $(K, U)$ in the sense of Definition~\ref{def:rescaling_pair}. Then
+\[
+  \Rcal(h,a) \subsetneq \Rcal(h,b),
+  \qquad
+  \bigl(\Rcal(h,b) \setminus \Rcal(h,a)\bigr) \cap \Lclass \neq \varnothing.
+\]
+Moreover, the separating witness can always be chosen in $\Lclass \cap \text{logspace-uniform }\ACz$ (replacing $K$ by $\widehat{K}(n) \coloneqq \min\{K(n), n\}$ ensures $\widehat{K}(n) \le n$ for all $n \in \Nbb$ while preserving the eventual right inverse and asymptotic ratio).
+\end{theorem}
+
+\begin{proof}
+Choose a fixed integer $D \ge 1$ strictly larger than $a B$, so that $a/D < 1/B$. Define the prefix-length function
+\[
+  m(n) \coloneqq \min\{n,\, D\, h(n)\}.
+\]
+Because $h$ is logspace-computable from $n$ and $D$ is a fixed integer, $m : \Nbb \to \Nbb$ is logspace-computable and satisfies $m(n) \le n$ for all $n \in \Nbb$. Define the prefix-restricted hard language
+\[
+  F \coloneqq T_m H, \qquad \text{that is, } F(x) = H\bigl(x[0 \dots m(|x|)-1]\bigr).
+\]
+
+\textbf{Step 1 (Upper bound).}
+By Theorem~\ref{thm:blackbox}(1) and Theorem~\ref{thm:rescale}(2)--(3), $F$ lies in $\Lclass$ and in logspace-uniform $\ACz$. Since $H \in \NLclass = \Rcal(m \mapsto m)$, Theorem~\ref{thm:rescale}(1) gives
+\[
+  F = T_m H \in \Rcal(n \mapsto m(n)) \subseteq \Rcal(n \mapsto D\, h(n)) = \Rcal(h, D) \subseteq \Rcal(h, *).
+\]
+
+\textbf{Step 2 (Lower bound via suffix-frozen configuration graphs).}
+We prove that $F \notin \Rcal(h, a)$. Suppose for contradiction that $F \in \Rcal(h,a)$, witnessed by a uniform nondeterministic random-access logspace machine $A$. By Proposition~\ref{prop:config_graph}, for each $n \in \Nbb$ the configuration graph $G_n$ of $A$ at input length $n$ is a directed NBP on $[n]$ with state count $S_n \le (n+2)^{d_A}$ that is sound for $F_n$ and provides every $x \in F_n^{-1}(1)$ with an accepting walk of reread support at most $\lfloor a\, h(n) \rfloor$.
+
+For each $n \in \Nbb$, construct a restricted directed NBP $G_n^{\mathrm{res}}$ on variable set $[m(n)]$ from $G_n$ by freezing the suffix coordinates $i \in \{m(n),\dots,n-1\}$ to $0$:
+\begin{itemize}
+  \item retain the same state set $Q_n$ (so $|Q_n| = S_n \le (n+2)^{d_A}$), start state $q_{\mathrm{start}}$, and accept state $q_{\mathrm{acc}}$;
+  \item retain all free edges of $G_n$ and all test edges on coordinates $i < m(n)$;
+  \item replace every test edge $(q, i, 0, q')$ with $i \ge m(n)$ by a free edge $(q, q')$, and delete every test edge $(q, i, 1, q')$ with $i \ge m(n)$.
+\end{itemize}
+We verify soundness and reread support of $G_n^{\mathrm{res}}$ for $H_{m(n)}$:
+\begin{itemize}
+  \item \emph{Soundness.} Every consistent accepting walk in $G_n^{\mathrm{res}}$ on $w \in \bits{m(n)}$ lifts edge-by-edge to a consistent accepting walk in $G_n$ on $x = w 0^{n-m(n)}$ (every replaced edge carried literal $x_i = 0$, which holds on $w 0^{n-m(n)}$). Soundness of $G_n$ for $F_n$ gives $F_n(w 0^{n-m(n)}) = 1$, which by definition of $F$ is $H_{m(n)}(w) = 1$.
+  \item \emph{Reread budget.} For every $w \in H_{m(n)}^{-1}(1)$, we have $x = w 0^{n-m(n)} \in F_n^{-1}(1)$, so $G_n$ admits an accepting walk $\pi$ on $x$ with $r(\pi) \le \lfloor a\, h(n) \rfloor$. Every test along $\pi$ on $i \ge m(n)$ must test $x_i = 0$, so $\pi$ projects to a consistent accepting walk $\pi'$ in $G_n^{\mathrm{res}}$ on $w$ whose query trace is obtained from $t(\pi)$ by deleting all coordinates $i \ge m(n)$. Deleting coordinates cannot increase reread support, so
+  \[
+    r(\pi') \le r(\pi) \le \lfloor a\, h(n) \rfloor.
+  \]
+\end{itemize}
+
+Now pass to large $n$. Because $h(n) = o(n)$ and $D$ is fixed, $D\, h(n) \le n$ for all sufficiently large $n$, so $m(n) = D\, h(n)$. Because $h(n) = \omega(\log n)$, we have $m(n) \to \infty$, so $m(n) \ge B$ for all sufficiently large $n$. Since $a/D < 1/B$, for all such $n$ we have $a\, h(n) = (a/D)\, m(n) < m(n)/B$, and therefore
+\[
+  \lfloor a\, h(n) \rfloor \le \left\lfloor \frac{m(n)}{B} \right\rfloor = g(m(n)).
+\]
+Applying the non-uniform lower bound of Theorem~\ref{thm:blackbox}(2) to $G_n^{\mathrm{res}}$ on $H_{m(n)}$ yields
+\[
+  (n+2)^{d_A} + n \ge S_n + g(m(n)) > 2^{\lfloor m(n)/M \rfloor}.
+\]
+However, $m(n) = D\, h(n) = \omega(\log n)$ and $M$ is a fixed constant, so $\lfloor m(n)/M \rfloor = \omega(\log n)$, and thus $2^{\lfloor m(n)/M \rfloor} = 2^{\omega(\log n)}$ strictly exceeds $(n+2)^{d_A} + n = 2^{O(\log n)}$ for all sufficiently large $n$, a contradiction. Therefore $F \notin \Rcal(h,a)$.
+
+\textbf{Step 3 (Transfer via general saturation).}
+Steps~1 and~2 show that $F \in (\Lclass \cap \Rcal(h,*)) \setminus \Rcal(h,a)$ (and $F \in \text{logspace-uniform }\ACz$). Applying Theorem~\ref{thm:gen_sat}(3) with the $(a,b)$-rescaling pair $(K, U)$ yields a fixed integer $j \ge 0$ such that
+\[
+  T_K^j F \in \bigl(\Rcal(h,b) \setminus \Rcal(h,a)\bigr) \cap \Lclass,
+\]
+and $T_K^j F \in \text{logspace-uniform }\ACz$ whenever $K(n) \le n$ for all $n$.
+\end{proof}
+
+\begin{remark}[Why the non-uniform lower bound is essential]
+Notice that Step~2 of Theorem~\ref{thm:sublinear_hier} cannot be proved merely by citing the uniform statement $H \notin \Rcal_{1/B}$: zero-padding $w \in \bits{m}$ up to length $n$ such that $D h(n) \approx m$ would require padding to length $h^{-1}(m/D)$, which is superpolynomial in $m$ whenever $h(n) = n^{o(1)}$ (for instance, polylogarithmic scales) and therefore exceeds logspace. Restricting the polynomial-size configuration graph $G_n$ to the prefix of length $m(n) = \omega(\log n)$ sidesteps uniform inversion entirely and exploits the exact non-uniform exponential lower bound~\eqref{eq:nonuniform_lb}.
+\end{remark}
+
+\subsection{Polynomial and Polylogarithmic Specializations}
+\label{sec:specializations}
+
+We now instantiate Theorem~\ref{thm:sublinear_hier} for the two most natural families of sublinear reread scales. Exact logspace implementations of integer powers and roots are verified in Appendix~\ref{app:arith}.
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepHierarchy.lean\#L53} % FirstBatch.VI.Sweep.corollary67
+\begin{corollary}[Rational polynomial scales]
+\label{cor:poly_scale}
+Fix any rational exponent $\theta = p/q \in (0,1)$ (with integers $1 \le p < q$) and any real constants $0 \le a < b < \infty$. Then
+\[
+  \Rcal\bigl(n \mapsto \lfloor a\, n^\theta \rfloor\bigr)
+  \subsetneq
+  \Rcal\bigl(n \mapsto \lfloor b\, n^\theta \rfloor\bigr),
+\]
+and the difference contains a language in $\Lclass \cap \text{logspace-uniform }\ACz$. In particular,
+\[
+  \Rcal\bigl(\lfloor \sqrt{n} \rfloor\bigr) \subsetneq \Rcal\bigl(\lfloor 1.01\sqrt{n} \rfloor\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $h(n) = \lfloor n^{p/q} \rfloor$. By Lemma~\ref{lem:int_roots} in Appendix~\ref{app:arith}, $h$ is logspace-computable, and $0 < \theta < 1$ gives $h(n) = \omega(\log n)$ and $h(n) = o(n)$. Since $0 \le a/b < 1$, we have $(a/b)^{1/\theta} \in [0,1)$; pick a rational $r = u/v \in ((a/b)^{1/\theta}, 1)$ with integers $1 \le u < v$, and define
+\[
+  K(n) = \left\lfloor \frac{u n}{v} \right\rfloor,
+  \qquad
+  U(n) = \left\lceil \frac{v n}{u} \right\rceil = \left\lfloor \frac{v n + u - 1}{u} \right\rfloor.
+\]
+As verified in Corollary~\ref{cor:lin_sat}, $K$ and $U$ are logspace-computable, polynomially bounded, and satisfy $K(n) \le n \le U(n)$ and $K(U(n)) = n$ for all $n \in \Nbb$. Moreover,
+\[
+  \frac{h(K(n))}{h(n)} = \frac{(r n)^\theta + O(1)}{n^\theta + O(1)} \longrightarrow r^\theta \in \left(\frac{a}{b},\, 1\right).
+\]
+Thus $(K, U)$ is an $(a,b)$-rescaling pair for $h$, and Theorem~\ref{thm:sublinear_hier} yields
+\[
+  \Rcal\bigl(n \mapsto \lfloor a \lfloor n^\theta \rfloor \rfloor\bigr)
+  \subsetneq
+  \Rcal\bigl(n \mapsto \lfloor b \lfloor n^\theta \rfloor \rfloor\bigr)
+\]
+with a witness in $\Lclass \cap \text{logspace-uniform }\ACz$. Finally, for every real $c \ge 0$, $|c n^\theta - c \lfloor n^\theta \rfloor| \le c$, so $|\lfloor c n^\theta \rfloor - \lfloor c \lfloor n^\theta \rfloor \rfloor| \le \lceil c \rceil + 1$; by Theorem~\ref{thm:add_const}, $\Rcal(n \mapsto \lfloor c \lfloor n^\theta \rfloor \rfloor) = \Rcal(n \mapsto \lfloor c n^\theta \rfloor)$.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/SweepHierarchy.lean\#L64} % FirstBatch.VI.Sweep.corollary68
+\begin{corollary}[Polylogarithmic scales]
+\label{cor:polylog_scale}
+Fix any integer $p \ge 2$ and any real constants $0 \le a < b < \infty$. Let $h_p(n) = (\lfloor \log_2(n+2) \rfloor)^p$. Then
+\[
+  \Rcal(h_p, a) \subsetneq \Rcal(h_p, b),
+\]
+and the difference contains a language in $\Lclass \cap \text{logspace-uniform }\ACz$. In particular, for $p = 2$, any two distinct positive constant multiples of $(\lfloor \log_2(n+2) \rfloor)^2$ strictly separate.
+\end{corollary}
+
+\begin{proof}
+Since $\lfloor \log_2(n+2) \rfloor$ is the bit-length of $n+2$ minus one and $p \ge 2$ is a fixed integer, $h_p$ is logspace-computable and satisfies $h_p(n) = \Theta((\log n)^p) = \omega(\log n)$ and $h_p(n) = o(n)$.
+
+Since $0 \le a/b < 1$, we have $(a/b)^{1/p} \in [0,1)$. Choose a rational $r = u/v \in ((a/b)^{1/p}, 1)$ with integers $1 \le u < v$, and define
+\[
+  K(n) \coloneqq \lfloor n^{u/v} \rfloor,
+  \qquad
+  U(n) \coloneqq \lceil n^{v/u} \rceil.
+\]
+We check every condition of Definition~\ref{def:rescaling_pair}:
+\begin{enumerate}[(1)]
+  \item \emph{Computability and polynomial bound.} By Lemma~\ref{lem:int_roots} in Appendix~\ref{app:arith}, both $K$ and $U$ are logspace-computable via exact integer powering and binary search over $O(\log(n+2))$-bit integers, and $U(n) \le (n+1)^{\lceil v/u \rceil} = n^{O(1)}$.
+  \item \emph{Exact inversion $K(U(n)) = n$ for all $n \in \Nbb$.} For $n = 0$, $U(0) = 0$ and $K(0) = 0$. For $n \ge 1$, put $m = U(n) = \lceil n^{v/u} \rceil \ge n$. By definition, $m$ is the least integer with $m^u \ge n^v$, so $m^u \ge n^v$ (giving $K(m) \ge n$) and $m < n^{v/u} + 1$. Since $v/u > 1$ and $n \ge 1$, Bernoulli's inequality yields
+  \[
+    (n + 1)^{v/u} = n^{v/u}\left(1 + \frac{1}{n}\right)^{v/u}
+    > n^{v/u}\left(1 + \frac{v}{u} \cdot \frac{1}{n}\right)
+    = n^{v/u} + \frac{v}{u} n^{v/u - 1}
+    > n^{v/u} + 1 > m.
+  \]
+  Raising to the $u$-th power gives $m^u < (n+1)^v$, so $K(m) = \lfloor m^{u/v} \rfloor < n + 1$. Combining with $K(m) \ge n$ gives $K(U(n)) = n$ for all $n \in \Nbb$.
+  \item \emph{Asymptotic ratio.} For $n \ge 2$, $n^r - 1 < K(n) \le n^r$, so $\log_2(K(n)+2) = r \log_2 n + O(1)$, and hence
+  \[
+    \frac{h_p(K(n))}{h_p(n)} = \left(\frac{r \log_2 n + O(1)}{\log_2 n + O(1)}\right)^p \longrightarrow r^p \in \left(\frac{a}{b},\, 1\right).
+  \]
+\end{enumerate}
+Also $K(n) \le n$ for all $n \in \Nbb$. Theorem~\ref{thm:sublinear_hier} therefore yields $\Rcal(h_p, a) \subsetneq \Rcal(h_p, b)$ with a separating witness in $\Lclass \cap \text{logspace-uniform }\ACz$.
+\end{proof}
+
+\begin{remark}[Deterministic reread hierarchies]
+\label{rem:det_hier}
+Let $\mathcal{D}(k)$ denote the deterministic logspace analogue of $\Rcal(k)$ (same global soundness and positive-input budget semantics, but restricted to deterministic machines), and write $\mathcal{D}_\alpha \coloneqq \mathcal{D}(n \mapsto \lfloor \alpha n \rfloor)$ and $\mathcal{D}(h,c) \coloneqq \mathcal{D}(n \mapsto \lfloor c\, h(n) \rfloor)$. Even without constant-overhead elimination, the main hierarchies of this section extend directly to $\mathcal{D}$ as follows.
+\begin{enumerate}[(1)]
+  \item Virtual-length simulation (Theorem~\ref{thm:rescale}) and finite-length patching (Lemma~\ref{lem:finite_patch}) both preserve determinism; patching $n < N_0$ therefore gives eventual monotonicity for $\mathcal{D}$ without invoking Theorem~\ref{thm:add_const}.
+  \item The minimal-$j$ proof of Theorem~\ref{thm:gen_sat} uses only eventual monotonicity, virtual-length simulation, and finite patching, so general saturation holds verbatim for $\mathcal{D}(h,c)$.
+  \item Since $H \in \Lclass$, the prefix language $F = T_m H$ lies in $\mathcal{D}(h, D)$ while $F \notin \Rcal(h,a) \supseteq \mathcal{D}(h,a)$. Deterministic saturation gives $\mathcal{D}(h,a) \subsetneq \mathcal{D}(h,b)$ (the minimal $j$ may differ) and $\mathcal{D}_\alpha \subsetneq \mathcal{D}_\beta$ for $0\le\alpha<\beta\le1$ with $\alpha\le1/(7M)$.
+  \item For the outer-floor rational polynomial scale $n \mapsto \lfloor a n^\theta \rfloor$, choosing $a < a' < b' < b$ separates $\mathcal{D}(\lfloor n^\theta \rfloor, a') \subsetneq \mathcal{D}(\lfloor n^\theta \rfloor, b')$, and eventual monotonicity sandwiches $\lfloor a n^\theta \rfloor \le \lfloor a' \lfloor n^\theta \rfloor \rfloor$ and $\lfloor b' \lfloor n^\theta \rfloor \rfloor \le \lfloor b n^\theta \rfloor$ without invoking constant-overhead elimination.
+\end{enumerate}
+\end{remark}
+
+\subsection{Why the Prefix-Restriction Method Stops at \texorpdfstring{$h(n) = O(\log n)$}{h(n) = O(log n)}}
+\label{sec:log_barrier}
+
+Theorem~\ref{thm:sublinear_hier} requires $h(n) = \omega(\log n)$, and this hypothesis is not merely an artifact of loose inequalities. If $h$ is logspace-computable from the input length and satisfies $h(n) \le c_0 \log_2(n+2)$ for a constant $c_0$, then for any fixed integer $D \ge 1$ the prefix length $m(n) = \min\{n, D h(n)\} \le D c_0 \log_2(n+2)$ is logspace-computable and logarithmic in $n$. On any input $x \in \bits{n}$, a \emph{deterministic} logspace machine can compute $m(n)$, read the entire prefix $x[0 \dots m(n)-1]$ \emph{once} in order, copy all $m(n) = O(\log(n+2))$ bits into its writable workspace, and thereafter evaluate $H_{m(n)}(x[0 \dots m(n)-1])$ purely inside workspace without issuing a single further input query. Hence $T_m H \in \Lclass \cap \Rcal_0$ whenever $m(n) \le n$ is logspace-computable from the input length and $m(n) = O(\log(n+2))$.
+
+Equivalently, in the non-uniform bound~\eqref{eq:nonuniform_lb}, $2^{\lfloor m(n)/M \rfloor} = n^{O(1)}$ becomes polynomial in $n$ when $m(n) = O(\log n)$, so configuration graphs of size $n^{O(1)}$ are no longer excluded. Separating $\Rcal(a \log n)$ from $\Rcal(b \log n)$, or even separating $\Rcal_0$ from $\Rcal(\log n)$, therefore requires a genuinely different hard language whose hardness cannot be defeated by storing an $O(\log n)$-bit prefix in workspace.
+
+%======================================================================
+\section{Ordered Access and Copy Projections}
+\label{sec:order}
+%======================================================================
+
+We now examine how arbitrary-order read-once access compares to ordered (one-pass) access, and how reread budgets interact with polynomial copy projections.
+
+\subsection{Ordered Access vs. Arbitrary-Order Read-Once Access}
+
+\begin{definition}[Increasing-witness class $\Ocal$]
+\label{def:ordered}
+A language $F \subseteq \bits{*}$ belongs to $\Ocal$ if there exists a uniform nondeterministic random-access logspace machine $A$ deciding $F$ globally such that every positive input $x \in F \cap \bits{n}$ admits at least one accepting computation whose query trace $t = (i_1,\dots,i_\ell)$ is strictly increasing: $i_1 < i_2 < \dots < i_\ell$.
+\end{definition}
+
+Clearly $\oneNL \subseteq \Ocal$, because a one-way nondeterministic logspace machine that stays on an input cell can buffer that single bit in finite control and merge consecutive reads of the same cell into one query (even if the one-way machine is given input length $n$ for free). Moreover, every strictly increasing trace has no repeated coordinates, so $\Ocal \subseteq \Rcal_0$.
+
+\leanat{lean/first_batch/FirstBatch/VI/DetOneTape.lean\#L68} % FirstBatch.VI.OneTape.theorem72
+\begin{theorem}[Ordered vs. arbitrary-order read-once separation]
+\label{thm:order_sep}
+$\oneNL \subseteq \Ocal \subsetneq \Rcal_0$, witnessed by the half-equality language
+\[
+  E \coloneqq \bigl\{x \in \bits{*} : \forall i \in \{0,\dots,\lfloor |x|/2 \rfloor - 1\},\ x_i = x_{\lfloor |x|/2 \rfloor + i}\bigr\} \in \Lclass \cap \Rcal_0 \setminus \Ocal.
+\]
+\end{theorem}
+
+\begin{proof}
+To see $E \in \Lclass \cap \Rcal_0$, a deterministic logspace machine computes $m = \lfloor n/2 \rfloor$ and iterates $i = 0, 1, \dots, m-1$, querying $x_i$ and $x_{m+i}$ and rejecting if they differ. Each coordinate in $\{0,\dots,2m-1\}$ is queried once (and $x_{2m}$ is not queried when $n$ is odd), so $E \in \Lclass \cap \Rcal_0$.
+
+For $E \notin \Ocal$, consider any sound directed NBP $G$ for $E_{2m}$ with state set $Q$ such that every positive input $u u$ ($u \in \bits{m}$) admits an accepting walk whose query trace can be split into a prefix querying only coordinates in $\{0,\dots,m-1\}$ and a suffix querying only coordinates in $\{m,\dots,2m-1\}$ (which holds for every strictly increasing trace). For each $u \in \bits{m}$, choose one such walk and let $q_u \in Q$ be a state at the cut point between the two segments. If $q_u = q_v$ for $u, v \in \bits{m}$, splicing the left segment for $uu$ (from $q_{\mathrm{start}}$ to $q_u$) with the right segment for $vv$ (from $q_v$ to $q_{\mathrm{acc}}$) yields a consistent accepting walk on $uv$. Soundness of $G$ for $E_{2m}$ forces $uv \in E_{2m}$, hence $u = v$. Thus $|Q| \ge 2^m$. Since any uniform logspace machine has configuration-graph size $(2m+2)^d < 2^m$ for large $m$, $E \notin \Ocal$.
+\end{proof}
+
+\subsection{Copy-Projection Representation, Non-Closure, and Reverse Containment}
+
+For any fixed integer $d \ge 0$ and any $x \in \bits{n}$, define the uniform polynomial copy projection $D_d(x) \in \bits{(n+2)^{d+3}}$ by repeating the $00$-terminated block $x00$ exactly $(n+2)^{d+2}$ times:
+\[
+  D_d(x) \coloneqq (x00)^{(n+2)^{d+2}},
+  \qquad
+  D_d(x)_j =
+  \begin{cases}
+    x_{j \bmod (n+2)}, & j \bmod (n+2) < n, \\
+    0, & j \bmod (n+2) \ge n.
+  \end{cases}
+\]
+
+\leanat{lean/first_batch/FirstBatch/VI/DetOneTape.lean\#L76} % FirstBatch.VI.OneTape.theorem73
+\begin{theorem}[Copy-projection representation of $\NLclass$]
+\label{thm:copy_rep}
+For every language $F \in \NLclass$, there exist a fixed integer $d \ge 0$ and a language $G \in \Ocal$ such that for all $x \in \bits{*}$,
+\[
+  x \in F \iff D_d(x) \in G.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A$ be a nondeterministic random-access logspace machine deciding $F$, with configuration count at length $n$ bounded by $R(n) = (n+2)^{d+2}$ for a fixed integer $d \ge 0$. Every accepting computation of $A$ on $x \in \bits{n}$ can be shortened (by removing repeated configurations) to a valid accepting computation of length strictly less than $R(n)$ steps.
+
+Define a uniform logspace machine $M_G$ operating on arbitrary binary inputs $y \in \bits{M}$ as follows:
+\begin{enumerate}[(1)]
+  \item Without querying $y$, $M_G$ searches for (or guesses and verifies) $n \in \Nbb$ such that $M = (n+2)^{d+3}$. If no such $n$ exists, $M_G$ rejects. (When it exists, $n$ is unique.)
+  \item $M_G$ maintains $n$, the simulated configuration $q$ of $A$, and a step counter $s \in \{0, 1, \dots, R(n)-1\}$ in $O(\log(M+2))$ workspace.
+  \item At round $s \in \{0, 1, \dots, R(n)-1\}$, $M_G$ first checks whether $q$ is already an accepting configuration of $A$ and accepts if so. Otherwise, if $s = R(n)-1$, $M_G$ rejects; else $M_G$ simulates one transition of $A$ from $q$. If that transition queries address $i < n$, $M_G$ queries $y$ at address $s(n+2) + i$ (inside block $s$); if $A$ takes an internal step or an out-of-bounds query, $M_G$ advances without querying $y$ (returning $0$ on out-of-bounds queries). It then increments $s \leftarrow s+1$.
+\end{enumerate}
+Let $G$ be the total language decided by $M_G$ on \emph{all} binary strings $y \in \bits{*}$ (with no promise that blocks are identical). Because step $s$ queries at most one coordinate inside block $[s(n+2),\, s(n+2)+n-1]$ and $s$ strictly increases at every step, \emph{every} accepting computation of $M_G$ on any input $y$ has a strictly increasing query trace. Hence $G \in \Ocal$. On inputs of the form $y = D_d(x)$, block $s$ equals $x00$ for every $s < R(n)$, so $y_{s(n+2)+i} = x_i$ for all $i < n$. Thus $M_G$ accepts $D_d(x)$ iff $A$ has an accepting computation on $x$ of length $< R(n)$, which holds iff $x \in F$.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/DetOneTape.lean\#L83} % FirstBatch.VI.OneTape.corollary74
+\begin{corollary}[Failure of closure under copy-projection pullbacks]
+\label{cor:nonclosure}
+For every budget function $k : \Nbb \to \Nbb$ satisfying $k(n) \le \lfloor n/B \rfloor$ eventually, $\Rcal(k)$ is not closed under inverse images of uniform polynomial copy projections: there exist $d \ge 0$ and $G \in \Ocal \subseteq \Rcal(k)$ such that $D_d^{-1}(G) = H \notin \Rcal(k)$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:copy_rep} to $H \in \Lclass \subseteq \NLclass$: we obtain $G \in \Ocal \subseteq \Rcal_0 \subseteq \Rcal(k)$ with $D_d^{-1}(G) = H$, while $H \notin \Rcal(k)$ by Theorem~\ref{thm:blackbox}(2).
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/DetOneTape.lean\#L94} % FirstBatch.VI.OneTape.corollary75
+\begin{corollary}[Reverse containment criterion]
+\label{cor:rev_L}
+For every budget function $k : \Nbb \to \Nbb$,
+\[
+  \Rcal(k) \subseteq \Lclass \iff \Lclass = \NLclass.
+\]
+\end{corollary}
+
+\begin{proof}
+If $\Lclass = \NLclass$, then $\Rcal(k) \subseteq \NLclass = \Lclass$. Conversely, assume $\Rcal(k) \subseteq \Lclass$, and let $F \in \NLclass$. By Theorem~\ref{thm:copy_rep}, $F = D_d^{-1}(G)$ for some $G \in \Ocal \subseteq \Rcal_0 \subseteq \Rcal(k) \subseteq \Lclass$. A deterministic logspace machine decides $F$ on $x \in \bits{n}$ by simulating the deterministic logspace machine for $G$ at virtual length $M = (n+2)^{d+3}$, answering each query $j < M$ by computing $i = j \bmod (n+2)$ in $O(\log(n+2))$ space and returning $x_i$ if $i < n$ and $0$ otherwise. Hence $F \in \Lclass$, giving $\NLclass \subseteq \Lclass$.
+\end{proof}
+
+\begin{remark}[Classical precedent]
+As noted in Section~\ref{sec:related}, Corollary~\ref{cor:rev_L} also follows immediately from the $\oneNL$-completeness theorem of Hartmanis and Mahaney~\cite{HartmanisMahaney1981}, since $\oneNL \subseteq \Ocal \subseteq \Rcal(k) \subseteq \NLclass$. Theorem~\ref{thm:copy_rep} and Corollary~\ref{cor:rev_L} provide a self-contained, mechanically verified proof of this equivalence that makes explicit why reread restrictions do not pull back along copy-heavy logspace reductions.
+\end{remark}
+
+%======================================================================
+\section{Formal Verification, Theorem-to-Lean Map, and Scope}
+\label{sec:formal}
+%======================================================================
+
+\subsection{Theorem-to-Lean Correspondence}
+
+All 22 numbered results have checked counterparts in Lean~4.19.0 with mathlib in \texttt{FirstBatch.VI}. The earlier frozen \texttt{Std} archive at commit \texttt{c56a0373} includes the coverage transfer and the linear lower bound with $B=1024M$. The expanded development uses fixed transition tables independent of input length. It represents the logspace length maps $K,U$ by machines and imposes $K(n)\le n\le U(n)$ and $K(U(n))=n$ on a common tail. Table~\ref{tab:lean_map} lists one declaration per result in the namespace \texttt{FirstBatch.VI}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Selected Lean declarations for the numbered results.}\label{tab:lean_map}
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Result} & \textbf{Subject} & \textbf{Lean declaration} \\
+\midrule
+Proposition~3.5 & Configuration graph & \texttt{Footprint.proposition35} \\
+\addlinespace[2pt]
+Lemma~4.1 & Single-bit prefetch & \texttt{Sweep.lemma41} \\
+Theorem~4.2 & Constant overhead & \texttt{Sweep.theorem42} \\
+Corollary~4.4 & Eventual monotonicity & \texttt{Sweep.corollary44} \\
+Theorem~4.5 & Virtual lengths & \texttt{Sweep.theorem45} \\
+Lemma~4.6 & Window composition & \texttt{Sweep.lemma46} \\
+Lemma~4.7 & Finite modifications & \texttt{Sweep.lemma47} \\
+\addlinespace[2pt]
+Theorem~5.2 & General saturation & \texttt{Sweep.theorem52} \\
+Corollary~5.3 & Linear saturation & \texttt{Sweep.corollary53} \\
+Proposition~5.4 & Finite candidates & \texttt{Sweep.proposition54} \\
+\addlinespace[2pt]
+Theorem~6.1 & Hard language & \texttt{Sweep.theorem61} \\
+Theorem~6.2 & Linear hierarchy & \texttt{Sweep.theorem62} \\
+Theorem~6.5 & Sublinear hierarchy & \texttt{Sweep.theorem65} \\
+Corollary~6.7 & Rational powers & \texttt{Sweep.corollary67} \\
+Corollary~6.8 & Polylogarithms & \texttt{Sweep.corollary68} \\
+\addlinespace[2pt]
+Theorem~7.2 & Ordered access & \texttt{OneTape.theorem72} \\
+Theorem~7.3 & Copy projections & \texttt{OneTape.theorem73} \\
+Corollary~7.4 & Inverse images & \texttt{OneTape.corollary74} \\
+Corollary~7.5 & Reverse containment & \texttt{OneTape.corollary75} \\
+\addlinespace[2pt]
+Theorem~A.1 & Coverage transfer & \texttt{theoremA1} \\
+Proposition~A.2 & Explicit constants & \texttt{propositionA2} \\
+Lemma~C.1 & Integer powers and roots & \texttt{Bisection.lemmaC1\_tape} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Scope of the formalization}
+
+\paragraph{Saturation and separation.}
+Theorem~\ref{thm:gen_sat} applies to both nondeterministic and deterministic classes.
+Its proof uses the length transformations and finite modifications and is independent of the lower bound. For Theorem~\ref{thm:sublinear_hier},
+the transfer in Appendix~\ref{app:transfer} converts a read-once coverage estimate into a bound with rereads.
+Fixing the input suffix then allows the exponential lower bound on the prefix to exceed the polynomial configuration count when $h=\omega(\log n)$ and $h=o(n)$ under the stated rescaling hypotheses.
+The separating witnesses lie in $\Lclass$ and have logspace-uniform $\ACz$ circuits.
+The deterministic hierarchy does not require a deterministic version of the prefetch lemma.
+Constant-overhead elimination for deterministic machines remains open.
+
+\paragraph{Rates and rounding.}
+The declaration \texttt{Sweep.remark64} covers the wider linear range
+$\alpha\le 1/(7M)$, including real endpoints. In Corollary~\ref{cor:poly_scale},
+\texttt{Sweep.corollary67} takes the floor after multiplication by the rate,
+giving $\lfloor c n^{p/q}\rfloor$. The deterministic proof uses intermediate
+rates as in Remark~\ref{rem:det_hier}. In Corollary~\ref{cor:polylog_scale},
+the logarithm is rounded down before taking the power.
+
+\paragraph{Machine conventions.}
+The proofs connect fixed tables to arithmetic programs and establish the ordered-access and copy-projection results. The two-way input-head comparison concerns unrestricted $\Lclass$ and $\NLclass$. Reread budgets use random access.
+
+\begin{samepage}
+Each heading links to a declaration in SCPmath (\texttt{6f9c2f05a169}). See the
+\href{\leanbase lean/first_batch/FirstBatch/Index.md}{full index} and
+\href{\leanbase lean/first_batch/README.md\#verify}{replay instructions}
+for details. Model interpretation and attribution require separate review.\par
+\end{samepage}
+
+\subsection{Author Contributions and Use of AI}
+
+Chengyao Xiao formulated the research questions, directed the research, coordinated the AI systems and cross-model reviews, and maintained the research records. Xiao cannot independently derive or verify every mathematical argument in this paper.
+
+\noindent\textbf{Use of AI.} Under Xiao's direction, OpenAI GPT-6.3 Astra, Google Gemini 4 Neon, and Google Gemini 4 Helium carried out most of the mathematical derivations, proof construction, Lean formalization (in revision \texttt{c56a0373}), cross-model checks, literature searches, and initial drafting. DeepSeek V4.1 Flash assisted with this revision. Neither these checks nor the author's own review constitute external peer review. Human verification statements from prior work~\cite{XiaoHuang2026} apply only to that earlier paper and do not extend to this manuscript. We make no claim of priority.
+
+%======================================================================
+\section{Limitations and Open Problems}
+\label{sec:open}
+%======================================================================
+
+Several sharp questions remain open:
+\begin{enumerate}[1.]
+  \item \textbf{Locating the linear saturation threshold.} Define $\alpha^* \coloneqq \inf\{\alpha \in [0,1] : \Rcal_\alpha = \NLclass\}$. By Theorem~\ref{thm:linear_hier} and Remark~\ref{rem:wider_linear}, $\alpha^* \ge 1/(7M) > 1/B > 0$; by Corollary~\ref{cor:lin_sat}, $\Rcal_\alpha$ is strictly increasing on $[0, \alpha^*)$ and constant equal to $\NLclass$ on $(\alpha^*, 1]$. Is $\alpha^* = 1$, or does linear reread support saturate strictly below $1$? In particular, is $\Rcal_{1/2} \subsetneq \NLclass$?
+  \item \textbf{The logarithmic barrier $h(n) = O(\log n)$.} As shown in Section~\ref{sec:log_barrier}, prefix-restricted hard languages collapse into $\Rcal_0$ at $h(n) = O(\log n)$. Does $\Rcal_0 \subsetneq \Rcal(\lfloor \log_2 n \rfloor)$ hold? More generally, is there a strict constant-factor hierarchy at $h(n) = \lfloor \log_2 n \rfloor$, or does $\Rcal(O(\log n))$ collapse?
+  \item \textbf{Effective witness selection.} In Proposition~\ref{prop:finite_list} and Theorem~\ref{thm:sublinear_hier}, for $a > 0$ the separating witness is guaranteed to lie in an explicit finite family $\{T_K^j F\}$, but we lack an effective algorithm selecting a valid index $j$ from $(a,b)$ alone. Can one construct a single explicit separating witness for each pair $0 < a < b$?
+  \item \textbf{Deterministic constant-overhead elimination and logarithmic budgets.} Although Remark~\ref{rem:det_hier} establishes strict constant-factor hierarchies for the deterministic classes $\mathcal{D}(h,c)$ across our main scales without using constant-overhead elimination, it remains open whether $\mathcal{D}(k+1) = \mathcal{D}(k)$ holds in general, and whether deterministic logarithmic reread budgets separate from $\mathcal{D}_0$.
+  \item \textbf{Universal vs. existential semantic read-once logspace.} Does requiring \emph{every} accepting computation on positive inputs to satisfy $r(\pi) \le k(n)$ (rather than at least one) define a strictly smaller uniform class than $\Rcal(k)$, or can non-compliant accepting branches be pruned uniformly in logspace?
+\end{enumerate}
+
+%======================================================================
+\appendix
+\section{Function-Independent Coverage Transfer and Constants}
+\label{app:transfer}
+%======================================================================
+
+For completeness and auditability, we state and prove the function-independent coverage transfer lemma used in Theorem~\ref{thm:blackbox}(2) (mechanized in \texttt{Coverage.lean} and \texttt{Linear.lean}).
+
+\leanat{lean/first_batch/FirstBatch/VI/Transfer.lean\#L25} % FirstBatch.VI.theoremA1
+\begin{theorem}[Function-independent coverage transfer]
+\label{thm:transfer}
+Let $F : \bits{I} \to \{0,1\}$ be any predicate on a finite coordinate set $I$ of size $n = |I|$, and let $X \subseteq \bits{I}$ be a duplicate-free list of inputs. Suppose integers $S, z \ge 1$ satisfy the following read-once coverage bound: for every directed NBP $H$ on $I$ with at most $S$ states that is sound for $F$,
+\[
+  z \cdot |\{x \in X : C_0(H, x)\}| \le |X|,
+\]
+where $C_k(G, x)$ denotes the event that $G$ has a consistent accepting walk on $x$ with reread support at most $k$. Then for every integer $k \ge 0$ and every directed NBP $G$ on $I$ with state count $s$ satisfying $s + k \le S$ that is sound for $F$,
+\[
+  z \cdot |\{x \in X : C_k(G, x)\}| \le 2^k V(n, k)\, |X|.
+\]
+\end{theorem}
+
+\begin{proof}
+We first define the single-coordinate caching operation. Given a directed NBP $G$ on $I$ with state set $Q$, a coordinate $i \in I$, and a bit $b \in \{0,1\}$, form $G_{i,b}$ on state set $Q \sqcup \{q_{\mathrm{new}}\}$ (size $|Q|+1$) with start state $q_{\mathrm{new}}$ and accept state $q_{\mathrm{acc}}$:
+\begin{itemize}
+  \item add a single outgoing test edge $(q_{\mathrm{new}}, i, b, q_{\mathrm{start}})$ (and no incoming edges to $q_{\mathrm{new}}$);
+  \item in $G$, replace every test edge $(q, i, b, q')$ by a free edge $(q, q')$, delete every test edge $(q, i, 1-b, q')$, and keep all other edges unchanged.
+\end{itemize}
+\emph{Soundness of $G_{i,b}$:} Any consistent accepting walk in $G_{i,b}$ on $x$ must take $(q_{\mathrm{new}}, i, b, q_{\mathrm{start}})$ as its first step, forcing $x_i = b$; hence every replaced edge in the remainder of the walk corresponds to a satisfied test $x_i = b$ in $G$, yielding a consistent accepting walk of $G$ on $x$ and therefore $F(x) = 1$. (Prefix validation at $q_{\mathrm{new}}$ is mandatory: without it, turning a lone test $x_i = 1$ into a free edge could falsely accept inputs with $x_i = 0$.)
+\emph{Reread reduction:} If $G$ has a consistent accepting walk on $x$ with trace $t$ in which $i$ appears at least twice, then $G_{i, x_i}$ has a consistent accepting walk on $x$ with trace $(i) \mathbin{\Vert} \operatorname{del}(i, t)$, whose reread support is $r(t) - 1$ and does not contain $i$.
+
+Now let $E(G, k, A, x)$ denote the event that $G$ has a consistent accepting walk on $x$ with reread support $\le k$ whose repeated coordinates all lie in a subset $A \subseteq I$. We prove by induction on $|A|$ that for every $k \ge 0$ and every sound $G$ with $|Q| + k \le S$,
+\[
+  z \cdot |\{x \in X : E(G, k, A, x)\}| \le 2^k V(|A|, k)\, |X|.
+\]
+If $A = \varnothing$ or $k = 0$, then $E(G, k, A, x)$ implies $C_0(G, x)$, and the read-once hypothesis gives $z \cdot |\{x \in X : C_0(G, x)\}| \le |X| \le 2^k V(|A|, k) |X|$. For the inductive step, let $A = \{i\} \sqcup A'$ and budget $k+1$ (with $|Q| + k + 1 \le S$). Every $x \in X$ satisfying $E(G, k+1, A, x)$ either does not repeat $i$ (so $E(G, k+1, A', x)$ holds), or repeats $i$ with $x_i = 0$ (so $E(G_{i,0}, k, A', x)$ holds), or repeats $i$ with $x_i = 1$ (so $E(G_{i,1}, k, A', x)$ holds). Since $|Q(G_{i,b})| + k = |Q| + 1 + k \le S$, applying the union bound over the same fixed list $X$ and the induction hypothesis to all three terms yields
+\begin{align*}
+  z \cdot |\{x \in X : E(G, k+1, A, x)\}|
+  &\le \bigl(2^{k+1} V(|A'|, k+1) + 2 \cdot 2^k V(|A'|, k)\bigr) |X| \\
+  &= 2^{k+1} V(|A'|+1, k+1) |X|
+\end{align*}
+by Pascal's identity $V(a, k+1) + V(a, k) = V(a+1, k+1)$. Taking $A = I$ completes the proof.
+\end{proof}
+
+\leanat{lean/first_batch/FirstBatch/VI/Transfer.lean\#L69} % FirstBatch.VI.propositionA2
+\begin{proposition}[Explicit constant evaluation for $H$]
+\label{prop:explicit_const}
+For $n \ge B = 1024M$ and $g = \lfloor n/B \rfloor \ge 1$, every sound directed NBP $G$ for $H_n$ with state count $s$ satisfying $s + g \le 2^{\lfloor n/M \rfloor}$ covers at most a $2^{-509 g}$ fraction of $H_n^{-1}(1)$ via walks of reread support at most $g$. In particular, full coverage forces $s + g > 2^{\lfloor n/M \rfloor}$.
+\end{proposition}
+
+\begin{proof}
+Since $n \ge B$, we have $g = \lfloor n/B \rfloor \ge 1$, $\lfloor n/M \rfloor \ge 1024 g$, and $n < (g+1)B \le 2Bg < 2 \cdot 2^{504} g < 2^{512} g$. Put $p = 2^{512}$. In the binomial expansion $(1 + p)^n = \sum_{j=0}^n \binom{n}{j} p^{n-j}$, every term with $j \le g$ has $p^{n-j} \ge p^{n-g}$, so
+\[
+  V(n, g) \le p^g \left(1 + \frac{1}{p}\right)^n \le p^g \left(1 + \frac{1}{p}\right)^{p g} \le p^g \cdot 4^g = 2^{514 g},
+\]
+using $(1 + 1/p)^{p/2} \le e^{1/2} < 2$. Let $e = \lfloor n/M \rfloor$ and $u = \lfloor (n-1)/M \rfloor \ge 1023$. Since $e \le u + 1 \le 4u$ and full-coordinate read-once acceptance implies data-bit read-once acceptance, the $2^{-16u}$ coverage bound of~\cite[Theorem~3]{XiaoHuang2026} allows taking $S = z = 2^e$ on the nonempty duplicate-free positive list $X = H_n^{-1}(1)$. Applying Theorem~\ref{thm:transfer} gives
+\[
+  \frac{|\{x \in X : C_g(G, x)\}|}{|X|}
+  \le \frac{2^g V(n, g)}{2^{\lfloor n/M \rfloor}}
+  \le 2^{515 g - 1024 g}
+  = 2^{-509 g} < 1.
+\]
+Hence full coverage ($|\{x \in X : C_g(G, x)\}| = |X| > 0$) is impossible whenever $s + g \le 2^{\lfloor n/M \rfloor}$.
+\end{proof}
+
+%======================================================================
+\section{Overlap Accounting with Corollary 17 of Xiao and Huang (2026)}
+\label{app:overlap}
+%======================================================================
+
+To make the boundary with~\cite{XiaoHuang2026} completely transparent, we verify quantitatively that Corollary~17 of~\cite{XiaoHuang2026} already implies an asymptotic full-input linear-reread lower bound for $f_N$ at budget $g(N) = \lfloor N / (1024M) \rfloor$.
+
+In~\cite[Corollary~17]{XiaoHuang2026}, for any $\kappa > 0$ satisfying $H_2(\kappa) + \kappa < 1/(8C)$ (where $H_2(\kappa) = -\kappa \log_2 \kappa - (1-\kappa)\log_2(1-\kappa)$ and $C = 2^{88} - 2^{45}$) and any $N \ge 2M + 1$ with $u = \lfloor (N-1)/M \rfloor \ge \max\{2, \lceil (C+7)/7 \rceil\}$, any sound directed NBP for $f_N$ accepting all positives via walks rereading at most $\kappa m = 64 C \kappa u$ data coordinates requires $S > 2^{\lfloor N/M \rfloor}$.
+
+Take $\kappa = 1/(1024 C)$. Since $\log_2 C < 88$, we have $\log_2(1/\kappa) = 10 + \log_2 C < 98$. Using $-(1-\kappa)\log_2(1-\kappa) \le \kappa / \ln 2 < 1.45 \kappa$, we obtain
+\[
+  H_2(\kappa) + \kappa < \kappa (98 + 1.45 + 1) = \frac{100.45}{1024 C} < \frac{128}{1024 C} = \frac{1}{8C}.
+\]
+(Numerically, $C \cdot (H_2(\kappa) + \kappa) \approx 0.09809 < 0.125 = 1/8$.) At $\kappa = 1/(1024C)$, the allowed number of reread data coordinates is
+\[
+  \kappa m = \frac{64 C u}{1024 C} = \frac{u}{16},
+\]
+whereas the full-input budget $g(N) = \lfloor N/(1024M) \rfloor$ satisfies $g(N) \le (u+1)/1024 < u/16$ for all $u \ge 2$. Since any walk rereading at most $g(N)$ coordinates in total also rereads at most $g(N) < \kappa m$ data coordinates, Corollary~17 of~\cite{XiaoHuang2026} directly implies $H \notin \Rcal(g)$ (and hence $\Rcal(g) \subsetneq \NLclass, \Pclass$ and $\Lclass \not\subseteq \Rcal(g)$) asymptotically for $u \ge t \coloneqq \lceil (C+7)/7 \rceil \approx 4.42 \times 10^{25}$ (i.e., $N \ge M t + 1$).
+
+In fact, the same parameter $\kappa = 1/(1024C)$ yields a $64$-fold wider linear lower bound. Setting $q(0) = 0$ and $q(N) = \lfloor u/16 \rfloor = \lfloor (N-1)/(16M) \rfloor$ for $N \ge 1$, Corollary~17 gives $H \notin \Rcal(q)$, and because $q(N) \le \lfloor N/(16M) \rfloor \le q(N) + 1$, Theorem~\ref{thm:add_const} gives $H \notin \Rcal_{1/(16M)}$.
+
+We can improve this bound using~\cite[Theorem~3]{XiaoHuang2026}. For $N\ge B$, let $u=\lfloor(N-1)/M\rfloor\ge 1023$, $m_{\mathrm{data}}=64Cu$, $r=\lfloor N/(7M)\rfloor$, and $X=H_N^{-1}(1)$. Let $G$ be sound for $H_N$ with $s+r\le 2^{4u}$, where $s$ is its state count. For each set $R$ of at most $r$ data coordinates and each assignment $v\in\bits{R}$, cache $(R,v)$ by the prefix checks and edge replacements in the proof of Theorem~\ref{thm:transfer}. The resulting $G_{R,v}$ is sound and has at most $s+r$ states. Let $Y_{R,v}$ consist of those $x\in X$ admitting a consistent accepting walk in $G_{R,v}$ that reads each data coordinate at most once; auxiliary coordinates are unrestricted. By~\cite[Theorem~3]{XiaoHuang2026} (under the coordinate bijection of Theorem~\ref{thm:blackbox}), $|Y_{R,v}|\le 2^{-16u}|X|$.
+
+If $C_r(G,x)$ holds, take a witnessing walk, let $R$ be its repeated data coordinates, and set $v=x|_R$. Its cached walk witnesses $x\in Y_{R,v}$. There are at most $2^r V(m_{\mathrm{data}},r)$ records. Since $u<7(r+1)\le 14r$ and $C<2^{88}$, we have $m_{\mathrm{data}}<2^{98}r$. The binomial estimate in Proposition~\ref{prop:explicit_const} with $P=2^{98}$ gives $V(m_{\mathrm{data}},r)\le 2^{100r}$. Thus, using $7r\le u+1$,
+\[
+  \frac{|\{x\in X:C_r(G,x)\}|}{|X|}
+  \le \frac{\sum_{R,v}|Y_{R,v}|}{|X|}
+  \le 2^{101r-16u}\le 2^{-u}<1.
+\]
+Hence full coverage at budget $r$ forces $s+r>2^{4u}$. This excludes polynomial-size configuration graphs for all sufficiently large $N$, proving $H\notin\Rcal_{1/(7M)}$.
+
+Proposition~\ref{prop:explicit_const} applies for every $N\ge B$ and uses the function-independent Theorem~\ref{thm:transfer}. The larger threshold in the derivation from Corollary~17 above comes from the estimate in the original proof of~\cite{XiaoHuang2026}. The expanded Lean development also gives the reread bound of that corollary for $u\ge2$. The asymptotic separation $H\in\Lclass\setminus\Rcal(g)$ remains a consequence of~\cite{XiaoHuang2026}.
+
+%======================================================================
+
+\clearpage
+\section{Logspace Computability of Integer Powers and Roots}
+\label{app:arith}
+%======================================================================
+
+\leanat{lean/first_batch/FirstBatch/VI/BisectionRoots.lean\#L50} % FirstBatch.VI.Bisection.lemmaC1_tape
+\begin{lemma}[Logspace integer powers and roots]
+\label{lem:int_roots}
+Let $p, q \ge 1$ be fixed positive integers. The functions
+\[
+  f_{\lfloor\cdot\rfloor}(n) \coloneqq \lfloor n^{p/q} \rfloor,
+  \qquad
+  f_{\lceil\cdot\rceil}(n) \coloneqq \lceil n^{p/q} \rceil
+\]
+are computable in deterministic $O(\log(n+2))$ space (given $n$ in binary) and are polynomially bounded by $(n+1)^{\lceil p/q \rceil}$.
+\end{lemma}
+
+\begin{proof}
+Let $L = \lfloor \log_2(n+2) \rfloor + 1$ be the bit-length of $n+2$. Because $p$ and $q$ are fixed constants, $n^p$ has at most $p L = O(\log(n+2))$ bits. Set $M_{\max} = (n+1)^{\lceil p/q \rceil}$, which has at most $\lceil p/q \rceil L = O(\log(n+2))$ bits and satisfies $M_{\max}^q \ge (n+1)^p > n^p$.
+
+For any nonnegative integer $y \le M_{\max}$, computing $y^q$ (and $n^p$) by $q-1$ (respectively, $p-1$) sequential integer multiplications of $O(\log(n+2))$-bit numbers requires only a constant number of $O(\log(n+2))$-bit registers (using standard schoolbook shift-and-add multiplication in $O(\log(n+2))$ space). Comparing $y^q \le n^p$ or $y^q \ge n^p$ therefore runs in deterministic $O(\log(n+2))$ space.
+
+To compute $f_{\lfloor\cdot\rfloor}(n)$, perform binary search on $y \in \{0, 1, \dots, M_{\max}\}$ (maintaining endpoints $\mathrm{lo}, \mathrm{hi}$ in $O(\log(n+2))$ bits) for the largest integer $y$ satisfying $y^q \le n^p$. To compute $f_{\lceil\cdot\rceil}(n)$, perform binary search on $y \in \{0, 1, \dots, M_{\max}\}$ for the smallest integer $y$ satisfying $y^q \ge n^p$. Both algorithms use $O(\log(n+2))$ total workspace and produce exact integer values without floating-point approximation.
+\end{proof}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Applebaum2026}
+Benny Applebaum.
+\newblock From nondeterministic to modular branching programs, uniformly and in logspace.
+\newblock \emph{Electronic Colloquium on Computational Complexity (ECCC)}, Report TR26-131, Revision~1, August 2026.
+
+\bibitem{BabaiHajnalSzemerediTuran1987}
+L\'aszl\'o Babai, P\'eter Hajnal, Endre Szemer\'edi, and Gy\"orgy Tur\'an.
+\newblock A lower bound for read-once-only branching programs.
+\newblock \emph{Journal of Computer and System Sciences}, 35(2):153--162, 1987.
+
+\bibitem{Book1972}
+Ronald~V. Book.
+\newblock On languages accepted in polynomial time.
+\newblock \emph{SIAM Journal on Computing}, 1(4):281--287, 1972.
+\newblock DOI: [10.1137/0201019].
+
+\bibitem{ChengWu2025}
+Kuan Cheng and Ruiyang Wu.
+\newblock Weighted pseudorandom generators for read-once branching programs via weighted pseudorandom reductions.
+\newblock \emph{arXiv preprint} [arXiv:2502.08272], February 2025.
+
+\bibitem{CookEdmondsMedabalimiPitassi2016}
+Stephen~A. Cook, Jeff Edmonds, Venkatesh Medabalimi, and Toniann Pitassi.
+\newblock Lower bounds for nondeterministic semantic read-once branching programs.
+\newblock In \emph{43rd International Colloquium on Automata, Languages, and Programming (ICALP 2016)}, LIPIcs, Vol.~55, pp.~36:1--36:13. Schloss Dagstuhl, 2016.
+\newblock DOI: [10.4230/LIPIcs.ICALP.2016.36].
+
+\bibitem{EdmondsMedabalimiPitassi2018}
+Jeff Edmonds, Venkatesh Medabalimi, and Toniann Pitassi.
+\newblock Hardness of function composition for semantic read-once branching programs.
+\newblock In \emph{33rd Computational Complexity Conference (CCC 2018)}, LIPIcs, Vol.~102, pp.~15:1--15:22. Schloss Dagstuhl, 2018.
+\newblock DOI: [10.4230/LIPIcs.CCC.2018.15].
+
+\bibitem{FortnowSanthanam2007}
+Lance Fortnow and Rahul Santhanam.
+\newblock Time hierarchies: A survey.
+\newblock \emph{Electronic Colloquium on Computational Complexity (ECCC)}, Report TR07-004, January 2007.
+
+\bibitem{HartmanisMahaney1981}
+Juris Hartmanis and Stephen~R. Mahaney.
+\newblock Languages simultaneously complete for one-way and two-way log-tape automata.
+\newblock \emph{SIAM Journal on Computing}, 10(2):383--390, 1981.
+\newblock DOI: \href{https://doi.org/10.1137/0210027}{10.1137/0210027}.
+
+\bibitem{Jukna2009}
+Stasys Jukna.
+\newblock A nondeterministic space-time tradeoff for linear codes.
+\newblock \emph{Information Processing Letters}, 109(5):286--289, 2009.
+\newblock DOI: \href{https://doi.org/10.1016/j.ipl.2008.11.001}{10.1016/j.ipl.2008.11.001}.
+
+\bibitem{Jukna2012}
+Stasys Jukna.
+\newblock \emph{Boolean Function Complexity: Advances and Frontiers}.
+\newblock Algorithms and Combinatorics, Vol.~27. Springer, 2012.
+\newblock DOI: [10.1007/978-3-642-24508-4].
+
+\bibitem{JuknaRazborov1998}
+Stasys Jukna and Alexander~A. Razborov.
+\newblock Neither reading few bits twice nor reading illegally helps much.
+\newblock \emph{Discrete Applied Mathematics}, 85(3):223--238, 1998.
+\newblock DOI: [10.1016/S0166-218X(98)00042-0].
+
+\bibitem{LiMcKenzie2023}
+Yaqiao Li and Pierre McKenzie.
+\newblock Perspective on complexity measures targetting read-once branching programs.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/abs/2305.11276}{arXiv:2305.11276}, May 2023.
+
+\bibitem{Pothula2026}
+Abhinav Reddy Pothula, \emph{An exponential size lower bound for Boolean semantic read-once nondeterministic branching programs}.
+GitHub repository, December~15, 2026.
+\href{https://github.com/abhinavrdy4/semantic-readonce-nbp-lower-bound/tree/e3fa65990f98b188499cf9ff82b5f898f859a976}{Revision \texttt{e3fa65990f98}}.
+
+\bibitem{Razborov1991}
+Alexander~A. Razborov.
+\newblock Lower bounds for deterministic and nondeterministic branching programs.
+\newblock In \emph{Fundamentals of Computation Theory (FCT 1991)}, Lecture Notes in Computer Science, Vol.~529, pp.~47--60. Springer, 1991.
+
+\bibitem{SofronovaSokolov2021}
+Anastasia Sofronova and Dmitry Sokolov.
+\newblock Branching programs with bounded repetitions and flow formulas.
+\newblock In \emph{36th Computational Complexity Conference (CCC 2021)}, LIPIcs, Vol.~200, pp.~17:1--17:25. Schloss Dagstuhl, 2021.
+\newblock DOI: \href{https://doi.org/10.4230/LIPIcs.CCC.2021.17}{10.4230/LIPIcs.CCC.2021.17}.
+
+\bibitem{Wegener2000}
+Ingo Wegener.
+\newblock \emph{Branching Programs and Binary Decision Diagrams: Theory and Applications}.
+\newblock SIAM Monographs on Discrete Mathematics and Applications, Vol.~4. SIAM, 2000.
+\newblock DOI: \href{https://doi.org/10.1137/1.9780898719789}{10.1137/1.9780898719789}.
+
+\bibitem{XiaoHuang2026}
+Chengyao Xiao and Leyu Huang.
+\newblock An explicit exponential lower bound for Boolean semantic read-once nondeterministic branching programs.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/abs/2612.38952}{arXiv:2612.38952}, December 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,2554 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,a4paper,english,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{primary}{RGB}{20,55,105}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A Logarithmic Invariance Principle for the Ulam--Kac Adder}
+\fancyhead[R]{\small\itshape Chengyao Xiao and Leyu Huang}
+\fancyfoot[C]{\thepage}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A Logarithmic Invariance Principle for the Ulam--Kac Adder},
+  pdfauthor={Chengyao Xiao and Leyu Huang},
+  pdflang={en},
+  pdfkeywords={Ulam--Kac adder; history-dependent random sequence;
+functional central limit theorem; Brownian motion; Poisson process;
+first passage; chain decompression},
+  colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,
+  pdfcreator={LaTeX via pandoc}}
+
+% Pinned SCPmath source, with one primary link per numbered result.
+\newcommand{\leanbase}{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/}
+\newcommand{\leansource}[2]{\href{\leanbase#1}{#2}}
+
+\title{\bfseries A Logarithmic Invariance Principle\\for the Ulam--Kac Adder}
+\author{Chengyao Xiao\thanks{Guangdong University of Foreign Studies.}
+\and Leyu Huang\thanks{School of Mathematics and Statistics, Hunan Normal University.}}
+\date{\normalsize December 24, 2026 \quad (revised December 31, 2026)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a proof of Bonner's 2026 conjecture for the Ulam--Kac adder.
+Let \(X_0=1\) and, for fixed \(b\ge 1\), write
+\(X_i=X_{i-1}+\sum_{j=1}^{b}X_{U_{ij}}\), where all \(U_{ij}\) are
+independent and uniform on \(\{0,\ldots,i-1\}\). We prove that there
+exist absolute constants \(0<\lambda<1\) and \(0<v<\infty\), independent
+of \(b\), such that, with \(\mu_b=2\lambda\sqrt b\) and
+\(\sigma_b^2=2v\sqrt b\),
+\[\left(\frac{\ln X_{\lfloor nt\rfloor}-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}\right)_{0\le t\le1}
+\Longrightarrow \bigl(B(\sqrt t)\bigr)_{0\le t\le1},\] where \(B\) is
+standard Brownian motion. This gives the scalar normal limit for
+Bonner's \(b=1\) conjecture, together with fixed-time moment
+convergence, the strong law for \(\ln X_n\), the expectation and
+variance asymptotics, and a functional first-passage law for the time at
+which \(\ln X_i\) crosses a high level. The proof represents \(X_m\) as
+the number of pairwise disjoint collections of intervals obtained from
+the pointer history. It then introduces a homogeneous Poisson model,
+controls the cut defect in every fixed \(L^p\) norm, proves a functional
+central limit theorem for the Poisson model, and couples all discrete
+prefixes to one Poisson process on the square-root clock
+\(t_i=2\sqrt{bi}\). The constants \(\lambda\) and \(v\) are defined by
+limits and are not evaluated in closed form.
+\end{abstract}
+
+\section{1 Introduction}\label{introduction}
+
+The Ulam--Kac adder is a history-dependent integer sequence introduced
+by Ulam and studied by Kac {[}1{]}. It starts from \(X_0=1\) and, at
+each step, adds to the current value a uniformly chosen previous value:
+\[X_{n+1}=X_n+X_{U(n)},\qquad U(n)\sim \mathrm{Unif}\{0,\ldots,n\},\qquad n\ge 0,\]
+with all choices independent. The sequence is a basic example of a
+random recursive sequence in which older values remain available
+forever. Its mean growth is known to be driven by rare, extremely large
+samples: Ben-Naim and Krapivsky {[}2{]} observed numerically a broad,
+approximately log-normal distribution and other regimes for related
+stochastic sequences, and Bonner {[}3{]} proved that the positive
+integer moments satisfy
+\[\frac{\log \mathbb E[X_n^m]}{\sqrt n}\longrightarrow c_m\qquad (n\to\infty)\]
+for every fixed integer \(m\ge 1\), with explicit loose bounds on
+\(c_m\).
+
+Bonner's 2026 paper {[}3, p.~2, Conjecture 1.2{]} formulates a natural
+distributional counterpart. It asks for positive constants
+\(\mu,\sigma\) such that
+\[\frac{\ln X_n-\mu\sqrt n}{\sigma n^{1/4}}\Longrightarrow \mathcal N(0,1). \tag{1.1}\]
+We propose a proof of this conjecture in a stronger functional form
+and derive a first-passage limit.
+
+\subsection{1.1 The recurrence and the main
+theorem}\label{the-recurrence-and-the-main-theorem}
+
+It is convenient to work with a fixed number \(b\ge 1\) of independent
+uniform additions at each step. Let \[\{U_{ij}: i\ge 1,\ 1\le j\le b\}\]
+be mutually independent random variables with \(U_{ij}\) uniform on
+\(\{0,\ldots,i-1\}\). Define
+\[X_0=1,\qquad X_i=X_{i-1}+\sum_{j=1}^{b}X_{U_{ij}},\qquad i\ge 1. \tag{1.2}\]
+Thus \(b=1\) is exactly the Ulam--Kac adder after shifting the time
+index by one: the pointer at step \(i\) is uniform on
+\(\{0,\ldots,i-1\}\). We use natural logarithms throughout.
+
+% FirstBatch.IV.logarithmic_invariance_and_first_passage
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/BorelLimit.lean\#L100}{Theorem 1.1} (Functional logarithmic limit).} \emph{Fix an
+integer \(b\ge 1\). There exist absolute constants \(0<\lambda<1\) and
+\(0<v<\infty\), independent of \(b\), such that, with}
+\[\mu_b=2\lambda\sqrt b,\qquad \sigma_b^2=2v\sqrt b, \tag{1.3}\]
+\emph{the following assertions hold.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{The process}
+  \[\left(\frac{\ln X_{\lfloor nt\rfloor}-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}\right)_{0\le t\le 1} \tag{1.4}\]
+  \emph{converges in distribution in the Skorokhod topology on
+  \(D[0,1]\) to \((B(\sqrt t))_{0\le t\le 1}\), where \(B\) is standard
+  Brownian motion. The same convergence holds in the uniform topology
+  after linear interpolation of the left side.}
+\item
+  \emph{At time one, all fixed absolute moments of (1.4) converge to the
+  corresponding absolute moments of \(\mathcal N(0,1)\). The same holds
+  for all fixed signed integer moments.}
+\item
+  \emph{Almost surely,}
+  \[\frac{\ln X_n}{\sqrt n}\longrightarrow \mu_b. \tag{1.5}\]
+  \emph{Moreover, for an absolute finite constant \(C\) and every fixed
+  \(b\),}
+  \[\mathbb E[\ln X_n]=\mu_b\sqrt n+O_b\!\left(\log^C(n+2)\right),\qquad
+  \operatorname{Var}(\ln X_n)\sim \sigma_b^2\sqrt n. \tag{1.6}\]
+\item
+  \emph{The same time-one logarithmic limit holds for the internal size
+  \((X_n-1)/b\) of the associated chain.}
+\end{enumerate}
+
+The constants \(\lambda\) and \(v\) are defined by limits in the
+homogeneous Poisson model of Section 3. They are not evaluated in closed
+form. In particular, the theorem is not a numerical approximation or a
+fitted model.
+
+For \(b=1\), the scalar specialization of (1.4) at \(t=1\) is
+\[\frac{\ln X_n-2\lambda\sqrt n}{\sqrt{2v}\,n^{1/4}}\Longrightarrow\mathcal N(0,1), \tag{1.7}\]
+which is (1.1) with \(\mu=2\lambda\) and \(\sigma=\sqrt{2v}\). Thus the
+proposed result gives a specific identification of the constants in
+Bonner's conjecture: if the conjecture is true, the constants must be
+the limits defined here. The functional form and the other statements
+are stronger than the scalar conjecture.
+
+\subsection{1.2 A first-passage limit}\label{a-first-passage-limit}
+
+Write \(L_i=\ln X_i\) and, for a level \(y\ge 0\), define the first time
+at which the logarithm exceeds \(y\):
+\[\tau(y)=\min\{i\ge 0:L_i>y\}. \tag{1.8}\] The strict inequality
+makes \(\tau\) right-continuous in \(y\); replacing it by the first
+index with \(L_i\ge y\) changes \(\tau\) by at most one. Since \(X_i\)
+is strictly increasing, \(\tau(y)\) is finite and identifies the first
+crossing of the raw threshold \(e^y\).
+
+% FirstBatch.IV.theorem_1_2
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/FirstPassage.lean\#L103}{Theorem 1.2} (First-passage law).} \emph{Under the assumptions of
+Theorem 1.1, with \(\mu=\mu_b>0\) and \(\sigma=\sigma_b>0\),}
+\[\frac{\tau(y)}{y^2}\longrightarrow \mu^{-2}\quad\text{almost surely}, \tag{1.9}\]
+\emph{and}
+\[\left(\frac{\tau(yu)-(yu/\mu)^2}{2\sigma\mu^{-5/2}y^{3/2}}\right)_{0\le u\le1}
+\Longrightarrow \bigl(-uB(u)\bigr)_{0\le u\le1}. \tag{1.10}\]
+\emph{At \(u=1\), every fixed absolute moment of the normalized variable
+converges. In particular,}
+\[\mathbb E[\tau(y)]=(y/\mu)^2+o(y^{3/2}),\qquad
+\operatorname{Var}(\tau(y))\sim 4\sigma^2\mu^{-5}y^3. \tag{1.11}\]
+
+The theorem describes the time needed to reach a high level, and the
+fluctuations of that time around the deterministic leading term. It does
+not give a probability of landing on a particular integer, nor does it
+describe the complete first-passage distribution at a fixed finite size.
+
+\subsection{1.3 Why a functional statement and a square-root
+clock?}\label{why-a-functional-statement-and-a-square-root-clock}
+
+The recurrence (1.2) has one deterministic predecessor and \(b\) random
+history pointers at each step. If one expands the associated chain of
+shared subproofs, \(X_i\) is the number of leaves after full
+decompression: \(X_i\) is the leaf count of a uniformly random
+\((b+1)\)-ary chain of length \(i\), and \((X_i-1)/b\) is its number of
+internal vertices {[}5{]}. This combinatorial interpretation is useful
+for keeping track of the dependence, but the proof below is
+probabilistic.
+
+The time scale in the theorem is not the usual \(n\) of a simple random
+walk. The raw variable \(X_n\) grows roughly like the exponential of a
+multiple of \(\sqrt n\). Therefore its logarithm has a deterministic
+drift of order \(\sqrt n\) and fluctuations of order \(n^{1/4}\); the
+ratio of the two scales is \(n^{1/4}\). In the interval representation,
+the number of available intervals up to time \(n\) grows like \(n\) and
+the relevant logarithmic counts behave like critical branching objects,
+whose fluctuations are of order the square root of the mean count. This
+is the source of the \(n^{1/4}\) normalization.
+
+A scalar central limit theorem alone would not justify Theorem 1.2.
+First-passage functionals depend on the whole trajectory, not just on
+one time marginal. The process statement (1.4) is therefore the natural
+form of the result, and the coupling lemma of Section 5 has to control
+the maximum error over all prefixes simultaneously.
+
+\subsection{1.4 Proof outline}\label{proof-outline}
+
+The argument has six steps.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Intervals.} Each pointer \((i,j)\) is represented by the
+  interval \((U_{ij},i]\) with its own identity. The number \(X_m\)
+  equals the number of pairwise disjoint subcollections of these
+  intervals with right endpoint at most \(m\) (Section 2). This converts
+  the additive recurrence into a combinatorial counting problem for
+  intervals.
+\item
+  \textbf{A homogeneous Poisson model.} Replace the discrete pointer set
+  by a unit-intensity Poisson point process on
+  \(\{(x,y):0\le x<y<\infty\}\), each point representing an interval
+  \((x,y]\). Let \(F(t)\) be the logarithm of the number of disjoint
+  interval collections in the window \((0,t]\). The cut defect
+  \(D(s,u,t)=F(s,t)-F(s,u)-F(u,t)\) is nonnegative. It is the logarithm
+  of the extra factor contributed by intervals crossing \(u\). Grouping
+  crossing intervals by unit windows and using the independence of
+  occupied windows gives \(\|D\|_p\le C_p\) for every fixed \(p\ge1\)
+  (Lemma 3.1). This is the key integrability estimate.
+\item
+  \textbf{Moments and strict constants.} The bounded cut defect implies
+  \(m(t)=\lambda t+O(1)\), \(V(t)=vt+O(\sqrt t)\), and
+  \(\mathbb E|F(t)-m(t)|^{2p}=O_p(t^p)\) (Lemma 3.2). A covariance
+  argument with the number of short intervals gives \(v>0\); a Poisson
+  intensity tilt gives \(\lambda<1\) (Lemma 3.3). Thus the two constants
+  are strict and are independent of the details of the discrete
+  rounding.
+\item
+  \textbf{A functional limit for the Poisson model.} Partitioning
+  \([0,T]\) into independent windows gives a scalar central limit
+  theorem; applying it to each isolated window and using independence
+  across windows gives finite-dimensional convergence, and a
+  fourth-moment tightness argument gives
+  \[\left(\frac{F(Tt)-\lambda Tt}{\sqrt{vT}}\right)_{0\le t\le1}\Longrightarrow (B(t))_{0\le t\le1}\]
+  (Proposition 4.1). The interpolation error is controlled by the
+  monotonicity of \(F\) and by fourth moments of unit increments.
+\item
+  \textbf{Coupling all discrete prefixes to one Poisson process.} Set
+  \(t_i=2\sqrt{bi}\) and group the Poisson intervals by the cells
+  \([t_i,t_{i+1})\) of their endpoints. Long intervals are removed using
+  interior short witnesses and diagonal Poisson intervals are removed at
+  polylogarithmic cost; short pointers are coupled to Poisson counts
+  slot by slot; the same Poisson family is then enlarged to match the
+  cell-pair means; and endpoints that share a cell are removed by a
+  red--blue coloring argument. The resulting all-prefix estimate is
+  \[\left\|\max_{0\le m\le n}|\ln X_m-F(t_{m+1})|\right\|_p
+  \le C_{p,b}\left(1+\ln(n+2)\right)^{C_p} \tag{1.12}\] for every
+  fixed \(p\ge1\) (Proposition 5.1). The coupling can be chosen
+  independently of \(p\).
+\item
+  \textbf{Transfer.} Apply the Poisson limit at \(T=t_{n+1}\). Since
+  \(t_{m+1}/T=\sqrt{(m+1)/(n+1)}\to\sqrt t\) uniformly, the error (1.12)
+  is negligible on the \(n^{1/4}\) scale, and the deterministic time
+  change yields Theorem 1.1. The sixth-moment bound gives the almost
+  sure statement; uniform integrability gives the moment statements. The
+  first-passage theorem is proved by inverting the monotone process,
+  using the same functional limit and an overshoot estimate.
+\end{enumerate}
+
+The proof uses no deep external probability theorem beyond the standard
+convergence criterion for tightness and the elementary properties of
+Poisson point processes. The main technical cost is the all-prefix
+coupling in Section 5.
+
+\subsection{1.5 Relation to Bonner's
+statements}\label{relation-to-bonners-statements}
+
+Bonner's journal article {[}3{]} contains Conjecture 1.2 in the form
+(1.1). An earlier arXiv version {[}4{]} prints, at (1.6), the same
+left-hand side with the target \(\mathcal N(\mu,\sigma^2)\) instead of
+\(\mathcal N(0,1)\). These two displays are not literally equivalent.
+We use the journal formulation throughout.
+
+Theorem 1.1 also contains information not present in {[}3{]}. Bonner
+proves exponential growth rates for the positive integer moments of
+\(X_n\); the present result concerns the fluctuations of \(\ln X_n\).
+Wallner {[}5, Theorem 3.1{]} gives
+\[\ln\mathbb E[X_n]=2\sqrt{bn}+O_b(\log(n+2)) \tag{1.13}\] for the
+uniform \((b+1)\)-ary chain. Combining (1.13) with
+\(\ln X_n/\sqrt n\to\mu_b=2\lambda\sqrt b\) and \(\lambda<1\) shows that
+the mean exponent and the typical exponent are strictly different. This
+is a concrete illustration of why moments of \(X_n\) cannot be inferred
+from the typical behavior of \(\ln X_n\).
+
+The argument builds on the working notes of Chengyao Xiao {[}8{]}.
+Appendix B gives finite checks of the interval representation and coupling.
+
+\subsection{1.6 Conventions}\label{conventions}
+
+Constants may depend on the fixed parameter \(b\) and on a fixed moment
+order \(p\) unless a dependence is explicitly suppressed. Absolute
+constants are marked as such. The symbol \(C\) may change from line to
+line. For a real number \(x\), \(\lfloor x\rfloor\) is the greatest
+integer not exceeding \(x\). We write \(B\) for a standard Brownian
+motion on \([0,\infty)\), indexed by time; thus
+\(B(s)\sim\mathcal N(0,s)\), and the process \(B(\sqrt t)\) in (1.4) has
+variance \(\sqrt t\) at time \(t\) and covariance \(\sqrt{\min(s,t)}\).
+All logarithms are natural. The notation \(A\Longrightarrow B\) denotes
+convergence in distribution in the stated topology.
+
+\section{2 The Interval
+Representation}\label{the-interval-representation}
+
+In this section we replace the additive recursion (1.2) by a count of
+pairwise disjoint interval families. This representation is the starting
+point for the Poisson approximation and for the coupling argument.
+
+\subsection{2.1 Notation and a first
+identity}\label{notation-and-a-first-identity}
+
+Fix \(b\ge1\). For every pair \((i,j)\) with \(i\ge1\) and
+\(1\le j\le b\), attach the interval
+\[I_{i,j}=(U_{ij},i]\subset\mathbb R. \tag{2.1}\] Intervals are not
+identified when their endpoints coincide: the pair \((i,j)\) gives an
+identity, and repeated intervals are distinct alternatives. This
+distinction is essential. For example, two pointers at the same step
+which both choose the same predecessor give two different intervals with
+the same endpoints. A collection can use either one of them, but not
+both, because the two intervals overlap.
+
+For \(m\ge0\), let
+\(\mathcal I_m=\{I_{i,j}:1\le i\le m,\ 1\le j\le b\}\), and let \(Z_m\)
+be the number of subcollections of \(\mathcal I_m\) consisting of
+pairwise disjoint intervals, including the empty collection. Two
+intervals \((u,v]\) and \((x,y]\) are disjoint if \(v\le x\) or
+\(y\le u\); they are allowed to share an endpoint. In the notation of
+the introduction, \(Z_0=1\).
+
+% FirstBatch.IV.interval_representation
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/Adder.lean\#L85}{Proposition 2.1} (Interval representation).} \emph{For every
+\(m\ge0\),} \[Z_m=X_m. \tag{2.2}\]
+
+\emph{Proof.} We check the recurrence and the initial condition. For
+\(m=0\), both sides equal \(1\). Consider a disjoint collection from
+\(\mathcal I_m\). If it uses no interval with right endpoint \(m\), it
+is a disjoint collection from \(\mathcal I_{m-1}\); there are
+\(Z_{m-1}\) such collections. Otherwise it uses exactly one interval
+ending at \(m\): two distinct intervals with right endpoint \(m\)
+overlap near \(m\) and cannot both be selected. If the selected interval
+is \((u,m]\), all other intervals in the collection must lie completely
+to the left of or at \(u\), so they form a disjoint collection from
+\(\mathcal I_u\) (if an interval has right endpoint \(u\), it is
+disjoint from \((u,m]\) and is allowed). Conversely every such
+collection can be combined with \((u,m]\) to produce a disjoint
+collection in \(\mathcal I_m\). Summing over the \(b\) pointers at step
+\(m\) gives \[Z_m=Z_{m-1}+\sum_{j=1}^{b}Z_{U_{mj}}.\tag{2.3}\] This
+is exactly (1.2), and the induction follows. \ensuremath{\square}
+
+Notice that the proof uses the identity of the intervals: when two
+different slots at the same step choose the same predecessor, (2.3)
+still sums over \(j\), while the selected interval \((u,m]\) cannot be
+combined with a second copy of the same interval. The recurrence counts
+each choice separately and the disjointness restriction excludes
+selecting both.
+
+\subsection{2.2 Deleting an interval}\label{deleting-an-interval}
+
+We shall use two elementary comparisons between the number of disjoint
+collections with and without a distinguished interval.
+
+% FirstBatch.IV.deletion_count
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/Collections.lean\#L200}{Lemma 2.2} (Deletion bound).} \emph{Let \(\mathcal A\) be a
+finite family of intervals, and let \(I\in\mathcal A\). Write
+\(Z(\mathcal A)\) for the number of pairwise disjoint subcollections of
+\(\mathcal A\), including the empty subcollection, and
+\(Z(\mathcal A\setminus\{I\})\) for the number without \(I\). Then}
+\[\frac12\,Z(\mathcal A\setminus\{I\})\le Z(\mathcal A)\le 2\,Z(\mathcal A\setminus\{I\}), \tag{2.4}\]
+\emph{and hence}
+\[\bigl|\ln Z(\mathcal A)-\ln Z(\mathcal A\setminus\{I\})\bigr|\le \ln 2. \tag{2.5}\]
+
+\emph{Proof.} The collections in \(\mathcal A\) are those not using
+\(I\) and those using \(I\). The former number is
+\(Z(\mathcal A\setminus\{I\})\). Dropping \(I\) from a collection that
+uses it gives a collection in \(\mathcal A\setminus\{I\}\); this map is
+injective because the dropped element is determined by the original
+collection and is the only removed element. Hence the number using \(I\)
+is at most \(Z(\mathcal A\setminus\{I\})\). The upper bound follows. The
+lower bound is simply \(Z(\mathcal A)\ge Z(\mathcal A\setminus\{I\})\).
+\ensuremath{\square}
+
+The second comparison is stronger when an interval contains many
+mutually disjoint alternatives in its interior.
+
+% FirstBatch.IV.interior_alternatives
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/Intervals.lean\#L53}{Lemma 2.3} (Interior alternatives).} \emph{Let \(\mathcal A\) be
+a finite family of intervals and let \(I=(u,v]\in\mathcal A\). Suppose
+there are \(h\) distinct intervals \(J_1,\ldots,J_h\in\mathcal A\) with
+\(J_r=(x_r,y_r]\) and} \[u<x_r<y_r<v,\qquad 1\le r\le h, \tag{2.6}\]
+\emph{which are pairwise disjoint. Suppose all these alternatives are
+available, i.e.~none has been deleted in the step under consideration.
+Then}
+\[Z(\mathcal A\setminus\{I\})\ge 2^h\,Z(\mathcal A\text{ using }I), \tag{2.7}\]
+\emph{where the right side counts collections using \(I\). Consequently}
+\[0\le \ln Z(\mathcal A)-\ln Z(\mathcal A\setminus\{I\})\le 2^{-h}. \tag{2.8}\]
+
+\emph{Proof.} Take a collection from \(\mathcal A\) that uses \(I\).
+Since the collection is pairwise disjoint and all \(J_r\) lie strictly
+inside \(I\), the collection contains no \(J_r\). For each subset
+\(S\subseteq\{1,\ldots,h\}\), replace \(I\) by the intervals
+\(\{J_r:r\in S\}\). This gives a disjoint collection without \(I\). The
+map is injective because the other elements of the original collection
+avoid the entire interval \(I\), so from the image one can read off
+\(S\) and the original ``outside'' part, and then recover \(I\). Thus
+there are at least \(2^h\) collections without \(I\) for each collection
+using \(I\). The bound (2.7) follows. Since
+\(Z(\mathcal A)=Z(\mathcal A\setminus\{I\})+Z(\mathcal A\text{ using }I)\),
+(2.8) follows from \(\ln(1+2^{-h})\le 2^{-h}\). \ensuremath{\square}
+
+The bound (2.8) is only applied when the alternatives have not been
+removed by an earlier step. This point matters in the long-interval
+argument of Section 5, where the witnesses must remain inside every
+prefix under consideration.
+
+\subsection{2.3 Exact decomposition at a
+cut}\label{exact-decomposition-at-a-cut}
+
+For a finite family \(\mathcal A\) of labelled intervals \((v,w]\) with \(s\le v<w\le t\), write
+\(\mathcal A_{[a,b]}=\{(v,w]\in\mathcal A:a\le v<w\le b\}\)
+for the subfamily contained in \((a,b]\), where \(s\le a\le b\le t\).
+As in Section 2.1, we retain distinct labels even when endpoints coincide.
+The empty subcollection contributes one to every count, so
+\(Z(\mathcal A_{[a,a]})=1\).
+
+% FirstBatch.IV.Revised.eq29
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/RevisedCut.lean\#L27}{Lemma 2.4} (Cut decomposition).} \emph{Fix \(u\in[s,t]\). Let
+\(\mathcal A_L=\mathcal A_{[s,u]}\), \(\mathcal A_R=\mathcal A_{[u,t]}\)
+and \(\mathcal A_C=\{(x,y]\in\mathcal A:x<u<y\}\). Then}
+\[
+Z(\mathcal A)=Z(\mathcal A_L)Z(\mathcal A_R)
+ +\sum_{I=(x,y]\in\mathcal A_C}
+    Z(\mathcal A_{[s,x]})Z(\mathcal A_{[y,t]}).
+\tag{2.9}
+\]
+
+\emph{Proof.} All intervals in \(\mathcal A_C\) contain \(u\), so a
+pairwise disjoint subcollection contains at most one of them. If it
+contains none, it splits uniquely into disjoint subcollections from
+\(\mathcal A_L\) and \(\mathcal A_R\). Every such pair gives a valid
+subcollection, accounting for the first term.
+
+Now fix the selected crossing interval \(I=(x,y]\). Another interval
+\((v,w]\) is disjoint from \(I\) exactly when \(w\le x\) or \(v\ge y\).
+Removing \(I\) therefore leaves a pair of disjoint subcollections, one
+from \(\mathcal A_{[s,x]}\) and one from \(\mathcal A_{[y,t]}\).
+Conversely, adjoining \(I\) to the union of any such pair recovers a
+unique subcollection containing \(I\). Summing over the possible labels
+of \(I\) gives the second term. \ensuremath{\square}
+
+The half-open convention allows intervals to meet at an endpoint,
+including at the cut. In the Poisson model of Section 3 the family
+in each bounded window is almost surely finite, so (2.9) applies
+directly and gives the numerator \(Z(0,x)Z(y,t)\) in (3.6) when \(s=0\).
+
+\emph{Example.} Take \(\mathcal A=\{(0,1],(2,6],(3,4],(7,8]\}\) and
+cut at \(u=5\). The only crossing interval is \(I=(2,6]\). Without \(I\)
+we may choose any subset of the other three intervals. With \(I\) we
+may choose either, both or neither of the two exterior intervals
+\((0,1]\) and \((7,8]\). The interval \((3,4]\) lies inside \(I\) and
+is excluded. Thus (2.9) gives \(Z(\mathcal A)=8+2\cdot2=12\).
+
+\subsection{2.4 Unfolding of chains}\label{unfolding-of-chains}
+
+For intuition, we record the relation to random chains. A uniformly
+random \((b+1)\)-ary chain of length \(n\) is a finite directed acyclic
+graph with one source and one sink, ordered children, and a depth-first
+spanning tree that is a path; its first child is fixed at the previous
+vertex and the remaining \(b\) children are chosen uniformly from the
+previous vertices. Expanding equal subtrees produces the decompressed
+tree. The leaf count of that tree satisfies the recurrence (2.2), and
+the internal vertex count is \((X_n-1)/b\) {[}5{]}. Thus (2.2) is a
+statement about the number of leaves in a random chain unfolding. The
+Poisson model introduced in Section 3 is not the distribution of a
+uniformly random chain; it is an auxiliary continuous model that
+approximates the interval-counting mechanism. The distinction between
+these probability spaces is important and is discussed again in Section 8.
+
+\subsection{2.5 The two scales in the interval
+model}\label{the-two-scales-in-the-interval-model}
+
+At step \(m\) the discrete family contains \(bm\) labelled pointer
+intervals. In the homogeneous Poisson model of Section 3, the number of
+intervals contained in a window of length \(t\) has a Poisson distribution
+with mean \(t^2/2\), the area of the triangle of possible endpoint pairs.
+The logarithm \(F(t)\) of the number of disjoint subcollections grows
+on a different scale. Lemmas 3.2 and 3.3 give it mean
+\(\lambda t+O(1)\) and variance \(vt+O(\sqrt t)\), with \(\lambda,v>0\).
+
+For fixed \(b\), comparing the two interval counts suggests the scale
+\(t\asymp\sqrt m\). Section 5 determines the constant in the clock
+\(t_i=2\sqrt{bi}\) by comparing the expected counts in pairs of nearby
+cells. At step \(m\) the coupling uses the window ending at \(t_{m+1}\).
+Thus the standard deviation of the Poisson log-count is of order
+\(m^{1/4}\). For \(m=\lfloor nr\rfloor\), the ratio
+\(t_{m+1}/t_{n+1}\) tends to \(\sqrt r\), which explains the Brownian
+time change in (1.4).
+
+The remainder of the paper makes this heuristic rigorous. Section 3
+defines the Poisson model and proves its moment estimates; Section 4
+proves the functional limit; Section 5 supplies the all-prefix coupling;
+and Section 6 transfers the limit back to the discrete recurrence.
+
+\section{3 The Homogeneous Poisson
+Model}\label{the-homogeneous-poisson-model}
+
+The discrete interval family of Section 2 has \(b\) intervals ending at
+each integer time. To separate the combinatorial part of the problem
+from the arithmetic of the discrete clock, we introduce a continuous
+model in which intervals are points of a homogeneous Poisson process.
+All estimates in this section are for this model.
+
+\subsection{3.1 Definitions}\label{definitions}
+
+Let \(\Pi\) be a Poisson point process on
+\[\mathcal D=\{(x,y)\in\mathbb R^2:0\le x<y<\infty\} \tag{3.1}\] with
+intensity equal to Lebesgue measure. Each point \((x,y)\in\Pi\)
+represents the interval \((x,y]\). For \(0\le s<t\), let \(Z(s,t)\) be
+the number of pairwise disjoint subcollections of intervals from
+\(\Pi\) contained in \((s,t]\):
+\begin{equation*}
+\begin{aligned}
+Z(s,t)=\#\{\mathcal C\subseteq\Pi:\ &\text{every }(x,y]\in\mathcal C\text{ has }s\le x<y\le t,\\
+&\text{and the intervals in }\mathcal C\text{ are pairwise disjoint}\}.
+\end{aligned}\tag{3.2}
+\end{equation*}
+\newpage
+The empty subcollection is included. Put
+\[F(s,t)=\ln Z(s,t),\qquad F(t)=F(0,t),\qquad m(t)=\mathbb E F(t),\qquad V(t)=\operatorname{Var}F(t). \tag{3.3}\]
+We use the conventions \(Z(t,t)=1\) and \(F(t,t)=0\). For a bounded
+window \((s,t]\), the number of points of \(\Pi\) in the triangle
+\(s\le x<y\le t\) is Poisson with mean \((t-s)^2/2\), so \(Z(s,t)\) is
+finite almost surely. In fact \(F(s,t)\) is bounded by \(\ln 2\) times
+this point count and hence has moments of every positive order.
+For any fixed cut \(u\), almost surely no interval has an endpoint at
+\(u\), although (2.9) also covers such coincidences.
+
+We use the same definitions for a Poisson process with measurable
+intensity \(1\le\rho(x,y)\le2\). The cut estimate in Lemma 3.1 is
+uniform over these intensities. This includes the process in Lemma 3.3
+with intensity \(1+\varepsilon\) on a bounded strip and \(1\) elsewhere.
+
+\subsection{3.2 The cut defect}\label{the-cut-defect}
+
+For \(s\le u\le t\), define the cut defect
+\[D(s,u,t)=F(s,t)-F(s,u)-F(u,t). \tag{3.4}\]
+The first term on the right of (2.9) counts exactly the subcollections
+with no interval crossing \(u\). Hence \(Z(s,t)\ge Z(s,u)Z(u,t)\)
+and \(D(s,u,t)\ge0\). The next lemma bounds the moments of this defect.
+
+% FirstBatch.IV.Poisson.Process.lemma31
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/PPPCut.lean\#L54}{Lemma 3.1} (Cut estimate).} \emph{For every fixed \(p\ge1\),
+there is a finite constant \(C_p\) such that, for all \(s\le u\le t\),}
+\[\|D(s,u,t)\|_p\le C_p. \tag{3.5}\] \emph{The same estimate holds,
+with the same type of constant depending only on \(p\), if the intensity
+is any measurable function \(\rho\) satisfying \(1\le\rho\le2\).}
+
+\emph{Proof.} Translating the window by \(-s\) preserves the bounds on
+the intensity, so we may take \(s=0\). Apply (2.9) to the intervals
+in \((0,t]\) and factor out the contribution of subcollections with
+no crossing interval. This gives
+\[Z(0,t)=Z(0,u)Z(u,t)\left(1+\sum_{\substack{(x,y]\in\Pi\\0\le x<u<y\le t}}\frac{Z(0,x)Z(y,t)}{Z(0,u)Z(u,t)}\right). \tag{3.6}\]
+Set
+\[R=\sum_{\substack{(x,y]\in\Pi\\0\le x<u<y\le t}}\frac{Z(0,x)Z(y,t)}{Z(0,u)Z(u,t)}, \qquad e^{D(0,u,t)}=1+R. \tag{3.7}\]
+For a crossing interval \((x,y]\), the product \(Z(0,x)Z(x,u)\) counts a
+subset of the collections in \((0,u]\), hence
+\(Z(0,u)\ge Z(0,x)Z(x,u)\). Similarly \(Z(u,t)\ge Z(u,y)Z(y,t)\).
+Therefore
+\[\frac{Z(0,x)Z(y,t)}{Z(0,u)Z(u,t)}\le\frac{1}{Z(x,u)Z(u,y)}. \tag{3.8}\]
+
+For a point \((x,y]\) with \(x<u<y\), put \(i=\lfloor u-x\rfloor\) and
+\(j=\lfloor y-u\rfloor\). Consider the \(i\) unit windows immediately to
+the left of \(u\), \[[u-i,u-i+1),\ldots,[u-1,u),\] and the \(j\) unit
+windows immediately to the right of \(u\),
+\[[u,u+1),\ldots,[u+j-1,u+j).\] Call a unit window occupied if it
+contains an interval of the Poisson process entirely, i.e.~if there is a
+point \((a,b]\in\Pi\) with both \(a\) and \(b\) in that window. Each
+occupied window provides at least two choices (select a representative
+or skip it), so
+\[Z(x,u)\ge2^{A_L},\qquad Z(u,y)\ge2^{A_R}, \tag{3.9}\] where \(A_L\)
+and \(A_R\) are the numbers of occupied windows among the \(i\) left and
+\(j\) right windows, respectively. We put \(A_{ij}=A_L+A_R\).
+
+Let \(N_{ij}\) count the crossing points with \(\lfloor u-x\rfloor=i\)
+and \(\lfloor y-u\rfloor=j\). In the sums below we omit boxes that
+do not meet the region \(0\le x<u<y\le t\). By (3.8) and (3.9),
+\[R\le\sum_{i,j\ge0}N_{ij}2^{-A_{ij}}. \tag{3.10}\]
+The crossing box is disjoint from the triangles defining \(A_{ij}\),
+so \(N_{ij}\) and \(A_{ij}\) are independent. The box has area at most
+one, hence the Poisson mean of \(N_{ij}\) is at most \(2\) and
+\(\mathbb E[N_{ij}^p]\le C_p\) uniformly in \(i,j\). The \(i+j\)
+window indicators are independent. Each window is occupied with
+probability at least \(q=1-e^{-1/2}\), since the corresponding triangle
+has area \(1/2\) and the intensity is at least one. Thus
+\[\mathbb E\bigl[2^{-pA_{ij}}\bigr]\le\bigl(1-q+q2^{-p}\bigr)^{i+j}\le e^{-c_p(i+j)} \tag{3.11}\]
+for a constant \(c_p>0\).
+
+Consequently,
+\[\bigl\|N_{ij}2^{-A_{ij}}\bigr\|_p\le C_p e^{-c_p(i+j)/p}. \tag{3.12}\]
+Since \(D=\ln(1+R)\le R\), the triangle inequality in \(L^p\) gives
+\[\|D\|_p\le\sum_{i,j\ge0}\bigl\|N_{ij}2^{-A_{ij}}\bigr\|_p<\infty. \tag{3.13}\]
+This proves the lemma. The argument used only the mean bound for
+\(N_{ij}\) and the lower bound for the intensity in the occupied-window
+events, so it applies to every measurable density \(1\le\rho\le2\). \ensuremath{\square}
+
+We record one immediate consequence. For every fixed \(p\ge1\), the
+nonnegative random variable \(D(0,u,t)\) has a finite \(p\)-th moment,
+uniformly in \(0\le u\le t\). In particular, the means
+\(\mathbb E D(0,u,t)\) are uniformly bounded.
+
+\subsection{3.3 Mean, variance, and higher
+moments}\label{mean-variance-and-higher-moments}
+
+% FirstBatch.IV.Poisson.Process.continuous_lemma32
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/ContinuousGrowth.lean\#L112}{Lemma 3.2} (Mean, variance and centered moments).} \emph{For the
+homogeneous Poisson model, there exist constants \(\lambda\ge0\),
+\(v\ge0\) such that, uniformly for \(t\ge1\),}
+\[m(t)=\lambda t+O(1),\qquad V(t)=vt+O(\sqrt t),\qquad
+\mathbb E|F(t)-m(t)|^{2p}=O_p(t^p)\quad(p=1,2,\ldots). \tag{3.14}\]
+\emph{Moreover, \(\lambda>0\) and \(v\ge0\); the strict inequality
+\(v>0\) is proved in Lemma 3.3 below.}
+
+\emph{Proof.} We prove the three assertions in order.
+
+\textbf{Mean.} By the cut decomposition at \(t\) and the fact that
+\((0,t]\) and \((t,2t]\) have the same law,
+\[m(2t)=2m(t)+\mathbb E D(0,t,2t), \tag{3.15}\] and the last
+expectation is bounded by Lemma 3.1. Hence \(m(2t)-2m(t)=O(1)\). For
+every fixed \(t>0\), the sequence \(2^{-j}m(2^jt)\) converges: its
+successive differences are bounded by \(C2^{-j-1}\). Let
+\[m_\infty(t)=\lim_{j\to\infty}2^{-j}m(2^jt). \tag{3.16}\] Then
+\(m_\infty(t)-m(t)=O(1)\). For arbitrary \(a,b>0\), the cut
+decomposition at \(a\) in the window \((0,a+b]\) and translation
+invariance give \[m(a+b)=m(a)+m(b)+\mathbb E D(0,a,a+b), \tag{3.17}\]
+so \(m(a+b)-m(a)-m(b)=O(1)\). Applying this with \(a,b\) replaced by
+\(2^ja,2^jb\), dividing by \(2^j\), and letting \(j\to\infty\) yields
+\[m_\infty(a+b)=m_\infty(a)+m_\infty(b).\] The function \(m_\infty\) is
+locally bounded: \(F(t)\) is at most \(\ln 2\) times the number of
+Poisson points in \((0,t]\), whose mean is \(t^2/2\), so \(m(t)\) is
+bounded on compact subsets of \([0,\infty)\), and
+\(m_\infty(t)=m(t)+O(1)\). A locally bounded additive measurable
+function on \((0,\infty)\) is linear; thus \(m_\infty(t)=\lambda t\) for
+some \(\lambda\ge0\).
+
+To see that \(\lambda>0\), let \(A_N\) be the number of occupied unit
+windows among \([0,1),\ldots,[N-1,N)\). Each occupied window contains a
+representative interval, and selecting any subset of these
+representatives gives \(2^{A_N}\) disjoint collections in \((0,N]\).
+Hence \[m(N)\ge\mathbb E[A_N]\ln2\ge N(1-e^{-1/2})\ln2. \tag{3.18}\]
+Since \(m(N)=\lambda N+O(1)\), it follows that \(\lambda>0\).
+
+\textbf{Variance.} Split \(F(t)\) at \(t/2\):
+\[F(t)=F(0,t/2)+F(t/2,t)+D(0,t/2,t). \tag{3.19}\] The first two
+random variables are independent and identically distributed, with
+variance \(V(t/2)\). Write \(X=F(0,t/2)-m(t/2)\) and
+\(Y=F(t/2,t)-m(t/2)\). Then \(X,Y\) are independent centered copies and
+\[F(t)-m(t)=X+Y+D_*, \qquad D_*=D(0,t/2,t)-\mathbb E D(0,t/2,t). \tag{3.20}\]
+By the triangle inequality in \(L^2\) and Lemma 3.1,
+\[\sqrt{V(t)}\le\sqrt{2V(t/2)}+C. \tag{3.21}\] For \(0<t\le1\),
+\(F(t)\) is bounded by \(\ln2\) times the number of Poisson points in
+\((0,t]\), so \(V(t)\) is bounded. Iterating (3.21) from \(t\) down to
+an argument in \([1,2]\) gives \(V(t)=O(t)\) for all \(t\ge1\).
+
+Now take an arbitrary split \(t=a+b\). Write
+\(F(t)=F(0,a)+F(a,t)+D(0,a,t)\) with the two summands independent. The
+variance defect is
+\[V(t)-V(a)-V(b)=\operatorname{Var}D(0,a,t)+2\operatorname{Cov}\bigl(F(0,a)+F(a,t),D(0,a,t)\bigr). \tag{3.22}\]
+The variance of the defect is bounded by a constant, and by
+Cauchy--Schwarz and the bound \(V(s)\le C(1+s)\) (valid for all
+\(s\ge0\)),
+\[\left|\operatorname{Cov}\bigl(F(0,a)+F(a,t),D(0,a,t)\bigr)\right|
+\le C\sqrt{V(a)+V(b)}\le C'\sqrt{t+1}. \tag{3.23}\] Thus
+\[V(t)-V(a)-V(b)=O(\sqrt{t+1}). \tag{3.24}\] For fixed \(t\), the
+sequence \(2^{-j}V(2^jt)\) converges, since the successive corrections
+are \(O(2^{-j/2}(t+1)^{1/2})\) and summable. Let
+\(V_\infty(t)=\lim_j2^{-j}V(2^jt)\). Then
+\(V_\infty(t)=V(t)+O(\sqrt{t+1})\), \(V_\infty\) is additive by (3.24),
+and \(V_\infty\) is locally bounded because \(V(t)=O(1+t)\) for
+\(t\ge0\). Hence \(V_\infty(t)=vt\) for some \(v\ge0\), and for
+\(t\ge1\) one has \(V(t)=vt+O(\sqrt t)\).
+
+\textbf{Higher centered moments.} Let
+\(M_{2p}(t)=\mathbb E|F(t)-m(t)|^{2p}\). The case \(p=1\) is the
+variance assertion already proved. Suppose the assertion holds for all
+even orders up to \(2p-2\). We first record that it then holds for all
+orders \(q\le2p-2\):
+\[\mathbb E|F(t)-m(t)|^q=O_q(t^{q/2}),\qquad 1\le q\le2p-2. \tag{3.25}\]
+Indeed, for even \(q\) this is the induction hypothesis, and for odd
+\(q\) this follows by interpolation between the neighboring even
+moments.
+
+Use the decomposition (3.20) at time \(t\), with \(X\) and \(Y\) the two
+independent centered half-summands of length \(t/2\). Then
+\[\mathbb E|X+Y|^{2p}
+=\sum_{k=0}^{2p}\binom{2p}{k}\mathbb E[X^k]\mathbb E[Y^{2p-k}]. \tag{3.26}\]
+The terms \(k=0\) and \(k=2p\) give \(2\mathbb E|X|^{2p}=2M_{2p}(t/2)\).
+The terms \(k=1\) and \(k=2p-1\) vanish because
+\(\mathbb E X=\mathbb E Y=0\). Every remaining term has both exponents
+between \(2\) and \(2p-2\), and by (3.25) it is \(O_p(t^p)\). Therefore
+\[\mathbb E|X+Y|^{2p}\le2M_{2p}(t/2)+C_pt^p. \tag{3.27}\] Adding the
+centered cut defect \(D_*\) and using
+\[|A+D_*|^{2p}\le(1+\varepsilon)|A|^{2p}+C_{\varepsilon,p}|D_*|^{2p} \tag{3.28}\]
+with a fixed small \(\varepsilon>0\) and Lemma 3.1, we obtain
+\[M_{2p}(t)\le2(1+\varepsilon)M_{2p}(t/2)+C_pt^p. \tag{3.29}\] Choose
+\(\varepsilon\) so small that \(2(1+\varepsilon)<2^p\) for \(p\ge2\).
+Iterating (3.29) from \(t\) down to an argument in \([1,2]\), or
+dividing by \(t^p\) and using the contraction
+\(2(1+\varepsilon)/2^p<1\), gives \(M_{2p}(t)=O_p(t^p)\) uniformly for
+\(t\ge1\). This completes the induction. \ensuremath{\square}
+
+\subsection{3.4 Strict positivity and the upper
+bound}\label{strict-positivity-and-the-upper-bound}
+
+% FirstBatch.IV.Poisson.AddOne.strict
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/PPPTiltRates.lean\#L88}{Lemma 3.3} (Strict constants).} \emph{For the homogeneous Poisson
+model one has \(v>0\) and \(\lambda<1\).}
+
+\emph{Proof.} We prove the two inequalities separately.
+
+\textbf{Positivity of \(v\).} Fix \(T\ge1\) and a point \(z=(x,y)\) with
+\(0<x<y<T\) and \(y-x\le1\). Let \(\Pi^z=\Pi\cup\{z\}\) and write
+\[\Delta_zF(T)=F_{\Pi^z}(T)-F_\Pi(T). \tag{3.30}\] A collection in
+\(\Pi^z\) either avoids \(z\) or uses the new interval. In the latter
+case the rest of the collection splits into a collection in \((0,x]\)
+and a collection in \((y,T]\). Hence
+\[Z_{\Pi^z}(T)=Z_\Pi(T)+Z_\Pi(0,x)Z_\Pi(y,T), \tag{3.31}\] so
+\[\Delta_zF(T)=\ln\bigl(1+e^{-Q_z}\bigr),\qquad
+Q_z=F_\Pi(T)-F_\Pi(0,x)-F_\Pi(y,T)\ge0. \tag{3.32}\] We first work
+under the homogeneous intensity \(1\). We claim that
+\(\mathbb E Q_z\le C_0\) uniformly over such \(z\). Indeed,
+\[Q_z=\bigl(F(T)-F(0,y)-F(y,T)\bigr)+\bigl(F(0,y)-F(0,x)\bigr). \tag{3.33}\]
+The first term is the cut defect \(D(0,y,T)\) and has expectation
+bounded by Lemma 3.1. For the second,
+\[F(0,y)-F(0,x)=F(x,y)+D(0,x,y). \tag{3.34}\] The expectation of
+\(D(0,x,y)\) is bounded by Lemma 3.1, and \(F(x,y)\le(\ln2)N_{x,y}\),
+where \(N_{x,y}\) is the number of Poisson points in the triangle
+\(\{(u,v):x\le u<v\le y\}\). Under intensity \(1\), the area of this
+triangle is \((y-x)^2/2\le1/2\), so \(\mathbb E N_{x,y}\le1/2\) and
+\(\mathbb E F(x,y)\) is bounded. Thus \(\mathbb E Q_z\le C_0\)
+uniformly.
+
+The same argument covers every intensity \(\rho\) with \(1\le\rho\le2\).
+In that case the triangle can contain at most twice as many points in
+expectation, so the only change is \(\mathbb E N_{x,y}\le1\); we denote
+the resulting bound by \(C_1\). We keep \(C_0\) and \(C_1\) separate
+because the numerical lower bound below is not uniform over all
+intensities.
+
+The function \(g(q)=\ln(1+e^{-q})\) is decreasing and convex. Jensen's
+inequality therefore gives, under intensity \(1\),
+\[\mathbb E\Delta_zF(T)\ge g(\mathbb E Q_z)\ge \ln(1+e^{-C_0})=:d_0>0, \tag{3.35}\]
+uniformly for \(z\) in the short strip
+\[A_T=\{(x,y):0<x<y<T,\ y-x\le1\}. \tag{3.36}\] For intensities in
+\([1,2]\) the same argument gives
+\(\mathbb E\Delta_zF(T)\ge d_1:=\ln(1+e^{-C_1})>0\). For \(T\ge1\),
+\(|A_T|=T-1/2\). Let \(M_T\) be the number of points of \(\Pi\) in
+\(A_T\). Then \(M_T\) is Poisson with mean \(|A_T|\) and variance
+\(|A_T|\). By the Poisson add-one formula (see {[}7{]}),
+\[\operatorname{Cov}(F(T),M_T)=\int_{A_T}\mathbb E\Delta_{(x,y]}F(T)\,dx\,dy\ge d_0|A_T|. \tag{3.37}\]
+Cauchy--Schwarz gives \[d_0|A_T|\le\sqrt{V(T)|A_T|}, \tag{3.38}\] so
+\(V(T)\ge d_0^2(T-1/2)\). Using \(V(T)=vT+O(\sqrt T)\) from Lemma 3.2
+and dividing by \(T\), then letting \(T\to\infty\), yields
+\(v\ge d_0^2>0\).
+
+\textbf{The upper bound \(\lambda<1\).} We use a Poisson intensity tilt.
+First,
+\[\mathbb E e^{F(T)}=\mathbb E Z(T)=\sum_{j=0}^{\infty}\frac{T^{2j}}{(2j)!}=\cosh T. \tag{3.39}\]
+Indeed, the expected number of collections of \(j\) disjoint intervals
+in the window is the volume of the set of \(2j\) ordered endpoints of
+such a collection, which is \(T^{2j}/(2j)!\); summing over \(j\) gives
+the exponential generating function.
+
+Let \(0<\varepsilon\le1\) and let \(\Pi_\varepsilon\) be a Poisson
+process with intensity \(1+\varepsilon\) on \(A_T\) and intensity \(1\)
+elsewhere. Let \(m_\varepsilon(T)=\mathbb E_{\Pi_\varepsilon}F(T)\).
+Increasing the intensity on \(A_T\) can be done by adding independent
+points; the derivative of the mean at parameter \(s\in[0,\varepsilon]\)
+is
+\[\frac{d}{ds}m_s(T)=\int_{A_T}\mathbb E_{\Pi_s}\Delta_{(x,y]}F(T)\,dx\,dy, \tag{3.40}\]
+where the argument of the expectation is the add-one cost under
+intensity \(1+s\) on \(A_T\). Since \(1\le1+s\le1+\varepsilon\le2\), the
+uniform lower bound \(d_1\) applies at every \(s\). Therefore
+\[m_\varepsilon(T)\ge m(T)+d_1\varepsilon|A_T|. \tag{3.41}\]
+
+The likelihood ratio of \(\Pi_\varepsilon\) with respect to \(\Pi\) is
+\[L=(1+\varepsilon)^{M_T}e^{-\varepsilon|A_T|}, \tag{3.42}\] because
+the number of points in \(A_T\) is Poisson with parameter \(|A_T|\)
+under \(\Pi\) and with parameter \((1+\varepsilon)|A_T|\) under
+\(\Pi_\varepsilon\). By Jensen's inequality applied under the tilted
+law,
+\[\ln\mathbb E e^{F(T)}\ge\mathbb E_{\Pi_\varepsilon}[F(T)]-\mathbb E_{\Pi_\varepsilon}[\ln L]. \tag{3.43}\]
+Now \(\mathbb E_{\Pi_\varepsilon}F(T)=m_\varepsilon(T)\) and
+\[\mathbb E_{\Pi_\varepsilon}[\ln L]=(1+\varepsilon)\ln(1+\varepsilon)|A_T|-\varepsilon|A_T|. \tag{3.44}\]
+Combining (3.39), (3.41), and (3.43) gives
+\[\ln\cosh T\ge m(T)+\bigl[d_1\varepsilon-(1+\varepsilon)\ln(1+\varepsilon)+\varepsilon\bigr]|A_T|. \tag{3.45}\]
+For small fixed \(\varepsilon>0\) the bracket is strictly positive,
+because its expansion is
+\(d_1\varepsilon-\varepsilon^2/2+O(\varepsilon^3)\). Divide (3.45) by
+\(T\) and let \(T\to\infty\): the left side tends to \(1\),
+\(m(T)/T\to\lambda\), and \(|A_T|/T\to1\). Hence
+\(\lambda\le1-c(\varepsilon)<1\). \ensuremath{\square}
+
+We conclude this section with a useful observation. The proof of Lemma
+3.1 and the add-one lower bound \(\mathbb E\Delta_zF(T)\ge d_1\) in
+Lemma 3.3 are uniform for intensities in \([1,2]\). We use this
+uniformity only once, in (3.40)--(3.41); the statement \(\lambda<1\)
+itself is for the homogeneous intensity \(1\).
+
+\subsection{3.5 What the Poisson model has
+accomplished}\label{what-the-poisson-model-has-accomplished}
+
+The constants \(\lambda\) and \(v\) are now defined by the limits
+\[\lambda=\lim_{t\to\infty}\frac{m(t)}{t},\qquad
+v=\lim_{t\to\infty}\frac{V(t)}{t}. \tag{3.46}\] The estimates (3.14)
+say not only that these limits exist, but that the errors are controlled
+uniformly on the scale needed later: \(O(1)\) for the mean,
+\(O(\sqrt t)\) for the variance, and \(O_p(t^p)\) for centered moments
+of order \(2p\). The strict inequalities \(\lambda<1\) and \(v>0\) are
+exactly what is needed for a nondegenerate Brownian limit.
+
+The Poisson model is still a continuous model. Section 4 proves its
+functional limit, and Section 5 couples the discrete process to it. The
+constants in the final theorem will be the same \(\lambda\) and \(v\)
+defined in (3.46).
+
+\section{4 The Functional Limit for the Poisson
+Model}\label{the-functional-limit-for-the-poisson-model}
+
+In this section we prove that the normalized logarithmic count of the
+homogeneous Poisson model satisfies a functional central limit theorem.
+The constants \(\lambda\) and \(v\) are those of Lemma 3.2 and Lemma
+3.3; in particular \(v>0\).
+
+% FirstBatch.IV.Poisson.proposition41
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/CLTPoisson.lean\#L53}{Proposition 4.1} (Functional CLT for the Poisson model).}
+\emph{Let}
+\[Y_T(t)=\frac{F(Tt)-\lambda Tt}{\sqrt{vT}},\qquad 0\le t\le1, \tag{4.1}\]
+\emph{and let \(\widetilde Y_T\) be its piecewise-linear interpolation
+on the grid \(k/T\). Then, as \(T\to\infty\),}
+\[\bigl(\widetilde Y_T(t)\bigr)_{0\le t\le1}\Longrightarrow \bigl(B(t)\bigr)_{0\le t\le1} \tag{4.2}\]
+\emph{in the uniform topology on \(C[0,1]\), where \(B\) is standard
+Brownian motion. The centered process \(Y_T\), which has a linear drift
+between jumps, converges to the same limit in the Skorokhod topology.}
+
+\emph{Proof.} We verify scalar convergence, finite-dimensional
+convergence, and tightness.
+
+\subsection{4.1 A scalar central limit
+theorem}\label{a-scalar-central-limit-theorem}
+
+Let \(j=\lfloor T^{1/3}\rfloor\) and put \(h=T/j\). Divide \((0,T]\)
+into \(j\) consecutive windows of length \(h\). Let
+\[F_k=F((k-1)h,kh),\qquad 1\le k\le j, \tag{4.3}\] be the logarithms
+of the numbers of disjoint collections contained in the \(k\)-th window.
+The variables \(F_k\) are independent and identically distributed by the
+homogeneity and disjointness of the Poisson process. By Lemma 3.2,
+\[\mathbb E F_k=\lambda h+O(1),\qquad
+\operatorname{Var}F_k=vh+O(\sqrt h),\qquad
+\mathbb E|F_k-\mathbb E F_k|^4=O(h^2). \tag{4.4}\]
+Apply (3.4) to the window \(((k-1)h,T]\) with cut \(kh\) for
+\(k=1,\ldots,j-1\). Summing the resulting identities cancels the
+intermediate terms \(F(kh,T)\) and gives
+\[F(T)=\sum_{k=1}^{j}F_k+\sum_{k=1}^{j-1}D_k, \tag{4.5}\] where, for
+\(1\le k\le j-1\), \[D_k=D\bigl((k-1)h,kh,T\bigr). \tag{4.6}\]
+For each fixed \(p\ge1\), Lemma 3.1 gives \(\|D_k\|_p\le C_p\)
+uniformly in \(k\) and \(T\). The triangle inequality therefore gives
+\[\left\|\sum_{k=1}^{j-1}D_k\right\|_p\le C_p j=o(\sqrt T). \tag{4.7}\]
+\newpage
+In particular the mean of the difference is \(O(j)\).
+
+Now
+\[\mathbb E\!\left[\sum_{k=1}^jF_k\right]=j(\lambda h+O(1))=\lambda T+O(j), \tag{4.8}\]
+and \[\operatorname{Var}\!\left(\sum_{k=1}^jF_k\right)
+=j(vh+O(\sqrt h))=vT+O(T^{2/3})=vT+o(T). \tag{4.9}\] Let
+\(Y_k=F_k-\mathbb E F_k\). By (4.4) and (4.9), the Lyapunov condition is
+\[\frac{\sum_{k=1}^j\mathbb E|Y_k|^4}{\left(\sum_{k=1}^j\operatorname{Var}F_k\right)^2}
+=O\!\left(\frac{jh^2}{T^2}\right)=O\!\left(\frac1j\right)\longrightarrow0. \tag{4.10}\]
+This is a statement about the sum of the fourth central moments, not
+about the fourth moment of the sum. The latter contains the cross terms
+and is not \(o(T^2)\). The Lyapunov central limit theorem therefore
+gives
+\[\frac{\sum_{k=1}^jF_k-\lambda T}{\sqrt{vT}}\Longrightarrow\mathcal N(0,1). \tag{4.11}\]
+The error from (4.7) is \(o(\sqrt T)\) in \(L^1\); we use only this
+\(L^1\) bound and do not need the \(D_k\) to be independent. The
+centering difference \(\lambda T-\sum\mathbb E F_k=O(j)=o(\sqrt T)\), so
+\[\frac{F(T)-\lambda T}{\sqrt{vT}}\Longrightarrow\mathcal N(0,1). \tag{4.12}\]
+
+\subsection{4.2 Finite-dimensional
+convergence}\label{finite-dimensional-convergence}
+
+Fix \(0=t_0<t_1<\cdots<t_d=1\). For \(1\le i\le d\), let
+\(h_i=T(t_i-t_{i-1})\) and \[F^{(i)}=F(Tt_{i-1},Tt_i), \tag{4.13}\]
+the log-count of collections contained in the \(i\)-th macroscopic
+window. The variables \(F^{(1)},\ldots,F^{(d)}\) are independent.
+Moreover, the cut decomposition gives
+\[F(Tt_i)-F(Tt_{i-1})=F^{(i)}+D^{(i)}, \tag{4.14}\] where
+\[D^{(i)}=D(0,Tt_{i-1},Tt_i)\quad\text{has }\|D^{(i)}\|_p\le C_p. \tag{4.15}\]
+In particular the accumulated defect is bounded in every fixed \(L^p\),
+uniformly in \(T\) (there are only \(d\) terms).
+
+For each fixed \(i\), Lemma 3.2 gives, if \(h_i\ge1\),
+\[\mathbb E F^{(i)}=\lambda h_i+O(1),\qquad
+\operatorname{Var}F^{(i)}=vh_i+O(\sqrt{h_i}),\qquad
+\mathbb E|F^{(i)}-\mathbb E F^{(i)}|^4=O(h_i^2). \tag{4.16}\] For
+fixed \(t_i>t_{i-1}\), one has \(h_i\to\infty\), so the displayed bounds
+apply for all large \(T\). The scalar result of Section 4.1, applied
+separately to each isolated window, gives
+\[\frac{F^{(i)}-\lambda h_i}{\sqrt{vh_i}}\Longrightarrow\mathcal N(0,1)\]
+for each \(i\). The windows are disjoint, so \(F^{(1)},\ldots,F^{(d)}\)
+are independent. For each fixed \(T\) the joint law of the normalized
+variables is the product of their one-dimensional laws, and each factor
+converges to the standard normal law; hence they converge jointly to
+\(d\) independent standard normals. Multiplying the \(i\)-th component
+by \(\sqrt{h_i/T}\) and using (4.14), whose defect term is
+\(O_{L^p}(1)/\sqrt T=o(1)\), we obtain
+\[\left(\frac{F(Tt_i)-F(Tt_{i-1})-\lambda T(t_i-t_{i-1})}{\sqrt{vT}}\right)_{1\le i\le d}
+\Longrightarrow
+\left(B(t_i)-B(t_{i-1})\right)_{1\le i\le d}. \tag{4.17}\] Since the
+right-hand side has independent Gaussian increments with variances
+\(t_i-t_{i-1}\), this is the finite-dimensional convergence of \(Y_T\)
+to \(B\) on the set \(\{t_0,\ldots,t_d\}\). Because the set of times was
+arbitrary, all finite-dimensional distributions converge.
+
+\subsection{4.3 Tightness and
+interpolation}\label{tightness-and-interpolation}
+
+We use the fourth-moment criterion. For an integer \(h\ge1\) and
+\(t\ge0\), define \[\Delta_h(t)=F(t+h)-F(t)-\lambda h. \tag{4.18}\]
+The increments are not stationary: the law of \(F(t+h)-F(t)\) depends on
+\(t\). We use the exact decomposition
+\[F(t+h)-F(t)=F(t,t+h)+D(0,t,t+h). \tag{4.19}\] The distribution of
+\(F(t,t+h)\) is the same as that of \(F(h)\). By Lemma 3.2 applied to
+\(F(h)\), \[\mathbb E|F(t,t+h)-\lambda h|^4=O(h^2), \tag{4.20}\]
+because the mean difference from \(\lambda h\) is \(O(1)\) and
+\(h\ge1\). The defect \(D(0,t,t+h)\) has bounded fourth moment uniformly
+in \(t,h\) by Lemma 3.1. Hence
+\[\mathbb E|\Delta_h(t)|^4\le C h^2 \tag{4.21}\] for an absolute
+constant \(C\). To treat non-integer \(T\), put \(T'=\lceil T\rceil\).
+On the interval where the composition is defined,
+\[Y_T(s)=\sqrt{\frac{T'}T}\,Y_{T'}\!\left(\frac{sT}{T'}\right).\] The
+factor \(\sqrt{T'/T}\) tends to \(1\), and the deterministic time change
+\(sT/T'\) is uniformly close to the identity. We use the continuous
+interpolation of the integer-\(T'\) process and truncate it to
+\([0,1]\); the final truncation interval has length \(O(1/T)\) and its
+contribution to the interpolation error is \(o(1)\). Thus both tightness
+and the interpolation comparison below for non-integer \(T\) follow from
+the integer case, and in the grid argument we may take \(T\) to be an
+integer.
+
+Consider the grid points \(k/T\), \(0\le k\le T\). For \(k<\ell\), put
+\(h=\ell-k\). Then
+\[Y_T(\ell/T)-Y_T(k/T)=\frac{F(\ell)-F(k)-\lambda(\ell-k)}{\sqrt{vT}}
+=\frac{\Delta_h(k)}{\sqrt{vT}}. \tag{4.22}\] If \(\ell/T-k/T\ge1/T\),
+then \(h\ge1\) and \(h\le T(\ell/T-k/T)+1\le2T(\ell/T-k/T)\). Therefore
+\[\mathbb E|Y_T(\ell/T)-Y_T(k/T)|^4\le C\frac{h^2}{T^2}\le C'\left|\frac{\ell}{T}-\frac{k}{T}\right|^2. \tag{4.23}\]
+
+Now let \(\widetilde Y_T\) be the piecewise-linear interpolation of
+\(Y_T\) between the grid points. We extend (4.23) to arbitrary
+\(s,t\in[0,1]\). If \(|t-s|\ge1/T\), the interval between \(s\) and
+\(t\) meets at most two more grid cells than the corresponding grid
+interval, and using the convexity of \(|\cdot|^4\) one obtains
+\[\mathbb E|\widetilde Y_T(t)-\widetilde Y_T(s)|^4\le C|t-s|^2. \tag{4.24}\]
+If \(|t-s|<1/T\), then \(s\) and \(t\) lie in the same or in two
+adjacent grid cells. In the same cell, the linear interpolation
+satisfies
+\[\widetilde Y_T(t)-\widetilde Y_T(s)=(T(t-s))\bigl(Y_T((k+1)/T)-Y_T(k/T)\bigr) \tag{4.25}\]
+for a suitable \(k\). The fourth moment of the unit increment is
+\(O(1/T^2)\) by (4.21) with \(h=1\), so
+\[\mathbb E|\widetilde Y_T(t)-\widetilde Y_T(s)|^4\le C(T|t-s|)^4T^{-2}\le C|t-s|^2 \tag{4.26}\]
+when \(T|t-s|\le1\). The case of two adjacent cells is handled by
+splitting at the intervening grid point and using convexity. Thus (4.24)
+holds for all \(s,t\) with a constant independent of \(T\). Kolmogorov's
+tightness criterion (see {[}6{]}) gives tightness of
+\((\widetilde Y_T)_{T\ge1}\) in \(C[0,1]\).
+
+It remains to compare \(Y_T\) with its linear interpolation. On a grid
+cell \([k/T,(k+1)/T]\), the function \(F\) is nondecreasing, so both
+\(F(Tt)\) and its linear interpolant lie between \(F(k)\) and
+\(F(k+1)\); the centering term is the same linear function in \(Y_T\)
+and in its interpolation. Consequently
+\[\sup_{k/T\le t\le(k+1)/T}\left|Y_T(t)-\widetilde Y_T(t)\right|
+\le\frac{F(k+1)-F(k)}{\sqrt{vT}}. \tag{4.27}\] For the grid increment
+\(\Delta_kY_T=Y_T((k+1)/T)-Y_T(k/T)\) we have
+\[\frac{F(k+1)-F(k)}{\sqrt{vT}}=\Delta_kY_T+\frac{\lambda}{\sqrt{vT}},\]
+and therefore \[\sup_{0\le t\le1}|Y_T(t)-\widetilde Y_T(t)|
+\le\max_{0\le k<T}\left|\Delta_kY_T\right|+\frac{\lambda}{\sqrt{vT}}. \tag{4.28}\]
+Equivalently, the centered process is not monotone: it has a linear
+drift between jumps, and the comparison above uses only the monotonicity
+of \(F\). The maximum tends to zero in probability: each unit increment
+has fourth moment \(O(1/T^2)\) by (4.21) with \(h=1\), and a union bound
+gives \[\Pr\left(\max_{0\le k<T}|\Delta Y_T|>\varepsilon\right)
+\le T\cdot\frac{C}{\varepsilon^4T^2}\longrightarrow0. \tag{4.29}\]
+Combining (4.28)--(4.29) with the convergence of \(\widetilde Y_T\) in
+\(C[0,1]\) proves (4.2): the two processes differ by \(o_P(1)\)
+uniformly, and \(\widetilde Y_T\) converges weakly to the continuous
+process \(B\). Hence \(Y_T\) also converges weakly to \(B\) in the
+Skorokhod topology. The uncentered function \(F(Tt)\) is piecewise
+constant, but the centered process \(Y_T\) is not: it has a linear drift
+between jumps. No separate maximal-jump argument is needed beyond
+(4.28)--(4.29). \ensuremath{\square}
+
+We shall also need the following local form of the time change. If
+\(s_T\to s\) deterministically, then the convergence in (4.2) implies
+\[Y_T(s_T)\Longrightarrow B(s) \tag{4.30}\] provided \(Y_T\) is
+evaluated at a deterministic point. In Section 6 we will evaluate the
+limit at the deterministic time change \(t_{m+1}/T\) (a function of
+\(n\) and \(t\), not of the sample), which converges uniformly to
+\(\sqrt t\); the argument there uses the continuous version of (4.2) and
+the fact that this time change is deterministic.
+
+\section{5 Coupling All Discrete Prefixes to One Poisson
+Process}\label{coupling-all-discrete-prefixes-to-one-poisson-process}
+
+The functional limit of Section 4 applies to the Poisson model. To
+transfer it to the discrete recurrence, we must couple the discrete
+interval family of Section 2 to a single Poisson process in such a way
+that the difference between the two log-counts is negligible on the
+\(n^{1/4}\) scale, uniformly for all prefixes. This is the technical
+core of the paper.
+
+\subsection{5.1 The square-root clock and the coupling
+statement}\label{the-square-root-clock-and-the-coupling-statement}
+
+Put \(t_i=2\sqrt{bi}\) for \(0\le i\le n+1\).
+
+% FirstBatch.IV.proposition_5_1
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/AllPrefixes.lean\#L83}{Proposition 5.1} (All-prefix coupling).} \emph{For every
+\(n\ge1\) there is a coupling of the discrete process
+\((X_0,\ldots,X_n)\) and a homogeneous unit-intensity Poisson process
+\(\Pi\) such that, for every fixed finite \(p\ge1\),}
+\[\left\|\max_{0\le m\le n}\left|\ln X_m-F(t_{m+1})\right|\right\|_p
+\le C_{p,b}\left(1+\ln(n+2)\right)^{C_p}, \tag{5.1}\] \emph{where
+\(F\) is the Poisson log-count of (3.3). The coupling can be chosen
+independently of \(p\); only the constants depend on \(p\).}
+
+For later use, write \[C_i=[t_i,t_{i+1}),\qquad
+\Delta_i=t_{i+1}-t_i,\qquad 0\le i\le n, \tag{5.2}\] and
+\[t_{n+1}=2\sqrt{b(n+1)},\qquad C_i=[2\sqrt{bi},2\sqrt{b(i+1)}). \tag{5.3}\]
+The intervals \(C_i\) partition \([0,t_{n+1})\). To see the origin of
+the factor \(2\) in the clock, consider \(j<i\) with \(j/i\to1\) as
+\(i\to\infty\). The expected number of pointers from \(i\) to \(j\)
+is \(b/i\). For a clock \(t_i=c\sqrt i\) with \(c>0\), the corresponding
+Poisson mean is \(\Delta_j\Delta_i\sim c^2/(4i)\). Matching the leading
+terms gives \(c=2\sqrt b\). Lemmas 5.4 and 5.5 control the discrepancy.
+
+For a discrete pointer from step \(i\) to step \(j\) we associate the
+pair of cells \((C_j,C_i)\). The continuous process will be grouped by
+the cells of its two endpoints. The aim is to compare the two interval
+families cell by cell, and then to preserve the endpoint ordering.
+
+The rest of the section proves Proposition 5.1. The construction
+proceeds in four stages:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  delete all intervals whose endpoints lie in cells at distance larger
+  than a slowly growing cutoff, and delete all diagonal continuous
+  intervals;
+\item
+  replace the short Bernoulli pointer indicators by Poisson counts slot
+  by slot;
+\item
+  adjust the cell-pair means of the Poisson counts to those of the
+  continuous model;
+\item
+  delete colliding endpoints and unmatched items.
+\end{enumerate}
+
+At each stage we show that the total change in the logarithmic count is
+polylogarithmic in \(n\) in every fixed \(L^p\) norm. Since the same
+deletions and matches are applied globally, the error bound holds
+simultaneously for all prefixes.
+
+\subsection{5.2 Long intervals and diagonal
+cells}\label{long-intervals-and-diagonal-cells}
+
+Set \[R=(\ln(n+2))^2. \tag{5.4}\] Call a discrete pointer \((i,j)\)
+long if \(t_i-t_j>R\). Call a continuous interval long if \(t_i-t_j>R\)
+where \(C_j\) and \(C_i\) are the cells of its left and right endpoints.
+Intervals with both endpoints in the same cell are called diagonal.
+
+% FirstBatch.IV.Windows.lemma52
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/WindowRemoval.lean\#L37}{Lemma 5.2} (Long-interval removal).} \emph{Fix a sufficiently
+large constant \(h=h(b)>0\). There is an event \(E_{\mathrm{long}}\)
+with} \[\Pr(E_{\mathrm{long}}^c)\le C n^2 e^{-cR} \tag{5.5}\]
+\emph{such that the following holds. On \(E_{\mathrm{long}}\), every
+long discrete pointer and every long continuous interval contains at
+least \(c_hR\) occupied windows strictly between its endpoint cells.
+Consequently, deleting all long intervals from both models changes each
+logarithmic count by at most the number of deleted intervals times
+\(2^{-c_hR}\). The total deletion cost has \(L^p\) norm \(o(n^{-K})\)
+for every fixed \(K\) and every fixed \(p\), uniformly in the choice of
+the long intervals. After deleting long intervals, all diagonal
+continuous intervals can be deleted at \(L^p\) cost
+\(O_b((\ln(n+2))^p)\).}
+
+\emph{Proof.} We use the windows \([rh,(r+1)h)\) for integers \(r\ge1\)
+on the rescaled axis. Call a discrete window occupied if some pointer
+has both rescaled endpoints in it. Call a Poisson window occupied if
+some Poisson interval has both endpoints in it.
+
+For the discrete model, a window \([rh,(r+1)h)\) contains of order
+\(c_b rh^2\) grid points in each of its two halves, for a constant
+\(c_b>0\). The number of indices in the window is
+\[\frac{((r+1)h)^2-(rh)^2}{4b}+O(1)=\frac{(2r+1)h^2}{4b}+O(1). \tag{5.6}\]
+We use only complete windows; the initial and finitely many exceptional
+windows can be discarded by adjusting \(h\) and the constants. For each
+index \(i\) in the right half, each of the \(b\) pointers has
+probability at least \(c'_b/r\) of choosing an index in the left half.
+These trials are independent, so the probability that the window is not
+occupied is at most \(\exp(-c''_b h^2)\) for large \(r\), uniformly in
+\(r\). In the Poisson model the same window contains a complete interval
+with probability \(1-e^{-h^2/2}\). Thus there is \(p_h>0\) such that
+every window is occupied with probability at least \(p_h\) in either
+model. Disjoint windows are independent in their respective models.
+
+A long interval has cell distance greater than \(R\), so it contains at
+least \(R/h-O_b(1)\) whole windows strictly between the endpoint cells.
+In either model, by a union bound over all pairs of endpoint cells and a
+binomial tail, except on an event of probability at most
+\(Cn^2e^{-cR}\), every such run of windows contains at least \(c_hR\)
+occupied windows. This proves (5.5).
+
+On this event every long interval contains at least \(c_hR\) disjoint
+short intervals in its interior. By Lemma 2.3, deleting that long
+interval changes the logarithm of the number of collections by at most
+\(2^{-c_hR}\). Applying this successively to all long intervals gives
+the stated total cost, as long as the witnesses have not been removed
+before they are used. We remove long intervals first; the witnesses are
+short and are removed only in later stages, whose cost is charged
+separately. Let \(M\) be the total number of intervals (discrete plus
+Poisson) up to time \(n\). We have \(\|M\|_{2p}\le C_{p,b}n\). On
+\(E_{\mathrm{long}}\), the deletion cost is bounded by \(M2^{-c_hR}\),
+so its \(L^p\) norm is \(O_{p,b}(n2^{-c_hR})\). On
+\(E_{\mathrm{long}}^c\) the cost is at most \(M\ln2\), and
+\[\|M\mathbf 1_{E_{\mathrm{long}}^c}\|_p
+\le \|M\|_{2p}\Pr(E_{\mathrm{long}}^c)^{1/(2p)}
+\le C_{p,b}n\left(Cn^2e^{-cR}\right)^{1/(2p)}.\] Since \(R=(\ln n)^2\),
+both contributions are smaller than any fixed inverse power of \(n\);
+this gives the asserted \(o(n^{-K})\) bound.
+
+Finally, the mean number of Poisson intervals with both endpoints in the
+same cell is \[\sum_{i=0}^{n}\frac{\Delta_i^2}{2}
+\le C_b\sum_{i=1}^{n}\frac1i+O_b(1)=O_b(\ln(n+2)), \tag{5.7}\]
+because \(\Delta_i=2\sqrt b/(\sqrt{i+1}+\sqrt i)\le C_b/\sqrt{i+1}\).
+Each deletion costs at most \(\ln2\), so the diagonal deletion has
+\(L^p\) norm \(O_{p,b}((\ln(n+2))^p)\).
+
+The argument uses only whole windows strictly between the endpoint
+cells. An occupied witness inside a long interval has cell distance at
+most \(h+O(\sqrt b)<R\) for large \(n\), so it is short. Every witness
+precedes the right endpoint of its long interval, and all witnesses
+remain inside the interval until the long interval is removed. Therefore
+the estimate holds simultaneously for every prefix. \ensuremath{\square}
+
+After this stage we discard the long intervals in both models. The
+remaining intervals are short: their endpoint cells are at distance at
+most \(R\), or (on the continuous side) they lie in the same cell and
+are discarded separately.
+
+\subsection{5.3 The short-slot coupling}\label{the-short-slot-coupling}
+
+For each \(i\ge1\), call \(j\in\{0,\ldots,i-1\}\) admissible if
+\(t_i-t_j\le R\). Let
+\[m_i=\#\{0\le j<i:t_i-t_j\le R\},\qquad q_i=\frac{m_i}{i}. \tag{5.8}\]
+The original pointer of a slot \((i,r)\), \(1\le r\le b\), is uniform on
+\(\{0,\ldots,i-1\}\). After discarding nonadmissible pointers, its short
+indicator is a Bernoulli variable of parameter \(q_i\), followed by a
+uniform choice among the \(m_i\) admissible predecessors. This is the
+marginal law we need to reproduce. We now construct the joint law of
+this indicator and of the Poisson count slot by slot; the slots are
+independent.
+
+Draw \[N_{i,r}\sim\operatorname{Poisson}(q_i) \tag{5.9}\] and define
+\(B_{i,r}\in\{0,1\}\) together with \(N_{i,r}\) as follows. If
+\(N_{i,r}\ge1\), set \(B_{i,r}=1\). If \(N_{i,r}=0\), set \(B_{i,r}=1\)
+with probability
+\[\rho_i=\frac{q_i-1+e^{-q_i}}{e^{-q_i}}=\bigl(q_i-1+e^{-q_i}\bigr)e^{q_i}, \tag{5.10}\]
+and set \(B_{i,r}=0\) otherwise. If \(q_i=0\), then \(N_{i,r}=0\) and
+\(\rho_i=0\) almost surely, so \(B_{i,r}=0\); if \(q_i=1\), then
+\(\rho_i=1\), so \(B_{i,r}=1\) almost surely. In all cases
+\[\Pr(B_{i,r}=1)=(1-e^{-q_i})+e^{-q_i}\rho_i=q_i. \tag{5.11}\] This
+defines \(B\) as a function of \(N\) and one additional Bernoulli draw,
+not as an independent copy. In particular, \(B\) is not declared before
+\(N\) is drawn.
+
+The common marks and continuous coordinates are then assigned as
+follows. Give each of the \(N_{i,r}\) Poisson items an independent
+uniform mark in the admissible set \(\{0,\ldots,i-1\}\) with
+\(t_i-t_j\le R\). For every Poisson item with mark \(j\), choose
+independently a uniform point in the rectangle \(C_j\times C_i\); these
+are its two continuous endpoints. If \(N_{i,r}\ge1\), use the mark of
+the first item as the discrete pointer; the other \(N_{i,r}-1\) items
+are excess Poisson items. If \(N_{i,r}=0\) and \(B_{i,r}=1\), choose the
+discrete pointer independently and uniformly in the admissible set; this
+is a Bernoulli-only item. If \(B_{i,r}=0\), choose the discrete pointer
+uniformly in the nonadmissible set. Conditionally on \(B_{i,r}=1\), the
+discrete pointer is uniform on the admissible set, and conditionally on
+\(B_{i,r}=0\) it is uniform on the nonadmissible set. Since
+\(\Pr(B_{i,r}=1)=q_i\), the unconditional law of the discrete pointer is
+uniform on \(\{0,\ldots,i-1\}\). Thus this reproduces exactly the
+original pointer law. The Poisson items have independent Poisson counts,
+independent uniform marks, and independent uniform locations in the
+corresponding rectangles; conditional on the counts, their locations are
+independent and uniform. At this stage, however, they form only a
+preliminary process: after summing over the \(b\) slots, the mean count
+in each admissible rectangle is \(b/i\), and the location being uniform
+does not mean that the intensity is \(1\). Section 5.4 adds the missing
+intensity to this same process. No thinning is used at this stage; the
+discrepancies are \(N_{i,r}-1\) extra Poisson items when
+\(N_{i,r}\ge1\), and one Bernoulli-only item when \(N_{i,r}=0\) and
+\(B_{i,r}=1\). If there are no admissible predecessors, the short count
+is zero and no mark is sampled.
+
+% FirstBatch.IV.Poisson.Discrepancy.lemma53
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/PPPDiscrepancy.lean\#L42}{Lemma 5.3} (Slot discrepancy).} \emph{For each fixed integer
+\(a\ge1\), the number}
+\[T_1=\sum_{i=1}^{n}\sum_{r=1}^{b}\left|N_{i,r}-B_{i,r}\right| \tag{5.12}\]
+\emph{satisfies}
+\[\|T_1\|_a\le C_{a,b}\left(1+\ln(n+2)\right)^{C_a}. \tag{5.13}\]
+
+\emph{Proof.} Let \(Y_{i,r}=|N_{i,r}-B_{i,r}|\) and write
+\(q=q_i\in[0,1]\) for the moment calculation. The joint law above gives
+\[\mathbb E Y
+=\mathbb E[(N-1)\mathbf 1_{N\ge1}]+\Pr(N=0,B=1)
+=(q-1+e^{-q})+(q-1+e^{-q})
+=2(q-1+e^{-q})\le q^2.\] For every fixed integer \(a\ge1\), the same law
+gives \[\mathbb E|Y|^a\le C_a q^2. \tag{5.14}\] Indeed, if \(N\ge2\),
+then \(Y=N-1\), and \[\mathbb E[(N-1)^a\mathbf 1_{N\ge2}]
+=q^2e^{-q}\sum_{m=0}^{\infty}\frac{(m+1)^a q^m}{(m+2)!}
+\le C_a q^2,\] because \(0\le q\le1\); if \(N=0\) and \(B=1\), then
+\(Y=1\) and its probability is \(q-1+e^{-q}\le q^2/2\). All other cases
+have \(Y=0\). The bound is uniform for \(0\le q\le1\).
+
+We sum over \(i\) and \(r\). The definition of \(q_i\) and admissibility
+give
+\[q_i\le \min\left\{1,\frac{C_b(R+1)}{\sqrt{i+1}}\right\}. \tag{5.15}\]
+The upper bound follows because admissibility forces
+\(i-j\le C_b(R+1)\sqrt i\) and the cell length is at most
+\(C_b/\sqrt i\). Consequently \[\sum_{i=1}^{n}q_i^2
+\le C_b^2(R+1)^2\sum_{i=1}^{n}\frac1{i+1}+O_b((R+1)^2)
+=O_b((R+1)^2\ln(n+2)). \tag{5.16}\] The variables \(Y_{i,r}\) are
+independent across slots. For independent nonnegative variables with
+finite \(a\)-th moments and integer \(a\ge2\), centering and Rosenthal's
+inequality (A.2) give
+\[\mathbb E\left[\left(\sum_{i,r}Y_{i,r}\right)^a\right]
+\le C_a\left[\left(\sum_{i,r}\mathbb EY_{i,r}\right)^a
++\left(\sum_{i,r}\mathbb EY_{i,r}^2\right)^{a/2}
++\sum_{i,r}\mathbb E|Y_{i,r}|^a\right]. \tag{5.17}\] The first term
+on the right comes from subtracting and adding the means; Rosenthal's
+inequality is applied to the centered variables
+\(Y_{i,r}-\mathbb EY_{i,r}\). The mean square and the \(a\)-th moment
+sum are bounded by (5.14) and (5.16), and the analogous sum of first
+moments is bounded by \(b\sum_i q_i^2=O_b((R+1)^2\ln(n+2))\). Thus all
+three terms are bounded by a power of \(\ln(n+2)\). The \(a=1\) case
+follows from the same bound on the first moments, and noninteger orders
+follow by interpolation from larger integer orders. \ensuremath{\square}
+
+\subsection{5.4 Matching the cell-pair
+means}\label{matching-the-cell-pair-means}
+
+After the Bernoulli coupling, Poisson splitting shows that the Poisson
+family generated by the \(N_{i,r}\)'s has independent counts in each
+admissible cell pair. For a fixed slot \((i,r)\) with \(m_i>0\), the
+Poisson count \(N_{i,r}\) is split uniformly among the \(m_i\)
+admissible predecessors, so each pair \((j,i)\) receives mean
+\(q_i/m_i=1/i\); if \(m_i=0\), then \(q_i=0\) and the short count is
+zero, so no admissible mark is sampled and no division by \(m_i\)
+occurs. Summing over the \(b\) slots gives mean \(b/i\) in each
+admissible rectangle. This same family will be enlarged, not replaced.
+In the homogeneous unit-intensity Poisson process, the target mean for
+the rectangle \(C_j\times C_i\) is \[\Delta_j\Delta_i \tag{5.18}\]
+for the number of intervals with left endpoint in \(C_j\) and right
+endpoint in \(C_i\).
+
+% FirstBatch.IV.match_direction
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/Clock.lean\#L111}{Lemma 5.4} (Direction of the mean discrepancy).} \emph{For every
+\(0\le j<i\),} \[\Delta_j\Delta_i>\frac{b}{i}. \tag{5.19}\]
+\emph{Consequently the continuous target means are always larger than
+the Poisson means produced by the discrete slots; the comparison uses
+only independent additions, never thinning.}
+
+\emph{Proof.} The cell lengths are
+\[\Delta_k=2\sqrt b\left(\sqrt{k+1}-\sqrt k\right)
+=\frac{2\sqrt b}{\sqrt{k+1}+\sqrt k}. \tag{5.20}\] For \(j<i\),
+\(\Delta_j\ge\Delta_{i-1}\). Since \(x\mapsto\sqrt x\) is strictly
+concave, \[\begin{aligned}
+(\sqrt i+\sqrt{i-1})(\sqrt{i+1}+\sqrt i)
+&=i+\sqrt i(\sqrt{i-1}+\sqrt{i+1})+\sqrt{i^2-1}\\
+&<i+\sqrt i\cdot2\sqrt i+i=4i,
+\end{aligned} \tag{5.21}\] where the middle inequality uses strict
+concavity and the last uses \(\sqrt{i^2-1}<i\). Hence
+\[\Delta_{i-1}\Delta_i
+=\frac{4b}{(\sqrt i+\sqrt{i-1})(\sqrt{i+1}+\sqrt i)}
+>\frac{b}{i}. \tag{5.22}\] Since \(\Delta_j\ge\Delta_{i-1}\), the
+claim follows. \ensuremath{\square}
+
+We now enlarge the same Poisson family. For each admissible pair, add an
+independent Poisson number of items with mean \(\Delta_j\Delta_i-b/i\),
+and give each added item an independent uniform position in the
+rectangle \(C_j\times C_i\). These additions are independent of the
+discrete pointers and of the items generated from the \(N_{i,r}\)'s. The
+total number of added items is Poisson with mean
+\[T_2^\ast=\sum_{\substack{0\le j<i\le n\\ t_i-t_j\le R}}\left(\Delta_j\Delta_i-\frac{b}{i}\right). \tag{5.23}\]
+
+% FirstBatch.IV.Poisson.Marked.lemma55
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/PPPMatchCost.lean\#L91}{Lemma 5.5} (Mean-matching cost).} \emph{One has}
+\[T_2^\ast=O_b\!\left((R+1)^2\ln(n+2)\right), \tag{5.24}\] \emph{and
+the total number of added items has every fixed \(L^p\) norm bounded by
+a polynomial in \(\ln(n+2)\).}
+
+\emph{Proof.} Take \(i\ge1\). If \(t_i-t_j\le R\), then for large \(i\)
+we have \(j\ge i/2\) and \[i-j\le C_b(R+1)\sqrt i. \tag{5.25}\]
+Indeed,
+\[R\ge t_i-t_j=\frac{2\sqrt b(i-j)}{\sqrt i+\sqrt j}, \tag{5.26}\]
+and for \(j\le i/2\) the denominator is at most \(2\sqrt i\), so
+\(i-j\le C_bR\sqrt i\); the case \(j>i/2\) is immediate. For such \(j\),
+\[\Delta_j\Delta_i=\frac{4b}{(\sqrt{j+1}+\sqrt j)(\sqrt{i+1}+\sqrt i)}, \tag{5.27}\]
+and the ratio to \(b/i\) is \(1+O_b((i-j)/i)=1+O_b((R+1)/\sqrt i)\).
+There are \(O_b((R+1)\sqrt i)\) admissible \(j\) for each \(i\), so the
+total difference for that \(i\) is \(O_b(b(R+1)^2/i)\). Summing over
+\(i\le n\) gives \(O_b(b(R+1)^2\ln(n+2))\). For the finitely many
+\(i\le C_b(R+1)^2\) we bound the two sums separately; both are
+\(O_b((R+1)^2)\). This proves (5.24). The final assertion follows
+because a Poisson variable of mean \(\lambda\) has \(p\)-th moment
+bounded by \(C_p(\lambda+\lambda^p)\). \ensuremath{\square}
+
+After this step, by Poisson superposition, the short admissible part of
+the Poisson family has exactly the target means \(\Delta_j\Delta_i\) and
+is a homogeneous Poisson process restricted to the union of the
+admissible rectangles. To obtain a homogeneous process on the whole
+triangle, add, independently of the discrete variables and of this short
+family, a homogeneous Poisson process on the long and diagonal parts of
+the triangle. These added long/diagonal points are not used for the
+matching; they are deleted in the comparison, with the deletion costs
+already bounded in Section 5.2 and in Lemma 5.5. Thus one Poisson
+process, not two, is used for the coupling.
+
+\subsection{5.5 Endpoint collisions}\label{endpoint-collisions}
+
+The cell-pair counts are now matched, but intervals whose endpoints lie
+in the same cell may have multiple endpoints incident to that cell.
+Since we want to compare the order of all endpoints, we delete the
+colliding paired items. This is the final and most delicate deletion.
+
+Let \(D_i\) be the number of continuous admissible intervals (after the
+long and diagonal deletions) incident to cell \(C_i\). For \(i\ge1\),
+the area of admissible rectangles incident to \(C_i\) is at most
+\(C_b(R+1)\Delta_i=O_b((R+1)/\sqrt i)\); for \(i=0\) it is \(O_b(R)\).
+Thus the mean of \(D_i\) is at most
+\[w_i\le \frac{C_b(R+1)}{\sqrt{i+1}}. \tag{5.28}\] In particular
+\(\sum_i w_i^2=O_b((R+1)^2\ln(n+2))\).
+
+Let \(J=\sum_i\binom{D_i}{2}\), the number of unordered pairs of items
+incident to a common cell, counted with the shared cell. Delete from
+both models every paired item having either endpoint cell with
+\(D_i\ge2\), as well as all unmatched items. The number of affected
+paired items is at most \(2J\), because for \(D_i\ge2\) one has
+\(D_i\le2\binom{D_i}{2}\).
+
+% FirstBatch.IV.Poisson.Collision.lemma56
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/CLTCollision.lean\#L92}{Lemma 5.6} (Collision cost).} \emph{For every fixed finite
+\(p\ge1\),}
+\[\|J\|_p\le C_{p,b}\left(1+\ln(n+2)\right)^{C_p}. \tag{5.29}\]
+
+\emph{Proof.} Independently color every continuous admissible item red
+or blue with probability \(1/2\). Let \(J_{\mathrm{rb}}\) be the number
+of red--blue item pairs counted with their common cells. Conditional on
+the set of items, each unordered pair of items sharing a cell has
+probability \(1/2\) of receiving different colors. Hence
+\[\mathbb E[J_{\mathrm{rb}}\mid\text{items}]=\frac{J}{2}, \qquad
+\|J\|_p\le2\|J_{\mathrm{rb}}\|_p. \tag{5.30}\]
+
+Decompose \(J_{\mathrm{rb}}\) according to the endpoint type in the
+shared cell. For \(\alpha,\beta\in\{L,R\}\), let \(R_i^{(\alpha)}\) be
+the number of red items having a type-\(\alpha\) endpoint in cell \(i\),
+and similarly \(B_i^{(\beta)}\) for blue items. Then
+\[J_{\mathrm{rb}}=\sum_{\alpha,\beta\in\{L,R\}}\sum_{i\ge0}R_i^{(\alpha)}B_i^{(\beta)}. \tag{5.31}\]
+For fixed \(\alpha,\beta\), the red and blue counts are independent
+Poisson variables and are independent across cells, with means at most
+\(w_i\). We do not require independence between the four direction
+pairs. If \(U,V\) are independent Poisson variables of mean at most
+\(w\), then
+\[\mathbb E[(UV)^a]\le C_a w^2(1+w)^{2a-2}\qquad(a=1,2,\ldots). \tag{5.32}\]
+Since \(w_i=O_b((R+1)/\sqrt{i+1})\), the sum over \(i\) of the right
+side is a polynomial in \(\ln(n+2)\) for every fixed \(a\). We apply the
+integer-moment bound to each of the four sums in (5.31) separately,
+using independence across cells for that fixed direction pair, and then
+use the triangle inequality for \(L^p\). This gives (5.29) for integer
+\(p\); noninteger \(p\) follows by interpolation from larger integer
+orders. \ensuremath{\square}
+
+After deleting the items incident to all cells with \(D_i\ge2\), every
+remaining cell contains at most one endpoint. Hence the remaining
+continuous endpoints are strictly ordered by their cells, and the order
+of the cells is the order of the discrete clock
+\(t_0<t_1<\cdots<t_{n+1}\). The matched items have the same cell pairs
+on both sides, so the relative order of all remaining endpoints is
+identical. For intervals \((x,y]\) with distinct endpoints, the property
+of being pairwise disjoint is determined solely by the order of the
+endpoints: two intervals are disjoint if and only if the right endpoint
+of one is at most the left endpoint of the other. Therefore the
+logarithmic counts of the remaining discrete and continuous families
+agree exactly at every prefix. This preserves the comparison up to the
+deletion cost, which is bounded by the number of deleted items times
+\(\ln2\).
+
+\subsection{5.6 Proof of Proposition
+5.1}\label{proof-of-proposition-5.1}
+
+We collect the error terms. Let \(E_{\mathrm{long}}\) be the
+high-probability event of Lemma 5.2, and let \(M\) be the total number
+of intervals (discrete plus Poisson) up to time \(n\). On this event:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The removal of long intervals changes the two log-counts by at most
+  \(M2^{-c_hR}\) on \(E_{\mathrm{long}}\); its \(L^p\) norm is
+  \(o(n^{-K})\) for every \(K\). On \(E_{\mathrm{long}}^c\) the cost is
+  at most \(M\ln2\), and the bound
+  \(\|M\mathbf 1_{E_{\mathrm{long}}^c}\|_p\le\|M\|_{2p}\Pr(E_{\mathrm{long}}^c)^{1/(2p)}\)
+  from the proof of Lemma 5.2 makes its contribution super-polynomially
+  small in every \(L^p\) norm.
+\item
+  The removal of diagonal Poisson intervals has \(L^p\) norm
+  \(O_b((\ln n)^p)\).
+\item
+  The Bernoulli-to-Poisson discrepancies have \(L^p\) norm bounded by
+  \(C_{p,b}(1+\ln(n+2))^{C_p}\) by Lemma 5.3. At this stage the unpaired
+  items on either side are exactly the discrepancies \(N-B\).
+\item
+  The mean-matching additions have \(L^p\) norm bounded by a polynomial
+  in \(\ln(n+2)\) by Lemma 5.5. These added items have no discrete
+  counterpart.
+\item
+  The endpoint-collision deletions remove at most \(2J\) paired items by
+  Lemma 5.6; all other unmatched items are already counted in items 3
+  and 4.
+\end{enumerate}
+
+On \(E_{\mathrm{long}}\), each long interval is charged at most
+\(2^{-c_hR}\) (not at \(\ln2\)), while every other deleted or unmatched
+item changes a logarithmic count by at most \(\ln2\) by Lemma 2.2. If
+\(H_m\) is the number of all non-long deleted or unmatched items up to
+prefix \(m\), then \[\left|\ln X_m-F(t_{m+1})\right|
+\le C M2^{-c_hR}+C H_m. \tag{5.33}\] Taking the maximum over
+\(m\le n\) only increases the right side to the total up to \(n\). The
+first term is controlled by item 1; the second is the sum of the
+non-long errors in items 2--5. Therefore the left side of (5.1) has
+\(L^p\) norm at most
+\[C_{p,b}\left(1+\ln(n+2)\right)^{C_p}, \tag{5.34}\] after absorbing
+the super-polynomial terms and the diagonal cost. This proves
+Proposition 5.1.
+
+The construction in Stages 1--5 depends on \(n\) and \(b\) but not on
+\(p\); the moment bounds hold for every fixed \(p\) simultaneously. This
+justifies the remark that the coupling can be chosen independently of
+\(p\).
+
+\section{6 Proof of the Main Theorem}\label{proof-of-the-main-theorem}
+
+We now combine the Poisson limit of Section 4 with the all-prefix
+coupling of Section 5. Recall that \(T=t_{n+1}=2\sqrt{b(n+1)}\) and that
+\(F\) is the logarithmic count of the homogeneous Poisson model.
+
+\subsection{6.1 The functional limit}\label{the-functional-limit}
+
+For \(0\le t\le1\) let \(m=\lfloor nt\rfloor\). The Poisson time
+corresponding to step \(m\) is \(t_{m+1}=2\sqrt{b(m+1)}\). The ratio
+\[s_n(t)=\frac{t_{m+1}}{T}=\sqrt{\frac{m+1}{n+1}} \tag{6.1}\]
+converges uniformly in \(t\) to \(\sqrt t\):
+\[\sup_{0\le t\le1}\left|s_n(t)-\sqrt t\right|=O(n^{-1/2}). \tag{6.2}\]
+Indeed, put \(x=(m+1)/(n+1)\) and \(y=t\). Since
+\(|\sqrt x-\sqrt y|\le\sqrt{|x-y|}\) and \(|x-y|\le2/(n+1)\), the bound
+(6.2) follows. The rate \(n^{-1/2}\) is sharp at \(t=0\).
+
+Let \(\widetilde Y_T\) be the continuous piecewise-linear interpolation
+of \[Y_T(s)=\frac{F(Ts)-\lambda Ts}{\sqrt{vT}},\qquad 0\le s\le1.\] By
+Proposition 4.1,
+\[\widetilde Y_T\Longrightarrow B\quad\text{in }C[0,1]. \tag{6.3}\]
+The centered process \(Y_T\) also converges to \(B\) in the Skorokhod
+topology. Put \(g(t)=\sqrt t\). The interpolated processes converge
+weakly in \(C[0,1]\), so \(\widetilde Y_T\circ g\Rightarrow B\circ g\)
+there. Let \(\omega(f,\delta)\) denote the modulus of continuity of
+\(f\). The uniform distance from \(Y_T\circ s_n\) to
+\(\widetilde Y_T\circ g\) satisfies
+\[\|Y_T\circ s_n-\widetilde Y_T\circ g\|_\infty
+\le \|Y_T-\widetilde Y_T\|_\infty+\omega\bigl(\widetilde Y_T,\|s_n-g\|_\infty\bigr).\]
+The first term tends to zero in probability by (4.28)--(4.29). The
+second tends to zero in probability because the interpolated processes
+are tight in \(C[0,1]\), the limit \(B\) is continuous, and
+\(\|s_n-g\|_\infty=O(n^{-1/2})\) by (6.2). Hence the left side tends to
+zero in probability, and
+\[\left(\frac{F(t_{m+1})-\lambda t_{m+1}}{\sqrt{vT}}\right)_{0\le t\le1}
+\Longrightarrow \bigl(B(\sqrt t)\bigr)_{0\le t\le1} \tag{6.4}\] holds
+in \(D[0,1]\). This argument does not compose a continuous function with
+the step function \(s_n\); it compares the step time change directly
+with the continuous clock \(g\).
+
+Next, \(T=t_{n+1}=2\sqrt{b(n+1)}\) gives \[vT=2v\sqrt{b(n+1)},\qquad
+\sqrt{vT}=\sqrt{2v\sqrt b}\,(n+1)^{1/4}=\sigma_b(n+1)^{1/4}. \tag{6.5}\]
+Also
+\[\lambda t_{m+1}=2\lambda\sqrt b\,\sqrt{m+1}=\mu_b\sqrt{m+1}. \tag{6.6}\]
+Therefore \[\frac{\lambda t_{m+1}-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}
+=\frac{\mu_b(\sqrt{m+1}-\sqrt{nt})}{\sigma_b n^{1/4}}. \tag{6.7}\]
+Since \(0\le\sqrt{m+1}-\sqrt{nt}\le1\) uniformly in \(t\), the whole
+expression is \(O(n^{-1/4})\), uniformly in \(t\).
+
+By Proposition 5.1,
+\[\max_{0\le m\le n}\left|\ln X_m-F(t_{m+1})\right|=o_P(n^{1/4}). \tag{6.8}\]
+In fact the left side has polylogarithmic \(L^p\) norm for every fixed
+\(p\), so for any fixed \(p\) it is even \(o_{L^p}(n^{1/4})\).
+Consequently the last term in \[\begin{aligned}
+\frac{\ln X_m-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}
+={}&\frac{\ln X_m-F(t_{m+1})}{\sigma_b n^{1/4}}\\
+&+\frac{\sqrt{vT}}{\sigma_b n^{1/4}}\cdot\frac{F(t_{m+1})-\lambda t_{m+1}}{\sqrt{vT}}\\
+&+\frac{\lambda t_{m+1}-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}
+\end{aligned} \tag{6.9}\] is uniformly negligible: the first term has
+maximum \(o_P(1)\), the third is \(O(n^{-1/4})\) uniformly, and the
+ratio \(\sqrt{vT}/(\sigma_b n^{1/4})=((n+1)/n)^{1/4}\to1\). Combining
+with (6.4) proves (1.4) in the Skorokhod topology. Since the limit is
+continuous, the linearly interpolated left side converges weakly to the
+same limit in the uniform topology on \(C[0,1]\).
+
+This completes the proof of the first assertion of Theorem 1.1.
+
+\subsection{6.2 Moments at time one}\label{moments-at-time-one}
+
+Fix an integer \(p\ge1\). From Lemma 3.2,
+\[\mathbb E\left|F(t_{n+1})-\lambda t_{n+1}\right|^{2p}
+=O_p(t_{n+1}^p)=O_p(n^{p/2}). \tag{6.10}\] Dividing by
+\((\sigma_b n^{1/4})^{2p}\) shows that the \(2p\)-th moment of
+\((F(t_{n+1})-\lambda t_{n+1})/(\sigma_b n^{1/4})\) is bounded in \(n\).
+The coupling error in (5.1) has polylogarithmic \(L^{2p}\) norm, so
+after division by \(n^{1/4}\) its \(2p\)-th moment tends to zero. The
+deterministic centering difference (6.7) also tends to zero. Hence
+\[\sup_n\mathbb E\left|\frac{\ln X_n-\mu_b\sqrt n}{\sigma_b n^{1/4}}\right|^{2p}<\infty \qquad\text{for every integer }p\ge1. \tag{6.11}\]
+The scalar CLT (4.12), applied with \(T=t_{n+1}\), gives
+\((F(t_{n+1})-\lambda t_{n+1})/\sqrt{vT}\Rightarrow\mathcal N(0,1)\).
+Together with (6.8)--(6.9), this shows that the normalized random
+variable \((\ln X_n-\mu_b\sqrt n)/(\sigma_b n^{1/4})\) converges in
+distribution to \(\mathcal N(0,1)\); the functional limit is not needed
+for this endpoint statement. The bound (6.11) with \(p\) replaced by
+\(p+1\) gives a uniform bound on the \((2p+2)\)-nd moment, which implies
+uniform integrability of the \(2p\)-th powers, and therefore
+\[\mathbb E\left[\left(\frac{\ln X_n-\mu_b\sqrt n}{\sigma_b n^{1/4}}\right)^{2p}\right]
+\longrightarrow \mathbb E\left[Z^{2p}\right], \tag{6.12}\] where
+\(Z\sim\mathcal N(0,1)\). The same argument applies to all absolute
+moments of real order \(q\le2p\) by interpolation. For signed integer
+moments, convergence in distribution plus uniform integrability of the
+corresponding absolute powers gives convergence of the signed moments to
+the normal moments; for noninteger real orders we assert only absolute
+moments. This proves the second assertion of Theorem 1.1.
+
+\subsection{6.3 The strong law}\label{the-strong-law}
+
+We use the decomposition \[\ln X_n-\mu_b\sqrt n
+=\bigl(\ln X_n-F(t_{n+1})\bigr)
++\bigl(F(t_{n+1})-\lambda t_{n+1}\bigr)
++\bigl(\lambda t_{n+1}-\mu_b\sqrt n\bigr). \tag{6.13}\] The third
+term is \(O(n^{-1/2})\) uniformly. For the first term, the \(L^6\)
+coupling bound (5.1) and Chebyshev's inequality give
+\[\Pr\left(\left|\ln X_n-F(t_{n+1})\right|>\frac{\varepsilon}{4}\sqrt n\right)
+\le C_{b,\varepsilon}\frac{\left(\ln(n+2)\right)^{6C}}{n^3} \tag{6.14}\]
+for a constant \(C\) independent of \(n\). For the second term, Lemma
+3.2 with \(2p=6\) and Markov's inequality give
+\[\Pr\left(\left|F(t_{n+1})-\lambda t_{n+1}\right|>\frac{\varepsilon}{4}\sqrt n\right)
+\le C_{b,\varepsilon}\frac{\mathbb E|F(t_{n+1})-\lambda t_{n+1}|^6}{n^3}
+=O_{b,\varepsilon}(n^{-3/2}). \tag{6.15}\] Therefore
+\[\Pr\bigl(\left|\ln X_n-\mu_b\sqrt n\right|>\varepsilon\sqrt n\bigr)
+=O_{b,\varepsilon}(n^{-3/2})+O_{b,\varepsilon}\!\left(n^{-3}(\ln n)^{6C}\right). \tag{6.16}\]
+The right side is summable in \(n\). By the first Borel--Cantelli lemma,
+\[\Pr\bigl(\left|\ln X_n-\mu_b\sqrt n\right|>\varepsilon\sqrt n
+\text{ infinitely often}\bigr)=0, \tag{6.17}\] and hence
+\(\ln X_n/\sqrt n\to\mu_b\) almost surely. This proves the third
+assertion of Theorem 1.1.
+
+\subsection{6.4 Expectation and
+variance}\label{expectation-and-variance}
+
+For the expectation, (6.13) and the \(L^1\) version of (5.1) give
+\[\mathbb E[\ln X_n]=\mathbb E[F(t_{n+1})]+O_{b}\!\left(\ln^{C}(n+2)\right). \tag{6.18}\]
+By Lemma 3.2,
+\[\mathbb E[F(t_{n+1})]=\lambda t_{n+1}+O(1)=2\lambda\sqrt{b(n+1)}+O(1). \tag{6.19}\]
+Since \(\sqrt{n+1}-\sqrt n=O(n^{-1/2})\),
+\[\mathbb E[\ln X_n]=2\lambda\sqrt{bn}+O_b\!\left(\ln^{C}(n+2)\right)+O(n^{-1/2})
+=\mu_b\sqrt n+O_b\!\left(\ln^{C}(n+2)\right). \tag{6.20}\]
+
+For the variance, write \(L_n=\ln X_n\), \(E_n=L_n-F(t_{n+1})\), and set
+\(E_n'=E_n-\mathbb E E_n\). By subtraction of expectations,
+\[L_n-\mathbb E L_n=\bigl(F(t_{n+1})-\mathbb E F(t_{n+1})\bigr)+E_n'. \tag{6.21}\]
+The \(L^2\) norm of \(E_n'\) is polylogarithmic by (5.1). Since the
+variance of \(F(t_{n+1})\) is \(O(\sqrt n)\) by Lemma 3.2,
+\[\left|\operatorname{Var}(L_n)-\operatorname{Var}(F(t_{n+1}))\right|
+=\left|\operatorname{Var}(E_n')+2\operatorname{Cov}\bigl(F(t_{n+1}),E_n'\bigr)\right|
+\le\|E_n'\|_2^2+2\sqrt{\operatorname{Var}(F(t_{n+1}))}\,\|E_n'\|_2,\]
+and therefore
+\[\left|\operatorname{Var}(L_n)-\operatorname{Var}(F(t_{n+1}))\right|
+=O_{b}\!\left(n^{1/4}(\ln n)^C+(\ln n)^{2C}\right). \tag{6.22}\] Now
+\[\operatorname{Var}(F(t_{n+1}))=v t_{n+1}+O(\sqrt{t_{n+1}})
+=2v\sqrt{b(n+1)}+O(n^{1/4}). \tag{6.23}\] Dividing by \(\sqrt n\) and
+letting \(n\to\infty\) gives
+\[\operatorname{Var}(L_n)\sim 2v\sqrt b\,\sqrt n=\sigma_b^2\sqrt n. \tag{6.24}\]
+This proves the variance part of (1.6).
+
+\subsection{6.5 The internal size and the b=1
+specialization}\label{the-internal-size-and-the-b1-specialization}
+
+For the chain associated with (1.2), the internal size is \((X_n-1)/b\).
+Since \(X_n\ge1+bn\) (each step adds at least \(b\)), we have
+\[\ln\frac{X_n-1}{b}=\ln X_n-\ln b+\ln\left(1-\frac1{X_n}\right)
+=\ln X_n-\ln b+O(n^{-1}), \tag{6.25}\] so the normalized limit and
+all fixed moments at time one are unchanged. This proves the fourth
+assertion of Theorem 1.1.
+
+For \(b=1\), \(\mu_1=2\lambda\) and \(\sigma_1^2=2v\), and the scalar
+specialization of (1.4) at \(t=1\) is
+\[\frac{\ln X_n-2\lambda\sqrt n}{\sqrt{2v}\,n^{1/4}}\Longrightarrow\mathcal N(0,1). \tag{6.26}\]
+This is precisely the limit (1.1) asserted by Bonner's Conjecture 1.2.
+We emphasize that the constants are identified by the limits in (3.46);
+the theorem shows that the conjectural constants, if the conjecture is
+true, are these limits.
+
+\subsection{6.6 Typical and mean
+exponents}\label{typical-and-mean-exponents}
+
+By Wallner {[}5, Theorem 3.1{]},
+\[\ln\mathbb E[X_n]=2\sqrt{bn}+O_b(\log(n+2)). \tag{6.27}\] On the
+other hand, by (1.5), \[\ln X_n\sim 2\lambda\sqrt{bn} \tag{6.28}\] in
+probability and almost surely. Since \(\lambda<1\), the exponent in the
+mean is strictly larger than the typical exponent. This is the precise
+statement behind the observation that a few extremely large samples
+dominate the raw average of the Ulam--Kac adder.
+
+The logarithm of the internal size \((X_n-1)/b\) has the same typical
+exponent and the same \(n^{1/4}\) fluctuations, by (6.25).
+
+\subsection{6.7 The fixed-time statement and the first-passage
+theorem}\label{the-fixed-time-statement-and-the-first-passage-theorem}
+
+The process convergence (1.4) implies, for every fixed \(t\in(0,1]\),
+\[\frac{\ln X_{\lfloor nt\rfloor}-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}
+\Longrightarrow \mathcal N(0,\sqrt t). \tag{6.29}\] Indeed,
+\(B(\sqrt t)\sim\mathcal N(0,\sqrt t)\), since
+\(B(s)\sim\mathcal N(0,s)\) at \(s=\sqrt t\). The first-passage theorem
+of Section 7 uses the full process, not only (6.29).
+
+\section{7 The First-Passage Limit}\label{the-first-passage-limit}
+
+In this section we invert the monotone process \(\ln X_i\) and prove
+Theorem 1.2. The argument uses the functional limit of Theorem 1.1 and
+an overshoot estimate. We keep the notation
+\[L_i=\ln X_i,\qquad \mu=\mu_b>0,\qquad \sigma=\sigma_b>0, \tag{7.1}\]
+and recall that \(\tau(y)=\min\{i\ge0:L_i>y\}\) for \(y\ge0\).
+
+\subsection{7.1 Monotonicity and
+overshoot}\label{monotonicity-and-overshoot}
+
+Because each pointer value is at least \(1\),
+\[X_i-X_{i-1}=\sum_{j=1}^{b}X_{U_{ij}}\ge b\ge1. \tag{7.2}\] Thus
+\(X_i\) is strictly increasing and \(\tau(y)\) is finite for every
+\(y\ge0\). We have \(\tau(0)=1\) since \(L_0=0\) and \(L_1=\ln(1+b)>0\).
+The strict inequality in the definition makes \(y\mapsto\tau(y)\)
+right-continuous.
+
+% FirstBatch.IV.overshoot
+\textbf{\leansource{lean/first_batch/FirstBatch/IV/Adder.lean\#L255}{Lemma 7.1} (Overshoot).} \emph{For every \(y\ge0\),}
+\[0<L_{\tau(y)}-y\le\ln(1+b). \tag{7.3}\]
+
+\emph{Proof.} The left inequality is the definition of \(\tau\). For the
+right inequality, if \(\tau(y)=1\) then \(L_1=\ln(1+b)\le y+\ln(1+b)\).
+If \(\tau(y)>1\), then \(L_{\tau(y)-1}\le y\). Since all previous values
+are at most \(X_{\tau(y)-1}\),
+\[X_{\tau(y)}=X_{\tau(y)-1}+\sum_{j=1}^{b}X_{U_{\tau(y)j}}
+\le (b+1)X_{\tau(y)-1}. \tag{7.4}\] Taking logarithms gives
+\(L_{\tau(y)}\le y+\ln(1+b)\). \ensuremath{\square}
+
+Replacing the strict inequality in the definition of \(\tau\) by
+\(L_i\ge y\) changes \(\tau(y)\) by at most one, because \(L_i\) is
+strictly increasing. All limits below are unchanged by this convention.
+
+\subsection{7.2 The almost sure scale and uniform
+inversion}\label{the-almost-sure-scale-and-uniform-inversion}
+
+By Theorem 1.1, \(L_n/\sqrt n\to\mu\) almost surely. We first show that
+this implies
+\[\frac{\tau(y)}{y^2}\longrightarrow\frac1{\mu^2}\qquad\text{almost surely}. \tag{7.5}\]
+Indeed, for large \(y\) the random index \(\tau(y)\) tends to infinity
+with \(y\). On a set of probability one the convergence
+\(L_n/\sqrt n\to\mu\) holds. For any fixed \(\varepsilon>0\) and all
+large \(n\),
+\[(\mu-\varepsilon)\sqrt n\le L_n\le(\mu+\varepsilon)\sqrt n. \tag{7.6}\]
+By (7.3), \(\tau(y)\) and \(\tau(y)-1\) are both of order \(y^2\) for
+large \(y\). Inserting (7.6) at the two indices \(\tau(y)\) and
+\(\tau(y)-1\), and using \(L_{\tau(y)-1}\le y<L_{\tau(y)}\), gives
+\[\frac{y^2}{(\mu+\varepsilon)^2}\le\tau(y)\le 1+\frac{y^2}{(\mu-\varepsilon)^2} \tag{7.7}\]
+for all sufficiently large \(y\). Letting \(y\to\infty\) and then
+\(\varepsilon\downarrow0\) proves (7.5).
+
+Now put
+\[a=\frac y\mu,\qquad r_y(u)=\frac{\sqrt{\tau(yu)}}{a},\qquad 0\le u\le1. \tag{7.8}\]
+Then \(r_y\) is nondecreasing and, by (7.5) applied with \(y\) replaced
+by \(yu\), \(r_y(u)\to u\) almost surely for each fixed \(u\in[0,1]\).
+The limit function \(u\mapsto u\) is continuous and increasing. This
+already gives uniform convergence: for any \(\varepsilon>0\), choose a
+finite partition \(0=u_0<\cdots<u_m=1\) with
+\(u_i-u_{i-1}<\varepsilon\). For all sufficiently large \(y\),
+\(|r_y(u_i)-u_i|<\varepsilon\) at every partition point simultaneously.
+If \(u\in[u_{i-1},u_i]\), monotonicity gives
+\[u_{i-1}-\varepsilon\le r_y(u)\le u_i+\varepsilon,\] while
+\(u_{i-1}\le u\le u_i\). Hence \(|r_y(u)-u|<2\varepsilon\) uniformly.
+Therefore
+\[\sup_{0\le u\le1}|r_y(u)-u|\longrightarrow0\qquad\text{almost surely}. \tag{7.9}\]
+
+\subsection{7.3 The functional limit of the first-passage
+times}\label{the-functional-limit-of-the-first-passage-times}
+
+For \(a\ge1\), let \(n=\lceil4a^2\rceil\) and define on \(0\le s\le2\)
+\[W_a(s)=\frac{L_{\lfloor a^2s^2\rfloor}-\mu a s}{\sigma\sqrt a}. \tag{7.10}\]
+We claim that
+\[\bigl(W_a(s)\bigr)_{0\le s\le2}\Longrightarrow \bigl(\widehat B(s)\bigr)_{0\le s\le2} \tag{7.11}\]
+in the Skorokhod topology, where \(\widehat B\) is standard Brownian
+motion in the variable \(s\).
+
+To prove (7.11), put \[t_a(s)=\frac{a^2s^2}{n}\in[0,1].\] Then
+\(nt_a(s)=a^2s^2\) exactly, and \(t_a(s)\to s^2/4\) uniformly on
+\([0,2]\). Let
+\[Y_n(t)=\frac{L_{\lfloor nt\rfloor}-\mu_b\sqrt{nt}}{\sigma_b n^{1/4}}\]
+be the process of Theorem 1.1. By the choice of \(t_a\),
+\[Y_n(t_a(s))=\frac{L_{\lfloor a^2s^2\rfloor}-\mu a s}{\sigma n^{1/4}}
+=\frac{\sqrt a}{n^{1/4}}W_a(s).\] Let \(\widetilde Y_n\) be the
+piecewise-linear interpolation of \(Y_n\) on the grid \(j/n\). By
+Theorem 1.1, \(\widetilde Y_n\Rightarrow B(\sqrt t)\) in \(C[0,1]\),
+where \(B\) is standard Brownian motion. Since \(t_a(s)\to s^2/4\)
+uniformly, composition gives
+\[\widetilde Y_n(t_a(s))\Longrightarrow B(\sqrt{s^2/4})=B(s/2)\] in
+\(C[0,2]\). Multiplying by \(n^{1/4}/\sqrt a\to\sqrt2\) and setting
+\[\widehat B(s)=\sqrt2\,B(s/2) \tag{7.12}\] makes the limit a
+standard Brownian motion in \(s\), because
+\[\mathbb E[\widehat B(s)\widehat B(t)]
+=2\,\mathbb E[B(s/2)B(t/2)]
+=2\cdot\frac{\min(s,t)}2=\min(s,t). \tag{7.13}\] The difference
+between \(Y_n\) and its linear interpolation is also small. Indeed,
+\(L\) is increasing with increments at most \(\ln(1+b)\), and the linear
+interpolation of \(t\mapsto\sqrt{nt}\) differs from the function by at
+most the largest increment \(\sqrt{m+1}-\sqrt m\le1\); consequently
+\[\sup_{0\le t\le1}|Y_n(t)-\widetilde Y_n(t)|\le C_b n^{-1/4}.\] Thus
+\[\sup_{0\le s\le2}|W_a(s)-\frac{n^{1/4}}{\sqrt a}\widetilde Y_n(t_a(s))|\to0\]
+deterministically, and, since
+\((n^{1/4}/\sqrt a)\widetilde Y_n(t_a(s))\Rightarrow\widehat B(s)\) in
+\(C[0,2]\), the claim (7.11) follows. This also shows why the limit is
+\(B(s/2)\) rather than \(B(s^2/4)\): the square-root time change in
+Theorem 1.1 contributes one square root, and the factor
+\(n^{1/4}/\sqrt a\to\sqrt2\) makes the process standard in \(s\).
+
+We now evaluate \(W_a\) at the random times \(r_y\). Put
+\(r_y^{(2)}(u)=r_y(u)\wedge2\). The function \(u\mapsto r_y^{(2)}(u)\)
+is a monotone step function. Let \(\bar r_y\) be its continuous
+piecewise-linear interpolation at the nodes consisting of \(0\), \(1\),
+and all jump points of \(r_y\). By (7.9), \(\sup_u|r_y(u)-u|\to0\) in
+probability, and a jump of \(r_y\) at \(u\) is at most twice this
+supremum; hence
+\[\sup_{0\le u\le1}|\bar r_y(u)-r_y^{(2)}(u)|\longrightarrow0\qquad\text{in probability}.\]
+Let \[X_a(s)=\frac{n^{1/4}}{\sqrt a}\widetilde Y_n(t_a(s)).\] The
+process \(X_a\) is continuous, \(X_a\Rightarrow\widehat B\) in
+\(C[0,2]\), and \(W_a-X_a\to0\) uniformly by the preceding display. The
+pair \((X_a,\bar r_y)\) lies in \(C[0,2]\times C[0,1]\) and converges in
+distribution to \((\widehat B,\mathrm{id})\), because
+\(\bar r_y\to\mathrm{id}\) uniformly in probability; the limit of
+\(\bar r_y\) is deterministic, and no independence between \(X_a\) and
+\(\bar r_y\) is used. The composition map \((f,g)\mapsto f\circ g\) is
+continuous, so \(X_a(\bar r_y(u))\Rightarrow\widehat B(u)\). On the
+event \(A_a=\{\sup_{0\le u\le1}r_y(u)\le2\}\), which has probability
+tending to one, we have \(r_y^{(2)}=r_y\); on this event the difference
+between \(X_a(\bar r_y(u))\) and \(X_a(r_y(u))\) is bounded by the
+modulus of continuity of \(X_a\) at the scale
+\(\sup_u|\bar r_y(u)-r_y^{(2)}(u)|\), which tends to zero in probability
+because \(X_a\) converges to the continuous process \(\widehat B\). Off
+\(A_a\) we use the truncated composition; this event has probability
+tending to zero. The uniform difference \(W_a-X_a\) is also negligible,
+and therefore
+\[\bigl(W_a(r_y(u))\bigr)_{0\le u\le1}\Longrightarrow \bigl(\widehat B(u)\bigr)_{0\le u\le1}. \tag{7.14}\]
+On \(A_a\), all compositions below stay in \([0,2]\) and the exact
+identities (7.15)--(7.17) are used; off \(A_a\) we use the truncated
+composition.
+
+On the other hand, by definition of \(r_y\),
+\[a^2r_y(u)^2=\tau(yu). \tag{7.15}\] The overshoot estimate (7.3)
+gives \[0<L_{\tau(yu)}-\mu a u\le\ln(1+b). \tag{7.16}\] Since
+\(\tau(yu)=a^2r_y(u)^2\) and \(\sqrt{\tau(yu)}=a r_y(u)\), the
+definition of \(W_a\) yields \[W_a(r_y(u))
+=\frac{L_{\tau(yu)}-\mu a r_y(u)}{\sigma\sqrt a}
+=\frac{\mu a(u-r_y(u))+O_b(1)}{\sigma\sqrt a}. \tag{7.17}\]
+Consequently, \[\frac{\mu\sqrt a}{\sigma}\bigl(r_y(u)-u\bigr)
+=-W_a(r_y(u))+O_b(a^{-1/2}). \tag{7.18}\] Multiply by
+\((r_y(u)+u)/2\) and use \(r_y^2-u^2=(\tau(yu)-a^2u^2)/a^2\). The
+left-hand side becomes
+\[\frac{\mu\sqrt a}{2\sigma}\bigl(r_y(u)^2-u^2\bigr)
+=\frac{\mu}{2\sigma a^{3/2}}\bigl(\tau(yu)-a^2u^2\bigr). \tag{7.19}\]
+Since \(y=\mu a\) and \(a^2u^2=(yu/\mu)^2\), (7.19) is
+\[\frac{\mu}{2\sigma a^{3/2}}\left(\tau(yu)-\left(\frac{yu}{\mu}\right)^2\right)
+=\frac{\tau(yu)-(yu/\mu)^2}{2\sigma\mu^{-5/2}y^{3/2}}. \tag{7.20}\]
+On the right-hand side of (7.18), \(r_y(u)+u\to2u\) uniformly in
+probability, \(W_a(r_y(u))\Rightarrow\widehat B(u)\), and the error
+\(O_b(a^{-1/2})\) is deterministic. Thus
+\[\left(\frac{\tau(yu)-(yu/\mu)^2}{2\sigma\mu^{-5/2}y^{3/2}}\right)_{0\le u\le1}
+\Longrightarrow\bigl(-u\widehat B(u)\bigr)_{0\le u\le1}. \tag{7.21}\]
+Since \(\widehat B\) is a standard Brownian motion, this is (1.10) after
+renaming \(\widehat B\) as \(B\). The almost sure statement (7.5) was
+proved in Section 7.2.
+
+\subsection{7.4 Moment convergence}\label{moment-convergence}
+
+Let \[Z_a=\frac{\tau(\mu a)-a^2}{a^{3/2}}. \tag{7.22}\] We will show
+that, for every real \(r\ge1\), the family \(|Z_a|^r\) is uniformly
+integrable. The distributional convergence (7.21) at \(u=1\) then gives
+convergence of absolute moments of every real order, and of signed
+moments of every integer order.
+
+We use the moment bound from Section 6.2: for every fixed integer
+\(q\ge1\) there is \(C_{q,b}\) such that
+\[\mathbb E\left|\frac{\ln X_n-\mu\sqrt n}{n^{1/4}}\right|^{2q}\le C_{q,b} \tag{7.23}\]
+for all \(n\ge1\). Let \(a\ge2\), \(y=\mu a\), and take \(x\ge1\). Set
+\[n=\left\lfloor a^2+x a^{3/2}\right\rfloor. \tag{7.24}\] If
+\(\tau(y)>n\), then \(L_n\le y=\mu a\). Thus the centered variable at
+time \(n\) is at most \(-\mu(\sqrt n-a)\), and by (7.23),
+\[\Pr(\tau(y)>n)
+\le \Pr(L_n\le\mu a)
+\le C_{q,b}\left(\frac{n^{1/4}}{\sqrt n-a}\right)^{2q}. \tag{7.25}\]
+For \(1\le x\le\sqrt a\), rationalization gives
+\[\frac{n^{1/4}}{\sqrt n-a}\le C x^{-1}; \tag{7.26}\] for
+\(x\ge\sqrt a\), one has \(n\ge c a^2+x a^{3/2}\) and hence
+\[\frac{n^{1/4}}{\sqrt n-a}\le C n^{-1/4}\le C x^{-1/4}. \tag{7.27}\]
+Thus, for every fixed integer \(q\ge1\),
+\[\Pr\left(Z_a>x\right)\le C_{q,b}x^{-2q}\qquad(1\le x\le\sqrt a),
+\quad\text{and}\qquad
+\Pr\left(Z_a>x\right)\le C_{q,b}x^{-q/2}
+\quad(x\ge\sqrt a). \tag{7.28}\]
+
+For the negative tail, let \(x\ge1\) and set
+\[n=\left\lceil a^2-x a^{3/2}\right\rceil \tag{7.29}\] when the right
+side is positive. If \(\tau(y)\le n\), then
+\(L_n\ge L_{\tau(y)}>y=\mu a\). Since \(n\le a^2\), we have
+\(\sqrt n\le a\), and by (7.23) \[\Pr(\tau(y)\le n)
+\le\Pr(L_n>\mu a)
+\le C_{q,b}\left(\frac{n^{1/4}}{a-\sqrt n}\right)^{2q}. \tag{7.30}\]
+For positive \(a^2-xa^{3/2}\), the ratio is \(O(1/x)\) uniformly in
+\(x\in[1,\sqrt a]\); when the right side is nonpositive the event is
+empty. Thus \[\Pr(Z_a<-x)\le C_{q,b}x^{-2q}\qquad(1\le x\le\sqrt a).\]
+Combining the positive and negative tails, for every fixed integer
+\(q\ge1\) there is \(C_{q,b}\) such that
+\[\Pr\bigl(|Z_a|>x\bigr)\le C_{q,b}x^{-q/2}\qquad(x\ge1).\] The region
+\(1\le x\le\sqrt a\) gives the stronger exponent \(2q\); the exponent
+\(q/2\) is the one relevant for large \(x\).
+
+Now fix the target order \(r\ge1\). A tail bound with any \(q>2r\)
+already gives a uniform bound on the \(r\)-th moment; to obtain uniform
+integrability of the \(r\)-th power we use the stronger choice
+\(q>2(r+1)\) and bound the \((r+1)\)-st moment. The tail bound and (A.7)
+applied with exponent \(r+1\) give
+\[\sup_{a\ge2}\mathbb E|Z_a|^{r+1}<\infty. \tag{7.31}\] In
+particular, for any fixed \(p'\ge1\), a \(2p'\)-th moment is controlled
+by any \(q>4p'\). By Markov's inequality, the bound (7.31) implies
+uniform integrability of \(|Z_a|^r\):
+\[\mathbb E\bigl[|Z_a|^r\mathbf 1_{\{|Z_a|>K\}}\bigr]
+\le K^{-1}\sup_{a\ge2}\mathbb E|Z_a|^{r+1}\longrightarrow0
+\quad(K\to\infty).\] Consequently, for every real \(r\ge1\),
+\[\mathbb E\left|\frac{Z_a}{2\sigma\mu^{-1}}\right|^r
+\longrightarrow\mathbb E|-\widehat B(1)|^r,\] and for every integer
+\(p\ge1\) the signed moments satisfy
+\[\mathbb E\left[\left(\frac{\tau(y)-a^2}{2\sigma\mu^{-1}a^{3/2}}\right)^p\right]
+\longrightarrow \mathbb E[(-\widehat B(1))^p]. \tag{7.32}\] For
+non-integer orders we assert only absolute moments. In particular,
+\[\mathbb E[\tau(y)]=a^2+o(a^{3/2})=\left(\frac y\mu\right)^2+o(y^{3/2}), \tag{7.33}\]
+and \[\operatorname{Var}(\tau(y))
+\sim (2\sigma\mu^{-1})^2a^3=4\sigma^2\mu^{-5}y^3. \tag{7.34}\] This
+proves Theorem 1.2.
+
+\subsection{7.5 Interpretation and
+scope}\label{interpretation-and-scope}
+
+The first-passage theorem says that the number of steps needed to make
+\(\ln X_i\) exceed a high level \(y\) is of order \(y^2/\mu^2\), with
+fluctuations of order \(y^{3/2}\) and a Gaussian process limit after
+centering. Equivalently, if one asks for the first time the raw integer
+\(X_i\) exceeds \(e^{y}\), the same formulas hold. The process
+\(-uB(u)\) has covariance
+\[\operatorname{Cov}(-uB(u),-vB(v))=uv\min(u,v), \tag{7.35}\] so its
+variance at time \(u\) is \(u^3\); this explains the normalization
+\(2\sigma\mu^{-5/2}y^{3/2}\) at \(u=1\).
+
+\section{8 Discussion}\label{discussion}
+
+\subsection{8.1 The constants}\label{the-constants}
+
+The constants \(\lambda\) and \(v\) are defined by (3.46). It is natural to compare them with the constants \(c_m\) of
+Bonner's moment theorem {[}3{]}: \(c_m\) describes the exponential
+growth rate of the positive integer moment \(\mathbb E[X_n^m]\), whereas
+\(\lambda\) and \(v\) describe the typical log-growth and its
+fluctuations. No quantitative relation between the two sets of constants
+is established here. In particular, the theorem does not permit one to
+extract the \(c_m\) from \(\lambda\) and \(v\), or conversely.
+
+The finite estimates in Appendix B suggest that, for \(b=1\),
+\(2\lambda\) is around \(1.86\) and \(v\) around \(0.09\). These are
+descriptive numbers from \(256\) independent simulations at
+\(n=16{,}384\), not confidence-bounded estimates and not a definition of
+the constants. The exact values of \(\lambda\) and \(v\) are open
+problems.
+
+The gap between the typical and mean growth rates in Section 6.6
+also explains why the moment convergence in Theorem 1.1 cannot justify
+a Gaussian approximation for the raw moments \(\mathbb E[X_n^j]\).
+Exponentiation gives rare trajectories much greater weight.
+
+\subsection{8.2 The deterministic predecessor and the interval
+representation}\label{the-deterministic-predecessor-and-the-interval-representation}
+
+The recurrence (1.2) has one deterministic predecessor, \(X_{i-1}\), and
+\(b\) independent uniform history pointers. The deterministic
+predecessor is what makes the rightmost-endpoint recursion (2.3) exact
+and allows the interval representation to reproduce the scalar values.
+If one replaces it with another independent random predecessor, or with
+a nonlinear combination, the interval count is no longer the same
+object. Even the plain recurrence \[X_{i+1}=X_{V_i}+X_{W_i}\] with two
+independent uniform previous indices is expected to have different
+growth behavior; the present proof does not apply.
+
+Likewise, the proof uses the uniform law of \(U_{ij}\) on
+\(\{0,\ldots,i-1\}\). A nonuniform history law would destroy the exact
+probability \(1/i\) of a given predecessor and would require a different
+clock and a different mean-matching argument. The square-root clock
+\(t_i=2\sqrt{bi}\) is tailored to the uniform law.
+
+\subsection{8.3 Relation to chain
+decompression}\label{relation-to-chain-decompression}
+
+For the uniform \((b+1)\)-ary chain, the leaf count of the decompressed
+tree is \(X_n\) and the internal vertex count is \((X_n-1)/b\) {[}5{]}.
+Theorem 1.1 therefore gives the typical log-size of the decompressed
+tree, and the same time-one limit for its log internal size. The
+constant \(\lambda\) controls the typical exponent; Wallner's constant
+\(2\sqrt b\) controls the expected exponent. This is a probabilistic
+statement about a natural compression scheme. It is not a statement
+about the size of a compressed representation of an arbitrary function
+or about the complexity of a general sharing problem.
+
+The simpler Poisson model and the discrete chain are different
+probability spaces. The Poisson model is not obtained by sampling a
+discrete chain and then replacing the clock by a continuous one; it is
+an auxiliary model whose cut structure matches the discrete interval
+structure asymptotically. The coupling of Section 5 is precisely what
+relates the two spaces.
+
+\subsection{8.4 Limitations and open questions}\label{what-is-not-proved}
+
+Several natural extensions are open.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Local limit and exact hitting probabilities.} The theorem
+  gives a functional central limit theorem for \(\ln X_n\) and a
+  first-passage limit for high thresholds. It does not give the
+  probability that \(X_n\) equals a particular integer, nor a local
+  limit theorem for the full distribution of \(\ln X_n\).
+\item
+  \textbf{Large deviations.} The proof gives Gaussian fluctuations of
+  order \(n^{1/4}\) around the typical \(\sqrt n\) growth. It does not
+  give moderate or large deviations, which would require exponential
+  moment estimates far beyond the fixed-\(L^p\) moment bounds used here.
+\item
+  \textbf{Second-order expansions.} The expectation is determined up to
+  \(O_b(\log^C(n+2))\) and the variance up to a relative error that
+  tends to zero. The leading constants \(\lambda\) and \(v\) are not
+  evaluated, and no second-order asymptotic expansion is proved.
+\item
+  \textbf{Nonuniform pointer laws.} The uniform distribution on the
+  history is used at every step. Nonuniform or adaptive pointer laws are
+  outside the proof.
+\item
+  \textbf{Random or growing \(b\).} The number of random summands is
+  fixed. Letting \(b\) depend on \(n\) would change the clock and the
+  constant \(\lambda\); the present proof does not cover it.
+\item
+  \textbf{General shared DAGs.} The chain recurrence is a special case
+  of a random shared proof. Even the \(b\)-chain with a random number of
+  pointers, or a chain with nonlinear gate operations, is a different
+  model.
+\end{enumerate}
+
+\begin{samepage}
+\paragraph{Formal verification.}
+All 17 numbered results have corresponding checked statements in Lean~4.19.0 with mathlib in \texttt{FirstBatch.IV}. The proof derives the first-passage law from the forward process limit and convergence of the endpoint moments, as in Section~7. The two limits concern the respective path laws. We make no assertion of joint convergence. Checks on the recorded samples in Appendix~B are separate from the limit proofs and do not formalize the Python random number generator. Each numbered result links to a Lean declaration. For results with several parts, see the
+\href{\leanbase lean/first_batch/FirstBatch/Index.md}{full index} and
+\href{\leanbase lean/first_batch/README.md\#verify}{replay instructions}
+in SCPmath (commit \texttt{6f9c2f05a169}).
+
+\paragraph{Use of AI.}
+The authors used AI tools extensively for proof development, manuscript
+preparation and technical review.
+\end{samepage}
+
+\section{Appendix A: Auxiliary Probabilistic
+Estimates}\label{appendix-a-auxiliary-probabilistic-estimates}
+
+This appendix collects the standard estimates used in the main proof.
+They are included to make the paper self-contained and to fix the
+constants and the moment orders.
+
+\subsection{A.1 Poisson moments}\label{a.1-poisson-moments}
+
+Let \(N\sim\operatorname{Poisson}(\lambda)\) with \(\lambda\ge0\). For
+every integer \(a\ge1\),
+\[\mathbb E[N^a]\le C_a(\lambda+\lambda^a). \tag{A.1}\] Indeed, write
+\(N^a=\sum_{j=0}^{a}S(a,j)(N)_j\), where \((N)_j=N(N-1)\cdots(N-j+1)\)
+are the falling factorials and \(S(a,j)\) are the Stirling numbers of
+the second kind. Then \(\mathbb E[(N)_j]=\lambda^j\), and the elementary
+estimate \(\lambda^j\le\lambda+\lambda^a\) for \(1\le j\le a\) gives
+(A.1).
+
+If \(N_1,\ldots,N_r\) are independent Poisson variables with means
+\(\lambda_1,\ldots,\lambda_r\), then their sum is Poisson with mean
+\(\sum_i\lambda_i\), and the same bound applies to the sum. This is used
+for the Poisson counts in the cell-pair matching and for the endpoint
+collisions.
+
+\subsection{A.2 Rosenthal's inequality}\label{a.2-rosenthals-inequality}
+
+We use the following standard form of Rosenthal's inequality. Let
+\(Y_1,\ldots,Y_r\) be independent real random variables with
+\(\mathbb E Y_i=0\) and \(\mathbb E|Y_i|^a<\infty\) for some integer
+\(a\ge2\). Then \[\mathbb E\left|\sum_{i=1}^{r}Y_i\right|^a
+\le C_a\left[\left(\sum_{i=1}^{r}\mathbb E Y_i^2\right)^{a/2}
++\sum_{i=1}^{r}\mathbb E|Y_i|^a\right]. \tag{A.2}\] The constant
+depends only on \(a\). If the variables are not centered, apply (A.2) to
+\(Y_i-\mathbb E Y_i\) and use \((|x|+|y|)^a\le2^{a-1}(|x|^a+|y|^a)\) to
+handle the mean. We use (A.2) in Lemma 5.3 and Lemma 5.6. The inequality
+is standard; for a proof see, for example, {[}9{]}.
+
+\subsection{A.3 The add-one formula for Poisson
+processes}\label{a.3-the-add-one-formula-for-poisson-processes}
+
+Let \(\Pi\) be a Poisson process on a measurable space \(E\) with intensity measure \(\nu\), and let \(H\) be a measurable functional of \(\Pi\). Let \(A\) be measurable with \(\nu(A)<\infty\), and assume that \(H(\Pi)\) and \(H(\Pi)\Pi(A)\) are integrable. Then
+\[
+\operatorname{Cov}\bigl(H(\Pi),\Pi(A)\bigr)
+=\int_A\mathbb E\bigl[H(\Pi+\delta_z)-H(\Pi)\bigr]\,\nu(dz). \tag{A.3}
+\]
+Indeed, for nonnegative \(H\), the Mecke formula gives
+\[
+\mathbb E[H(\Pi)\Pi(A)]
+=\int_A\mathbb E[H(\Pi+\delta_z)]\,\nu(dz) \tag{A.4}
+\]
+in \([0,\infty]\), without any integrability assumption. Under the stated integrability hypotheses, applying this identity to \(H^+\) and \(H^-\) gives (A.4) with finite sides. Here \(\Pi+\delta_z\) adds the point \(z\) with multiplicity. Moreover, \(\mathbb E H(\Pi)\mathbb E\Pi(A)=\int_A\mathbb E H(\Pi)\,\nu(dz)\). Subtracting gives (A.3). We apply (A.3) to \(H(\Pi)=F(T)\) and \(A=A_T\), and also to the intensity derivative in Lemma 3.3. The same formula justifies the derivative (3.40) by differentiating the Poisson series. All interchanges are justified by the linear bound of \(F(T)\) in the number of points in the bounded window, as noted in the text.
+
+\subsection{A.4 Moments of products of independent Poisson
+variables}\label{a.4-moments-of-products-of-independent-poisson-variables}
+
+Let \(U,V\) be independent Poisson variables with means at most \(w\ge0\). For every integer \(a\ge1\),
+\[
+\mathbb E[(UV)^a]\le C_a w^2(1+w)^{2a-2}. \tag{A.5}
+\]
+By (A.1), \(\mathbb E[U^a]\le C_a(w+w^a)\) and similarly for \(V\). Hence
+\[
+\mathbb E[(UV)^a]\le C_a^2(w+w^a)^2
+=C_a^2\left(w^2+2w^{a+1}+w^{2a}\right). \tag{A.6}
+\]
+For \(0\le w\le 1\), the sum in parentheses is at most \(4w^2\).
+For \(w\ge 1\), it is at most \(4w^{2a}\). In either case the sum
+is at most \(4w^2(1+w)^{2a-2}\). Renaming the constant gives (A.5).
+
+\subsection{A.5 From tail bounds to
+moments}\label{a.5-from-tail-bounds-to-moments}
+
+If \(Z\ge0\) and there are \(q>0\) and \(C\) such that \(\Pr(Z>x)\le Cx^{-q}\) for all \(x\ge1\), then \(\mathbb E[Z^p]<\infty\) for every \(0<p<q\). Indeed,
+\[
+\mathbb E[Z^p]=p\int_0^\infty x^{p-1}\Pr(Z>x)\,dx, \tag{A.7}
+\]
+and the contribution from \(0<x\le1\) is finite for \(p>0\), while the tail contribution from \(x\ge1\) is finite when \(p<q\). We use this in Section 7 to convert the moment tails (7.28)--(7.30) into uniform integrability.
+
+\subsection{A.6 Bounds for the fourth moment of time
+increments}\label{a.6-bounds-for-the-fourth-moment-of-time-increments}
+
+For the reader's convenience we repeat the two estimates behind the
+tightness proof. Let \(F\) be the homogeneous Poisson log-count. For
+integers \(h\ge1\),
+\[\mathbb E|F(t+h)-F(t)-\lambda h|^4\le C h^2. \tag{A.8}\] This
+follows from (3.14) with \(p=2\), the fact that the isolated window
+\(F(t,t+h)\) has the same law as \(F(h)\), and the cut decomposition
+(4.19) with the uniform fourth-moment bound for the cut defect in Lemma
+3.1. The increment \(F(t+h)-F(t)\) itself is not stationary; only its
+isolated-window part is. For \(s,t\) in the same interpolation cell at
+scale \(1/T\), the linearly interpolated process satisfies
+\[\mathbb E|\widetilde Y_T(t)-\widetilde Y_T(s)|^4
+\le C(T|t-s|)^4T^{-2}\le C|t-s|^2 \tag{A.9}\] when \(T|t-s|\le1\);
+here \(Y_T\) is normalized by \(\sqrt{vT}\). These are the only moment
+estimates used in the tightness argument.
+
+\subsection{A.7 Uniform integrability of the normalized
+logarithms}\label{a.7-uniform-integrability-of-the-normalized-logarithms}
+
+From (3.14) and the coupling (5.1), for each fixed \(p\ge1\),
+\[\sup_n\mathbb E\left|\frac{\ln X_n-\mu_b\sqrt n}{\sigma_b n^{1/4}}\right|^{2p}<\infty. \tag{A.10}\]
+The proof is given in Section 6.2. This bound, together with convergence
+in distribution at time one, gives the moment convergence in Theorem
+1.1. The first-passage moment convergence in Section 7 uses the same
+bound with \(2p\) replaced by a larger even order.
+
+\clearpage
+\section{Appendix B: Finite Audit Data and
+Reproducibility}\label{appendix-b-finite-audit-data-and-reproducibility}
+
+The finite checks below are
+exhaustive only for the small parameters shown. They do not establish
+any asymptotic statement.
+
+\subsection{B.1 The interval and recurrence
+audit}\label{b.1-the-interval-and-recurrence-audit}
+
+The script \texttt{audit\_chains.py} enumerates all subsets of the ten
+possible intervals on five positions (\(2^{10}=1024\) families),
+computes both the dynamic-programming count of disjoint collections and
+the brute-force count, and checks the exact cut decomposition at every
+cut. It also checks the omission identity for every interval. The
+recorded totals are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Check & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Interval families & 1,024 \\
+Cut decompositions & 5,120 \\
+Omission checks & 5,120 \\
+Endpoint-coloring colorings & 512 \\
+Endpoint-coloring value of \(J\) & 25 \\
+Sum of red--blue common-cell counts & 6,400 \\
+\end{longtable}
+}
+
+The endpoint-coloring check verifies, on a fixed nine-interval family,
+the identity \[2\sum_{\text{colorings}}N_{\mathrm{rb}}=2^9J.\] Here
+\(J=25\) and \(2^9=512\), so the two sides are
+\(2\cdot 6{,}400=12{,}800=512\cdot25\). This is a finite instance of the
+conditional-expectation identity in Lemma 5.6.
+
+The discrete recurrence is checked exhaustively for the following
+parameters. For each history, the script compares the value produced by
+the additive recurrence with the interval count and, when the number of
+intervals is at most six, with brute-force enumeration. It also checks
+the raw moments of the finite distribution.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}{@{}rrrrl@{}}
+\toprule
+\(b\) & \(n\) & Number of histories & Distinct values &
+Raw moments \((\sum X^1,\sum X^2,\sum X^3)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 6 & 720 & 30 & \(13{,}327,\ 282{,}597,\ 6{,}953{,}959\) \\
+1 & 7 & 5,040 & 55 & \(130{,}922,\ 4{,}010{,}638,\ 147{,}675{,}632\) \\
+2 & 3 & 36 & 9 & \(516,\ 8{,}076,\ 137{,}436\) \\
+2 & 4 & 576 & 26 & \(15{,}552,\ 481{,}536,\ 17{,}094{,}912\) \\
+3 & 3 & 216 & 15 & \(6{,}048,\ 188{,}784,\ 6{,}514{,}560\) \\
+\end{longtable}
+}
+
+These identities are deterministic and exhaustive for the stated
+parameters. They do not test the Poisson approximation.
+
+The script also runs \(256\) independent simulations at
+\(n=128,1024,4096,16384\) for \(b=1,2\). The descriptive estimates
+reported at \(n=16{,}384\) are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+\(b\) & \(n\) & \(\widehat\lambda\) (256 reps) & \(\widehat v\) (256
+reps) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 16,384 & 0.933614 & 0.092217 \\
+2 & 16,384 & 0.932846 & 0.091525 \\
+\end{longtable}
+}
+
+Here \(\widehat\lambda\) is the sample mean of \(\ln X_n\) divided by
+\(2\sqrt{bn}\), and \(\widehat v\) is the sample variance divided by
+\(2\sqrt{bn}\). These are only descriptive summaries. No confidence
+interval, bias correction, or extrapolation is claimed, and the
+estimates are not used to define the constants.
+
+\subsection{B.2 The coupling audit}\label{b.2-the-coupling-audit}
+
+The script \texttt{audit\_coupling.py} runs \(324\) trials with
+\[b\in\{1,2,4\},\qquad R\in\{0.3,2.5,20\},\qquad n\in\{4,21,75\},\] with
+\(12\) trials for each of the \(27\) parameter combinations. In each
+trial it constructs a discrete sample, the Poisson counts slot by slot,
+the shared marks and Bernoulli-only items of Section 5.3, the mean
+additions of Section 5.4, and the endpoint-collision deletions of
+Section 5.5. The Poisson side is one family, enlarged rather than
+replaced; no independent target process is used. It checks every prefix
+and verifies that the dynamic-programming counts of the remaining
+discrete and continuous families agree.
+
+Table entries below give the aggregate counts over all trials.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Quantity & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Trials & 324 \\
+Prefix comparisons & 11,124 \\
+Thinned items & 0 \\
+Additions to long cell pairs & 31,753 \\
+Additions to short cell pairs & 6,799 \\
+Bernoulli-only items & 3,302 \\
+Poisson excess items & 3,281 \\
+Diagonal Poisson intervals & 2,646 \\
+Discrete long intervals & 14,486 \\
+Paired items deleted by endpoint collisions & 7,163 \\
+Preserved paired items & 249 \\
+\end{longtable}
+}
+
+The zero count for thinning follows from (5.19).
+
+The small counts of preserved items and the relatively large number of
+endpoint-collision deletions are expected at \(n=4,21\) and small \(R\):
+many intervals share cells after the coarse clock, and the collision
+deletion is intentionally conservative. The audit is designed to test
+the bookkeeping, not to approximate the asymptotic regime.
+
+\subsection{B.3 Reproduction}\label{reproduction}
+
+Run the following commands from the root of the repository {[}8{]}.
+Both scripts use the Python standard library and fixed random seeds.
+
+\begin{verbatim}
+python -I -B -X utf8 phase6/source/scripts/audit_chains.py
+python -I -B -X utf8 phase6/source/scripts/audit_coupling.py
+\end{verbatim}
+
+The interval counts use integer arithmetic. The simulations are
+descriptive, and no analytic estimate depends on their numerical values.
+
+\section{Appendix C: Window, Prefix, and Collision
+Estimates}\label{appendix-c-window-prefix-and-collision-estimates}
+
+This appendix expands three estimates that are used in Section 5. The
+estimates are elementary; the purpose here is to record the constants
+and the exact order of operations.
+
+\subsection{C.1 Occupied windows in the discrete and Poisson
+models}\label{c.1-occupied-windows-in-the-discrete-and-poisson-models}
+
+Consider a window \([rh,(r+1)h)\) on the rescaled axis, with \(h\) fixed
+and sufficiently large. The indices \(i\) with
+\(t_i=2\sqrt{bi}\in[rh,(r+1)h)\) satisfy
+\[\frac{r^2h^2}{4b}\le i<\frac{(r+1)^2h^2}{4b}. \tag{C.1}\] The
+number of such indices is \[\frac{(2r+1)h^2}{4b}+O(1), \tag{C.2}\] so
+each half of the window contains at least \(r h^2/(4b)\) indices for
+large \(r\).
+
+For an index \(i\) in the right half,
+\(i\le (r+1)^2h^2/(4b)\le r^2h^2/b\) for large \(r\). Each pointer at
+step \(i\) chooses an index in the earlier half with probability at
+least \[\frac{rh^2/(4b)}{r^2h^2/b}=\frac{1}{4r}. \tag{C.3}\] There
+are \(b\) independent slots, so the probability that at least one of
+them chooses the earlier half is at least
+\[1-\left(1-\frac1{4r}\right)^b\ge \frac{b}{8r} \tag{C.4}\] for large
+\(r\). There are at least \(rh^2/(4b)\) indices in the right half, so
+the expected number of pointers from the right half into the left half
+is at least
+\[\frac{rh^2}{4b}\cdot\frac{b}{8r}=\frac{h^2}{32}. \tag{C.5}\] The
+pointers are independent across indices and slots, so the probability
+that there is no such pointer is at most \(\exp(-h^2/32)\).
+
+In the Poisson model, the probability that the window contains a
+complete interval is
+\[1-\exp\left(-\int_{rh}^{(r+1)h}\int_{rh}^{y}dx\,dy\right)
+=1-e^{-h^2/2}. \tag{C.6}\] Thus there is a constant \(p_h>0\),
+depending only on \(h\), such that every window is occupied with
+probability at least \(p_h\) in either model. The events for disjoint
+windows are independent in the homogeneous Poisson model. For the
+discrete model, disjoint windows depend on disjoint index sets and
+disjoint pointer variables, so they are independent as well.
+
+A long interval has cell distance at least \(R\), and every cell has
+length at most \(2\sqrt b\). Hence it contains at least \(R/h-O_b(1)\)
+whole windows strictly between its endpoint cells. If fewer than
+\(c_hR\) of these windows are occupied, a binomial tail gives a
+probability at most \(e^{-c'R}\), where \(c'>0\) depends on \(h\) and
+\(b\) but not on \(n\). There are at most \(n^2\) pairs of endpoints, so
+a union bound gives
+\[\Pr(E_{\mathrm{long}}^c)\le Cn^2e^{-c'R}, \tag{C.7}\] as stated in
+Lemma 5.2.
+
+\subsection{C.2 Order of deletions and uniformity over
+prefixes}\label{c.2-order-of-deletions-and-uniformity-over-prefixes}
+
+The long-interval step is performed before any short-interval deletion.
+Suppose a long interval \(I\) is charged using \(c_hR\) occupied windows
+\(W_1,\ldots,W_{c_hR}\) strictly inside it. At the moment of deletion,
+all these windows are still present, because the only intervals deleted
+so far are other long intervals, while the witnesses lie in short
+windows. The bound of Lemma 2.3 is applied with these witnesses, so the
+change in the logarithmic count is at most \(2^{-c_hR}\).
+
+After all long intervals have been removed, the diagonal and
+short-interval adjustments are carried out. Their costs are bounded
+separately by the Bernoulli and cell-pair estimates. Since the total
+number of affected items up to a prefix \(m\) is at most the total
+number up to \(n\), the maximum over prefixes is bounded by the total
+cost. The witnesses for long intervals are inside the intervals and
+precede their right endpoints, so the same witness is available for
+every prefix in which that long interval occurs.
+
+The endpoint-collision deletion is global: the variables \(D_i\) are
+computed for all admissible intervals up to time \(n\), and all items
+incident to a cell with \(D_i\ge2\) are deleted from both sides. After
+this deletion, each cell has at most one endpoint at every prefix. This
+is why the order of the remaining endpoints, and hence the collection
+counts at every prefix, are preserved.
+
+\subsection{C.3 Collision moments}\label{c.3-collision-moments}
+
+Let \(D_i\) be the number of continuous admissible intervals (after
+removing long and diagonal intervals) incident to cell \(C_i\). For a
+fixed endpoint type (left or right) and a fixed color, the count of
+endpoints in \(C_i\) is Poisson with mean at most
+\[w_i\le \frac{C_b(R+1)}{\sqrt{i+1}}. \tag{C.8}\] To see this,
+consider left endpoints in \(C_i\). The right endpoint must lie at cell
+distance at most \(R\), so the set of possible right endpoints has
+length at most \(R\) (or \(R+\Delta_i\) if the cell distance is measured
+at the cell level). The area of the admissible rectangle region is at
+most \(R\Delta_i\); for i=0 we use \(\Delta_0=2\sqrt b\) and obtain
+\(O_b(R)\). The case of right endpoints is symmetric. Dividing by the
+two colors gives (C.8).
+
+Let \(J=\sum_i\binom{D_i}{2}\), counted with the shared cell, and color
+the items red or blue. Conditional on the item set, the probability that
+two items sharing a cell have different colors is \(1/2\), so the
+expected number of red--blue item-pair-cell incidences is \(J/2\). It
+follows by conditional Jensen that
+\[\|J\|_p\le2\|J_{\mathrm{rb}}\|_p. \tag{C.9}\] For fixed endpoint
+types \(\alpha,\beta\), write
+\(J_{\mathrm{rb}}^{\alpha,\beta}=\sum_iR_i^{(\alpha)}B_i^{(\beta)}\).
+For this fixed pair, \(R_i^{(\alpha)}\) and \(B_i^{(\beta)}\) are
+independent Poisson counts across colors and across cells. We apply the
+moment bound to each of the four direction pairs separately and combine
+them with the triangle inequality in \(L^p\); no independence across
+directions is required. By (A.5) and (C.8),
+\[\mathbb E[(R_i^{(\alpha)}B_i^{(\beta)})^a]\le C_aw_i^2(1+w_i)^{2a-2}. \tag{C.10}\]
+Summing over \(i\) gives a polynomial in \(\ln(n+2)\), as claimed in
+Lemma 5.6. The deletion of all paired items incident to cells with
+\(D_i\ge2\) removes at most \(2J\) items, because
+\(D_i\le2\binom{D_i}{2}\) for \(D_i\ge2\). This completes the details of
+the endpoint-collision step.
+
+\subsection{C.4 The fourth-moment interpolation
+estimate}\label{c.4-the-fourth-moment-interpolation-estimate}
+
+For completeness we verify the constants in the tightness argument. Let
+\(Y_T(t)=(F(Tt)-\lambda Tt)/\sqrt{vT}\) and let \(\widetilde Y_T\) be
+its linear interpolation on the grid \(k/T\). For \(s,t\) in the same
+cell, (4.25) gives \[\widetilde Y_T(t)-\widetilde Y_T(s)
+=T(t-s)\bigl(Y_T((k+1)/T)-Y_T(k/T)\bigr), \tag{C.11}\] so
+\[\mathbb E|\widetilde Y_T(t)-\widetilde Y_T(s)|^4
+\le (T|t-s|)^4\cdot\frac{C}{T^2}
+=C(T|t-s|)^4T^{-2}. \tag{C.12}\] When \(T|t-s|\le1\), the right side
+is at most \(C|t-s|^2\), because
+\[(T|t-s|)^4T^{-2}=T^2|t-s|^4\le|t-s|^2. \tag{C.13}\] For intervals
+crossing one grid point, split at the grid point and use
+\((|x|+|y|)^4\le8(|x|^4+|y|^4)\). For intervals longer than \(1/T\), use
+the grid estimates at the endpoints plus the triangle inequality. This
+is the content of (4.24) and (4.26).
+
+The comparison between \(Y_T\) and \(\widetilde Y_T\) uses only
+monotonicity of \(F\). The centered process \(Y_T\) is not monotone; it
+has a linear drift between jumps. On the cell \([k/T,(k+1)/T]\), both
+\(F(Tt)\) and its linear interpolant lie between \(F(k)\) and
+\(F(k+1)\), and the centering term is the same linear function in both
+processes. Hence \[\sup_{k/T\le t\le(k+1)/T}|Y_T(t)-\widetilde Y_T(t)|
+\le\frac{F(k+1)-F(k)}{\sqrt{vT}}
+\le\left|\Delta_kY_T\right|+\frac{\lambda}{\sqrt{vT}}. \tag{C.14}\]
+The maximum of the unit increments is \(o_P(1)\) by a fourth-moment
+union bound, and the last term is deterministic \(O(T^{-1/2})\). This
+closes the interpolation step.
+
+\clearpage
+\section{References}\label{references}
+\small
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  M. Kac, ``A history-dependent random sequence defined by Ulam,''
+  \emph{Advances in Applied Mathematics} \textbf{10} (1989), 270--277.
+  DOI:
+  \href{https://doi.org/10.1016/0196-8858(89)90014-6}{10.1016/0196-8858(89)90014-6}.
+\item
+  E. Ben-Naim and P. L. Krapivsky, ``Growth and Structure of Stochastic
+  Sequences,'' \emph{Journal of Physics A: Mathematical and General}
+  \textbf{35} (2002), L557. arXiv:
+  \href{https://arxiv.org/abs/cond-mat/0208072}{cond-mat/0208072}. DOI:
+  \href{https://doi.org/10.1088/0305-4470/35/41/101}{10.1088/0305-4470/35/41/101}.
+\item
+  G. Bonner, ``On the moments of the Ulam--Kac adder,'' \emph{Journal of
+  Applied Probability} (2026), 1--20. DOI:
+  \href{https://doi.org/10.1017/jpr.2026.10136}{10.1017/jpr.2026.10136}.
+  Published online 4 November 2026.
+\item
+  G. Bonner, ``On the moments of the Ulam--Kac adder,'' arXiv:
+  \href{https://arxiv.org/abs/2303.03606}{2303.03606v2} (30 March 2023).
+\item
+  M. Wallner, ``The Decompressed Tree Size of \(k\)-Ary Chains,''
+  \emph{Annals of Combinatorics} (2026). DOI:
+  \href{https://doi.org/10.1007/s00026-026-00816-y}{10.1007/s00026-026-00816-y}.
+  arXiv: \href{https://arxiv.org/abs/2604.18617}{2604.18617}.
+\item
+  P. Billingsley, \emph{Convergence of Probability Measures}, 2nd
+  edition, Wiley, New York, 1999.
+\item
+  O. Kallenberg, \emph{Foundations of Modern Probability}, 2nd edition,
+  Springer, New York, 2002.
+\item
+  Chengyao Xiao, \emph{SCPmath: history, revision, and random chain notes},
+  2026. Working notes and reproducibility scripts,
+  \url{https://github.com/Science-Frontier-Organization/scpmath}.
+\item
+  H. P. Rosenthal, ``On the subspaces of \(L^p\) (\(p>2\)) spanned by
+  sequences of independent random variables,'' \emph{Israel Journal of
+  Mathematics} \textbf{8} (1970), 273--303.
+\end{enumerate}
+
+\end{document}

@@ -2,6 +2,8 @@
 
 [六篇总入口](FirstBatch.lean) · [77 项编号结论与源码](FirstBatch/Index.md) · [论文目录](../../papers/README.md#first) · [第四篇修订与反例](FirstBatch/IV/Revised.md)
 
+**2026 年 12 月 31 日修订稿**　[六篇 PDF 和 TeX](../../papers/revisions/2026-12-31/README.md)沿用本工程的证明，点击 PDF 中的结论编号可打开[对应的 Lean 源码行](../../papers/revisions/2026-12-31/PROOFS.md)。下表、复验程序的 PDF 指纹和文末校勘均对应修订前的底本。
+
 本目录对应 [scpmath 的第一批公开稿](https://github.com/Science-Frontier-Organization/scpmath/tree/209a4400a45f3e86236e2113e64e8f8b9b3cdb3bbe8e6b09e3677ac103cda59a/papers)，共 117 页。第四篇按作者 2026 年 12 月 29 日博客修订稿核对，同时保留仓库原稿和两版差异。所有证明由 [FirstBatch.lean](FirstBatch.lean) 导入。下表的“编号”只统计论文编号的定理、引理、命题和推论。“索引定理”按篇统计[索引](FirstBatch/Index.md)中不同的 Lean 定理名，含补充核对点。各篇说明还覆盖定义、推导、算例和附录。
 
 | 论文和原文 | 页数 | 编号 | 索引定理 | Lean 入口 | 逐节说明 |

@@ -1,0 +1,1691 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  english,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.02}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\definecolor{leanblue}{RGB}{20,55,105}
+\hypersetup{
+  pdftitle={Minimax Mean Estimation under Unknown and Informative Observation Costs},
+  pdfauthor={Chengyao Xiao and Leyu Huang},
+  pdflang={en},
+  pdfkeywords={minimax mean estimation; unknown observation costs;
+informative costs; inverse probability weighting; random truncation;
+budget constraints; confidence intervals},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=leanblue,
+  pdfcreator={LaTeX via pandoc}}
+
+% Pinned SCPmath source, with one primary link per numbered result.
+\newcommand{\leanbase}{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/}
+\newcommand{\leansource}[2]{\href{\leanbase#1}{#2}}
+
+\title{Minimax Mean Estimation under Unknown\\ and Informative Observation Costs}
+\author{Chengyao Xiao\thanks{Guangdong University of Foreign Studies.}
+\and Leyu Huang\thanks{School of Mathematics and Statistics, Hunan Normal University.}}
+\date{\normalsize December 24, 2026 \quad (revised December 31, 2026)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study estimation of \(\mathbb E Y\) when observing a bounded outcome \(Y\in[0,1]\) requires a random amount of work \(T\) that may depend on \(Y\). Each case has a cap \(D\), and total expenditure cannot exceed \(B\) on any sample path. For each unknown marginal law \(F\) of \(T\), we prove that the minimax root mean squared error over all conditional laws of \(Y\) given \(T\) satisfies
+\[
+\rho(F;B,D)\asymp
+\mathbb E_F\min\{1,\sqrt{T/B}\}+\mathbb P_F(T>D\text{ or }T=\infty).
+\]
+Without an individual cap, the rate \(B^{-1/2}\) is attainable if and only if \(\mathbb E\sqrt T<\infty\), even when \(\mathbb E T=\infty\). A random waiting limit and a finite-budget variance bound yield a procedure that works for every \(F\). The matching lower bound allows advance knowledge of all costs. We also obtain optimal rates for confidence intervals and for a model with geometric retries.
+\end{abstract}
+
+\section{1 Introduction}\label{introduction}
+
+A survey may reach some respondents on the first call and others only after repeated attempts. If the answer is related to the number of calls required, a fixed deadline can systematically exclude respondents with different answers. Waiting longer reduces that risk but leaves less of the budget for new respondents. How should a study allocate its effort when it does not know the distribution of waiting times?
+
+This paper isolates the resulting mean-estimation problem. Each fresh
+case carries a bounded latent outcome \(Y\in[0,1]\) and a random cost
+\(T\in\{1,2,\ldots\}\cup\{\infty\}\). The outcome is revealed only after
+\(T\) units of work have been spent; before that the statistician sees
+only that the case has not yet arrived. The total budget is an integer
+\(B\), and no single case may consume more than \(D\) units, where \(D\)
+may be infinite. The joint law of \((T,Y)\) is otherwise arbitrary: in
+particular, \(T\) and \(Y\) may be correlated, so the cases that are
+easy to observe need not be representative of the target mean. The
+marginal law \(F\) of \(T\) is unknown to the statistician. We write
+\(\mu=\mathbb E Y\).
+
+The main theorem gives the minimax risk for this problem. For a fixed
+marginal \(F\) of \(T\), take the worst case over all joint laws of
+\((T,Y)\) with this marginal. Define \[
+A_F(b)=\mathbb E_F\min\left\{1,\sqrt{\frac{T}{b}}\right\},\qquad
+u_D=\mathbb P_F(T>D\ \text{or}\ T=\infty),
+\tag{1.1}
+\] with the convention that \(T=\infty\) contributes \(1\) to
+\(A_F(b)\). Let \(\rho(F;B,D)\) be the minimax root mean square error
+and let \(\rho_\delta(F;B,D)\) be the infimum of radii \(r\ge0\) for which a single rule satisfies
+\(\mathbb P_P(|\widehat\mu-\mu_P|>r)\le\delta\) for every \(P\in\mathcal P(F)\).
+The rules we construct attain the upper bounds simultaneously for all cost distributions without knowing \(F\). For every fixed
+\(F\) and all \(B\ge1\), \[
+\rho(F;B,D)\asymp A_F(B)+u_D,\qquad
+\rho_\delta(F;B,D)\asymp A_F(B/\ln(1/\delta))+u_D,\qquad 0<\delta\le1/10.
+\tag{1.2}
+\] The constants are absolute and do not depend on \(F\) or \(B\). The
+procedure for the high-probability bound also gives a confidence interval with a joint guarantee on coverage and length.
+
+Fixing \(F\) matters. If the supremum also ranged over all cost laws, both risks would be \(1/2\) for \(\delta<1/2\). Indeed, when \(T=\infty\) almost surely, the populations \(Y\equiv0\) and \(Y\equiv1\) are indistinguishable, and the constant estimate \(1/2\) attains the bound.
+
+The key design choice is to draw a waiting limit independently for each case. Up to a deterministic horizon, the probability of waiting at least \(t\) steps is \(t^{-1/2}\). Weighting a revealed outcome by \(\sqrt T\) then balances the expected cost of a round against the second moment of its contribution. The budget makes the number of completed rounds depend on their costs. Conditional exchangeability lets us control the resulting average even when cost and outcome are strongly associated.
+
+Sections 2--6 give the model, lower bounds and estimators. Section 7 relates the construction to earlier work on sampling and random truncation. Section 8 treats geometric retries.
+
+Throughout, \(\ln\) denotes the natural logarithm, \(a\wedge b=\min(a,b)\) and \(a\vee b=\max(a,b)\). Constants are absolute unless stated otherwise.
+
+\section{2 Model, risk, and main
+results}\label{model-risk-and-main-results}
+
+\subsection{2.1 The observation
+protocol}\label{the-observation-protocol}
+
+Let \(T\in\{1,2,\ldots\}\cup\{\infty\}\) and \(Y\in[0,1]\). Fresh cases
+are independent and identically distributed, and each pair \((T,Y)\) has
+an arbitrary joint law with marginal \(F\) for \(T\). For \(T=\infty\)
+the variable \(Y\) is latent: it contributes to \(\mu=\mathbb E Y\) but
+is never observed. The target therefore presupposes that a latent outcome exists even for a case that never completes.
+
+A fresh case may be worked on one unit at a time. The statistician may
+pause a case, switch to another case, and later resume the first one. If
+\(T\le D\) and \(t\) units have been spent on that case, then at \(t=T\)
+the outcome \(Y\) is revealed. Before \(t=T\) the statistician only
+learns that the case has not yet arrived. If \(T>D\), the case can be
+followed for at most \(D\) units and its outcome is never revealed. The
+individual cap is \(D\in\{1,2,\ldots\}\cup\{\infty\}\); for a real \(D\)
+one replaces \(D\) by \(\lfloor D\rfloor\) because \(T\) is integer
+valued. The total budget is an integer \(B\ge1\), and the upper-bound
+rules are required to spend at most \(B\) on every sample path. The
+lower-bound arguments are deliberately more generous: they allow
+expected total expenditure at most \(B\), allow the statistician to know
+\(F\), and even allow the entire sequence of costs \(T\) to be known
+before deciding whether to pay for an outcome.
+
+A \textbf{transcript} records, at every stage, the actions taken, the
+independent randomization seeds used by the rule, the number of units
+spent on each case, the progress information (which cases have not yet
+arrived up to the current spent amount), and the outcome at the first
+time a case is revealed. Outcomes are never revealed again after the
+first reveal. This record is sufficient to reconstruct the patience
+draws, the completion counts and the variables \(J\) used in Section 4.
+An estimator \(\widehat\mu\) is a measurable function of the transcript.
+The parameter of interest is \[
+\mu=\mathbb E Y.
+\]
+
+\subsection{2.2 Conditional minimax
+risk}\label{conditional-minimax-risk}
+
+For a fixed \(F\) let \(\mathcal P(F)\) be the set of all joint laws of
+\((T,Y)\) with \(Y\in[0,1]\) and marginal \(F\) in the \(T\) coordinate.
+Let \(\mathcal A_{B,D}\) be the class of all legal, adaptive, possibly
+randomized sampling and output rules that use only \(B\), \(D\), and the
+record generated so far; rules in \(\mathcal A_{B,D}\) do not use \(F\)
+or the conditional law of \(Y\) given \(T\). A rule may pause and resume
+cases, choose how many units to spend, and stop, subject to the
+individual cap \(D\) and the pathwise total budget \(B\). For a rule
+\(\pi\in\mathcal A_{B,D}\), write \(\widehat\mu_\pi\) for its output and
+\(P^\pi\) for the induced law. Define \[
+\rho(F;B,D)
+=\inf_{\pi\in\mathcal A_{B,D}}\sup_{P\in\mathcal P(F)}
+\left(\mathbb E_{P,\pi}\bigl[(\widehat\mu_\pi-\mu_P)^2\bigr]\right)^{1/2},
+\tag{2.1}
+\] and, for \(0<\delta\le1/10\), \[
+\rho_\delta(F;B,D)
+=\inf_{\pi\in\mathcal A_{B,D}}
+\inf\Bigl\{r\ge0:\ \sup_{P\in\mathcal P(F)}
+P^\pi\bigl(\lvert\widehat\mu_\pi-\mu_P\rvert>r\bigr)\le\delta\Bigr\}.
+\tag{2.2}
+\] In both displays, the infimum is outside the supremum: the same rule
+\(\pi\) must work for every compatible \(P\in\mathcal P(F)\). Changing
+the estimator with \(P\) is not allowed. The upper half of (2.3) is
+attained by one mean-square rule in \(\mathcal A_{B,D}\); for each
+\(\delta\), the upper half of (2.4) is attained by the midpoint of one
+interval rule in \(\mathcal A_{B,D}\). Each rule is common to all \(F\)
+and all \(P\in\mathcal P(F)\).
+
+The lower bounds below are proved for a larger class of rules in which
+\(F\) is known and the entire sequence of costs may be inspected in
+advance, with only expected total expenditure constrained. A lower bound
+for that larger class is also a lower bound for the class in
+(2.1)--(2.2). The upper bounds use rules in \(\mathcal A_{B,D}\) and do
+not depend on \(F\) at all.
+
+\subsection{2.3 Main theorem}\label{main-theorem}
+
+Recall \(A_F(b)=\mathbb E_F\min\{1,\sqrt{T/b}\}\) and
+\(u_D=\mathbb P_F(T>D\text{ or }T=\infty)\).
+
+% FirstBatch.V.minimax
+\textbf{\leansource{lean/first_batch/FirstBatch/V.lean\#L50}{Theorem 2.1} (minimax mean estimation).} \emph{There are absolute
+constants \(0<c<C<\infty\) such that, for every marginal \(F\), every
+integer \(B\ge1\), every cap \(D\), and every \(0<\delta\le1/10\), \[
+c\bigl(A_F(B)+u_D\bigr)\le \rho(F;B,D)\le C\bigl(A_F(B)+u_D\bigr),
+\tag{2.3}
+\] and \[
+c\bigl(A_F(B/\ln(1/\delta))+u_D\bigr)
+\le \rho_\delta(F;B,D)
+\le C\bigl(A_F(B/\ln(1/\delta))+u_D\bigr).
+\tag{2.4}
+\] For each \(B,D\), one rule attains the upper bound in (2.3) simultaneously for all \(F\) and all \(P\in\mathcal P(F)\). For each \(B,D,\delta\), a second rule does the same for (2.4). Neither rule requires knowledge of \(F\).}
+
+For any \(b>0\), the definition of \(A_F\) gives
+\[
+\sqrt b\, A_F(b)=\mathbb E_F\sqrt{T\wedge b}.
+\tag{2.5}
+\]
+
+\subsection{2.4 Identification and the no-cap
+criterion}\label{identification-and-the-no-cap-criterion}
+
+The two populations in the proof of the lower bound for \(u_D\) are
+observationally identical on the tail, which yields the following exact
+identification statement. Let \[
+l_D=\mathbb E\bigl[Y\mathbf 1_{\{T\le D,T<\infty\}}\bigr].
+\tag{2.6}
+\] If the joint law of \((T,Y)\) on \(\{T\le D,T<\infty\}\) and the tail
+mass \(u_D\) are known, then \(\mu\) can take any value in
+\([l_D,l_D+u_D]\). The endpoints are achieved by setting the unobserved
+outcome to \(0\) and to \(1\), respectively, and any interior point by
+setting it to a constant \(\lambda\in[0,1]\). The width
+\(u_D\) is the exact identification loss when the visible part is known;
+finite \(B\) adds the separate uncertainty quantified by \(A_F(B)\).
+
+When \(D=\infty\) and \(T\) is finite almost surely, we have
+\(u_\infty=0\) and \[
+\rho(F;B,\infty)=O(B^{-1/2})
+\quad\Longleftrightarrow\quad
+\mathbb E_F\sqrt T<\infty.
+\tag{2.7}
+\] The implication from the upper bound is immediate from (2.5): if
+\(\mathbb E\sqrt T<\infty\), then
+\(A_F(B)\le B^{-1/2}\mathbb E\sqrt T\). For the converse, if
+\(\mathbb E\sqrt T=\infty\), then
+\(\mathbb E\sqrt{T\wedge B}\to\infty\), so \(A_F(B)\) is not
+\(O(B^{-1/2})\).
+
+The condition (2.7) is about the square root of the cost, not the mean
+cost. For instance, a law with \(\mathbb P(T>t)\asymp t^{-1}\) for large
+integer \(t\) has \[
+\mathbb E T=\infty,\qquad
+\mathbb E\sqrt T=\int_0^\infty\mathbb P(\sqrt T>s)\,ds
+=\int_0^\infty\mathbb P(T>s^2)\,ds<\infty,
+\tag{2.8}
+\] and therefore attains the ordinary \(B^{-1/2}\) rate. This is the
+precise sense in which an infinite average waiting time is compatible
+with the usual statistical precision.
+
+\subsection{2.5 Confidence intervals}\label{confidence-intervals}
+
+% FirstBatch.V.confidence
+\textbf{\leansource{lean/first_batch/FirstBatch/V.lean\#L60}{Theorem 2.2} (confidence interval).} \emph{There is an absolute
+constant \(C<\infty\) with the following property. For every \(B\ge1\), every cap \(D\) and every \(0<\delta\le1/10\), there exists a single interval rule in \(\mathcal A_{B,D}\), chosen using only \(B,D,\delta\), whose output \(I\) satisfies the following bound for every marginal \(F\) and every \(P\in\mathcal P(F)\):
+\[
+\mathbb P_P\bigl(\mu\in I\text{ and }\lvert I\rvert\le C(A_F(B/\ln(1/\delta))+u_D)\bigr)\ge1-\delta.
+\tag{2.9}
+\] The midpoint of \(I\) satisfies
+\(\mathbb P_P(\lvert\widehat\mu-\mu\rvert\le C'(A_F(B/\ln(1/\delta))+u_D))\ge1-\delta\)
+with another absolute constant \(C'\).}
+
+The interval is allowed to output \([0,1]\) when \(B\) is small; in that
+regime the right-hand side of (2.9) is bounded below by an absolute
+constant. The probability statement in (2.9) concerns coverage and
+length jointly; the length bound is not pathwise, and no expected-length
+bound is claimed. The length bound is also sharp in order. If coverage
+of \(\mu\) and length at most \(L\) hold jointly with probability at
+least \(1-\delta\), the midpoint of the interval has error at most
+\(L/2\) with probability at least \(1-\delta\), so
+\(L\ge2\rho_\delta(F;B,D)\).
+
+The proof of Theorem 2.2 is in Section 6. It uses \(g\) independent
+groups, a per-group confidence interval with constant coverage
+probability, and a median of the group endpoints. The median requires
+only \(g\) of order \(\ln(1/\delta)\), which accounts for the
+logarithmic budget factor in (2.9).
+
+\section{3 Lower bounds}\label{lower-bounds}
+
+In this section the marginal \(F\) is fixed. The lower bounds are proved
+under a more generous observation model than the one facing the
+statistician: \(F\) is known, the entire sequence of costs \(T\) is
+revealed in advance, the per-case cap \(D\) is in force, and only the
+expected total expenditure is required to be at most \(B\). A lower
+bound under this extra information is also a lower bound in the original
+model. We allow randomized estimators and adaptive choices of which case
+to pay for.
+
+\subsection{3.1 The information in one revealed
+outcome}\label{the-information-in-one-revealed-outcome}
+
+For \(p\in[0,1]\) let \(\mathrm{Bern}(p)\) denote the Bernoulli law. The
+following elementary bound is the only relative-entropy estimate needed.
+
+% FirstBatch.V.lemma31
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Bernoulli.lean\#L47}{Lemma 3.1}.} \emph{For \(\lvert\Delta\rvert\le1/4\),} \[
+D\bigl(\mathrm{Bern}(1/2+\Delta)\,\|\,\mathrm{Bern}(1/2-\Delta)\bigr)
+=2\Delta\ln\frac{1+2\Delta}{1-2\Delta}
+\le 16\Delta^2.
+\tag{3.1}
+\]
+
+\emph{Proof.} For \(0\le x\le1/2\), the derivative of
+\(\ln((1+x)/(1-x))\) is \(2/(1-x^2)\le8/3\), so the function is at most
+\((8/3)x\le4x\). Put \(x=2\lvert\Delta\rvert\) and use symmetry. Then
+the left side is at most \(16\Delta^2\). \(\square\)
+
+Fix \(b>0\) and set \[
+c=\frac1{32},\qquad
+\Delta_t=c\min\left\{1,\sqrt{\frac tb}\right\}\quad (t<\infty),\qquad
+\Delta_\infty=c.
+\tag{3.2}
+\] Let \(P_+\) and \(P_-\) be the joint laws of \((T,Y)\) with the same
+marginal \(F\) for \(T\) and with \[
+Y\mid\{T=t\}\sim\mathrm{Bern}(1/2+\Delta_t)
+\quad\text{under }P_+,\qquad
+Y\mid\{T=t\}\sim\mathrm{Bern}(1/2-\Delta_t)
+\quad\text{under }P_-.
+\tag{3.3}
+\] At \(t=\infty\) the variable \(Y\) is latent. Both laws belong to
+\(\mathcal P(F)\). Their means are \[
+\mu_+=\frac12+cA_F(b),\qquad
+\mu_-=\frac12-cA_F(b),
+\tag{3.4}
+\] because the definition of \(A_F(b)\) is exactly the expectation of
+\(\min\{1,\sqrt{T/b}\}\) with \(T=\infty\) contributing \(1\).
+
+\subsection{3.2 Information accounting}\label{information-accounting}
+
+Let \(\mathcal T\) be the transcript of an adaptive strategy. The
+independent randomization seeds of the strategy, and the whole sequence
+of costs \(T\), may be included in the common initial information. The
+costs and the decisions whether to pay for a case then have the same
+conditional laws under \(P_+\) and \(P_-\) once the past is fixed: the
+marginal of \(T\) is the same, and the strategy is the same. Thus the
+likelihood ratio of \(\mathcal T\) comes only from the revealed values
+of \(Y\). This observation is the content of the following lemma.
+
+% FirstBatch.V.Purchase.lemma32
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Information.lean\#L63}{Lemma 3.2} (information accounting).} \emph{Assume that the
+expected total expenditure of a strategy is at most \(B\) under each of
+\(P_+\) and \(P_-\). Then} \[
+D\bigl(P_+^{\mathcal T}\,\|\,P_-^{\mathcal T}\bigr)
+\le \frac{16c^2B}{b}=\frac{B}{64b}.
+\tag{3.5}
+\]
+
+\emph{Proof.} Condition on the sequence of costs and on the past. If the
+strategy pays for a finite cost \(t\) and reveals \(Y\), the conditional
+relative entropy of that observation is at most \(16\Delta_t^2\) by
+Lemma 3.1. If it does not reveal an outcome, or if \(t=\infty\), the
+contribution is zero. The chain rule for relative entropy, applied after
+truncating by paid units as in Appendix A.1, gives \[
+D(P_+^{\mathcal T}\,\|\,P_-^{\mathcal T})
+\le 16\,\mathbb E_{P_+}\!\left[\sum_{i\in\mathcal O}\Delta_{T_i}^2\right],
+\tag{3.6}
+\] where \(\mathcal O\) is the set of cases whose outcomes are revealed.
+For every finite \(t\), \[
+\Delta_t^2\le c^2\frac tb.
+\tag{3.7}
+\] The total cost is at least the sum of the costs of the revealed
+cases, so \[
+\mathbb E_{P_+}\!\left[\sum_{i\in\mathcal O}T_i\right]\le B.
+\tag{3.8}
+\] Combining (3.6)--(3.8) gives (3.5). \(\square\)
+
+The constant \(c=1/32\) makes \(16c^2=1/64\), which is much smaller than
+the testing threshold below.
+
+% FirstBatch.V.Purchase.proposition31
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Information.lean\#L84}{Proposition 3.1} (high-probability lower bound for \(A_F\)).}
+\emph{Fix \(0<\delta\le1/10\) and set \(b=B/\ln(1/\delta)\). Let \(P_+\)
+and \(P_-\) be the two laws constructed in (3.2)--(3.3) with this value
+of \(b\). Then no rule can have error at most \(r\) with probability at
+least \(1-\delta\) under both \(P_+\) and \(P_-\) whenever
+\(r<cA_F(b)\). In particular,} \[
+\rho_\delta(F;B,D)\ge cA_F(B/\ln(1/\delta)).
+\tag{3.9}
+\]
+
+\emph{Proof.} Suppose that a rule satisfies
+\(\mathbb P_{P_\pm}(\lvert\widehat\mu-\mu_\pm\rvert\le r)\ge1-\delta\)
+with \(r<cA_F(b)\). Since the intervals around \(\mu_+\) and \(\mu_-\)
+are disjoint, the test \(\tau=\mathbf 1_{\{\widehat\mu>1/2\}}\) has
+error probability at most \(\delta\) under both laws. By data processing
+for binary testing {[}10{]}, \[
+D(P_+^{\mathcal T}\,\|\,P_-^{\mathcal T})
+\ge d(\delta\,\|\,1-\delta)
+=(1-2\delta)\ln\frac{1-\delta}{\delta}.
+\tag{3.10}
+\] For \(0<\delta\le1/10\), the right side is at least
+\(0.7\ln(1/\delta)\). On the other hand, Lemma 3.2 with this \(b\) gives
+\[
+D(P_+^{\mathcal T}\,\|\,P_-^{\mathcal T})\le\frac{B}{64b}
+=\frac1{64}\ln(1/\delta),
+\tag{3.11}
+\] which is strictly smaller than \(0.7\ln(1/\delta)\). This is a
+contradiction. Hence at least one of \(P_+\) and \(P_-\) has error
+probability greater than \(\delta\) at radius \(r\). Since \(r<cA_F(b)\)
+was arbitrary, (3.9) follows. \(\square\)
+
+% FirstBatch.V.Purchase.corollary31
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Information.lean\#L93}{Corollary 3.1} (root MSE lower bound for \(A_F\)).} \emph{There
+is an absolute constant \(c_1>0\) such that} \[
+\rho(F;B,D)\ge c_1 A_F(B).
+\tag{3.12}
+\]
+
+\emph{Proof.} We may take a sequence of estimators whose root MSE is
+arbitrarily close to \(\rho\). If an estimator has root MSE at most
+\(r\) under all \(P\in\mathcal P(F)\), Markov's inequality gives, under
+each \(P\), \[
+\mathbb P_P(\lvert\widehat\mu-\mu_P\rvert>\sqrt{10}\,r)\le\frac1{10}.
+\tag{3.13}
+\] Thus \(\rho_{1/10}(F;B,D)\le\sqrt{10}\,r\). Proposition 3.1 with
+\(\delta=1/10\) (so \(b=B/\ln10\)) gives
+\(\rho_{1/10}\ge cA_F(B/\ln10)\ge cA_F(B)\), since \(A_F\) is
+nonincreasing in its argument. Hence \(r\ge cA_F(B)/\sqrt{10}\). Letting
+\(r\downarrow\rho\) proves (3.12). \(\square\)
+
+\subsection{3.3 The cap lower bound}\label{the-cap-lower-bound}
+
+The identifying width \(u_D\) is not a variance phenomenon. It is the
+distance between two populations that are observationally identical.
+
+% FirstBatch.V.Purchase.proposition32
+\textbf{\leansource{lean/first_batch/FirstBatch/V/CapLower.lean\#L57}{Proposition 3.2} (cap lower bound).} \emph{For every
+\(0<\delta\le1/10\),} \[
+\rho(F;B,D)\ge\frac{u_D}{2},\qquad
+\rho_\delta(F;B,D)\ge\frac{u_D}{2}.
+\tag{3.14}
+\]
+
+\emph{Proof.} Let \(P_0\) and \(P_1\) have the same marginal \(F\) for
+\(T\). Under \(P_0\), set \(Y=0\) everywhere. Under \(P_1\), set \(Y=0\)
+on \(\{T\le D,T<\infty\}\) and \(Y=1\) on
+\(\{T>D\text{ or }T=\infty\}\). Both laws are in \(\mathcal P(F)\) and
+have means \(0\) and \(u_D\), respectively. The two populations have
+identical transcripts: on \(\{T\le D,T<\infty\}\) the revealed values
+are both \(0\), and on the complement the outcome is never revealed.
+
+For any estimator \(\widehat\mu\) let \(M\) be its value. Its law under
+\(P_0\) and \(P_1\) is the same. Since \((M-0)^2+(M-u_D)^2\ge u_D^2/2\)
+pointwise, the sum of the two squared risks is at least \(u_D^2/2\);
+hence at least one of the two root mean square risks is at least
+\(u_D/2\). This proves the first inequality. If \(r<u_D/2\) and
+\(\mathbb P(\lvert M\rvert\le r)\ge1-\delta\) under \(P_0\) and
+\(\mathbb P(\lvert M-u_D\rvert\le r)\ge1-\delta\) under \(P_1\), the two
+balls are disjoint. The same estimator law would then put mass at least
+\(2(1-\delta)>1\) in their union, a contradiction for \(\delta\le1/10\).
+Hence the high-probability radius is at least \(u_D/2\). \(\square\)
+
+Proposition 3.2 also gives the exact identification interval. In the
+notation (2.6), if the law on \(\{T\le D,T<\infty\}\) is fixed and the
+tail mass is \(u_D\), the two endpoints of \([l_D,l_D+u_D]\) are
+obtained by setting the unobserved outcome to \(0\) and to \(1\); any
+interior point is obtained by setting it to a constant
+\(\lambda\in[0,1]\). No estimator can distinguish these laws. The
+statement is an identification statement with the visible part known;
+finite \(B\) adds the separate uncertainty quantified by \(A_F(B)\).
+
+\subsection{3.4 Combining the two lower
+bounds}\label{combining-the-two-lower-bounds}
+
+Since \(A_F(b)\le1\) and \(u_D\le1\), for positive numbers \(x,y\le1\)
+we have \(\max(x,y)\ge(x+y)/2\). Applying this to (3.12) and to the
+first inequality in (3.14) gives, with an absolute constant \(c_2>0\),
+\[
+\rho(F;B,D)\ge c_2\bigl(A_F(B)+u_D\bigr).
+\tag{3.15}
+\] Similarly, applying (3.9) with \(b=B/\ln(1/\delta)\) and the second
+inequality in (3.14) gives \[
+\rho_\delta(F;B,D)\ge c_2\bigl(A_F(B/\ln(1/\delta))+u_D\bigr)
+\tag{3.16}
+\] with another absolute constant \(c_2>0\). This proves the lower
+halves of (2.3) and (2.4).
+
+The lower bounds use only the information contained in the revealed
+values of \(Y\). The costs themselves, even when known in advance, do
+not distinguish the two Bernoulli populations, because the marginal law
+of \(T\) is the same in both. This is why the argument remains valid
+when the statistician is allowed to inspect \(T\) before deciding
+whether to pay. For the cap lower bound, no outcome is ever revealed on
+the tail, so even complete knowledge of the cost process does not help.
+
+\section{4 A budget-feasible waiting-time
+round}\label{a-budget-feasible-waiting-time-round}
+
+This section constructs the elementary experiment that is used in all
+upper bounds. Fix a budget \(M\ge4\), a cap \(D\), and an integer \[
+H\le \min\bigl\{D,\lfloor M/4\rfloor\bigr\}.
+\tag{4.1}
+\] For the root mean square bound we will take \(M=B\) and
+\(H=\min\{D,\lfloor B/4\rfloor\}\); for the confidence interval
+construction \(M\) will be the budget of one group. The cap \(H\) is
+chosen so that at least three rounds fit in the budget; this is used in
+Section 5.
+
+\subsection{4.1 The patience}\label{the-patience}
+
+For each fresh case, independently draw a patience \(K\) with \[
+\mathbb P(K\ge t)=\frac1{\sqrt t},\qquad 1\le t\le H,
+\tag{4.2}
+\] and \(K\le H\). Such a variable is obtained, for example, by taking
+\(U\sim\mathrm{Unif}(0,1)\) independent of everything else and setting
+\[
+K=\min\left\{H,\left\lfloor\frac1{U^2}\right\rfloor\right\}.
+\tag{4.3}
+\] The distribution has mass \[
+\mathbb P(K=t)=\frac1{\sqrt t}-\frac1{\sqrt{t+1}}\quad(1\le t<H),
+\qquad
+\mathbb P(K=H)=\frac1{\sqrt H}.
+\tag{4.4}
+\]
+
+Spend one unit at a time on the case until either the outcome is
+revealed or the patience is exhausted. Define \[
+X=\min(K,T),\qquad
+Z=
+\begin{cases}
+\sqrt T\,Y, & T\le K<\infty,\\
+0, & \text{otherwise},
+\end{cases}
+\qquad
+J=\mathbf 1_{\{K=H,\,T>H\}}\sqrt H.
+\tag{4.5}
+\] Thus \(X\) is the cost of the round, \(Z\) is a weighted observation
+when the outcome arrives before the patience expires, and \(J\) is a
+nonnegative proxy for the mass that remains unobserved when the patience
+reaches its maximum \(H\). The variable \(J\) is zero unless \(K=H\) and
+\(T>H\). All three variables are functions of the observed information
+and of the independently drawn \(K\); no unobserved value of \(T\) or
+\(Y\) is needed to compute them.
+
+Set \[
+a=\mathbb E\sqrt{T\wedge H},\qquad
+l=\mathbb E\bigl[Y\mathbf 1_{\{T\le H\}}\bigr],\qquad
+u=\mathbb P(T>H).
+\tag{4.6}
+\]
+
+\subsection{4.2 Moment identities}\label{moment-identities}
+
+% FirstBatch.V.lemma41
+\textbf{\leansource{lean/first_batch/FirstBatch/V/RoundMoments.lean\#L56}{Lemma 4.1}.} \emph{For every \(H\ge1\), the round \((X,Z,J)\)
+satisfies} \[
+\mathbb E Z=l,\qquad \mathbb E J=u,\qquad
+\mathbb E Z^2\le a,\qquad \mathbb E J^2\le a,
+\tag{4.7}
+\] and \[
+a\le\mathbb E X\le2a,\qquad 1\le X\le H.
+\tag{4.8}
+\]
+
+\emph{Proof.} Since \(K\) is independent of \((T,Y)\) and
+\(\mathbb P(K\ge T\mid T,Y)=T^{-1/2}\) for \(T\le H\), while the event
+\(T\le K\) is empty for \(T>H\), \[
+\mathbb E Z
+=\mathbb E\bigl[Y\sqrt T\,\mathbf 1_{\{T\le H\}}\mathbb P(K\ge T\mid T,Y)\bigr]
+=\mathbb E\bigl[Y\mathbf 1_{\{T\le H\}}\bigr]=l.
+\tag{4.9}
+\] Similarly, using \(\mathbb P(K=H)=H^{-1/2}\), \[
+\mathbb E J
+=\sqrt H\,\mathbb P(K=H,T>H)
+=\sqrt H\cdot H^{-1/2}\mathbb P(T>H)=u.
+\tag{4.10}
+\] For the second moment, \[
+\mathbb E Z^2
+=\mathbb E\bigl[TY^2\mathbf 1_{\{T\le K\}}\bigr]
+\le\mathbb E\bigl[T\mathbf 1_{\{T\le H\}}\mathbb P(K\ge T\mid T)\bigr]
+=\mathbb E\bigl[\sqrt T\mathbf 1_{\{T\le H\}}\bigr]\le a.
+\tag{4.11}
+\] Also \[
+\mathbb E J^2
+=H\,\mathbb P(K=H,T>H)
+=\sqrt H\,\mathbb P(T>H)\le a,
+\tag{4.12}
+\] because \(a\) contains the term \(\sqrt H\,\mathbb P(T>H)\). Finally,
+\[
+X=\min(K,T)=\sum_{t=1}^{H}\mathbf 1_{\{t\le K,\,t\le T\}},
+\tag{4.13}
+\] so \[
+\mathbb E X
+=\mathbb E\sum_{t=1}^{T\wedge H}\mathbb P(K\ge t)
+=\mathbb E\sum_{t=1}^{T\wedge H}\frac1{\sqrt t}.
+\tag{4.14}
+\] For every integer \(m\ge1\), \[
+\sqrt m\le\sum_{t=1}^{m}\frac1{\sqrt t}\le 2\sqrt m.
+\tag{4.15}
+\] (The lower bound follows by induction from
+\(\sqrt{m+1}-\sqrt m\le1/\sqrt{m+1}\); the upper bound follows from
+\(1+\int_1^m t^{-1/2}\,dt=2\sqrt m-1\).) Taking expectations gives
+\(a\le\mathbb E X\le2a\). The bounds \(1\le X\le H\) are immediate from
+\(T\ge1\) and \(K\le H\). \(\square\)
+
+The bound (4.8) explains the choice of patience. If the case is easy to
+observe, the round is cheap, and the inverse weight \(\sqrt T\) is
+modest. If the case is expensive, the patience is likely to stop before
+\(T\); the round then costs at most \(H\), and the variable \(J\)
+records the probability mass that the round is designed to leave behind.
+The same quantity \(a\) controls both the expected cost and the second
+moments of \(Z\) and \(J\). With deterministic patience \(K=H\), the inclusion probability on \(\{T\le H\}\) would be one, so the correct weight there would be one. Each case with \(T>H\) would cost \(H\). Under the random patience law (4.2), the inverse inclusion probability for \(T\le H\) is \(\sqrt T\), as in (4.5).
+
+\subsection{4.3 Running rounds under a pathwise
+budget}\label{running-rounds-under-a-pathwise-budget}
+
+Imagine an infinite sequence of independent potential rounds
+\((X_1,Z_1,J_1),(X_2,Z_2,J_2),\ldots\) obtained from independent fresh
+cases and independent patience draws. Let \[
+S_n=X_1+\cdots+X_n,\qquad
+N=\max\{n\ge0:S_n\le M\}.
+\tag{4.16}
+\] The actual algorithm performs the first \(N\) rounds and, if it
+starts the next round before the budget runs out, discards the
+statistics of that incomplete round. Thus the total expenditure is at
+most \(M\) on every sample path. The estimator uses only the completed
+rounds; the incomplete round may cost the remaining budget but
+contributes no observation. This is consistent with the lower-bound
+convention that the statistician may not exceed the per-case cap and has
+a hard total budget.
+
+Because \(X_i\le H\), the inequality \(S_N\le M\) implies that the
+completed rounds are exactly those that fit. Moreover, if \(M>3H\), then
+\(N\ge3\): if only two rounds were completed, then \(S_2\le2H\) and a
+third round, costing at most \(H\), would fit because \(2H+H=3H<M\).
+This is the reason for the condition \(H\le M/4\) in (4.1). For \(M=4\)
+and \(H=1\) the same argument gives \(N\ge3\) (in fact \(N=4\) since
+\(X_i=1\)).
+
+The interval \[
+[l,l+u]
+\tag{4.17}
+\] always contains the target mean \(\mu\): on \(\{T\le H\}\) the
+variable \(Y\mathbf 1_{\{T\le H\}}\) contributes to \(l\), and the
+remaining contribution \(\mathbb E[Y\mathbf 1_{\{T>H\}}]\) lies between
+\(0\) and \(u\). The quantity \(u\) is not a confidence width by itself;
+it is the part of the target that cannot be observed with the chosen cap
+\(H\). The finite-budget uncertainty in estimating \(l\) and \(u\) is
+handled by the stopped-average lemma and by the grouping in Section 6.
+
+A useful special case is \(H=D\). Then \(u=u_D\) exactly. If \(H<D\),
+then \(u\ge u_D\); the difference is the mass in \(\{H<T\le D\}\) that
+the algorithm voluntarily does not attempt to follow. In the root mean
+square construction we choose \(H=\min\{D,\lfloor B/4\rfloor\}\); this
+voluntary truncation is at most of order \(A_F(B)\), as the next section
+shows.
+
+\subsection{4.4 The case of very small
+budgets}\label{the-case-of-very-small-budgets}
+
+If \(B<4\) or \(D<1\), we use the constant estimator
+\(\widehat\mu=1/2\). Since \(T\ge1\), \[
+A_F(B)=\mathbb E\min\left\{1,\sqrt{\frac{T}{B}}\right\}\ge\min\left\{1,\frac1{\sqrt B}\right\}\ge\frac12
+\tag{4.18}
+\] for \(B\le4\), and \(u_D=1\) if \(D<1\). Thus the constant estimator
+has root MSE at most \(1/2\le A_F(B)+u_D\), and the bounds in Theorem
+2.1 hold with an absolute constant. For the confidence interval
+construction, small budgets are handled by outputting \([0,1]\). Hence
+we may assume \(M\ge4\) and \(H\ge1\) in the proofs below.
+
+\section{5 Stopped averages and the root mean square
+bound}\label{stopped-averages-and-the-root-mean-square-bound}
+
+The number of completed rounds is random. It is determined by the
+waiting times \(T\), which may be correlated with \(Y\), so it is not
+independent of the observations. The first part of this section proves
+that, nevertheless, the raw average of the completed rounds is unbiased.
+The second part gives a finite-budget variance bound and deduces the
+root mean square upper bound.
+
+\subsection{5.1 The stopped-average
+lemma}\label{the-stopped-average-lemma}
+
+Let \((X_i,Z_i)_{i\ge1}\) be i.i.d. pairs with \(1\le X_i\le h\) and
+\(\mathbb E Z_i^2<\infty\). Let \[
+S_n=\sum_{i=1}^n X_i,\qquad
+N=\max\{n\ge0:S_n\le M\},\qquad
+W=\frac1N\sum_{i=1}^N Z_i.
+\tag{5.1}
+\] When \(M>3h\) the event \(\{N\ge3\}\) has probability one, so \(W\)
+is well defined. The pair \((X_i,Z_i)\) is allowed to have arbitrary
+dependence within the pair.
+
+% FirstBatch.V.lemma51
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Stopped.lean\#L19}{Lemma 5.1} (stopped average).} \emph{Assume \(M>3h\). Then} \[
+\mathbb E W=\mathbb E Z_1
+\tag{5.2}
+\] \emph{and} \[
+\operatorname{Var}(W)
+=\mathbb E\left[\frac{(Z_1-Z_2)^2}{2N}\right].
+\tag{5.3}
+\] \emph{If \(v=\operatorname{Var}(Z_1)\) and \(c_0=\mathbb E X_1\),
+then} \[
+\frac{vc_0}{M+2h}
+\le\operatorname{Var}(W)
+\le\frac{vc_0}{M-3h}.
+\tag{5.4}
+\]
+
+\emph{Proof.} The event \(\{N=n\}\) is \[
+\{S_n\le M<S_n+X_{n+1}\},
+\tag{5.5}
+\] which is symmetric in the first \(n\) pairs. Hence, conditional on
+\(N=n\), the pairs \(1,\ldots,n\) are exchangeable. In particular, \[
+\mathbb E[W\mid N=n]=\mathbb E[Z_1\mid N=n],
+\tag{5.6}
+\] and averaging over \(N\) gives (5.2). The event \(\{N=n\}\) is also
+symmetric in the last \(n-2\) pairs given the first two.
+
+For (5.3), expand \(W^2\) and use exchangeability: \[
+\mathbb E[W^2]
+=\mathbb E\left[\frac{Z_1^2}{N}\right]
++\mathbb E\left[\left(1-\frac1N\right)Z_1Z_2\right].
+\tag{5.7}
+\] Since \(\mathbb E[Z_1Z_2]=(\mathbb E Z)^2\), subtracting
+\((\mathbb E Z)^2\) from (5.7) yields \[
+\operatorname{Var}(W)
+=\mathbb E\left[\frac{Z_1^2}{N}\right]
+-\mathbb E\left[\frac{Z_1Z_2}{N}\right]
+=\mathbb E\left[\frac{(Z_1-Z_2)^2}{2N}\right].
+\tag{5.8}
+\]
+
+It remains to prove (5.4). Put \[
+d=\frac{(Z_1-Z_2)^2}{2},\qquad v=\mathbb E d.
+\tag{5.9}
+\] Then (5.8) says \(\operatorname{Var}(W)=\mathbb E[d/N]\). On the
+event \(N\ge3\), the last \(N-2\) pairs are exchangeable given \(N\) and
+the first two pairs. Therefore \[
+\begin{aligned}
+\mathbb E\left[d\frac{S_N}{N}\right]
+&=\mathbb E\left[d\frac{X_1+X_2}{N}\right]
++\mathbb E\left[d\frac{N-2}{N}\bar X_{3:N}\right] \\
+&=\mathbb E\left[d\frac{X_1+X_2}{N}\right]
++\mathbb E\left[d\left(1-\frac2N\right)X_3\right] \\
+&=\mathbb E[dX_3]
++\mathbb E\left[d\frac{X_1+X_2-2X_3}{N}\right],
+\end{aligned}
+\tag{5.10}
+\] where \(\bar X_{3:N}=(N-2)^{-1}\sum_{i=3}^N X_i\). The third pair
+\((X_3,Z_3)\) is independent of the first two pairs, so \[
+\mathbb E[dX_3]=\mathbb E[d]\,\mathbb E[X_3]=vc_0.
+\tag{5.11}
+\] Since \(X_i\in[1,h]\), the error term in (5.10) has absolute value at
+most \[
+2h\,\mathbb E[d/N]=2h\,\operatorname{Var}(W).
+\tag{5.12}
+\] Finally, \(S_N\le M\) and \(M<S_N+X_{N+1}\le S_N+h\), so \[
+M-h<S_N\le M.
+\tag{5.13}
+\] Using \(S_N\) in (5.10) and (5.12), \[
+vc_0-2h\operatorname{Var}(W)
+\le\mathbb E\left[d\frac{S_N}{N}\right]
+\le vc_0+2h\operatorname{Var}(W).
+\tag{5.14}
+\] On the other hand, because \(S_N\in(M-h,M]\), \[
+(M-h)\operatorname{Var}(W)
+\le\mathbb E\left[d\frac{S_N}{N}\right]
+\le M\operatorname{Var}(W).
+\tag{5.15}
+\] Combining (5.14) and (5.15) with the lower bound in (5.14) gives
+\((M+2h)\operatorname{Var}(W)\ge vc_0\), and with the upper bound in
+(5.14) gives \((M-3h)\operatorname{Var}(W)\le vc_0\). This proves (5.4).
+\(\square\)
+
+The lemma is a finite-budget statement: \(v\), \(c_0\), and \(h\) may
+all depend on \(M\) and on the underlying law. It does not require the
+pairs to be independent of \(N\); it uses only exchangeability
+conditional on \(N\). In fact, the unbiasedness argument needs only
+\(M\ge h\) and the variance identity only \(M\ge2h\); the two-sided
+bounds use \(M>3h\), which is the uniform condition used below. The
+statement is for budget-only stopping with \(X_i\ge1\); it is not
+asserted for zero-cost rounds or for stopping rules that use the
+outcomes of the rounds to decide whether to continue. The unbiasedness
+part is a classical property of stopped averages (see the references in
+Section 7); the variance identity and the uniform two-sided bound are
+included here because the constants are needed in the remainder.
+
+\subsection{5.2 The root mean square upper
+bound}\label{the-root-mean-square-upper-bound}
+
+Take \(M=B\) and \(H=\min\{D,\lfloor B/4\rfloor\}\). If \(B<4\) or
+\(D<1\), use the constant estimator as in Section 4.4. Otherwise
+\(H\ge1\) and \(B>3H\). Let \(N\) be the number of completed rounds and
+let \(W=N^{-1}\sum_{i=1}^N Z_i\) be the raw average of the completed
+rounds. By Lemma 4.1, \[
+\mathbb E Z=l=\mathbb E[Y\mathbf 1_{\{T\le H\}}],\qquad
+\mathbb E Z^2\le a,\qquad
+a\le\mathbb E X\le2a.
+\tag{5.16}
+\] Lemma 5.1 applied to \((X,Z)\) gives \[
+\mathbb E W=l,\qquad
+\operatorname{Var}(W)
+\le \frac{a\cdot 2a}{B-3H}
+\le\frac{8a^2}{B},
+\tag{5.17}
+\] because \(H\le B/4\) implies \(B-3H\ge B/4\). The raw average is
+unbiased for \(l\), not for \(\mu\). Define the projected estimator \[
+\widehat\mu_{\mathrm{ms}}=(W\wedge1)\vee0.
+\tag{5.18}
+\] Since \(\mu\in[0,1]\), projection onto \([0,1]\) does not increase
+the squared distance to \(\mu\): \[
+(\widehat\mu_{\mathrm{ms}}-\mu)^2\le(W-\mu)^2.
+\tag{5.19}
+\] Consequently, \[
+\mathbb E(\widehat\mu_{\mathrm{ms}}-\mu)^2
+\le \operatorname{Var}(W)+(\mu-l)^2,
+\tag{5.20}
+\] and it remains to bound \(\mu-l\).
+
+If \(H=D\), then the only outcomes that are not counted in \(l\) are
+those with \(T>D\) or \(T=\infty\), so \[
+\mu-l
+=\mathbb E[Y\mathbf 1_{\{T>D,\,T<\infty\}}]
++\mathbb E[Y\mathbf 1_{\{T=\infty\}}]
+\le u_D.
+\tag{5.21}
+\] If \(H<D\), then \(H=\lfloor B/4\rfloor\) and every \(T>H\) satisfies
+\(T>B/4\). On that event, \[
+\min\left\{1,\sqrt{\frac TB}\right\}\ge\frac12.
+\tag{5.22}
+\] It follows that \[
+\mathbb P(H<T\le D)
+\le 2A_F(B).
+\tag{5.23}
+\] Thus in the case \(H<D\), \[
+\mu-l
+\le u_D+\mathbb P(H<T\le D)
+\le u_D+2A_F(B).
+\tag{5.24}
+\] The same bound holds when \(H=D\). Also, by (2.5) and \(H\le B\), \[
+a=\mathbb E\sqrt{T\wedge H}
+\le\mathbb E\sqrt{T\wedge B}
+=\sqrt B\,A_F(B).
+\tag{5.25}
+\] Combining (5.17), (5.20), (5.24), and (5.25) gives \[
+\left(\mathbb E\bigl[(\widehat\mu_{\mathrm{ms}}-\mu)^2\bigr]\right)^{1/2}
+\le \frac{\sqrt8\,a}{\sqrt B}+u_D+2A_F(B)
+\le 5\bigl(A_F(B)+u_D\bigr).
+\tag{5.26}
+\] For \(B<4\) or \(D<1\), the constant estimator satisfies the same
+bound with a larger absolute constant. This proves the upper half of
+(2.3).
+
+The raw average \(W\) is unbiased for \(l\), but the projected estimator
+in (5.18) is not unbiased for \(\mu\) or even for \(l\). For example, if
+a single round used the whole budget and \(Z\) took the value \(2\) with
+probability \(1/4\) and \(0\) with probability \(3/4\), then
+\(\mathbb E Z=1/2\) while the projection onto \([0,1]\) has mean
+\(1/4\). The proof above uses only the contraction property (5.19), not
+unbiasedness after projection.
+
+The choice \(H\le B/4\) has two purposes. It ensures that the number of
+completed rounds is at least three, which is needed for the
+exchangeability argument of Lemma 5.1, and it prevents a single very
+expensive round from exhausting the budget while leaving a raw average
+with uncontrolled variance. A naive choice \(H=B\) can make \(N=1\) and
+destroy the variance bound; the lower bound does not require such a
+choice, and the upper bound avoids it.
+
+\section{6 High-probability error and confidence
+intervals}\label{high-probability-error-and-confidence-intervals}
+
+This section proves Theorem 2.2 and the high-probability half of Theorem
+2.1. The construction splits the budget into \(g\) independent groups,
+makes a constant-coverage interval in each group, and takes medians of
+the group endpoints. The per-group interval is built from the stopped
+averages of Section 5. The number of groups is of order
+\(\ln(1/\delta)\), which is responsible for the factor
+\(B/\ln(1/\delta)\).
+
+\subsection{6.1 The per-group
+construction}\label{the-per-group-construction}
+
+Fix \(0<\delta\le1/10\). Let \(g\) be the smallest odd integer with \[
+g\ge 8\ln(1/\delta).
+\tag{6.1}
+\] We will use that \[
+g\le 8\ln(1/\delta)+2,\qquad \frac{g}{\ln(1/\delta)}\le 8+\frac2{\ln(1/\delta)}.
+\tag{6.2}
+\] If \(D<1\), output the interval \([0,1]\) and stop; then \(u_D=1\)
+and the conclusion is trivial. If \(B<4g\), output the interval
+\([0,1]\) and stop. Otherwise put \[
+m=\left\lfloor\frac Bg\right\rfloor\ge4,\qquad
+H=\min\left\{D,\left\lfloor\frac m4\right\rfloor\right\}.
+\tag{6.3}
+\] For each group \(j=1,\ldots,g\), run the rounds of Section 4 with
+budget \(m\) and cap \(H\). Let \(N_j\) be the number of completed
+rounds, and let \[
+\bar Z_j=\frac1{N_j}\sum_{i=1}^{N_j}Z_{j,i},\qquad
+\bar J_j=\frac1{N_j}\sum_{i=1}^{N_j}J_{j,i}
+\tag{6.4}
+\] be the two raw averages. Define \[
+r_j=\frac{1040\sqrt m}{N_j+1},\qquad
+I_j=\bigl[\bar Z_j-r_j,\ \bar Z_j+\bar J_j+2r_j\bigr]\cap[0,1].
+\tag{6.5}
+\] Write \(I_j=[L_j,U_j]\). If \(L_j>U_j\) for some group, set that
+group interval to \([0,1]\); this does not affect the estimates below.
+Let \[
+L=\operatorname{median}\{L_1,\ldots,L_g\},\qquad
+U=\operatorname{median}\{U_1,\ldots,U_g\},
+\tag{6.6}
+\] and output \(I=[L,U]\cap[0,1]\). If \(L>U\), output \([0,1]\).
+
+The total budget is \(gm\le B\). Each group is run independently of the
+others, and each group spends at most \(m\) on every path, so the
+pathwise budget requirement is preserved.
+
+\subsection{6.2 Per-group good event}\label{per-group-good-event}
+
+Recall \[
+a=\mathbb E\sqrt{T\wedge H},\qquad
+l=\mathbb E[Y\mathbf 1_{\{T\le H\}}],\qquad
+u=\mathbb P(T>H).
+\tag{6.7}
+\] The following elementary bounds for the number of completed rounds
+are used twice.
+
+% FirstBatch.V.lemma61
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Counts.lean\#L51}{Lemma 6.1}.} \emph{Let \(X_i\) be independent and identically
+distributed round costs with \(1\le X_i\le m\), let
+\(S_n=\sum_{i=1}^n X_i\), and let \(N=\max\{n:S_n\le m\}\). Assume
+\(a\le\mathbb E X_i\le2a\). Then, for every \(C>0\),} \[
+\mathbb P\left(N<\left\lfloor\frac{m}{Ca}\right\rfloor\right)\le\frac2C,
+\tag{6.8}
+\] \emph{and} \[
+\mathbb P\left(N\ge\left\lceil\frac{Cm}{a}\right\rceil\right)
+\le e^{\,1-C(1-e^{-1})}.
+\tag{6.9}
+\]
+
+\emph{Proof.} If \(N<n\), then \(S_n>m\). Markov's inequality and
+\(\mathbb E S_n\le2na\) give \(\mathbb P(N<n)\le2na/m\le2/C\) for
+\(n=\lfloor m/(Ca)\rfloor\). This proves (6.8); when \(n=0\) the event
+is empty.
+
+For the upper bound let \(k=\lceil Cm/a\rceil\). If \(N\ge k\), then
+\(S_k\le m\). Since \(0\le X_i/m\le1\) and the exponential function is
+convex, \[
+e^{-X_i/m}\le1-(1-e^{-1})\frac{X_i}{m}.
+\tag{6.10}
+\] Using \(\mathbb E X_i\ge a\), \[
+\mathbb E e^{-S_k/m}
+\le\left(1-\frac{(1-e^{-1})a}{m}\right)^k
+\le\exp\left(-k(1-e^{-1})\frac am\right).
+\tag{6.11}
+\] The event \(\{S_k\le m\}\) implies \(e^{-S_k/m}\ge e^{-1}\), so \[
+\mathbb P(N\ge k)
+\le\mathbb P(S_k\le m)
+\le e\,\mathbb E e^{-S_k/m}
+\le \exp\bigl(1-C(1-e^{-1})\bigr).
+\tag{6.12}
+\] This proves (6.9). \(\square\)
+
+% FirstBatch.V.lemma62
+\textbf{\leansource{lean/first_batch/FirstBatch/V/Good.lean\#L49}{Lemma 6.2} (group good event).} \emph{Let \(m\ge4\),
+\(H=\min\{D,\lfloor m/4\rfloor\}\), and let \(N,\bar Z,\bar J\) be the
+number of completed rounds and the two raw averages in one group. Then,
+with probability at least \(0.9\),} \[
+\frac{m}{64a}\le N+1\le\frac{65m}{a},
+\qquad
+\lvert\bar Z-l\rvert\le\frac{16a}{\sqrt m},
+\qquad
+\lvert\bar J-u\rvert\le\frac{16a}{\sqrt m}.
+\tag{6.13}
+\]
+
+\emph{Proof.} Apply Lemma 6.1 with \(C=64\). The lower event in (6.13)
+fails with probability at most
+\(\mathbb P(N<\lfloor m/(64a)\rfloor)\le1/32\), and the upper event
+fails with probability at most \(e^{1-64(1-e^{-1})}\).
+
+For the two average events, apply Lemma 5.1 to the pairs \((X,Z)\) and
+\((X,J)\) separately. By Lemma 4.1, \(\mathbb E Z=l\),
+\(\mathbb E Z^2\le a\), \(\mathbb E J=u\), \(\mathbb E J^2\le a\), and
+\(a\le\mathbb E X\le2a\). The group budget is \(m\) and \(m>3H\), so
+Lemma 5.1 gives \[
+\operatorname{Var}(\bar Z)\le\frac{8a^2}{m},\qquad
+\operatorname{Var}(\bar J)\le\frac{8a^2}{m}.
+\tag{6.14}
+\] Chebyshev's inequality therefore gives \[
+\mathbb P\left(\lvert\bar Z-l\rvert>\frac{16a}{\sqrt m}\right)\le\frac8{16^2},\qquad
+\mathbb P\left(\lvert\bar J-u\rvert>\frac{16a}{\sqrt m}\right)\le\frac8{16^2}.
+\tag{6.15}
+\] A union bound shows that the total failure probability in (6.13) is
+at most \[
+\frac1{32}+2\cdot\frac8{16^2}+e^{1-64(1-e^{-1})}<0.1.
+\tag{6.16}
+\] This is (6.13). \(\square\)
+
+\subsection{6.3 The group interval}\label{the-group-interval}
+
+On the good event (6.13), put \[
+C_0=66\,560=16\cdot64\cdot65.
+\tag{6.17}
+\] The upper bound on \(N+1\) gives \[
+r=\frac{1040\sqrt m}{N+1}\ge\frac{1040\sqrt m}{65m/a}=\frac{16a}{\sqrt m},
+\tag{6.18}
+\] while the lower bound gives \[
+r\le\frac{1040\sqrt m}{m/(64a)}=C_0\frac{a}{\sqrt m}.
+\tag{6.19}
+\] Consequently, on the good event, \[
+\lvert\bar Z-l\rvert\le r,\qquad \lvert\bar J-u\rvert\le r.
+\tag{6.20}
+\] Thus \[
+\bar Z-r\le l,\qquad
+\bar Z+\bar J+2r\ge l+u,
+\tag{6.21}
+\] so the group interval before intersection contains \([l,l+u]\).
+Moreover, \[
+(\bar Z+\bar J+2r)-(\bar Z-r)=\bar J+3r\le u+4r\le u+4C_0\frac{a}{\sqrt m}.
+\tag{6.22}
+\] Since \([l,l+u]\subset[0,1]\), the intersection with \([0,1]\) still
+contains \([l,l+u]\) and has length at most \(u+4C_0a/\sqrt m\). Also,
+on the good event, \[
+\bar Z-r\ge l-4C_0\frac{a}{\sqrt m},\qquad
+\bar Z+\bar J+2r\le l+u+4C_0\frac{a}{\sqrt m}.
+\tag{6.23}
+\]
+
+\subsection{6.4 The median argument}\label{the-median-argument}
+
+Call a group \textbf{good} when (6.13) holds. The good events are
+independent across groups, and by Lemma 6.2 each group is good with
+probability at least \(0.9\). If at least \((g+1)/2\) groups are good,
+then at least \((g+1)/2\) lower endpoints satisfy \(L_j\le l\), so the
+median \(L\) satisfies \(L\le l\). Similarly, at least \((g+1)/2\) lower
+endpoints satisfy \(L_j\ge l-4C_0a/\sqrt m\), so
+\(L\ge l-4C_0a/\sqrt m\). The same argument for the upper endpoints
+gives \[
+l+u\le U\le l+u+4C_0\frac{a}{\sqrt m}.
+\tag{6.24}
+\] Therefore, on the event that at least \((g+1)/2\) groups are good, \[
+\mu\in[l,l+u]\subset[L,U],\qquad
+U-L\le u+8C_0\frac{a}{\sqrt m}.
+\tag{6.25}
+\] Intersecting with \([0,1]\) preserves coverage and cannot increase
+the length. Thus both the coverage and the length bound hold
+simultaneously with probability at least
+\(1-\mathbb P(\operatorname{Bin}(g,0.9)<g/2)\).
+
+By Chernoff's bound {[}11{]}, \[
+\mathbb P\bigl(\operatorname{Bin}(g,0.9)<g/2\bigr)
+\le\exp\bigl(-g\,D(1/2\,\|\,0.9)\bigr),
+\tag{6.26}
+\] where \(D(1/2\|0.9)=\frac12\ln(25/9)>0.51\). Since
+\(g\ge8\ln(1/\delta)\), \[
+\exp\bigl(-g\,D(1/2\|0.9)\bigr)
+\le\exp\bigl(-4.08\ln(1/\delta)\bigr)\le\delta.
+\tag{6.27}
+\] Hence (6.25) holds with probability at least \(1-\delta\).
+
+\subsection{6.5 Comparison with the target
+rate}\label{comparison-with-the-target-rate}
+
+It remains to bound the right side of (6.25) in terms of \(A_F\) and
+\(u_D\). First, because \(H\le m\), \[
+\frac{a}{\sqrt m}
+=\frac{\mathbb E\sqrt{T\wedge H}}{\sqrt m}
+\le A_F(m).
+\tag{6.28}
+\] Second, if \(H=D\) then \(u=u_D\). If \(H<D\), then
+\(H=\lfloor m/4\rfloor\), and every \(T>H\) satisfies \(T>m/4\). On this
+event \(\min\{1,\sqrt{T/m}\}\ge1/2\), so \[
+u=\mathbb P(T>H)
+\le u_D+\mathbb P(H<T\le D)
+\le u_D+2A_F(m).
+\tag{6.29}
+\] Thus, in all cases, \[
+u+8C_0\frac{a}{\sqrt m}
+\le u_D+(2+8C_0)A_F(m).
+\tag{6.30}
+\] Finally, if \(B\ge4g\), then \(m=\lfloor B/g\rfloor\) and
+\(g\le8\ln(1/\delta)+2\). Since \(B/g\ge4\), we have \(m\ge B/(2g)\),
+and therefore \[
+\frac{B}{m\ln(1/\delta)}\le\frac{2g}{\ln(1/\delta)}
+\le2\left(8+\frac2{\ln(1/\delta)}\right)\le18.
+\tag{6.31}
+\] For any \(0<b_1\le b_2\), the elementary comparison
+\(\min(1,\sqrt{T/b_1})\le\sqrt{b_2/b_1}\min(1,\sqrt{T/b_2})\) gives
+\(A_F(b_1)\le\sqrt{b_2/b_1}A_F(b_2)\). Taking \(b_1=m\) and
+\(b_2=B/\ln(1/\delta)\) yields \[
+A_F(m)\le5A_F\bigl(B/\ln(1/\delta)\bigr).
+\tag{6.32}
+\] Combining (6.25), (6.30), and (6.32) yields the length bound in
+Theorem 2.2 with an absolute constant. The midpoint of the interval
+gives the point estimator in that theorem. If \(B<4g\), the returned
+interval \([0,1]\) has length \(1\). In that case
+\(B/\ln(1/\delta)<4g/\ln(1/\delta)\le4(8+2/\ln(1/\delta))\le36\) for
+\(\delta\le1/10\). Since \(T\ge1\), this implies
+\(A_F(B/\ln(1/\delta))\ge1/\sqrt{36}\), so the length \(1\) is bounded
+by an absolute constant times \(A_F(B/\ln(1/\delta))\).
+
+This proves Theorem 2.2. The midpoint of \(I\) is an estimator with \[
+\mathbb P\left(\lvert\widehat\mu_{\mathrm{ci}}-\mu\rvert
+\le\frac{C}{2}\bigl(A_F(B/\ln(1/\delta))+u_D\bigr)\right)\ge1-\delta,
+\tag{6.33}
+\] which is the upper half of (2.4). The length bound is sharp in order:
+if coverage and length at most \(L\) hold jointly with probability at
+least \(1-\delta\), the midpoint is within \(L/2\) of \(\mu\) on that
+event, so \(L\ge2\rho_\delta(F;B,D)\) by (3.16).
+
+\section{7 Relation to inverse-probability weighting and random
+truncation}\label{relation-to-inverse-probability-weighting-and-random-truncation}
+
+The estimator combines inverse-probability weighting (IPW), random truncation and averaging under a fixed budget. We describe how each ingredient enters the proof and where the minimax argument requires additional work.
+
+\subsection{7.1 Inverse-probability
+weighting}\label{inverse-probability-weighting}
+
+In survey sampling and missing-data analysis, weighting an observed
+value by the reciprocal of its inclusion probability gives an unbiased
+estimator of a population total; see Horvitz and Thompson {[}3{]} and
+Robins, Rotnitzky and Zhao {[}6{]}. In the round construction of Section
+4, a case with cost \(T\le H\) is revealed with probability \[
+\mathbb P(K\ge T\mid T)=\frac1{\sqrt T}.
+\tag{7.1}
+\] Thus \[
+Z=
+\begin{cases}
+\sqrt T\,Y, & T\le K<\infty,\\
+0, & \text{otherwise},
+\end{cases}
+\tag{7.2}
+\] is a Horvitz--Thompson-type observation of \(Y\) on \(\{T\le H\}\);
+the weight is known by design and does not require knowing \(F\).
+
+There are three differences from the fixed-sample IPW calculation.
+First, the target also contains the mass on \(\{T>H\}\); the variable
+\(J\) estimates the tail probability \(\mathbb P(T>H)\) but not the tail
+mean \(\mathbb E[Y\mathbf 1_{\{T>H\}}]\), and the latter is identified
+only up to the width \(u_D\) under a cap. Second, the number of observed
+cases is random and stopped by the budget. Third, \(Z\) and the round
+cost \(X\) are correlated. The stopped-average lemma of Section 5
+handles the last two points. Since \(\mathbb E Z^2\le a\) and
+\(a\le\mathbb E X\le2a\), Lemma 5.1 gives the upper bound \[
+\operatorname{Var}(W)=O(a^2/B)
+\] for budget \(B\) and \(H\le B/4\). This is an upper bound, not a
+lower bound of the same order: if \(Y\equiv0\), then \(Z\equiv0\) and
+\(\operatorname{Var}(W)=0\) although \(\mathbb E X\ge1\); we make no
+claim that the variance is always of order \(a^2/B\).
+
+\subsection{7.2 Random truncation}\label{random-truncation}
+
+With respect to the scale of \(T\), keeping only the records with
+\(T\le K\) is a right truncation of the success-time sample; because the
+experiment also records failed attempts and \(K\), it is closer to
+independent random right censoring with an outcome revealed only at the
+first hit. We do not use the product-limit theory for left-truncated
+data and make no general claim about a positive truncation probability.
+If the patience were deterministic, \(K=H\), the inclusion probability
+for \(T\le H\) would be \(1\) and for \(T>H\) it would be \(0\), and the
+visible part would have weight \(1\). In the actual design, for integers
+\(1\le t\le H\), \[
+\mathbb P(K<t)=1-\frac1{\sqrt t},
+\qquad
+\mathbb P(K=H)=\frac1{\sqrt H};
+\tag{7.3}
+\] the first identity is for \(\mathbb P(K<t)\), not
+\(\mathbb P(K\le t)\), and \(K\) has an atom of mass \(H^{-1/2}\) at
+\(H\).
+
+Put \(L_t=Y\mathbf 1_{\{T\le t\}}\) and \(L_0=0\). Since \(L_t-L_{t-1}\)
+can be nonzero only at \(t=T\), we have the random-truncation identity
+\[
+Z=\sum_{t=1}^{H}\mathbf 1_{\{K\ge t\}}\frac{L_t-L_{t-1}}{\mathbb P(K\ge t)}.
+\tag{7.4}
+\] This is a random-truncation sum with only one possible nonzero
+increment. It is unbiased for
+\(\mathbb E L_H=\mathbb E[Y\mathbf 1_{\{T\le H\}}]\), not for the full
+mean; the contribution from \(T>H\) is omitted at this horizon. The
+identity is related to the random-truncation unbiased estimation of Rhee
+and Glynn {[}2{]} and to the convex-hull analysis of Kahal\'e {[}12{]}.
+The present problem differs in that \(F\) is unknown, the target
+includes the full mean, the budget holds pathwise, and the design must
+work for every informative joint law. The truncation level is not fixed;
+its survival function \(t^{-1/2}\) is chosen to balance the mean cost
+\(X\) and the second moment of \(Z\) so that both are controlled by the
+same quantity \(a\).
+
+\subsection{7.3 Budget-constrained stopped
+averages}\label{budget-constrained-stopped-averages}
+
+The number \(N\) of completed rounds is not, in general, a stopping time
+of the natural filtration of the round costs, because the event
+\(\{N\le n\}\) requires knowing \(X_{n+1}\); it is \(N+1\) that is a
+stopping time. Lemma 5.1 does not use a stopping-time property of \(N\).
+It uses the exchangeability of the first \(N\) pairs conditional on
+\(N\), from \(\{N=n\}=\{S_n\le M<S_n+X_{n+1}\}\).
+
+This is related to budget-constrained simulation: Glynn and Heidelberger
+{[}1{]} study the sample mean from a random number of replications
+completed by a fixed computer time, including the case in which the
+first replication is guaranteed to complete. Fixed-budget sequential
+sampling and sum-quota sampling are treated by Pathak {[}14{]} and
+Kremers {[}13{]}. Lemma 5.1 is a self-contained finite-budget statement
+with an explicit variance bound. We do not claim priority for the
+unbiasedness or variance identities and have not determined the first
+published source of (5.3) or (5.4). The specific design here uses the
+survival function \(1/\sqrt t\) to make \(\mathbb E X\asymp a\) and
+\(\mathbb E Z^2\le a\) with the same \(a\), and uses that design in a
+minimax theorem with unknown \(F\), informative costs, a pathwise budget
+and an unobservable tail. Projection and medians may be biased; the root
+mean square proof uses projection only for the contraction of squared
+distance, and the interval proof uses medians only for coverage.
+
+\subsection{7.4 Relation to budgeted adaptive
+sampling}\label{relation-to-budgeted-adaptive-sampling}
+
+Tao {[}7{]} considers the value of outcome feedback when channels have known costs, unknown response probabilities and a common Bernoulli mean. Here the cost itself may depend on the outcome. Our lower bound covers all adaptive allocation rules, including those that use previously revealed outcomes.
+
+\section{8 Extension: geometric
+retries}\label{extension-geometric-retries}
+
+Repeated attempts on the same case give a geometric waiting time when the success probability is stable. The general upper bound still applies. A separate lower bound is needed because the outcome and the waiting time are now conditionally independent given that probability.
+
+\subsection{8.1 The retry model}\label{the-retry-model}
+
+Each unit has a success probability \(q\in[0,1]\) and a latent outcome
+\(Y\in[0,1]\). For every unit, including a unit with \(q=0\), the latent
+\(Y\) is drawn once at the start, and its conditional law given \(q\) is
+arbitrary. The marginal law of \(q\) is \(\nu\). Attempts on a unit are
+independent Bernoulli(\(q\)) trials; the first success reveals \(Y\),
+and no later attempt on that unit reveals a new outcome. Given \(q\),
+the success time \(T\) is geometric on \(\{1,2,\ldots\}\) with parameter
+\(q\), and \(T\) is independent of \(Y\). If \(q=0\), no success ever
+occurs and \(T=\infty\). The same unit may be attempted repeatedly;
+every attempt costs one unit of budget. There is no per-case cap
+(\(D=\infty\)), and the total number of attempts is at most \(B\) on
+every sample path. The target is still \(\mu=\mathbb E Y\).
+
+The statistician does not know \(\nu\) or \(q\). In the lower bound we
+allow both \(\nu\) and \(q\) to be known and allow the statistician to
+choose adaptively which unit to attempt next. The statistician may retry
+the same unit, but may not know in advance whether an attempt will
+succeed. That last restriction is essential: if the future independent
+success indicators could be inspected, one could attempt only successful
+cases and the account below would fail.
+
+For fixed \(\nu\), let \(\mathcal P_{\mathrm{ret}}(\nu)\) be the set of
+all conditional laws of \(Y\) given \(q\) with \(q\sim\nu\). Let
+\(\mathcal A^{\mathrm{ret}}_B\) be the class of legal adaptive, possibly
+randomized retry rules with total budget \(B\) that do not use \(\nu\)
+or the conditional law of \(Y\) given \(q\). Define
+\(\rho_{\mathrm{ret}}(\nu;B)\) and \(\rho_{\mathrm{ret},\delta}(\nu;B)\)
+by the same infimum-outside-supremum order as in (2.1)--(2.2): the same
+rule must work for every \(P\in\mathcal P_{\mathrm{ret}}(\nu)\).
+
+Define \[
+A_\nu(b)=\mathbb E_\nu\min\left\{1,\frac1{\sqrt{bq}}\right\},
+\tag{8.1}
+\] with the convention that \(q=0\) contributes \(1\). This is the retry
+analogue of \(A_F(b)\).
+
+% FirstBatch.V.geometric_retries
+\textbf{\leansource{lean/first_batch/FirstBatch/V.lean\#L79}{Theorem 8.1} (geometric retries).} \emph{There are absolute
+constants \(0<c<C<\infty\) such that, for every law \(\nu\) on \([0,1]\)
+and every integer \(B\ge1\),} \[
+cA_\nu(B)\le \rho_{\mathrm{ret}}(\nu;B)\le CA_\nu(B),
+\tag{8.2}
+\] \emph{and, for every \(0<\delta\le1/10\),} \[
+cA_\nu(B/\ln(1/\delta))
+\le \rho_{\mathrm{ret},\delta}(\nu;B)
+\le CA_\nu(B/\ln(1/\delta)).
+\tag{8.3}
+\] \emph{Here the infimum is over rules in
+\(\mathcal A^{\mathrm{ret}}_B\), and the same rule must work for all
+\(P\in\mathcal P_{\mathrm{ret}}(\nu)\). The upper rule does not know
+\(\nu\).}
+
+The confidence interval construction of Section 6 also applies, with the
+same joint coverage-and-length guarantee and length of order
+\(A_\nu(B/\ln(1/\delta))\).
+
+\subsection{8.2 Upper bound}\label{upper-bound}
+
+Let \(F\) be the marginal law of the first-success time \(T\). The
+general upper bound of Theorem 2.1, with \(D=\infty\) and
+\(u_\infty=\mathbb P(T=\infty)=\nu(\{0\})\), gives \[
+\rho_{\mathrm{ret}}(\nu;B)
+\le C\bigl(A_F(B)+u_\infty\bigr).
+\tag{8.4}
+\] Conditional on \(q>0\), \(T\) is geometric(\(q\)). By Jensen's
+inequality and \(\mathbb E T=1/q\), \[
+\mathbb E\bigl[\sqrt{T\wedge B}\mid q\bigr]
+\le\sqrt{\mathbb E[T\wedge B\mid q]}
+\le\sqrt{\min\{1/q,B\}}.
+\tag{8.5}
+\] Therefore, using (2.5), \[
+A_F(B)
+=\mathbb E_\nu\left[\frac{\mathbb E[\sqrt{T\wedge B}\mid q]}{\sqrt B}\right]
+\le\mathbb E_\nu\min\left\{1,\frac1{\sqrt{Bq}}\right\}
+=A_\nu(B).
+\tag{8.6}
+\] The reverse comparison is also elementary. Fix \(q>0\) and put
+\(k=\lceil1/(2q)\rceil\). Since \(T\) is geometric(\(q\)),
+\(\mathbb P(T\ge k\mid q)=(1-q)^{k-1}\ge1-(k-1)q\ge1/2\), and on this
+event \(T\ge k\ge1/(2q)\). Hence, for every \(b>0\), \[
+\mathbb E\left[\min\left\{1,\sqrt{\frac{T}{b}}\right\}\mid q\right]
+\ge\frac12\min\left\{1,\frac1{\sqrt{2bq}}\right\}
+\ge\frac1{2\sqrt2}\min\left\{1,\frac1{\sqrt{bq}}\right\}.
+\] Averaging over \(\nu\) and treating \(q=0\) separately gives \[
+\frac1{2\sqrt2}A_\nu(b)\le A_F(b)\le A_\nu(b).
+\] The term \(u_\infty=\nu(\{0\})\) is at most \(A_\nu(B)\), because
+\(q=0\) contributes \(1\) to \(A_\nu(B)\). Hence
+\(A_F(B)+u_\infty\le2A_\nu(B)\), proving the upper bound in (8.2); the
+same argument with \(B/\ln(1/\delta)\) proves the upper bound in (8.3).
+The confidence interval statement follows from Theorem 2.2.
+
+\subsection{8.3 Lower bound}\label{lower-bound}
+
+The lower bound for the general model cannot simply be applied here. The
+construction of Section 3 allows the conditional mean of \(Y\) given
+\(T\) to depend on \(T\), and the strategy is allowed to know the entire
+cost sequence in advance. In the retry model, \(T\) is independent of
+\(Y\) given \(q\), and knowing \(T\) in advance would reveal future
+success indicators, which is more information than the retry
+statistician has. A new information account is therefore needed.
+
+Fix \(\nu\), let \(0<\delta\le1/10\), and set \(b=B/\ln(1/\delta)\). Set
+\[
+c=\frac1{32},\qquad
+\Delta_q=c\min\left\{1,\frac1{\sqrt{bq}}\right\}
+\tag{8.7}
+\] for \(q>0\), and \(\Delta_0=c\). Construct two laws \(P_+\) and
+\(P_-\) with the same marginal \(\nu\) for \(q\) and the same success
+probability \(q\) for every attempt. For every unit, a latent outcome
+\(Y\) is drawn once at the start, including when \(q=0\). On the first
+successful attempt of a unit that has not previously revealed its
+outcome, \(Y\) is Bernoulli\((1/2+\Delta_q)\) under \(P_+\) and
+Bernoulli\((1/2-\Delta_q)\) under \(P_-\). Failures reveal no outcome,
+and an already revealed unit yields no further outcome. Given \(q\), the
+success time is geometric(\(q\)) and independent of the outcome under
+both laws. Both laws are compatible with the retry model. Their means
+are \[
+\mu_+=\frac12+cA_\nu(b),\qquad
+\mu_-=\frac12-cA_\nu(b).
+\tag{8.8}
+\]
+
+Consider any adaptive strategy with expected total number of attempts at
+most \(B\), and give it the whole distribution \(\nu\) and the parameter
+\(q\) of every unit it considers. At an attempt on a unit with parameter
+\(q\) that has not yet revealed its outcome, the event of success has
+probability \(q\) under both laws, and a failure carries no information
+about whether the law is \(P_+\) or \(P_-\). Conditional on the first
+success of such a unit, the relative entropy of the observed outcome is
+at most \(16\Delta_q^2\) by Lemma 3.1. Once a unit has revealed its
+outcome, later attempts on that unit have the same law under both
+\(P_+\) and \(P_-\) and contribute no information. Hence the expected
+information gained in one attempt is at most \[
+q\cdot16\Delta_q^2
+\le16\frac{c^2}{b}
+=\frac1{64b}.
+\tag{8.9}
+\] Indeed, if \(q\ge1/b\) then \(\Delta_q=c/\sqrt{bq}\) and
+\(q\Delta_q^2=c^2/b\); if \(q<1/b\) then \(\Delta_q=c\) and
+\(q\Delta_q^2\le c^2/b\). If \(q=0\) the left side is zero. By the chain
+rule, the relative entropy of the entire transcript is at most \[
+\frac{16c^2B}{b}=\frac{B}{64b}.
+\tag{8.10}
+\] The decisions to retry, switch units or stop are functions of the
+same success indicators and of the same strategy under both laws, so
+they contribute no likelihood ratio; only the first successful reveals
+of new outcomes do.
+
+If an estimator had error at most \(r<cA_\nu(b)\) with probability at
+least \(1-\delta\) under both \(P_+\) and \(P_-\), the test based on
+comparing the estimator with \(1/2\) would have error at most
+\(\delta\), and data processing would require
+\(D(P_+^{\mathcal T}\|P_-^{\mathcal T})\ge0.7\ln(1/\delta)\). Since
+\(b=B/\ln(1/\delta)\), (8.10) is \(\frac1{64}\ln(1/\delta)\),
+contradicting this requirement. Thus \[
+\rho_{\mathrm{ret},\delta}(\nu;B)\ge cA_\nu(B/\ln(1/\delta)).
+\tag{8.11}
+\] For the root mean square bound, repeat the construction with
+\(\delta=1/10\) and \(b=B/\ln10\), and use Markov's inequality exactly
+as in Corollary 3.1; since \(A_\nu\) is nonincreasing in its argument,
+this gives \[
+\rho_{\mathrm{ret}}(\nu;B)\ge c_1A_\nu(B)
+\tag{8.12}
+\] for an absolute constant \(c_1>0\). This proves the lower bounds in
+(8.2)--(8.3).
+
+\subsection{8.4 Comparison with the general model}
+
+Combining the comparison in Section 8.2 with the retry lower bound gives
+\[
+\rho_{\mathrm{ret}}(\nu;B)\asymp A_\nu(B)\asymp A_F(B).
+\tag{8.13}
+\]
+Thus the conditional independence restriction preserves the minimax order at the induced geometric mixture. Knowing \(q\) leaves each attempt uncertain exactly when \(0<q<1\). If one could inspect all future success indicators, one could almost surely select an immediate success from an infinite sequence of independent cases exactly when \(\nu((0,1])>0\). Indeed, the unconditional probability of success on a first attempt is \(\int q\,\nu(dq)\). The rules in Theorem~8.1 do not allow such advance inspection.
+
+\subsection{8.5 Comparison with geometric tail
+laws}\label{comparison-with-geometric-tail-laws}
+
+Suppose now that \(\nu\) has distribution function \[
+H(x)=\left(\frac{x}{b_0}\right)^\beta,\qquad 0\le x\le b_0,\quad 0<b_0\le1,
+\tag{8.14}
+\] with \(\beta>0\); thus \(q\) has a density
+\(\beta x^{\beta-1}/b_0^\beta\) on \((0,b_0]\). The behavior of
+\(A_\nu(B)\) follows from the integral \[
+A_\nu(B)
+=\mathbb P\left(q<\frac1B\right)
++\int_{1/B}^{b_0}\frac1{\sqrt{Bx}}\,\frac{\beta x^{\beta-1}}{b_0^\beta}\,dx
+\tag{8.15}
+\] when \(b_0>1/B\); when \(b_0\le1/B\) the integral is empty and
+\(A_\nu(B)=1\). The resulting orders for large \(B\) are recorded in
+Table 8.1. The first column follows from the elementary integral
+calculation; the second column is the corresponding order for the
+new-case experiment of the companion note {[}9{]} and is included for
+comparison only.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\beta\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+retries of the same unit (Theorem 8.1)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+new-case experiment {[}9{]}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0<\beta<1/2\) & \(\Theta(B^{-\beta})\) &
+\(\Theta((\ln B)^{-2\beta})\) \\
+\(\beta=1/2\) & \(\Theta((\ln B)/\sqrt B)\) & \(\Theta(1/\ln B)\) \\
+\(\beta>1/2\) & \(\Theta(B^{-1/2})\) & \(\Theta((\ln B)^{-2\beta})\) \\
+\end{longtable}
+}
+
+\emph{Table 8.1. Orders of \(A_\nu(B)\) for a power-law distribution of \(q\).
+The second column is quoted from {[}9{]} for a different model and is
+not a causal comparison with retries.}
+
+The second column requires care. The new-case experiment in {[}9{]} is a
+different observation problem: it uses a tail-envelope class for the
+access probability, draws a fresh case for each depth, has a different
+observation mechanism, and imposes a depth limit
+\(d=\min(D,\lfloor\ln B\rfloor)\) when a finite depth cap \(D\) is
+present. It is not the same population with retry switched off, so the
+second column cannot be interpreted as the causal effect of allowing
+retries at a fixed distribution. We have not independently verified all
+of the asymptotics in {[}9{]}; the column is included for orientation
+only.
+
+The first column shows that the retry model attains the ordinary
+\(B^{-1/2}\) rate exactly when \(\mathbb E q^{-1/2}<\infty\), which for
+(8.14) is equivalent to \(\beta>1/2\). The condition for the average
+number of attempts per unit to be finite, if one insists on obtaining
+the outcome of every unit, is \(\mathbb E q^{-1}<\infty\), which for
+(8.14) is equivalent to \(\beta>1\). Thus for \(1/2<\beta\le1\) the
+average wait to see every unit is infinite, yet the budgeted mean
+estimator still attains the usual rate. This is the retry analogue of
+the contrast between \(\mathbb E T=\infty\) and
+\(\mathbb E\sqrt T<\infty\) in Section 2. The new-case experiment has a
+different information structure and its rate is the slower logarithmic
+order in the table, as shown in {[}9{]}.
+
+\section{9 Discussion}
+
+The analysis allows arbitrary dependence within a case and requires independence across cases. It also assumes that an unfinished case reveals only its progress. Extra signals about \(Y\) could weaken the information bound. In the retry model, repeated contact must leave both the success probability and the outcome unchanged.
+
+The interval in Section 6 establishes a rate guarantee. Its constants are conservative. Even when \(T\equiv1\), the group radius is \(1040\sqrt m/(m+1)\), so a group with a budget of one million units still returns \([0,1]\). Sharper calibration would improve its practical value.
+
+\paragraph{Formal verification.}
+All twelve numbered results have corresponding checked statements in Lean~4.19.0 with mathlib in \texttt{FirstBatch.V}. The upper bound uses an adaptive rule that spends at most one unit per step. The lower bound allows advance knowledge of all costs and bounds only expected expenditure. For geometric retries, the proof distinguishes knowledge of success probabilities from knowledge of future responses. Each numbered result links to a Lean declaration. For results with several parts, see the
+\href{\leanbase lean/first_batch/FirstBatch/Index.md}{full index} and
+\href{\leanbase lean/first_batch/README.md\#verify}{replay instructions}
+in SCPmath (commit \texttt{6f9c2f05a169}).
+
+\paragraph{AI assistance.} The authors used AI tools for mathematical derivations, proof checking and manuscript revision.
+
+\section{Appendix A. Elementary
+estimates}\label{appendix-a.-elementary-estimates}
+
+\subsection{A.1 The stopping chain
+rule}\label{a.1-the-stopping-chain-rule}
+
+Let a strategy \(\pi\) be given, with expected total expenditure at most
+\(B\) under \(P_+\) and under \(P_-\). For \(m=0,1,\ldots\), let
+\(\mathcal T^{(m)}\) be the record of the strategy after at most \(m\)
+units of paid work; if the strategy has already stopped, fill the
+remaining entries with a cemetery symbol \(*\). The record
+\(\sigma\)-fields increase with \(m\), and their limit is the terminal
+transcript \(\mathcal T\).
+
+At each paid step, the strategy decides from the past and the observed
+cost whether to continue a case, switch cases, or stop. The decision
+kernel is the same under \(P_+\) and \(P_-\), so, conditional on the
+past and on the cost \(t\), the decision contributes no relative
+entropy. The only non-cancelling factors are the first reveals of new
+outcomes: once a case has revealed its \(Y\), later records of that case
+contain no new outcome. If a first reveal occurs at cost \(t\), its
+conditional relative entropy is at most \(16\Delta_t^2\) by Lemma 3.1.
+The chain rule for relative entropy therefore gives \[
+D\bigl(P_+^{\mathcal T^{(m)}}\,\|\,P_-^{\mathcal T^{(m)}}\bigr)
+\le16\,\mathbb E_{P_+}\!\left[\sum_{i\in\mathcal O_m}\Delta_{T_i}^2\right],
+\tag{A.1}
+\] where \(\mathcal O_m\) is the set of first reveals that have occurred
+by the time \(m\) units have been paid.
+
+Letting \(m\to\infty\), the right side of (A.1) increases to
+\(16\,\mathbb E_{P_+}[\sum_{i\in\mathcal O}\Delta_{T_i}^2]\) by monotone
+convergence, because the summands are nonnegative. On the left, the
+relative entropies of the increasing records converge to the relative
+entropy of the terminal transcript by the standard relative-entropy
+limit property for increasing \(\sigma\)-fields. We do not treat the
+random log-likelihood ratio as a sum of nonnegative increments; the
+nonnegative objects are the conditional relative entropies. This gives
+(3.6). The truncation is needed only because the number of paid steps is
+random; the bound is uniform in \(m\).
+
+\subsection{A.2 Two testing
+inequalities}\label{a.2-two-testing-inequalities}
+
+For \(0<\delta<1/2\), define \[
+d(\delta\,\|\,1-\delta)
+=(1-2\delta)\ln\frac{1-\delta}{\delta}.
+\tag{A.2}
+\] For \(0<\delta\le0.1\), \[
+d(\delta\,\|\,1-\delta)
+=(1-2\delta)\bigl(\ln(1/\delta)+\ln(1-\delta)\bigr)
+\ge0.8\bigl(\ln(1/\delta)-0.106\bigr)
+\ge0.7\ln(1/\delta).
+\tag{A.3}
+\] The last inequality follows because
+\(0.1\ln(1/\delta)\ge0.1\ln10>0.230>0.0848=0.8\cdot0.106\).
+
+The binomial Chernoff bound {[}11{]} used in (6.26) is as follows. If
+\(S\sim\mathrm{Bin}(g,p)\) with \(p>1/2\), then for any \(\theta>0\), \[
+\mathbb P(S\le g/2)
+\le e^{\theta g/2}\bigl(1-p+pe^{-\theta}\bigr)^g.
+\tag{A.4}
+\] When \(p=1\), \(S=g\) almost surely. For a positive integer \(g\) the left-tail event \(\{S\le g/2\}\) has probability zero, and for \(g=0\) the bound is trivial. For \(1/2<p<1\), minimizing the exponent over \(\theta>0\) gives
+\(\mathbb P(S\le g/2)\le\exp(-gD(1/2\|p))\), where
+\(D(1/2\|p)=\frac12\ln(1/(2p))+\frac12\ln(1/(2(1-p)))\).
+The minimum occurs at \(e^{-\theta}=(1-p)/p\).
+For \(p=0.9\) we have \(D(1/2\|p)=\frac12\ln(25/9)>0.51\).
+
+\section{Appendix B. Finite checks}\label{appendix-b.-finite-checks}
+
+The SCP Math repository provides the checks for Working Note F13 {[}8{]} in \texttt{src/retry.py} and \texttt{data/retry.json}. The last check below was performed separately.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Moment identities.} There are \(325\) tests that enumerate all
+  values of the patience \(K\) and compare \(\mathbb E X\),
+  \(\mathbb E Z\) and \(\mathbb E J\) with the formulas in Lemma 4.1,
+  including the inequalities \(a\le\mathbb E X\le2a\),
+  \(\mathbb E Z^2\le a\), and \(\mathbb E J^2\le a\). The tests use
+  exact summation over the branch probabilities of the synthetic laws.
+\item
+  \textbf{Random stopping.} There are \(540\)
+  dynamic-programming/renewal checks of the distribution of \(N\) and of
+  the two raw means, for \(Z\) and for \(J\), at the budget stopping
+  time. They do not check a projected mean. The raw mean for \(Z\) is
+  reported as exactly \(0.5\) in the four displayed group-budget tests.
+\item
+  \textbf{Variance identity.} There are \(225\) rational
+  dynamic-programming checks of the exact variance identity (5.3). The
+  source records exact identities for the cost, the sum of readings, the
+  sum of squares and the square of the sum.
+\item
+  \textbf{Variance bound.} Of the above, \(150\) cases satisfy the
+  condition \(M>3h\) and are compared with (5.4). For a case with
+  \(v c_0>0\), the predicted interval for
+  \(M\operatorname{Var}(W)/(v c_0)\) is
+  \(\bigl[M/(M+2h),\,M/(M-3h)\bigr]\); each case is compared with its
+  own \(M\) and \(h\). The aggregate observed range over the tested
+  cases is \(0.94372848\) to \(1.21497967\). This range is a summary,
+  not a uniform test of the inequality.
+\item
+  \textbf{Projection warning.} The source note records an example with
+  raw mean \(1/2\) and projected mean \(1/4\), illustrating the
+  distinction after (5.26).
+\pagebreak[4]
+\item
+  \textbf{Independent enumeration.} An independent branch enumeration
+  uses \((X,Z)\) equal to \((1,0)\) or \((h,1)\) with equal probability,
+  \(h=2,3,4,5\), and \(M=3h+1,3h+2,3h+3\), giving \(12\) cases with
+  completely correlated cost and reading. The absolute errors in the
+  unbiasedness identity and in the variance identity are below
+  \(10^{-10}\), and both bounds in (5.4) hold. At \(h=2\) and \(M=7\),
+  the mean is \(0.5\) and the variance is approximately \(0.05572917\).
+\end{enumerate}
+
+The five-group simulations in {[}8{]} use an earlier horizon and do not assess coverage of the interval in Section 6.
+
+\section{References}\label{references}
+
+{[}1{]} P. W. Glynn and P. Heidelberger. Bias properties of budget
+constrained simulations. \emph{Operations Research}, 38(5):801--814,
+1990. DOI: 10.1287/opre.38.5.801.
+
+{[}2{]} C.-H. Rhee and P. W. Glynn. Unbiased estimation with square root
+convergence for SDE models. \emph{Operations Research},
+63(5):1026--1043, 2015. DOI: 10.1287/opre.2015.1404.
+
+{[}3{]} D. G. Horvitz and D. J. Thompson. A generalization of sampling
+without replacement from a finite universe. \emph{Journal of the
+American Statistical Association}, 47(260):663--685, 1952. DOI:
+10.1080/01621459.1952.10483446.
+
+{[}4{]} M. Woodroofe. Estimating a distribution function with truncated
+data. \emph{The Annals of Statistics}, 13(1):163--177, 1985. DOI:
+10.1214/aos/1176346584.
+
+{[}5{]} D. Lynden-Bell. A method of allowing for known observational
+selection in small samples applied to 3CR quasars. \emph{Monthly Notices
+of the Royal Astronomical Society}, 155(1):95--118, 1971. DOI:
+10.1093/mnras/155.1.95.
+
+{[}6{]} J. M. Robins, A. Rotnitzky, and L. P. Zhao. Estimation of
+regression coefficients when some regressors are not always observed.
+\emph{Journal of the American Statistical Association},
+89(427):846--866, 1994. DOI: 10.1080/01621459.1994.10476818.
+
+{[}7{]} S. Tao. The minimax value of outcome feedback in
+budget-constrained adaptive sampling. arXiv:2611.28252, 2026.
+
+{[}8{]} SCP Math. \emph{Budgeted waiting and informative observation costs}. Working Note F13, 2026 (in Chinese).
+\href{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/notes/10-observation/10l_retries.md}{\texttt{10l\_retries.md}}.
+
+{[}9{]} SCP Math. \emph{Observation under a tail bound on access probabilities}. Working Note F12, 2026 (in Chinese).
+\href{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/notes/10-observation/10k_tails.md}{\texttt{10k\_tails.md}}.
+
+{[}10{]} A. B. Tsybakov. \emph{Introduction to Nonparametric
+Estimation}. Springer Series in Statistics, Springer, 2009.
+
+{[}11{]} H. Chernoff. A measure of asymptotic efficiency for tests of a
+hypothesis based on the sum of observations. \emph{The Annals of
+Mathematical Statistics}, 23(4):493--507, 1952. DOI:
+10.1214/aoms/1177729330.
+
+{[}12{]} N. Kahal\'e. Optimal unbiased estimators via convex hulls.
+arXiv:1909.02876, 2019.
+
+{[}13{]} W. K. Kremers. Completeness and unbiased estimation for
+sum-quota sampling. \emph{Journal of the American Statistical
+Association}, 81(396):1070--1073, 1986. DOI:
+10.1080/01621459.1986.10478375.
+
+{[}14{]} P. K. Pathak. Unbiased estimation in fixed cost sequential
+sampling schemes. \emph{The Annals of Statistics}, 4(5):1012--1017,
+1976. DOI: 10.1214/aos/1176343601.
+
+\end{document}

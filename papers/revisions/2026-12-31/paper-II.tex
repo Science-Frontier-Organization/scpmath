@@ -1,0 +1,577 @@
+% Compile twice with pdflatex. The figure and bibliography are self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\definecolor{linkblue}{RGB}{20,55,105}
+\usepackage[colorlinks=true,allcolors=linkblue,
+  pdftitle={Rational Powers in Partial Regular Relations},
+  pdfauthor={Chengyao Xiao}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Rational Powers in Partial Regular Relations}
+\fancyhead[R]{\small\itshape Chengyao Xiao}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+% Pinned SCPmath source, with one primary link per numbered result.
+\newcommand{\leanbase}{https://github.com/Science-Frontier-Organization/scpmath/blob/6f9c2f05a169ba9f690c067a4e722e284b3762e065a05646794332e94a127595/}
+\newcommand{\leansource}[2]{\href{\leanbase#1}{#2}}
+\newcommand{\leanat}[1]{\def\leanpath{#1}}
+\newtheoremstyle{linkedplain}{}{}{\itshape}{}{\bfseries}{.}{ }%
+  {\leansource{\leanpath}{\thmname{#1}\thmnumber{ #2}}%
+   \thmnote{ {\normalfont(#3)}}}
+\theoremstyle{linkedplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Idx}{\mathsf{INDEX}}
+\newcommand{\base}{\mathsf{B}}
+\newcommand{\leftop}{\mathsf{L}}
+\newcommand{\rightop}{\mathsf{R}}
+\newcommand{\pub}{R^{\mathrm{pub}}_{\varepsilon}}
+\newcommand{\priv}{R^{\mathrm{priv}}_{\varepsilon}}
+\newcommand{\conf}{G_n}
+\newcommand{\kw}[1]{\smallskip\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\sourceurl}{https://github.com/Science-Frontier-Organization/scpmath}
+\newcommand{\rev}{2d9c7734fd902ecf46f002144845257a6756ef6f4eebc6deef8de860875355f8}
+\newcommand{\noteurl}[2]{\href{\sourceurl/blob/\rev/notes/#1}{#2}}
+
+\newcommand{\doilink}[1]{\mbox{DOI \href{https://doi.org/#1}{\detokenize{#1}}}}
+\title{\bfseries Rational Powers in Partial Regular Relations}
+\author{Chengyao Xiao\thanks{Guangdong University of Foreign Studies.}}
+\date{\normalsize December 29, 2026 \quad (revised December 31, 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alice sends a summary of a word to Bob, who holds a query of the same
+length. A fixed finite automaton reading the two words in parallel specifies
+which queries are legal and assigns a Boolean answer to each legal pair.
+For every rational \(\alpha=p/q\) in \((0,1]\), written in lowest terms, we
+construct such an automaton with deterministic one-way communication cost
+\(k_n\sim n^\alpha\) at length \(n\), with \(k_{r^q}=r^p\) for every positive
+integer \(r\).
+
+At each length, the task is equivalent under local reductions to reading
+one of \(k_n\) independent bits. The reduction represents legal queries by
+monochromatic paths and identifies \(k_n\) with the largest minimum cut among
+the resulting series-parallel networks. For every fixed per-query error
+bound \(0\le\varepsilon<1/2\), the cost with either public or private coins
+is \((1-h_2(\varepsilon))k_n+O_\varepsilon(\log(k_n+1))\) bits, where
+\(h_2\) is the binary entropy function.
+\end{abstract}
+
+\section{Introduction and Related Work}\label{sec:intro}
+Suppose the second of two aligned words marks one position in the first.
+A finite automaton can return the bit at that position. Alice, who must
+summarize the first word before seeing the mark, needs one bit per position.
+How much can this cost change when the machine also specifies which queries
+are legal?
+
+\subsection{A Square-Root Example}\label{sec:square}
+Divide \(n\) positions into \(h\) nonempty consecutive blocks of lengths
+\(n_1,\ldots,n_h\). Alice has one bit at the head of each block and a separate
+bit in every cell, including the first. Bob's query repeats the block
+boundaries. It selects one head in total and one cell per block. The query
+is legal precisely when all \(h+1\) selected bits agree, and Bob must return
+their common value. A finite automaton checks the boundaries, the required
+marks and agreement as it scans the columns.
+
+With the boundaries fixed, put \(k=\min\{h,n_1,\ldots,n_h\}\). Alice sends
+either all heads or all cells in a shortest block, whichever takes \(k\) bits.
+Both parties break ties in the same fixed order. Bob knows where to look
+without receiving a block number. Conversely, for \(1\le j\le k\), put the
+same bit \(z_j\) in head \(j\) and in cell \(j\) of every block. The query
+selecting exactly these locations reads \(z_j\) for every \(z\in\bits^k\).
+The \(k\) queries are fixed before any bits are assigned.
+
+Thus the exact cost for this partition is \(k\). Maximizing over partitions
+gives \(\lfloor\sqrt n\rfloor\), since \(n\ge hk\ge k^2\) and one can use
+\(\lfloor\sqrt n\rfloor\) blocks each at least that long. Padding shorter
+messages with zeros gives one fixed length for all partitions. On the hard
+inputs, each of the \(k\) queries is legal on all \(2^k\) assignments, so the
+promise of legality supplies no information about the bits.
+
+The \(k\) queries inspect disjoint sets of bits. There can be many more
+legal queries. On \(r\) all-zero blocks of length \(r\), one can choose the
+head and the \(r\) cells independently, giving \(r^{r+1}\) queries.
+
+\subsection{Related Work and Contribution}
+Tesson and Th\'erien~\cite{TT} study regular language membership under
+worst-case partitions. Amarilli, Labbe and Paperman~\cite{ALP} study letters
+revealed out of order. Here the split into two tracks and the direction of
+communication are fixed, and the promise can depend on both tracks.
+The two recursive constructions originate in SCP Math, Note~07~\cite{SCP}.
+We represent queries as paths and stored positions as cuts. This gives
+the exact equivalence to indexing at each length, so the classical random
+access code bounds of Ambainis et al.~\cite{ANTV} apply. A full
+classification of possible growth rates remains open.
+
+\section{Model and Main Theorem}\label{sec:model}
+Let \(\Sigma,\Gamma\) be finite alphabets. A \emph{partial regular Boolean
+relation} \(F\) is a partial Boolean function on pairs of equal-length
+words \(x\in\Sigma^n\), \(y\in\Gamma^n\), specified by a deterministic finite
+automaton. The automaton reads \((x_i,y_i)\) at step \(i\). Its final output
+is \(0\), \(1\), or \(\bot\), where \(\bot\) means the pair is outside the
+domain. Write \(F_n\) for the restriction to length \(n\ge1\).
+
+Alice knows \(x\), Bob knows \(y\), and both know \(n\) and the machine.
+Alice sends a fixed-length binary message. Bob must return \(F_n(x,y)\)
+on every legal pair. He receives no description of the set of legal queries
+for \(x\). There is no obligation on illegal pairs. Local computation is
+unrestricted and the protocol may depend on \(n\). The space measured here
+is the message length, equivalently the size of an offline summary.
+
+Write \(D(F_n)\), \(\pub(F_n)\) and \(\priv(F_n)\) for the minimum message
+lengths with deterministic, public-coin and private-coin protocols,
+respectively. All coins are independent of the inputs. The public-coin
+model also allows private coins. We require error at most \(\varepsilon\)
+for each fixed legal pair, with no simultaneous guarantee across queries.
+Logarithms are to base two and \(h_2\) denotes binary entropy.
+
+Two tasks are \emph{locally equivalent} if each reduces to the other by
+separate deterministic maps on Alice's and Bob's inputs that preserve legality
+and the answer on every promised pair. This preserves each of the three costs
+exactly. In \(\Idx_k\), Alice holds \(z\in\bits^k\), Bob holds \(j\in[k]\),
+and the answer is \(z_j\), where \([k]=\{1,\ldots,k\}\).
+
+\leanat{lean/first_batch/FirstBatch/II.lean\#L124} % FirstBatch.II.rational_powers_networks
+\begin{theorem}[Rational powers]\label{thm:main}
+For every reduced fraction \(0<p/q\le1\) there is a single partial regular
+Boolean relation \(F\) such that, for every \(n\ge1\), \(F_n\) is locally
+equivalent to \(\Idx_{k_n}\) for an integer \(k_n\) satisfying
+\begin{equation}\label{eq:bounds}
+  \big\lfloor n^{1/q}\big\rfloor^{p}
+  \ \le\ k_n\ \le\ \big\lfloor n^{p/q}\big\rfloor .
+\end{equation}
+In particular \(D(F_n)=k_n\) and \(k_{r^q}=r^p\) for every integer \(r\ge1\).
+For each fixed \(0\le\varepsilon<1/2\) there is a constant \(C_\varepsilon\)
+such that both \(\pub(F_n)\) and \(\priv(F_n)\) lie in
+\begin{equation}\label{eq:random}
+ \left[(1-h_2(\varepsilon))k_n,\;
+       (1-h_2(\varepsilon))k_n+C_\varepsilon\log(k_n+1)\right].
+\end{equation}
+\end{theorem}
+
+\kw{The total case}
+For comparison, suppose \(F\) is total. The exact message count equals the
+number of distinct rows \(F_n(x,\cdot)\). Equality of two rows is synchronous
+regular by guessing a query on which they differ and complementing the
+resulting automaton. The lexicographically least words in their respective
+equal-length classes therefore form a regular language, by projecting out a
+smaller equivalent word and complementing. Its length-\(n\) count is the
+message count. Regular-language growth~\cite{GKRS} gives either a polynomial
+bound or exponential growth along an arithmetic progression. Either outcome
+precludes \(D(F_n)\sim n^\alpha\) for \(0<\alpha<1\). For partial rows,
+agreement on their common domain can fail to be transitive.
+
+\section{Monochromatic Paths}\label{sec:paths}
+Let \(\mathcal H\) be a nonempty finite family of finite directed networks
+with unit capacities and distinct terminals \(s,t\). Allow parallel edges and
+require at least one \(s\)-\(t\) path. Write \(\lambda(H)\) for the minimum
+size of an \(s\)-\(t\) edge cut in \(H\).
+
+Alice receives \((H,c)\), where \(H\in\mathcal H\) and \(c:E(H)\to\bits\).
+Bob receives \((H',\pi)\), where \(H'\in\mathcal H\) and \(\pi\) is an
+\(s\)-\(t\) path in \(H'\). The pair is legal precisely when \(H'=H\) and
+\(c\) is constant on \(\pi\). Bob must report this common color.
+
+\leanat{lean/first_batch/FirstBatch/II/PathQueries.lean\#L74} % FirstBatch.II.Network.path_queries
+\begin{lemma}[Path queries]\label{lem:cut}
+The task is locally equivalent to \(\Idx_K\), where
+\(K=\max_{H\in\mathcal H}\lambda(H)\).
+\end{lemma}
+\begin{proof}
+Order a minimum cut of each network before assigning colors. Alice
+lists her cut colors padded with zeros to length \(K\). Bob follows \(\pi\)
+to the first edge in his cut. Its index depends only on \((H',\pi)\) and
+selects the required bit.
+
+Conversely, fix a maximizing network and \(K\) edge-disjoint \(s\)-\(t\)
+paths \(\pi_1,\ldots,\pi_K\), which exist by integral max-flow min-cut~\cite{FF}.
+Alice colors each \(\pi_j\) with \(z_j\) and all other edges with zero. Bob
+uses \(\pi_j\) to read bit \(j\). All \(K\) paths are legal for every \(z\).
+\end{proof}
+
+\subsection{Two Network Operations}
+Start with vertex-disjoint copies. In series, identify each sink with
+the next source. In parallel, identify all sources and all sinks separately.
+Make no other identifications. A cut must block some component completely
+in series and every component in parallel. Thus the cut values combine by
+minimum and sum, respectively. Write \(P_m\) for a bundle of \(m\) parallel
+edges, of cut value \(m\).
+
+\kw{Shapes}
+A \emph{shape} is an uncolored network. The base \(\base\) on \(n\)
+columns is \(P_n\). For a construction \(A\), split the same \(n\) columns into
+\(h\ge1\) nonempty consecutive blocks. Choose a shape \(A_i\) of \(A\) on
+the \(n_i\) columns of each block \(i\) and put \(c_i=\lambda(A_i)\).
+
+\kw{Operation \(\leftop(A)\)}
+Connect \(P_h,A_1,\ldots,A_h\) in series. Edge \(i\) of \(P_h\) carries a
+new bit at the head of block \(i\). A path takes one head and a path in
+every child, giving
+\begin{equation}\label{eq:L}
+  \lambda_{\leftop}=\min\{h,c_1,\ldots,c_h\}.
+\end{equation}
+
+\kw{Operation \(\rightop(A)\)}
+Put the parallel composition of \(A_1,\ldots,A_h\) in series with the
+successive bundles \(P_{n_1},\ldots,P_{n_h}\). Each bundle uses one new bit
+per column of its block. A path selects one child and a path through it, and
+one new bit in every block, including the selected block. Hence
+\begin{equation}\label{eq:R}
+  \lambda_{\rightop}=\min\{c_1+\cdots+c_h,n_1,\ldots,n_h\}.
+\end{equation}
+
+\begin{figure}[!hb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.9cm, every node/.style={font=\small},
+   chip/.style={draw=black,rounded corners=1.5pt,minimum width=1.33cm,
+      minimum height=.46cm,inner sep=1pt,fill=white},
+   used/.style={draw=black,fill=black!10,thick},
+   wire/.style={draw=black!65,line width=.6pt},
+   live/.style={draw=black,line width=1.15pt}]
+  \foreach \y/\operation in {0/\leftop,-2.32/\rightop}{
+    \node[anchor=east] at (.32,\y) {\(\operation(A)\)};
+    \node[anchor=east] at (1.02,\y) {\(s\)};
+    \node[anchor=west] at (12.6,\y) {\(t\)};
+    \draw[live] (1,\y) -- (1.45,\y) -- (5.55,\y) -- (12.57,\y);
+    \foreach \d in {-.69,.69}{
+      \draw[wire] (1.45,\y) -- (2.29,\y+\d) -- (4.71,\y+\d) -- (5.55,\y);
+    }
+    \foreach \x in {1,1.45,5.55,12.57}
+      \fill[black] (\x,\y) circle (1.55pt);
+  }
+  \foreach \i/\d/\x in {1/.69/6.9,2/0/9.08,3/-.69/11.26}{
+    \node[fill=white,inner sep=2pt] at (3.5,\d) {\(\,a_{\i}\,\)};
+    \node[chip,used] at (\x,0) {\(A_{\i}\)};
+    \node[chip,used] at (\x,-2.32) {\(P_{n_{\i}}\)};
+    \ifnum\i=2
+      \node[chip,used] at (3.5,-2.32+\d) {\(A_{\i}\)};
+    \else
+      \node[chip] at (3.5,-2.32+\d) {\(A_{\i}\)};
+    \fi
+  }
+\end{tikzpicture}
+\caption{The three-block case. Lines identify terminals. The bold path uses
+head \(a_2\) and all children above, or child \(A_2\) and one edge from
+each bundle below.}\label{fig:gates}
+\end{figure}
+
+\subsection{Encoding Shapes and Paths}
+\leanat{lean/first_batch/FirstBatch/II/Pattern.lean\#L104} % FirstBatch.II.Pattern.synchronous
+\begin{lemma}[Synchronous realization]\label{lem:regular}
+Every fixed expression \(A\) obtained from \(\base\) by these operations defines
+a partial regular Boolean relation. At length \(n\) it is locally equivalent
+to \(\Idx_{k_A(n)}\), where \(k_A(n)=\max_H\lambda(H)\) over the length-\(n\)
+shapes of \(A\).
+\end{lemma}
+\begin{proof}
+At the base, Alice supplies one bit per column and Bob marks one column.
+At each further level both words have a block-start track. Within each parent
+interval these tracks must coincide, with a start at the first column.
+This rule applies even inside a child that the path bypasses. The tracks
+therefore describe the same shape to both parties.
+
+On Alice's side each new level uses one additional bit per column. At an
+\(\leftop\)-level only the bits at starts are used. On Bob's side one mark
+on a block start chooses a head for \(\leftop\) or a child for \(\rightop\).
+A second track at \(\rightop\) marks one column in each block. The child
+path marks are required in all blocks for \(\leftop\) and only in the chosen
+block for \(\rightop\). In a bypassed child these selection marks are
+ignored. Marks on different tracks may coincide. Thus an expression of
+depth \(d\) uses at most \(2d+1\) bits per Alice column and \(3d+1\) per
+Bob column.
+
+The verifier checks the start tracks at every level. In particular a start
+forces starts at all deeper levels in that column. It checks the following
+marks only in active intervals. At a nonbase level exactly one block must
+be chosen, and a choice away from a block start is rejected. At an active
+\(\rightop\)-level every block must have exactly one mark on its second
+selection track. At the base exactly one column must be marked in the
+active interval. Missing and duplicate marks in each of these tests are
+rejected.
+
+For each test it suffices to record whether a mark has occurred. The
+verifier remembers whether the current child is selected and keeps a
+common color in \(\{\text{unset},0,1\}\), rejecting conflicts. At a block
+boundary it finishes the preceding child and reuses the child's state.
+It finishes the last block at the end of the parent interval. The depth
+is fixed, so the full record is finite.
+
+Every shape, coloring and path has an encoding with unused fields set
+to zero. Conversely each legal pair decodes locally into a coloring and
+a path. On a malformed word the local map may return a fixed default.
+Lemma~\ref{lem:cut} applies without additional information.
+\end{proof}
+
+The verifier checks agreement only along the selected path. It never
+compares block lengths, checks for identical copies of a whole word, or
+tests whether the length is a perfect power.
+
+\section{Realizing the Exponents}\label{sec:growth}
+To find \(k_{\leftop(A)}(n)\) or \(k_{\rightop(A)}(n)\), put \(c_i=k_A(n_i)\)
+in~\eqref{eq:L} or~\eqref{eq:R} and maximize over ordered partitions of \(n\).
+Both minima are monotone and the children attain their maxima independently.
+We track growth by a pair of integers \(1\le u\le v\) satisfying
+\begin{equation}\label{eq:invariant}
+   k_A(n)\le n^{u/v}\quad(n\ge1),
+   \qquad k_A(r^v)=r^u\quad(r=1,2,\ldots).
+\end{equation}
+The base \(\base\) has pair \((1,1)\). The two operations act by
+\begin{equation}\label{eq:pair}
+ \leftop:(u,v)\longmapsto(u,u+v),
+ \qquad
+ \rightop:(u,v)\longmapsto(v,2v-u).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:pair}]
+Set \(a=u/v\) and consider any partition. Each child cut satisfies
+\(c_i\le n_i^a\).
+
+For \(\leftop\), a cut value \(k\) in~\eqref{eq:L} requires \(h\ge k\)
+and \(n_i\ge k^{1/a}\) for every \(i\). Consequently
+\[
+     n\ge k^{1+1/a},\qquad k\le n^{a/(1+a)}.
+\]
+Take \(r^u\) blocks of length \(r^v\), each attaining its child maximum.
+All arguments of the minimum in~\eqref{eq:L} are \(r^u\), at total length
+\(r^{u+v}\).
+
+For \(\rightop\), a cut value \(k\) in~\eqref{eq:R} requires every
+\(n_i\ge k\). Since \(a-1\le0\), we obtain
+\[
+   k\le\sum_i c_i\le\sum_i n_i^a
+      \le k^{a-1}\sum_i n_i=k^{a-1}n,\qquad k\le n^{1/(2-a)}.
+\]
+Take \(r^{v-u}\) blocks of length \(r^v\), again attaining the child
+maxima. Their cut values sum to \(r^{v-u}r^u=r^v\), precisely the length
+of each block. Thus \(k=r^v\) at total length \(r^{2v-u}\).
+\end{proof}
+
+\kw{Choosing the expression}
+Given a reduced target \((p,q)\), stop at \((1,1)\). Otherwise choose the
+outer operation and its child pair by
+\[
+ \begin{array}{ccl}
+   2p\le q &\quad\Longrightarrow\quad& \leftop\ \text{with child }(p,q-p),\\[2pt]
+   q<2p,\ p<q &\quad\Longrightarrow\quad& \rightop\ \text{with child }(2p-q,p).
+ \end{array}
+\]
+The new pair is positive, ordered and coprime, with strictly smaller
+denominator. These are the inverse steps of~\eqref{eq:pair}. They yield
+a finite expression depending only on \(p/q\).
+
+\kw{All lengths}
+Any shape can be extended by one column in the final block at every level.
+At the base this adds an edge. Both minima~\eqref{eq:L} and~\eqref{eq:R}
+are nondecreasing in the child cuts and block lengths. Thus \(k_A(n)\)
+is nondecreasing. With \(r=\lfloor n^{1/q}\rfloor\),
+\eqref{eq:invariant} gives~\eqref{eq:bounds} and \(k_A(n)\sim n^{p/q}\).
+
+\kw{An integer effect}
+For \(2/3\) the expression is \(\rightop(\leftop(\base))\). At \(n=6\)
+a cut of size at least three would require all blocks to have length at
+least three. A single block contributes only \(\lfloor\sqrt6\rfloor=2\),
+and two blocks must have lengths \(3,3\), contributing \(1+1\).
+Thus \(k_6=2\), although \(\lfloor 6^{2/3}\rfloor=3\).
+At length seven, blocks of lengths \(3,4\) attain three.
+
+\section{Communication and Coloring}\label{sec:cost}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Take the expression from Section~\ref{sec:growth} and set \(k=k_A(n)\).
+Lemma~\ref{lem:regular} gives local equivalence to \(\Idx_k\).
+Two different \(k\)-bit words must have different deterministic messages,
+as some coordinate distinguishes them. Sending the word attains \(k\) bits.
+
+For the randomized lower bound, let \(Z\) be uniform on \(\bits^k\), let
+\(U\) be the independent public coins and let \(M\) be the \(b\)-bit
+message. For each \(j\) the optimal predictor of \(Z_j\) from \((M,U)\)
+has error at most \(\varepsilon\), since it can do at least as well as
+Bob's randomized decoder. Given the prediction, the error indicator
+determines the bit. Hence \(H(Z_j\mid M,U)\le h_2(\varepsilon)\) and
+\[
+ b\ \ge\ I(Z;M\mid U)
+   \ \ge\ k-\sum_{j=1}^k H(Z_j\mid M,U)
+   \ \ge\ (1-h_2(\varepsilon))k .
+\]
+The same \(M\) occurs in every term because Alice knows no query, and all
+\(k\) coordinate queries are legal on the entire embedded cube.
+
+For \(0<\varepsilon<1/2\), the classical random access code
+of Ambainis et al.~\cite[Theorem~5.2]{ANTV}, with success probability
+\(1-\varepsilon\), uses at most
+\((1-h_2(\varepsilon))k+O_\varepsilon(\log(k+1))\) bits. It uses private
+randomness at the encoder and sends the index of the chosen randomization
+as part of the code. Apply it to the padded cut word from
+Lemma~\ref{lem:cut}. Bob requests the coordinate of a cut edge on his path,
+chosen independently of all coins. For the finitely many smaller \(k\)
+outside the asymptotic bound, send all \(k\) bits and enlarge
+\(C_\varepsilon\) in~\eqref{eq:random}, using \(\log(k+1)\ge1\).
+At \(\varepsilon=0\) the deterministic protocol suffices.
+\end{proof}
+
+\subsection{The Conflict Graph}
+Let \(\conf\) have vertex set \(\Sigma^n\). Join \(x\) and \(x'\) when a
+single \(y\) is legal for both and gives different answers. This is the
+characteristic graph used in zero-error coding for function
+computation~\cite{Wit,CLR}. The minimum number of exact messages equals
+\(\chi(\conf)\). A message class is independent, and within each color
+class all rows that can answer a given query agree on that answer.
+
+\leanat{lean/first_batch/FirstBatch/II.lean\#L66} % FirstBatch.II.conflict_graph
+\begin{corollary}\label{cor:graph}
+At every length \(n\), the clique number, fractional chromatic number
+and chromatic number of the constructed conflict graph satisfy
+\[
+     \omega(\conf)=\chi_f(\conf)=\chi(\conf)=2^{k_n}.
+\]
+The edge relation over all lengths is synchronous regular.
+\end{corollary}
+\begin{proof}
+The \(2^{k_n}\) colorings produced from disjoint paths form a clique.
+The padded cut words color the graph using at most \(2^{k_n}\) colors.
+Now use \(\omega\le\chi_f\le\chi\). For regularity,
+guess a common query column by column and run two copies of the verifier,
+accepting exactly when their final outputs are distinct bits.
+\end{proof}
+
+A clique alone gives no such randomized lower bound. If Bob must identify
+Alice's word among two distinct candidates, the conflict graph is complete.
+Still, \(b\) independent public random parity checks suffice for error at
+most \(2^{-b}\), since each check separates the candidates with probability
+\(1/2\).
+
+\subsection{Binary Inputs}
+The exponent persists with both alphabets binary. Inject each party's
+alphabet into \(\bits^b\) for the same fixed \(b\). Encode each letter by
+its image and allow a final suffix of fewer than \(b\) zeros on both words.
+A finite automaton checks the codes and suffix. At length \(N\ge b\), removing the
+suffix and decoding, or encoding and appending the suffix, gives local
+equivalence to \(F_{\lfloor N/b\rfloor}\). The leading constant in terms of
+\(N\) changes by the factor \(b^{-p/q}\).
+
+\section{What the Promise Supplies}\label{sec:promise}
+Write \(\mathcal D_x=\{y:F_n(x,y)\ne\bot\}\) for the legal domain of row \(x\).
+
+\leanat{lean/first_batch/FirstBatch/II.lean\#L77} % FirstBatch.II.promise_gap
+\begin{proposition}\label{prop:domain}
+For any nonbase expression, the following bounds hold both
+deterministically and at every fixed error \(0\le\varepsilon<1/2\).
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item If Bob also receives \(\mathcal D_x\) and need only answer legal queries,
+the cost is exactly one bit.
+\item If Bob must output \(\bot\) on illegal pairs and receives no domain
+information, the cost is \(\Theta(n)\). Even testing legality costs
+\(\Theta(n)\) bits.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first claim, suppose \(\mathcal D_x\ne\varnothing\). Both parties
+can find its lexicographically first query \(y_0\). Alice sends its answer.
+Bob combines the first serial component of \(y_0\) with the remaining
+components of his legal query \(y\), keeping their common boundaries.
+
+For \(\leftop\), take the outer head choice from \(y_0\) and all child
+marks from \(y\). For \(\rightop\), take the outer child choice and all
+child marks from \(y_0\), and the one mark per new bundle from \(y\).
+These fields are disjoint. In particular, any ignored marks from \(y_0\)
+remain in bypassed children. Each part contributes at least one edge,
+so the hybrid lies in \(\mathcal D_x\) exactly when the two answers agree.
+Bob returns the sent bit on membership and flips it otherwise.
+An empty domain imposes no obligation.
+
+All-zero and all-one colorings of the same shape have identical domains
+and opposite answers. A zero-bit protocol must err with probability at
+least \(1/2\) on one of them.
+
+For the second claim, put \(z\in\bits^n\) on the \(n\) heads of singleton
+blocks for \(\leftop\), or in the new bundle of a single block for
+\(\rightop\). Set every child edge to one. Fix paths in the children
+and select head \(j\) or bundle edge \(j\), respectively. The legality
+indicator is exactly \(z_j\). This yields the lower bound
+\((1-h_2(\varepsilon))n\) for testing legality and hence also for returning
+\(\bot\) on illegal pairs. Sending \(x\) costs at most \((2d+1)n\) bits
+for an expression of depth \(d\).
+\end{proof}
+
+\paragraph{Formal verification.}
+All five numbered results have corresponding proofs in Lean~4.19.0 with mathlib
+(\texttt{FirstBatch.II}). The formalization of Theorem~1 combines the single fixed machine, the finite-length optimum \(k_n\), and the two reductions to and from \(\Idx_{k_n}\) in a single existence statement. These reductions give the exact deterministic cost and transfer the public- and private-coin bounds at each length. Each numbered result links to a Lean declaration. For results with several parts, see the
+\href{\leanbase lean/first_batch/FirstBatch/Index.md}{full index} and
+\href{\leanbase lean/first_batch/README.md\#verify}{replay instructions}
+in SCPmath (commit \texttt{6f9c2f05a169}).
+
+\section{Use of AI}
+AI tools contributed substantially to the proofs, drafting, and computational checks.
+
+\begin{thebibliography}{9}
+
+\bibitem{ALP}
+Antoine Amarilli, Sebastien Labbe, and Charles Paperman.
+Out-of-order membership in regular languages.
+In \emph{53rd International Colloquium on Automata, Languages, and Programming
+(ICALP 2026)}, LIPIcs, Vol.~374, pp.~161:1--161:21, 2026.
+\doilink{10.4230/LIPIcs.ICALP.2026.161}.
+
+\bibitem{ANTV}
+Andris Ambainis, Ashwin Nayak, Amnon Ta-Shma, and Umesh Vazirani.
+Dense quantum coding and quantum finite automata.
+\emph{Journal of the ACM}, 49(4):496--511, 2002.
+\doilink{10.1145/581771.581773}.
+
+\bibitem{CLR}
+Nicolas Charpenay, Ma\"el Le Treust, and Aline Roumy.
+Side information design in zero-error coding for computing.
+\emph{Entropy}, 26(4), article 338, 2024.
+\doilink{10.3390/e26040338}.
+
+\bibitem{FF}
+L.~R. Ford, Jr. and D.~R. Fulkerson.
+Maximal flow through a network.
+\emph{Canadian Journal of Mathematics}, 8:399--404, 1956.
+\doilink{10.4153/CJM-1956-045-5}.
+
+\bibitem{GKRS}
+Pawe\l{} Gawrychowski, Dalia Krieger, Narad Rampersad, and Jeffrey Shallit.
+Finding the growth rate of a regular or context-free language in polynomial time.
+\emph{International Journal of Foundations of Computer Science},
+21(4):597--618, 2010. \doilink{10.1142/S0129054110007441}.
+
+\bibitem{SCP}
+SCP Math. \emph{SCPmath}. GitHub repository, revision
+\href{\sourceurl/tree/\rev}{\texttt{2d9c7734fd90}}, 2026.
+\noteurl{06-07-interfaces/07_spectrum.md}{Note 07, rational powers for partial finite-state problems},
+\noteurl{01-04-history/04_information.md}{Note 04, conditional information},
+and \noteurl{06-07-interfaces/06_graphs.md}{Note 06, conflict graphs} (in Chinese).
+\url{https://github.com/Science-Frontier-Organization/scpmath}.
+
+\bibitem{TT}
+Pascal Tesson and Denis Th\'erien.
+Complete classifications for the communication complexity of regular languages.
+In \emph{STACS 2003}, LNCS, Vol.~2607, pp.~62--73. Springer, 2003.
+\doilink{10.1007/3-540-36494-3_7}.
+
+\bibitem{Wit}
+H.~S. Witsenhausen.
+The zero-error side information problem and chromatic numbers.
+\emph{IEEE Transactions on Information Theory}, 22(5):592--593, 1976.
+\doilink{10.1109/TIT.1976.1055607}.
+
+\end{thebibliography}
+\end{document}
